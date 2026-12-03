@@ -59,3 +59,11 @@ Do not mark fixture tests as full-app tests. Do not promote incomplete packages.
 - Source listing truncated by one file; recovered src/source/scripts/091-inline.js from preceding complete inventory; shared hashes unchanged except vercel.json.
 - dpl_AcwugzpSY48bwmTqZRNb9ABM4QUH: cumulative reader/navigation preview submitted. PDF post-commit page animation, context back buttons and focus/scroll return hooks. Build and browser verification pending.
 - Dedicated URL detail pages, browser history, author and collection routing, cross-device preference sync, catalogue enrichment, rights gate and comprehensive UX/QA remain pending. Contextual modal controls are not full detail-page navigation.
+
+## Consolidated release queue — V10
+- Production alias confirmed on dpl_CS3rNQ5Zm8BmiSDkLDc32buC1LvZ (Dashboard Bulk V7, Fast Feedback V6, earlier Discover/Collections/native motion layers).
+- V8 dpl_AcwugzpSY48bwmTqZRNb9ABM4QUH READY: 319 baseline tests passed and reader navigation build marker confirmed; PDF post-save motion, book/series back controls and focus/scroll restoration remain preview-only.
+- V9 dpl_HauhNSvQFiM9XRiGSS5BE4uHopfA READY: full viewport book/series views and history hooks, browser verification pending.
+- V10 dpl_HiHA8jJCzs4saz56kujuYidz5i6z submitted: cumulative V8/V9 plus direct-link reload attempt and full viewport personal/editorial collection layout. Six omitted source references recovered from complete earlier inventory with shared hashes checked; configuration is the only changed shared file. Build and feature verification pending.
+- Release target: newest successful cumulative preview, not isolated older previews. User has authorized production push; verify build and release markers and actual interactions before promotion, then confirm live alias. Do not count previews as live.
+- Remaining: dedicated author route; collection URL/history; reliable reload for authenticated/external books; cross-device preferences; full browser regression (including mobile, dark/light, new reader and navigation); independent catalogue enrichment and licensing clearance. No database mutation in this batch.
