@@ -98,3 +98,6 @@ V10 production deployment dpl_CYVAFxQUhRy9osfF3TccDYcppzfd: BUILDING; live alias
 - Seven of eight static fragment targets resolve; #home is intentionally intercepted by inline sw878Navigate('reading') handler, so not a missing static anchor defect. Runtime handler behavior still untested.
 - V17 build logs confirm seven motion-preference assertions, six public route assertions, one four-test baseline group with zero failures, V17 integration marker and completed build. Log sampling prevents asserting an exhaustive regression count.
 - Full browser QA, live button clicks, layout/contrast, animation timing, authenticated flows and two-device sync remain open. No production or data mutation.
+
+## V17 production release request
+- User explicitly requested production release of latest preview. V10 dpl_CYVAFxQUhRy9osfF3TccDYcppzfd confirmed as prior live alias and rollback reference; V17 preview dpl_8nGWREK6d1cac7ceQ5RB6z3UcfPn READY with static and sampled build regression evidence. Production redeploy dpl_ExC2x9eNsJZHAngXHGMe7NLbexmG submitted, initially INITIALIZING; verify READY and live alias before claiming release. Full browser verification and catalogue enrichment remain outstanding. No intentional database mutation.
