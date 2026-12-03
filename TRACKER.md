@@ -104,3 +104,6 @@ V10 production deployment dpl_CYVAFxQUhRy9osfF3TccDYcppzfd: BUILDING; live alias
 
 ## V18 public detail history
 - V18 dpl_2bR196gBFENWhnjkxjmPJmRNJkD9 submitted: same-tab public author/editorial collection history, popstate restoration and close handling. Private collections excluded from new public route hook. Recovered 20 omitted source references; original shared hashes matched except configuration; reconstructed truncated build command from known cumulative stages. Syntax/build guard added; browser behavior and build completion not yet verified. Remaining authenticated reload, cross-device, full QA, catalogue enrichment and licensing gates stay open.
+
+## V19 universal About section
+- V19 dpl_XA4Uec8AyauFkXkqp5n9cz4fq2sv submitted on cumulative V18 source. Live HTML audit identified shared synopsis renderer hiding empty descriptions and external author/Quick Find renderer independently hiding its heading and body. Guarded build patch keeps both sections visible, standardizes heading, preserves existing safe rich-text rendering and detail refresh, and shows honest unavailable-synopsis fallback. No fabricated descriptions or database mutation. Build and route-by-route browser acceptance pending. Catalogue coverage remains outstanding.
