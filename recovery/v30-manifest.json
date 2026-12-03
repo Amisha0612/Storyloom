@@ -1,0 +1,2188 @@
+{
+  "deployment": "dpl_4oGPFSwtvxELBkkQQEzzUH1pS4Wh",
+  "total": 566,
+  "listed": 543,
+  "files": [
+    {
+      "path": "src/.vercelignore",
+      "uid": "457fc2aa8e9b9fe5da8790dbc2b3644d10da0789"
+    },
+    {
+      "path": "src/CATALOGUE_SOURCES.md",
+      "uid": "14a45f7b3986d69e5ec377a471a17c8037568b27"
+    },
+    {
+      "path": "src/START_HERE.md",
+      "uid": "6e9b084c308096533245dab82330d07cbd9b8d51"
+    },
+    {
+      "path": "src/account-first.mjs",
+      "uid": "e4654ef2f94de1fa9ff840c81c23df9e9f1002ea"
+    },
+    {
+      "path": "src/adaptive-layout-original.mjs",
+      "uid": "c693d998e38f82c02597def463e31cab617e791d"
+    },
+    {
+      "path": "src/adaptive-layout-theme.mjs",
+      "uid": "dbb1666c6eb1580eca920ed68db45a30c01ef742"
+    },
+    {
+      "path": "src/adaptive-layout.css",
+      "uid": "c7d20cd9aa2e37485a74f4b20f4efe34ba299e5b"
+    },
+    {
+      "path": "src/api/auth-options.mjs",
+      "uid": "5522f3d5c1148415d10f171b7b46aec83b4545cf"
+    },
+    {
+      "path": "src/api/catalogue.mjs",
+      "uid": "3ded524de63eaf3cbdb3e78cf8459013829c24e1"
+    },
+    {
+      "path": "src/api/cloud.mjs",
+      "uid": "b4c53de3e855ee40f3bfcc35974bc9678d01788a"
+    },
+    {
+      "path": "src/api/collection-books.mjs",
+      "uid": "d84d2b98e574868b29d5f8bc0e7210624293b082"
+    },
+    {
+      "path": "src/api/firebase-session.mjs",
+      "uid": "9715452073b751c7d96659edbbb6a74486bb975a"
+    },
+    {
+      "path": "src/api/health.mjs",
+      "uid": "5bb65fb7ecb05fd17536dfc3b5357c4f1ffbcbca"
+    },
+    {
+      "path": "src/api/library-key.mjs",
+      "uid": "90a7db95e67d22136f60664f91e82344d24d213f"
+    },
+    {
+      "path": "src/api/login.mjs",
+      "uid": "b31680bb0344a0bbafbaa40538445571d87c389a"
+    },
+    {
+      "path": "src/api/trending.mjs",
+      "uid": "29811f28b9e1c10f1aa9ed37e4071c9fd497820b"
+    },
+    {
+      "path": "src/apply-account-refinement.mjs",
+      "uid": "8c05443e04eb489458ffd98dd42dba916b688eb5"
+    },
+    {
+      "path": "src/apply-account-release.mjs",
+      "uid": "4a885d941e9df356a075a1ba9630b5ea24d80154"
+    },
+    {
+      "path": "src/apply-account-simplicity.mjs",
+      "uid": "b9f22833563da9708bb3d302cc5df500b19211f0"
+    },
+    {
+      "path": "src/apply-firebase-auth.mjs",
+      "uid": "9a2ce7a453afd1c5f2349354fde0a9a347f1c7d7"
+    },
+    {
+      "path": "src/apply-legacy-access.mjs",
+      "uid": "3bb05962bcf0067913560e512d414f37e9b140a0"
+    },
+    {
+      "path": "src/apply-login-hotfix.mjs",
+      "uid": "09fcd864457c7ad44964cfd187339dd0d15e1a23"
+    },
+    {
+      "path": "src/apply-reading-activity.mjs",
+      "uid": "210add992a6b378699af08f6be65f4e390410dcd"
+    },
+    {
+      "path": "src/apply-settings-release.mjs",
+      "uid": "437d5d0ae18912ee7defcbdd3bfd78ca6071720b"
+    },
+    {
+      "path": "src/apply-wide-settings.mjs",
+      "uid": "6798bd5656d9d79cd0ebfa511602bc8271817d58"
+    },
+    {
+      "path": "src/audit-coverage-80.mjs",
+      "uid": "a14a11e2c19f1354ba964e6e5e47e2f3f7f5d331"
+    },
+    {
+      "path": "src/audit-reading-notes.mjs",
+      "uid": "3f0f8d0d092af7e4af6b5874fb0c0526cd652cdf"
+    },
+    {
+      "path": "src/audit-release.mjs",
+      "uid": "076455131e69ba5f70c7fddcaa342669c6e7bff8"
+    },
+    {
+      "path": "src/auto-reading-merge.js",
+      "uid": "fc0d2318fccdd9b93bd9a68496cca625c5e7a335"
+    },
+    {
+      "path": "src/auto-reading-tests.mjs",
+      "uid": "70ba98599e302a41b7a4c1e834e611a06b369707"
+    },
+    {
+      "path": "src/automatic-reading-sync-base.mjs",
+      "uid": "2cbcd378ee6e220619396c9e572ec5fef967989c"
+    },
+    {
+      "path": "src/automatic-reading-sync-readback.mjs",
+      "uid": "72c1455efc7a1fee98f0432613b517cc8d4adb3a"
+    },
+    {
+      "path": "src/automatic-reading-sync.mjs",
+      "uid": "9f1a1a94f0fbb9ea73fed8d95c7d32da24798859"
+    },
+    {
+      "path": "src/book-intelligence-tests.mjs",
+      "uid": "8a3ad476e0440d4cdc6879e2f4f71d65794f7994"
+    },
+    {
+      "path": "src/book-intelligence.js",
+      "uid": "c6afc81d5ebeeceaafbb2ee1a920f61725459749"
+    },
+    {
+      "path": "src/build.mjs",
+      "uid": "dc2750f5e54f91fa0bf6017f5c8b0636f017f257"
+    },
+    {
+      "path": "src/bulk-2000-rich-books.mjs",
+      "uid": "f525d74251aa625beaa39c41e7c8ae030bc8c1b4"
+    },
+    {
+      "path": "src/catalogue-expand-english-fiction.mjs",
+      "uid": "8676ae3f08dee3c34cca2712479323863208c541"
+    },
+    {
+      "path": "src/classification-details-ui.js",
+      "uid": "194e5b4380d2f34347dba71197d119b98e81cce7"
+    },
+    {
+      "path": "src/classification-index-client.js",
+      "uid": "36ab3ba394c61fd0900dffa83abacfde1157f2d3"
+    },
+    {
+      "path": "src/classification-index-export.mjs",
+      "uid": "d9c55d871c2e65c12da658037ff3bbbe85a9acaa"
+    },
+    {
+      "path": "src/classification-index-shared.js",
+      "uid": "561696ebb8c206e27c4c49456a70d0635c4f2841"
+    },
+    {
+      "path": "src/classification-index-tests.mjs",
+      "uid": "df6192fd84f47c3f6fe30b77a6b352f5f6a851d4"
+    },
+    {
+      "path": "src/clean-classification-display-tests.mjs",
+      "uid": "43aca88738b588918f97b5b06de056be8db9e4aa"
+    },
+    {
+      "path": "src/clean-classification-display.js",
+      "uid": "3e16ae3d4e186d0a49a5e5b2ec717249a18413a2"
+    },
+    {
+      "path": "src/cloud/accounts.mjs",
+      "uid": "5c5e9586d9a71d1727a66fb20122da8eddfb173e"
+    },
+    {
+      "path": "src/cloud/api-error.mjs",
+      "uid": "de37d2aa87a5108b82920a7b98f2500589c8a774"
+    },
+    {
+      "path": "src/cloud/auth-admission.mjs",
+      "uid": "5b00a1d862172d279d875eaadac6cb4054e1befe"
+    },
+    {
+      "path": "src/cloud/blended-collections.mjs",
+      "uid": "4e5bdace7d1dcee79248177fc0b3a55d3ff35c1e"
+    },
+    {
+      "path": "src/cloud/catalogue-batch-plan.mjs",
+      "uid": "16dcb513687377798cf9b64666db064ad9ac07d2"
+    },
+    {
+      "path": "src/cloud/catalogue-bulk-verified.mjs",
+      "uid": "9bec35f0c6283c8f9dc75b397211fde543b737e0"
+    },
+    {
+      "path": "src/cloud/catalogue-cmu-enrichment.mjs",
+      "uid": "18563fc50731abc776bb93a809c7454b89a3f615"
+    },
+    {
+      "path": "src/cloud/catalogue-cover-backfill.mjs",
+      "uid": "bf4c7cf168968a42830b1863577378596eb3c0b4"
+    },
+    {
+      "path": "src/cloud/catalogue-edition-details.mjs",
+      "uid": "be2508f1873da2c5ce9603d0dc1a5bc794d07664"
+    },
+    {
+      "path": "src/cloud/catalogue-edition-details.test.mjs",
+      "uid": "ee0a400896d43b539fd5ad5cc09ebfac239e1848"
+    },
+    {
+      "path": "src/cloud/catalogue-enrichment-selection.mjs",
+      "uid": "43004344285c4dac889b4e0fcf3ec63d3d23e6d6"
+    },
+    {
+      "path": "src/cloud/catalogue-enrichment.mjs",
+      "uid": "8d625bc79e21ac74485d4c20b19b968b81b24017"
+    },
+    {
+      "path": "src/cloud/catalogue-licensed-corpus-v10.mjs",
+      "uid": "c87b758b8a29f677cc22bb777e7f7ddebdf192cb"
+    },
+    {
+      "path": "src/cloud/catalogue-metadata-overlay.mjs",
+      "uid": "ff35e5f12092f4081a70a88c8bc06cdc8c51c972"
+    },
+    {
+      "path": "src/cloud/catalogue-quality.mjs",
+      "uid": "02b2076ff08be23b109adceea236b8d7525550a3"
+    },
+    {
+      "path": "src/cloud/catalogue-result-quality.mjs",
+      "uid": "9fd94e7dbfd8de89116e6444aeb0682568fb29fe"
+    },
+    {
+      "path": "src/cloud/catalogue-search-service.mjs",
+      "uid": "c28a32fb6f60e727679cd412a6c46d64ad44c138"
+    },
+    {
+      "path": "src/cloud/catalogue-source-adapters.mjs",
+      "uid": "a5157c815630e524bf08ed18f4cd2184e44c1e9c"
+    },
+    {
+      "path": "src/cloud/catalogue-staging-bridge.mjs",
+      "uid": "89a20bd6930dcc77291a2540dcb5a8c3d101ea27"
+    },
+    {
+      "path": "src/cloud/catalogue-subtitle-v11.mjs",
+      "uid": "e9ecc1921c6b78d90d79a3b21291928455b7b9a4"
+    },
+    {
+      "path": "src/cloud/catalogue-synopsis-batch.mjs",
+      "uid": "de4bf73de0e28a4c3fefda7ad0375e6bb978a7c1"
+    },
+    {
+      "path": "src/cloud/catalogue-synopsis-next.mjs",
+      "uid": "88aa6917ae48d0786113317667c1e4dc29ca4283"
+    },
+    {
+      "path": "src/cloud/catalogue-variant.mjs",
+      "uid": "87b99955d780d662affa02ed207eed7dc4d588e9"
+    },
+    {
+      "path": "src/cloud/catalogue-wikidata-goodbooks.mjs",
+      "uid": "840ca37127bff14507d1b6b78ac90f3e5b2a7142"
+    },
+    {
+      "path": "src/cloud/catalogue-wikimedia.mjs",
+      "uid": "10d717733b34223c581ba8ff0dad1f92b26001b2"
+    },
+    {
+      "path": "src/cloud/catalogue.mjs",
+      "uid": "ecbb848dd07415e6f968353043edc5e4bea2163d"
+    },
+    {
+      "path": "src/cloud/collection-catalogue.mjs",
+      "uid": "447568e50ade8bf61e3b1ea1db9022ff802b9995"
+    },
+    {
+      "path": "src/cloud/collection-index.mjs",
+      "uid": "1137b772faba7c6f847c0378bb356319f914dce6"
+    },
+    {
+      "path": "src/cloud/dashboard-layout.mjs",
+      "uid": "260b66d64d6b9a342f236a6dd6b804ab8ee5fd32"
+    },
+    {
+      "path": "src/cloud/deployment-config.mjs",
+      "uid": "5256b303015d0339a0619bfbeb23254029e0cd69"
+    },
+    {
+      "path": "src/cloud/editorial-discovery.mjs",
+      "uid": "98dec6f76c564218b86162c1570fc7c04a72d363"
+    },
+    {
+      "path": "src/cloud/firebase-auth.mjs",
+      "uid": "c0e3d2f0633635625ccb7a7f27eddbe837c34aee"
+    },
+    {
+      "path": "src/cloud/goodbooks.mjs",
+      "uid": "e191ed86cc7d36379116ab3681af0482c09dce56"
+    },
+    {
+      "path": "src/cloud/managed-keys.mjs",
+      "uid": "aac7b45bad6a221b601dcdd77a42c38dc8e67823"
+    },
+    {
+      "path": "src/cloud/rate-limit.mjs",
+      "uid": "51203b78a36d251d537231480bcaae7fc98b5d8a"
+    },
+    {
+      "path": "src/cloud/reader-passport.mjs",
+      "uid": "5288f8394635068a0c07ebc58644c78152c80141"
+    },
+    {
+      "path": "src/cloud/reader-portability.mjs",
+      "uid": "ff3be10a39699cf8530224f5f76776ae4d371677"
+    },
+    {
+      "path": "src/cloud/review-journal.mjs",
+      "uid": "9b48a2d593e8ac4eb637bd3c70c05f67ea082587"
+    },
+    {
+      "path": "src/cloud/server.mjs",
+      "uid": "a5483f5190530f8b0b620dd148264f8b0ff414c8"
+    },
+    {
+      "path": "src/cloud/store.mjs",
+      "uid": "ee496cb6f322d4371b4a8b41018ff9700cc03cd4"
+    },
+    {
+      "path": "src/cloud/transfer-budget.mjs",
+      "uid": "2488c59d30f7adfbaa3e8e60579452edf1654ea4"
+    },
+    {
+      "path": "src/cloud/trending-feed.mjs",
+      "uid": "44d7695f6e02a18381324fb6738a5f80a3236ebb"
+    },
+    {
+      "path": "src/cloud/turso-api.mjs",
+      "uid": "5158e5923b53c7d2a00eb3f2148474ff03517c9c"
+    },
+    {
+      "path": "src/cloud/turso-db.mjs",
+      "uid": "8517a00bf9a2ea2acb9b885563e3355a76582e58"
+    },
+    {
+      "path": "src/cloud/turso-rate.mjs",
+      "uid": "a42e7d0af1bdbd27c7d6a1d8604c51f19907ff81"
+    },
+    {
+      "path": "src/cloud/turso-schema.json",
+      "uid": "5393fcf550631d24134cd00747745bdf0be5726e"
+    },
+    {
+      "path": "src/cloud/turso-store.mjs",
+      "uid": "8734da476167db3020675651f66966d61f1898da"
+    },
+    {
+      "path": "src/cloud/vercel-origin.mjs",
+      "uid": "36e975159b3fd4111d3bdca0416788c15e9f2f80"
+    },
+    {
+      "path": "src/cross-device-restore.mjs",
+      "uid": "4782b217a65004dfd98ad6f91d369d8fc464af9b"
+    },
+    {
+      "path": "src/direct-account-entry.mjs",
+      "uid": "49ec53b80fd0d3d686868c8c32d34ab49eb86603"
+    },
+    {
+      "path": "src/discover-compact-tropes.js",
+      "uid": "07d5db29cae982728690de57d2b7294abff8dfdc"
+    },
+    {
+      "path": "src/discover-compact-tropes.test.mjs",
+      "uid": "b911b46ebfb5c32743740a85510ad5f4ea5e3bca"
+    },
+    {
+      "path": "src/discover-trope-picker.js",
+      "uid": "bfe97dfb686dcdbfbc518f27e53403385e26fdbc"
+    },
+    {
+      "path": "src/discover-trope-picker.test.mjs",
+      "uid": "eecc8ed1ca955b5c162c84b80c18382d727f90c7"
+    },
+    {
+      "path": "src/discover-trope-union.js",
+      "uid": "73e97c4ca4f1a36dc5713651fefc1940df158c05"
+    },
+    {
+      "path": "src/discover-trope-union.test.mjs",
+      "uid": "c4e3978657fc11dca31185466b00dea87c003336"
+    },
+    {
+      "path": "src/discover-vibe-groups.js",
+      "uid": "e0065d770a92d871b2c3378b491d98604034c5f5"
+    },
+    {
+      "path": "src/discover-vibe-groups.test.mjs",
+      "uid": "22024f0ac95c55931869515435407b7000805d1c"
+    },
+    {
+      "path": "src/enrich-existing-gutendex.mjs",
+      "uid": "327e7610a2cd1e7530f9dd013889d8c1389e2975"
+    },
+    {
+      "path": "src/enrich-existing-marc.mjs",
+      "uid": "e75b258b739bb9332769cd953f16ba88591e9014"
+    },
+    {
+      "path": "src/enrich-existing-rich.mjs",
+      "uid": "e5a3099653d9c659a520d291b41ac89155976c83"
+    },
+    {
+      "path": "src/enrich-gutenberg-rdf.mjs",
+      "uid": "7aae7ffce547a71737911d7d26a5c9cbf4be16e8"
+    },
+    {
+      "path": "src/firebase-preflight.mjs",
+      "uid": "1b938794bcddd244f910288c4b6f957f7bb42e4d"
+    },
+    {
+      "path": "src/fix-account-mount.mjs",
+      "uid": "2c167621b39597a082c783fdcb68d2426ad237f1"
+    },
+    {
+      "path": "src/fix-firebase-compat.mjs",
+      "uid": "1d4a2c6b7a0810e4f31b7dc97edc2eb064307d4b"
+    },
+    {
+      "path": "src/fix-legacy-login-route.mjs",
+      "uid": "f14efa8d87b2de001e36d8cd8a0c76393c668adf"
+    },
+    {
+      "path": "src/fix-onboarding-visibility.mjs",
+      "uid": "c3385348323409b9fda17e3255768b67e2e13eb8"
+    },
+    {
+      "path": "src/fix-polish-version.mjs",
+      "uid": "4c7286acccee9d65cd71361ace64c43cebece6e2"
+    },
+    {
+      "path": "src/fix-search-apostrophe.mjs",
+      "uid": "a589919024367d5df67955925c7e036a490565bd"
+    },
+    {
+      "path": "src/fix-settings-cache.mjs",
+      "uid": "b046a8a0d8570efd4139c961c653d048c1721cee"
+    },
+    {
+      "path": "src/fix-shared-catalogue-build.mjs",
+      "uid": "8487bb78a26ddc465f47b24cdf78db13192d3765"
+    },
+    {
+      "path": "src/format-reading-notes.mjs",
+      "uid": "5991385b5591ad8e89fcccdf153216c96fa979d7"
+    },
+    {
+      "path": "src/goodbooks-catalogue-content-sync-base.mjs",
+      "uid": "217174294ad5779e37fba218a92eeb5cbcde059b"
+    },
+    {
+      "path": "src/goodbooks-catalogue-enrichment-base.mjs",
+      "uid": "fd5468d6f716c1eb680de29df050eff784944e90"
+    },
+    {
+      "path": "src/goodbooks-catalogue-original.mjs",
+      "uid": "a94d2e9b87aea9d62d1e5b76c58e75fea8d36bfa"
+    },
+    {
+      "path": "src/goodbooks-catalogue-regression-base.mjs",
+      "uid": "7aaa2fed5c3eec66f270cf399bb6240702678217"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-before-native-pdf.mjs",
+      "uid": "84508c5bb3519d3a61e254123b67c11877239e1a"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-motion-v1.mjs",
+      "uid": "530c594dac7b443a25b231180aea72d2ae200d48"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-motion-v2.mjs",
+      "uid": "e909757336020432f198bdfbe9cf9e99ed73eeca"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-native-pdf-base.mjs",
+      "uid": "b7b8a05568648feed7ecd4a278c26c161dd7b7d0"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-previous.mjs",
+      "uid": "6c27cc485ea082cc93acbd27f0a453bcd7b3857d"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-repair-v3.mjs",
+      "uid": "6636473400eebd20a1503e3dad5ed4a97369e45e"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-session-v3.mjs",
+      "uid": "2a30f02be910121ee8a8d796d12c4eaa37d26a83"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release-verified-base.mjs",
+      "uid": "ac6499c29048662a007db0489c4bc5c3ea64eb64"
+    },
+    {
+      "path": "src/goodbooks-catalogue-release.mjs",
+      "uid": "ecddd401ce7291b5e2eebf5aded83b3a527e39ea"
+    },
+    {
+      "path": "src/goodbooks-catalogue-sync-base.mjs",
+      "uid": "7e09a051000bb0755564cffad514f8edba6c543d"
+    },
+    {
+      "path": "src/goodbooks-catalogue-ui-base.mjs",
+      "uid": "c9e27819cf8a40af5f195ffd9c0ed1084af0a159"
+    },
+    {
+      "path": "src/group-discover-vibes.mjs",
+      "uid": "3a9ba8e8e867109832e9cf7e82b16e6bb1d44e19"
+    },
+    {
+      "path": "src/headless-session-restore.mjs",
+      "uid": "ac444fbfb31de0bf64ea208ac7de9abfb97a4ed7"
+    },
+    {
+      "path": "src/home-global-search.mjs",
+      "uid": "af8f3cdf79d36d11e15a95b92c98cebcd5456f1b"
+    },
+    {
+      "path": "src/home-utility-release.mjs",
+      "uid": "2f0e999b01e982883ac039e42da7d5b3dd32312b"
+    },
+    {
+      "path": "src/icon-192.png",
+      "uid": "6ddd0f306083bbaa530ec1130537a112d146a067"
+    },
+    {
+      "path": "src/icon-512.png",
+      "uid": "a6a28acb9103dac3ffdc85833404716ed644e19a"
+    },
+    {
+      "path": "src/import-cloud-commit.mjs",
+      "uid": "69486e09800ed94bfce796d873c230030580a5c6"
+    },
+    {
+      "path": "src/index.html",
+      "uid": "ba4a937d9861242bd6d172cf2e9aee333f85bfe4"
+    },
+    {
+      "path": "src/inline-book-search.mjs",
+      "uid": "691c0bf6673ba31e09c9a903a85dbd3dcc6aad6b"
+    },
+    {
+      "path": "src/legacy-dashboard-defaults-off.mjs",
+      "uid": "ffe5f5f93459973b2e496aa4ce3ed9130c6b70fa"
+    },
+    {
+      "path": "src/library-about-client.js",
+      "uid": "7db359258b0a5682f1a39eb66b56ecd0cf729817"
+    },
+    {
+      "path": "src/library-about-client.test.mjs",
+      "uid": "2cb899fe8169e560456e9d45f95a24d9c9811427"
+    },
+    {
+      "path": "src/library-coverage-audit.mjs",
+      "uid": "8337f3a4429288fbb2b81e2c69fe3c73be034a2a"
+    },
+    {
+      "path": "src/library-gap-audit-ids.json",
+      "uid": "7a994500b0bc2af0df374b9152ce3e94cac831a5"
+    },
+    {
+      "path": "src/library-goodreads-backfill.json",
+      "uid": "a712fde1f11532d30798eddb0927f3efe7d03e11"
+    },
+    {
+      "path": "src/library-goodreads-backfill.mjs",
+      "uid": "737a3ec2c00b5f28421a3fa8be186573d2b1afcb"
+    },
+    {
+      "path": "src/library-identity-repair.mjs",
+      "uid": "30a589a408924c91f9c6a4fb1e42e5427e585420"
+    },
+    {
+      "path": "src/library-priority-synopses.json",
+      "uid": "d0dfa55d198ef092e1f638b8b6cf916a87030653"
+    },
+    {
+      "path": "src/library-priority-synopses.mjs",
+      "uid": "0093e9f18c7145f4f9a7e4ded15943f4e405fa5e"
+    },
+    {
+      "path": "src/local-search-cache.mjs",
+      "uid": "4a4cba8f4ee5424c44c6c87a3c3b9eced0ffd7e9"
+    },
+    {
+      "path": "src/manifest.webmanifest",
+      "uid": "4715de6fc6524afb6966bc2e19e07732b3e5d2be"
+    },
+    {
+      "path": "src/merge-discover-tropes.mjs",
+      "uid": "1e0015854c711531971fff779cdac1bd13d07773"
+    },
+    {
+      "path": "src/openindex-rich-import.mjs",
+      "uid": "6394bbcc383171a337f6afcae5f74dd5d6614a2f"
+    },
+    {
+      "path": "src/ops/backup-worker.mjs",
+      "uid": "2b8549cb4b3152fe2cc3bb40a7f2c5b31e533126"
+    },
+    {
+      "path": "src/ops/backup.mjs",
+      "uid": "9a16b061c2fbfbdf0c32d02bfe4ea009cec7ddcf"
+    },
+    {
+      "path": "src/ops/catalogue-bulk-verified-v5.mjs",
+      "uid": "1121324b86d7564f6e38769cd40065719478857c"
+    },
+    {
+      "path": "src/ops/catalogue-cmu-enrichment.mjs",
+      "uid": "aeb7fec8b822f6cf648f5552bf29b7608a6ef967"
+    },
+    {
+      "path": "src/ops/catalogue-cover-backfill.mjs",
+      "uid": "e0b250c59b3dc8e9a659e5a08c854bb49fdcd90b"
+    },
+    {
+      "path": "src/ops/catalogue-covers-v9.mjs",
+      "uid": "f430b9bb457496a1a43d7b0f09b72cee2374e9b0"
+    },
+    {
+      "path": "src/ops/catalogue-editorial-extra.mjs",
+      "uid": "765d376fdad4eeb411aa2d1d02495e753562d403"
+    },
+    {
+      "path": "src/ops/catalogue-editorial-nonfiction-classics.mjs",
+      "uid": "857deea7367ab34d8fe03d18352818a77fb47167"
+    },
+    {
+      "path": "src/ops/catalogue-editorial-v7.mjs",
+      "uid": "f7308e5b06900affe3a5f0604ce6f0b17e776e24"
+    },
+    {
+      "path": "src/ops/catalogue-enrichment-scan.mjs",
+      "uid": "73a9c0e9269c63692af7edcb880ece8ce12b7924"
+    },
+    {
+      "path": "src/ops/catalogue-enrichment-seed.mjs",
+      "uid": "5c4480107e1b580950950a35d12f54c87d4d2657"
+    },
+    {
+      "path": "src/ops/catalogue-enrichment-v11.mjs",
+      "uid": "ae6a9bac6d177215a100a6fd95c7c6a607e1e83f"
+    },
+    {
+      "path": "src/ops/catalogue-isbn-reuse.mjs",
+      "uid": "ab2a29f6d33c80c23f635b7cfe925c10bcd7948d"
+    },
+    {
+      "path": "src/ops/catalogue-licensed-v10.mjs",
+      "uid": "167a500fc2911fcecdd5971ea2be1fdf2acb19a3"
+    },
+    {
+      "path": "src/ops/catalogue-quality-audit.mjs",
+      "uid": "33660d5afcda65c94766e33de8d5ab4257a5cde1"
+    },
+    {
+      "path": "src/ops/catalogue-seed.mjs",
+      "uid": "f2972d44bf1394f303051d9545342fd1ac557c39"
+    },
+    {
+      "path": "src/ops/catalogue-staging-bridge.mjs",
+      "uid": "ead37ab75dea52de2eee5563c76eab048a18ff44"
+    },
+    {
+      "path": "src/ops/catalogue-staging-preview.mjs",
+      "uid": "7ca2c9de4b5133418abdc08105e7c2a92e2cc43f"
+    },
+    {
+      "path": "src/ops/catalogue-targeted-gaps-v1.mjs",
+      "uid": "ec08fba2f0544c6fe57fd0c7a1acf5650888c807"
+    },
+    {
+      "path": "src/ops/catalogue-targeted-gaps-v2.mjs",
+      "uid": "d63ed88c7a0313ef4f788aa9ad21328ae121b116"
+    },
+    {
+      "path": "src/ops/catalogue-targeted-gaps-v3.mjs",
+      "uid": "6dedf6ff23a1c9d0d7ad0a637ae7cef7f3541bec"
+    },
+    {
+      "path": "src/ops/catalogue-targeted-gaps-v4.mjs",
+      "uid": "b547fd3a10bddc53ac0c0a0e62919065f41f7022"
+    },
+    {
+      "path": "src/ops/catalogue-targeted-gaps-v6.mjs",
+      "uid": "bfc02d34073be780a5811e62f90d57ec2495d632"
+    },
+    {
+      "path": "src/ops/catalogue-targeted-v8.mjs",
+      "uid": "ba9d271710fe25bd933f579527b1b73ad1673ab9"
+    },
+    {
+      "path": "src/ops/catalogue-variant-v9.mjs",
+      "uid": "a829314c2cb5b8509c9669cc054ab0f0e2edc657"
+    },
+    {
+      "path": "src/ops/catalogue-wikidata-editions.mjs",
+      "uid": "652231c30b5183e4ce01600a3693d271e5985fc7"
+    },
+    {
+      "path": "src/ops/catalogue-wikidata-goodbooks-enrichment.mjs",
+      "uid": "a634f34a43cbf73f65bf9629f6bffab56dbf5c01"
+    },
+    {
+      "path": "src/ops/catalogue-wikimedia-enrichment.mjs",
+      "uid": "6f7f214d9b0b682e69276e5e145d32ebf4eaf32b"
+    },
+    {
+      "path": "src/ops/deploy-preview.mjs",
+      "uid": "2e319fe11bc41532c18cbf1bb30df3c6901cef90"
+    },
+    {
+      "path": "src/ops/healthcheck.mjs",
+      "uid": "3993e671422f892b9941d2fcdfbe5a3a5fecec16"
+    },
+    {
+      "path": "src/ops/import-goodbooks-base.mjs",
+      "uid": "64ca577a3090d3ace0284b610419195eb25c1145"
+    },
+    {
+      "path": "src/ops/import-goodbooks-cover-base.mjs",
+      "uid": "825f17b0814fdde613b2e6508dd463d3fb05ae76"
+    },
+    {
+      "path": "src/ops/import-goodbooks-enrichment-base.mjs",
+      "uid": "7c15109168a874cd7502be72409be8de615f4cc1"
+    },
+    {
+      "path": "src/ops/import-goodbooks.mjs",
+      "uid": "0cec2db7838b849510efad56adc23c8e904d7e4c"
+    },
+    {
+      "path": "src/ops/portable-backup.mjs",
+      "uid": "c6b088d2674b3a069dbc2a56e27e6139b2985302"
+    },
+    {
+      "path": "src/ops/turso-admin.mjs",
+      "uid": "8e261b77bc66ea759a4d527450f4c76e7b463f12"
+    },
+    {
+      "path": "src/ops/turso-init.sql",
+      "uid": "f15cc337d26cb102b49c71d5468dbcd47268edd9"
+    },
+    {
+      "path": "src/original-vercel.json",
+      "uid": "cd89e41fb755a25ee7f0e482876aa88d17cfed58"
+    },
+    {
+      "path": "src/package.json",
+      "uid": "3bcf713bcc8e1e61815ce3cb1835910d31e4dc98"
+    },
+    {
+      "path": "src/patch-classification-offline.mjs",
+      "uid": "571896410e2b6f7d535d73af7aaeec5b1f858b3f"
+    },
+    {
+      "path": "src/patch-inline-reading-notes.mjs",
+      "uid": "b13d53a8ff195c0227ffbd78519548cf1dcc3dd9"
+    },
+    {
+      "path": "src/patch-library-about.mjs",
+      "uid": "9e598d7edb235488b271692b99d24d42dff46cd2"
+    },
+    {
+      "path": "src/patch-signature-dashboard.mjs",
+      "uid": "ed68f8a27dc7b9fcee322e6ee3772dbacd6ec7c4"
+    },
+    {
+      "path": "src/pdf-edition-position-tests.mjs",
+      "uid": "08d44324ce07352525ee36118c13d334bc013bd5"
+    },
+    {
+      "path": "src/pdf-edition-positions.js",
+      "uid": "669e975983c0be0245f6b5c00b83a52d56dbfd04"
+    },
+    {
+      "path": "src/pdf-keep-opened.js",
+      "uid": "6c6a255371e70fa5b60ec28bae73b853e5ca55cf"
+    },
+    {
+      "path": "src/pdf-session-actions.js",
+      "uid": "9d6f9e602ca5f5cb46b2452227002b86be4c63d4"
+    },
+    {
+      "path": "src/pdf-session-controls-tests.mjs",
+      "uid": "bc6e3bd999945aa73de90fbb3ceaf96f2c9375e8"
+    },
+    {
+      "path": "src/pdf-storage-before-dedup.mjs",
+      "uid": "7133eb724b54b8cddea0ef96d4195e5536731700"
+    },
+    {
+      "path": "src/pdf-storage-before-edition.mjs",
+      "uid": "11cbaf24877e1ef530ecd08b31831e5788d2147b"
+    },
+    {
+      "path": "src/pdf-storage-before-index.mjs",
+      "uid": "8cbdf22c56a8a22f0c1adf93277c9c577da9cf7d"
+    },
+    {
+      "path": "src/pdf-storage-before-intelligence.mjs",
+      "uid": "b02933c81dac1419b71cb48b2412ba0d143b294a"
+    },
+    {
+      "path": "src/pdf-storage-repair-base.mjs",
+      "uid": "46e9baf838b8c6bdd975c58376a8b846f4cb4d1e"
+    },
+    {
+      "path": "src/pdf-storage-repair-tests.mjs",
+      "uid": "a44a4955358393099ea7187b55c37b91e14b7c00"
+    },
+    {
+      "path": "src/pdf-storage-repair.mjs",
+      "uid": "682d263d2eaf1070bcf6d3798545d8a68133c3a9"
+    },
+    {
+      "path": "src/polish-account-entry.mjs",
+      "uid": "bceda42436f24482228da4789c81a410e17e228b"
+    },
+    {
+      "path": "src/polish-sync-layout.mjs",
+      "uid": "90c82b18390302d33179d142a0cc09a4c9fb377e"
+    },
+    {
+      "path": "src/prepare-2000-rich-books.mjs",
+      "uid": "b83cdcee088b463cea698b50fc859454797545fe"
+    },
+    {
+      "path": "src/prepare-activity-shortcut.mjs",
+      "uid": "335f8d5d8f2411a043cec4918c8ecd7877093ddd"
+    },
+    {
+      "path": "src/prepare-before-pdf-storage.mjs",
+      "uid": "39566eb5ffb787d479b8a1543c81f13259716636"
+    },
+    {
+      "path": "src/prepare-book-credits-fix.mjs",
+      "uid": "3d6afbffa5d49e66e2dd31fde6811e8b2c624320"
+    },
+    {
+      "path": "src/prepare-catalogue-expansion-archive.mjs",
+      "uid": "c4c3e393f2ae337112fe49cb84280b929684be3e"
+    },
+    {
+      "path": "src/prepare-catalogue-expansion-original.mjs",
+      "uid": "6418f4150c9ff731819202cc3c93eafe6f9214f7"
+    },
+    {
+      "path": "src/prepare-catalogue-expansion.mjs",
+      "uid": "0a807b065390c0c46999c073f81c50a78fb65507"
+    },
+    {
+      "path": "src/prepare-classification-release.mjs",
+      "uid": "cf61cc25a596a69723146a6aaf932f0be65c9baa"
+    },
+    {
+      "path": "src/prepare-clean-classifications.mjs",
+      "uid": "9117bc0a6d46750a0890d489a60a445de1bf32a8"
+    },
+    {
+      "path": "src/prepare-coverage-80.mjs",
+      "uid": "bc3dc38a9cdbf91c5e8b35b844f5ceb1f5edbc7c"
+    },
+    {
+      "path": "src/prepare-discover-groups.mjs",
+      "uid": "50821c97689a557cd96502ad9fc3091fdeb85287"
+    },
+    {
+      "path": "src/prepare-discover-tropes.mjs",
+      "uid": "4751d261bcb7dcb36af10d4b2813b39c2de5c0b4"
+    },
+    {
+      "path": "src/prepare-library-about.mjs",
+      "uid": "9ff17252a3d14c216ebb64cfce15b61817a11d3f"
+    },
+    {
+      "path": "src/prepare-library-coverage-audit.mjs",
+      "uid": "a616b495e0eed3a0a87e66b256c3a7315eeb6161"
+    },
+    {
+      "path": "src/prepare-library-final-resolution.mjs",
+      "uid": "da56633a1fc8ded77d63ba05927c8b63e677e8e8"
+    },
+    {
+      "path": "src/prepare-library-goodreads-backfill.mjs",
+      "uid": "031f7c9e5c975aea4acda72568b61666c3ea0220"
+    },
+    {
+      "path": "src/prepare-library-identity-repair.mjs",
+      "uid": "2abb91ccda8d91e7d7fbfe06083bd8690cce96c6"
+    },
+    {
+      "path": "src/prepare-library-synopses.mjs",
+      "uid": "477a04df6506f1e818b6f581d4013125ac358da0"
+    },
+    {
+      "path": "src/prepare-openindex-rich.mjs",
+      "uid": "d424d499ca9dd76396e180f889f8c8de39442f78"
+    },
+    {
+      "path": "src/prepare-rich-catalogue-expansion.mjs",
+      "uid": "af0ee43460ea458c9f47c67960cfcfc32756bf66"
+    },
+    {
+      "path": "src/prepare-standard-next-batch.mjs",
+      "uid": "2e7da5fc76861d77770248a9aa90955115068ca6"
+    },
+    {
+      "path": "src/prepare-standard-source-import.mjs",
+      "uid": "9082b31266e0fbb97881451148ebcae744b275bd"
+    },
+    {
+      "path": "src/prepare-trusted-device.mjs",
+      "uid": "a7e7803ec3ad0ebb44b157bc54314cca34e8a8af"
+    },
+    {
+      "path": "src/preserve-review-session.mjs",
+      "uid": "9381542d63b1f924e1e13045ae9ecd58d8d30620"
+    },
+    {
+      "path": "src/profile-selection.mjs",
+      "uid": "e981917f8fddcb78907730eac933e4530e07510f"
+    },
+    {
+      "path": "src/quiet-fast-reader.mjs",
+      "uid": "a942b457b6368902a83d7ec121136d4e7232d6b1"
+    },
+    {
+      "path": "src/reading-activity.js",
+      "uid": "2bc6da5a689c023e7b48c1893c75d27e039ea206"
+    },
+    {
+      "path": "src/recent-finished-vertical.css",
+      "uid": "fd3ecef304a68cc40a05e0ad80b2b59f0cedf10a"
+    },
+    {
+      "path": "src/refine-inline-search.mjs",
+      "uid": "ab68d4f1d8392dd69b0b1e1eaacc999c7c6a741a"
+    },
+    {
+      "path": "src/refine-signature-dashboard.mjs",
+      "uid": "c176ddf2303a7fd7ea9097a9b56b687b1ab63ba4"
+    },
+    {
+      "path": "src/related-catalogue-cache.mjs",
+      "uid": "accc2a0eacb3fb8cd4f97869434b344d30469344"
+    },
+    {
+      "path": "src/relocate-book-credits.mjs",
+      "uid": "55b76ea3473b81d5a4718265e17115f6b326993d"
+    },
+    {
+      "path": "src/remember-page.js",
+      "uid": "2ad70fb8a2f3205b5406a28efc3419105b8ef0e7"
+    },
+    {
+      "path": "src/repair-account-library.mjs",
+      "uid": "d0c986db6f63743fdc437506caecb5e80ac050e7"
+    },
+    {
+      "path": "src/repair-signature-dashboard.mjs",
+      "uid": "9a40a19e8a7058224aa1615f1d2d19ba7ce41835"
+    },
+    {
+      "path": "src/restore-handbook.mjs",
+      "uid": "536b9849826f6380a0461375f4133d944badf505"
+    },
+    {
+      "path": "src/restore-session-final.mjs",
+      "uid": "bbb0651281327e33918bd6b7651748cd856050d2"
+    },
+    {
+      "path": "src/rich-catalogue-expansion.mjs",
+      "uid": "147fb2cea400b3f9d6b0c289a8dc8ae271f9a282"
+    },
+    {
+      "path": "src/route-legacy-credentials.mjs",
+      "uid": "a3c7bcd87cb10c798ff5b4d072296fbbd6ca26b2"
+    },
+    {
+      "path": "src/safe-empty-sync.mjs",
+      "uid": "8d8b54a571f7cc43c303ce272f0eac7e966d7694"
+    },
+    {
+      "path": "src/session-layout-original.mjs",
+      "uid": "6e87bb8a8bed589a1e25ce357d51814db43a3656"
+    },
+    {
+      "path": "src/session-layout-polish.mjs",
+      "uid": "3105a33adaaa2f201bee308ae09a4fde4410afcc"
+    },
+    {
+      "path": "src/session-recovery-behavior.mjs",
+      "uid": "f849d4e3d6de81f6612367f55d74b03a5c297260"
+    },
+    {
+      "path": "src/session-recovery-compat.mjs",
+      "uid": "61e9e3be027150985fd3a753476076817fdecf77"
+    },
+    {
+      "path": "src/session-recovery-final.mjs",
+      "uid": "40b0b4ca52d53490197bf35fc80483e6498b12c2"
+    },
+    {
+      "path": "src/session-restore-compat.mjs",
+      "uid": "bbd5b318f57aafc29b5cb7b3aa5a409b00b69150"
+    },
+    {
+      "path": "src/session-restore-original.mjs",
+      "uid": "a2a4fd55cc94115c9f0228262676c1f421538592"
+    },
+    {
+      "path": "src/session-restore-singleflight.mjs",
+      "uid": "c13e71c552df3bcadfd62e2c6d6a7abd1800ba58"
+    },
+    {
+      "path": "src/shared-catalogue-release.mjs",
+      "uid": "0df77c7a726a47ab6e3adbb0460a9d90ea8be306"
+    },
+    {
+      "path": "src/simplify-new-account.mjs",
+      "uid": "2768aca2ce087ee7ffd5f1667efaa21d4001ef09"
+    },
+    {
+      "path": "src/single-account-library.mjs",
+      "uid": "b8b34dbdcf62b9898afd03656bf232b30348ba10"
+    },
+    {
+      "path": "src/smoke-pdf.mjs",
+      "uid": "00e44ec4df7634f29301bc2d544e8baf896f8663"
+    },
+    {
+      "path": "src/source/README.md",
+      "uid": "bb7b7825c3774d5cc82f16d53bc787ad1232cdcd"
+    },
+    {
+      "path": "src/source/assemble.mjs",
+      "uid": "0e07728fbd3db79ad15642c88858423adedce7d2"
+    },
+    {
+      "path": "src/source/parts.json",
+      "uid": "c5e44bd8508362fa491454c689b2c4f0b71832e0"
+    },
+    {
+      "path": "src/source/scripts/001-inline.js",
+      "uid": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    {
+      "path": "src/source/scripts/002-sw829NormalizeProfiles.js",
+      "uid": "bcba71de11294578016cbcc4bb2dfabf23317743"
+    },
+    {
+      "path": "src/source/scripts/003-slRC3Object.js",
+      "uid": "62149821647fc2e6e1dddfcd4db0f5474e8ef014"
+    },
+    {
+      "path": "src/source/scripts/004-catalogue-or-library-data.js",
+      "uid": "6eb9fadb076fd27d9bd960adea6bfc1461195cfe"
+    },
+    {
+      "path": "src/source/scripts/005-workshopRows.js",
+      "uid": "6c4f7a810681277824b55c5bd831f18c2529ab6f"
+    },
+    {
+      "path": "src/source/scripts/006-apply.js",
+      "uid": "b7983f2408f585211d1dec3f4fd6d6a82d9d3f3c"
+    },
+    {
+      "path": "src/source/scripts/007-button.js",
+      "uid": "ae3a53021cce89c34a7bd9798993042bb507d024"
+    },
+    {
+      "path": "src/source/scripts/008-sw8Start.js",
+      "uid": "e73df500f2cabc8ec5d508bd960cbfd645ff873d"
+    },
+    {
+      "path": "src/source/scripts/009-inline.js",
+      "uid": "79a6a09230bb7eeec9b2a7222ad3a7ac1277a4e2"
+    },
+    {
+      "path": "src/source/scripts/010-inline.js",
+      "uid": "8771370d7446c9579143e47115d6a7c9d2865497"
+    },
+    {
+      "path": "src/source/scripts/011-inline.js",
+      "uid": "6f49197e899dff18ee931ebbf6a0b88c0c6b4d4b"
+    },
+    {
+      "path": "src/source/scripts/012-inline.js",
+      "uid": "ba03f3e9d8dbd2427737a2b8252adc86981b0be3"
+    },
+    {
+      "path": "src/source/scripts/013-place.js",
+      "uid": "3c30ec6e946be5013069181eeabfd59775a00f45"
+    },
+    {
+      "path": "src/source/scripts/014-compare.js",
+      "uid": "614afeccbe17e0ac0337b3cea1942414339d7f9f"
+    },
+    {
+      "path": "src/source/scripts/015-sw836-ui.js",
+      "uid": "ff7db204291103268e90a87115e04e05c7097328"
+    },
+    {
+      "path": "src/source/scripts/016-data.js",
+      "uid": "3fd45fa4da361762c048b51fa8da5b0ba203856b"
+    },
+    {
+      "path": "src/source/scripts/017-inline.js",
+      "uid": "504e582dcb33c1dc77b5a9f50e2ea7786be13714"
+    },
+    {
+      "path": "src/source/scripts/018-inline.js",
+      "uid": "bbed6a1aba5c4c1ef4d24a0a9c5ab2c53a1a2310"
+    },
+    {
+      "path": "src/source/scripts/019-checkpoint.js",
+      "uid": "926e2a052634ad7ce22bece69dfbfdaf7e057f07"
+    },
+    {
+      "path": "src/source/scripts/020-sl997Audit.js",
+      "uid": "6d2d045246db5d617287cec145893288dd598491"
+    },
+    {
+      "path": "src/source/scripts/021-invalidate.js",
+      "uid": "17d45be6000b08f5046cb0fade1452a053d6367f"
+    },
+    {
+      "path": "src/source/scripts/022-inline.js",
+      "uid": "07e1dc2bfdd1b891a102da7f31eb73bf38306c83"
+    },
+    {
+      "path": "src/source/scripts/023-sw871Script.js",
+      "uid": "4d8705468bde4637455b8b3de246042220f364a2"
+    },
+    {
+      "path": "src/source/scripts/024-apply.js",
+      "uid": "b5a306682249154d56a66d0f1da4b45e474010b3"
+    },
+    {
+      "path": "src/source/scripts/025-inline.js",
+      "uid": "2f10d3e7b38329b25f9058136f1a5664046fa545"
+    },
+    {
+      "path": "src/source/scripts/026-sw881Read.js",
+      "uid": "2dac128789947a9b01240867585cdac70b8b89d3"
+    },
+    {
+      "path": "src/source/scripts/027-sl64PdfCrc.js",
+      "uid": "f042edb3cd0207768e6307854e45baf14171884a"
+    },
+    {
+      "path": "src/source/scripts/028-inline.js",
+      "uid": "82ecaebb4d1717091d77737eb77ff7638056972f"
+    },
+    {
+      "path": "src/source/scripts/029-inline.js",
+      "uid": "d25bf25fb47316bace10123d9bb070d9f2546a65"
+    },
+    {
+      "path": "src/source/scripts/030-queue.js",
+      "uid": "5971ccda4d47f6a08d155600daa7997755532008"
+    },
+    {
+      "path": "src/source/scripts/031-sw890-activity.js",
+      "uid": "1f8a8ddc6c96da1d1b7cee190890b6e4f2c03172"
+    },
+    {
+      "path": "src/source/scripts/032-sw891-activity.js",
+      "uid": "3ec3a6106871f7bb5365d10aa7a0663727e2392f"
+    },
+    {
+      "path": "src/source/scripts/033-sw892-patterns.js",
+      "uid": "6a5bad425cd65a50841ac9b48ed9702f76ebeb13"
+    },
+    {
+      "path": "src/source/scripts/034-sw893-records.js",
+      "uid": "9b4b409fcfe7c6b8b7c7b9631718bf852c713915"
+    },
+    {
+      "path": "src/source/scripts/035-sw896-script.js",
+      "uid": "42f9201af4b362af7e00db26262dbe962875bf02"
+    },
+    {
+      "path": "src/source/scripts/036-sw898-script.js",
+      "uid": "14d3375b03ee327d2a0f3be663fbe13cfbacef3f"
+    },
+    {
+      "path": "src/source/scripts/037-sw921Date.js",
+      "uid": "a6c3d4443ab3590cbe9997642c7624c8cb5c4549"
+    },
+    {
+      "path": "src/source/scripts/038-sw907-script.js",
+      "uid": "045cd4eecae826adc724bda39b5bbf0e34f0c69b"
+    },
+    {
+      "path": "src/source/scripts/039-sw914-script.js",
+      "uid": "6be9bb1ae7b66b044194220fb97ed99ffd4684de"
+    },
+    {
+      "path": "src/source/scripts/040-sw921-prefs.js",
+      "uid": "4b7096e5480eff26d5b7fbe697de4bb7f39cb856"
+    },
+    {
+      "path": "src/source/scripts/041-sw928Actions.js",
+      "uid": "966468a67d7d1d3e4e1cacae6f8c1283979fed2d"
+    },
+    {
+      "path": "src/source/scripts/042-sw930-declutter-script.js",
+      "uid": "9f06e48d242e8562fdea792eed33f0efcd671ef2"
+    },
+    {
+      "path": "src/source/scripts/043-sw931-unified.js",
+      "uid": "96362e3a96b1eb4ddfcbf4fef5aa568dca5568a3"
+    },
+    {
+      "path": "src/source/scripts/044-sw932-clean-script.js",
+      "uid": "db572cccaa123068c88f1d08b06cac5130935268"
+    },
+    {
+      "path": "src/source/scripts/045-inline.js",
+      "uid": "a2c9423cec9272de55c15fee0c560de526bf101e"
+    },
+    {
+      "path": "src/source/scripts/046-inline.js",
+      "uid": "40895cc4bca6a840b0f42d5f88f2b2ccd5f2625f"
+    },
+    {
+      "path": "src/source/scripts/047-sw939-gallery.js",
+      "uid": "b8e5fb32522552999c7195600a4c6fbdb729c841"
+    },
+    {
+      "path": "src/source/scripts/048-inline.js",
+      "uid": "57969941c40e1b88a20fe59be161d8e49a829672"
+    },
+    {
+      "path": "src/source/scripts/049-sl981-settings-relocation.js",
+      "uid": "f9fbfce42bfda0746014215b0a3614f07e7ebafc"
+    },
+    {
+      "path": "src/source/scripts/050-apply.js",
+      "uid": "522ac85be76cdf6317ab7109eec8f5408ac488cb"
+    },
+    {
+      "path": "src/source/scripts/051-sl989-daily.js",
+      "uid": "29d862dc0e4c6cbf6cc8d411d224a3b6c98add3e"
+    },
+    {
+      "path": "src/source/scripts/052-sl990-library-ui.js",
+      "uid": "9e76b0c9a0a327ac23a7c280301d430883dce8e1"
+    },
+    {
+      "path": "src/source/scripts/053-sl992-dialog-keys.js",
+      "uid": "59ed76cccb6e1772f9c43abbf889011f490bc18a"
+    },
+    {
+      "path": "src/source/scripts/054-sl101-ui.js",
+      "uid": "35a32f5950d97b05c254b8714db99686c3980985"
+    },
+    {
+      "path": "src/source/scripts/055-sl105-studio.js",
+      "uid": "d0cf8128f6be3832dcf8051ea961836abfd1c84d"
+    },
+    {
+      "path": "src/source/scripts/056-sl106-features.js",
+      "uid": "246bfb4d2d6b48a4d3d8b139c4cf52c6e399f584"
+    },
+    {
+      "path": "src/source/scripts/057-sl116-sources.js",
+      "uid": "c3cce4e55c07e3a19c2def80e36efa3282b38722"
+    },
+    {
+      "path": "src/source/scripts/058-sl118RatingRefresh.js",
+      "uid": "80af000a315317a77e6941f83e5ff4357b90374e"
+    },
+    {
+      "path": "src/source/scripts/059-sl1035-tools.js",
+      "uid": "a62a58cf18b7c689a028489c6a5af777601b2897"
+    },
+    {
+      "path": "src/source/styles/001-base.css",
+      "uid": "279d229abd1c727fe75d38835e74d7dffceadd24"
+    },
+    {
+      "path": "src/source/styles/002-sw863-nav-design.css",
+      "uid": "8b88b1640aeaa9e3fc8312d1e32c2a20b466a6ee"
+    },
+    {
+      "path": "src/source/styles/003-sl61w-release-polish.css",
+      "uid": "b74adc1f3f99da3e0960317e0f7f7a576711b9d1"
+    },
+    {
+      "path": "src/source/styles/004-sl63h-mobile-layout.css",
+      "uid": "c4af1689f92586fd692b91f65b875ec6e8b72a64"
+    },
+    {
+      "path": "src/source/styles/005-base.css",
+      "uid": "57d91319b390d559706208c35b5151eacf546cfd"
+    },
+    {
+      "path": "src/source/styles/006-base.css",
+      "uid": "7d64ffe09d2ea65c67200fe19db595186e549812"
+    },
+    {
+      "path": "src/source/styles/007-base.css",
+      "uid": "234578edada86155f4aba9fcb4b6dcb593a424ee"
+    },
+    {
+      "path": "src/source/styles/008-base.css",
+      "uid": "0cc481ecb5992cc4fd4f0721a2886742cdccf38a"
+    },
+    {
+      "path": "src/source/styles/009-sw836-style.css",
+      "uid": "c8cb53e40ea9e08cdf2e77bc291e2cf3ba32ba38"
+    },
+    {
+      "path": "src/source/styles/010-base.css",
+      "uid": "eb6c0a71aa90e301cae64169e4111a7a7b277485"
+    },
+    {
+      "path": "src/source/styles/011-sw840-stability.css",
+      "uid": "c5d723ef5e787a9dd16f4eae2115ae1bd84c1afe"
+    },
+    {
+      "path": "src/source/styles/012-base.css",
+      "uid": "5576d27126ac0717f88893b7cf18d6f1f7085d8b"
+    },
+    {
+      "path": "src/source/styles/013-sw881-style.css",
+      "uid": "35fa380543a22aeec0525041f7006be80f2ae261"
+    },
+    {
+      "path": "src/source/styles/014-base.css",
+      "uid": "01f9fca57ceeba0a50db3f37c4fbbe10c30671ed"
+    },
+    {
+      "path": "src/source/styles/015-sw891-style.css",
+      "uid": "b648412ad1a38a7a9f61c58b061162e738e7d350"
+    },
+    {
+      "path": "src/source/styles/016-sw892-style.css",
+      "uid": "0a16726fc48d55b97109756adb458122fbd1e231"
+    },
+    {
+      "path": "src/source/styles/017-sw907-style.css",
+      "uid": "29ebf957d006d8039db99da6ef6514363e0c563d"
+    },
+    {
+      "path": "src/source/styles/018-sw914-style.css",
+      "uid": "d7caea90905b93a9445a41a1a99703d46303c630"
+    },
+    {
+      "path": "src/source/styles/019-sw921-style.css",
+      "uid": "1e2a094e08f16359abed6dcc355f8165a141a2e1"
+    },
+    {
+      "path": "src/source/styles/020-sw928-style.css",
+      "uid": "2bbf6b8761f45cc3e505de871a74da3ad5697f98"
+    },
+    {
+      "path": "src/source/styles/021-sw930-declutter.css",
+      "uid": "65d321658739d8105974b672a0ad0d1ea3497976"
+    },
+    {
+      "path": "src/source/styles/022-sw931-style.css",
+      "uid": "b4caaff2e83431d54b5d0c878273714b60a1abc0"
+    },
+    {
+      "path": "src/source/styles/023-sw932-clean.css",
+      "uid": "b449892a72f3f80daa93654c215ea2d77055a44b"
+    },
+    {
+      "path": "src/source/styles/024-base.css",
+      "uid": "7ae9ba71b1df2b30be8e3b627c1f5150c8b443ce"
+    },
+    {
+      "path": "src/source/styles/025-base.css",
+      "uid": "a133b56cbaa1bf06987b4639a2f7d0e88bf14be4"
+    },
+    {
+      "path": "src/source/styles/026-base.css",
+      "uid": "e3b81b141dcfa99d850d80be06bf1ada317ae77e"
+    },
+    {
+      "path": "src/source/styles/027-sw942-bookshelf.css",
+      "uid": "7a798f28ea0f826654cb3071da88c71ee66a3a83"
+    },
+    {
+      "path": "src/source/styles/028-sw971-refinement.css",
+      "uid": "d8da4d3a4fe2384e781ebe4bd11db2c2f9853b2d"
+    },
+    {
+      "path": "src/source/styles/029-sl982-polish.css",
+      "uid": "58d4e724dafe4ffd17b803f6a1a11a7d212cfa84"
+    },
+    {
+      "path": "src/source/styles/030-sl989-daily-style.css",
+      "uid": "37e3ef753c8a40ec03c8bc1d3576acd47334174a"
+    },
+    {
+      "path": "src/source/styles/031-sl990-polish.css",
+      "uid": "ab8cba51446bee1fb946554e3b878a2f1a36a114"
+    },
+    {
+      "path": "src/source/styles/032-sl992-responsive-audit.css",
+      "uid": "b0052aed8744e459eddfcbefeb48e7c0af81a1ee"
+    },
+    {
+      "path": "src/source/styles/033-sl101-refinements.css",
+      "uid": "78ede07a553fedfe7c4a6a9b43eedf44c75f0bbf"
+    },
+    {
+      "path": "src/source/styles/034-sl114-shared-wallpaper.css",
+      "uid": "31205173df1841d7b0e7ced8b500d14523f08c6f"
+    },
+    {
+      "path": "src/source/styles/035-sl1021PdfLayout.css",
+      "uid": "a99177e25d066477ab1e623050d10e6643ca8cc9"
+    },
+    {
+      "path": "src/source/styles/036-sl1037PdfWorkspace.css",
+      "uid": "5405e526bd8d25874b9b1a9beea0db4e3cb0a602"
+    },
+    {
+      "path": "src/source/styles/037-sl17Polish.css",
+      "uid": "4c180f0b80b6a149595b6d46af7b0b95e06a743b"
+    },
+    {
+      "path": "src/source/styles/038-sl20-page-spacing.css",
+      "uid": "68673c8721e2ae4ef44b532a2a05d89ca20fde08"
+    },
+    {
+      "path": "src/source/styles/039-sl1037cp23.css",
+      "uid": "20886a17e9d8f483e8ab5d9ced055b317ca39b91"
+    },
+    {
+      "path": "src/source/styles/040-sl25style.css",
+      "uid": "3a1dd2be24f3f0fc46a2ec14551068808baafac9"
+    },
+    {
+      "path": "src/source/styles/041-sl28-secondary-style.css",
+      "uid": "6afa3340afd267bb580b8239393640e3224983ec"
+    },
+    {
+      "path": "src/source/styles/042-sl28-highlight-covers.css",
+      "uid": "6f6f3078c63c8851d56ba4807e2568baaaf71b2e"
+    },
+    {
+      "path": "src/source/styles/043-sl30-queue-layout.css",
+      "uid": "16311b1e46ccd28b80837a43b3b504fa1e5e183c"
+    },
+    {
+      "path": "src/source/styles/044-sl35-upgrades-css.css",
+      "uid": "a1a6607ba3056ce1ace2dfafa1880b6fc387bcea"
+    },
+    {
+      "path": "src/source/styles/045-sl36-home-queue-consistency.css",
+      "uid": "ea4c124373fa6288f917c0bc66acaf290c73da86"
+    },
+    {
+      "path": "src/source/styles/046-sl38-refinements.css",
+      "uid": "5b7ef9bc6b4b45eb22f71c841496a3426cf9eae4"
+    },
+    {
+      "path": "src/source/styles/047-sl40-responsive.css",
+      "uid": "d16d39f55ccfa1f6f117653a53364cb084684251"
+    },
+    {
+      "path": "src/source/styles/048-sl41-layout-corrections.css",
+      "uid": "9c4fe246f99716e6f56a56939f7ff529747aa351"
+    },
+    {
+      "path": "src/source/styles/049-sl44-series-css.css",
+      "uid": "b0c6813da23e82931925cff96cc32a711dc04d02"
+    },
+    {
+      "path": "src/source/styles/050-sl45-css.css",
+      "uid": "c240fe9164409725bb1f670d49148cb5a4d01a71"
+    },
+    {
+      "path": "src/source/styles/051-sl46-scrollbars.css",
+      "uid": "21672a1522b316f0a36a4d5dfcbdc70d7ad84d56"
+    },
+    {
+      "path": "src/source/styles/052-sl46-tier-card-css.css",
+      "uid": "a51b0186b0f704b6f60ae105b11945ffd66bc79c"
+    },
+    {
+      "path": "src/source/styles/053-sl49-accessibility.css",
+      "uid": "5b4cc3b0f5f1a2273bf303e3f9195df977fe8811"
+    },
+    {
+      "path": "src/source/styles/054-sl58-placement.css",
+      "uid": "86daaf8759776e446c2bbb43faa983aed855763a"
+    },
+    {
+      "path": "src/source/styles/055-sl59-authors-style.css",
+      "uid": "c9e004eba17b22d43d9dd48ffccd28e093d32c2d"
+    },
+    {
+      "path": "src/source/styles/056-sl61-library-control-visibility.css",
+      "uid": "b44fa0c0a89eb465cad265c8a7debdbe46a564cc"
+    },
+    {
+      "path": "src/source/styles/057-sl63i-onboarding-style.css",
+      "uid": "b755a037ff735dbcb7763dc047bf4b4acd7664d2"
+    },
+    {
+      "path": "src/source/styles/058-sl63j-entry-style.css",
+      "uid": "ddfca74a645e9e5e7c8021caa246750463bbe4c4"
+    },
+    {
+      "path": "src/source/styles/059-sl1038-touch-a11y.css",
+      "uid": "32654d99b4eff0f4b26c5ad6761caad2208fea92"
+    },
+    {
+      "path": "src/source/template.html",
+      "uid": "8efd7b02e56bcefc857dad69736bf91debfdd363"
+    },
+    {
+      "path": "src/source/test.mjs",
+      "uid": "33ff33acad0f603d16194543300c85f6a9777e17"
+    },
+    {
+      "path": "src/standard-rich-catalogue.mjs",
+      "uid": "b856632b3fef454ac0822787eefaadbaec69edcf"
+    },
+    {
+      "path": "src/storyloom-about.mjs",
+      "uid": "23529dd1b8f329682852eaf0194d67ff859f8d5e"
+    },
+    {
+      "path": "src/storyloom-author-handoff.mjs",
+      "uid": "ad3fb60ae401d6ce72835b489ea8dc38acb0ad89"
+    },
+    {
+      "path": "src/storyloom-author-speed.mjs",
+      "uid": "ce9d27a3801a07995de1daf3a50bc3b68e9c3dee"
+    },
+    {
+      "path": "src/storyloom-blended-collections.mjs",
+      "uid": "9130711a4135ba56f364cc9d1c14350289fd371e"
+    },
+    {
+      "path": "src/storyloom-catalogue-collections.mjs",
+      "uid": "cc6c1118075802aab132a931b7e31cf2081b2de8"
+    },
+    {
+      "path": "src/storyloom-catalogue-repair.mjs",
+      "uid": "1d2ff7549e3d96c89914883621c730e4156a610e"
+    },
+    {
+      "path": "src/storyloom-clean-collections.mjs",
+      "uid": "d2addf8575a4e1f825b9676fdf68588543aa895f"
+    },
+    {
+      "path": "src/storyloom-collection-finish.css",
+      "uid": "f734bd6eef8e37dd6707c722ee5632c016358f01"
+    },
+    {
+      "path": "src/storyloom-collection-finish.js",
+      "uid": "caf5cbe787dd84f093ba42e3ec06cd417b6a3f85"
+    },
+    {
+      "path": "src/storyloom-collection-finish.mjs",
+      "uid": "6ebcab324d60ad2bcd3eacd79833928f5dc815e1"
+    },
+    {
+      "path": "src/storyloom-collection-navigation.css",
+      "uid": "4b216196adf579c950e78cd0940286fde25c2642"
+    },
+    {
+      "path": "src/storyloom-collection-navigation.js",
+      "uid": "765d6b6f9b76587f7347942863780726959ed359"
+    },
+    {
+      "path": "src/storyloom-collection-navigation.mjs",
+      "uid": "7423711622b54a805999dfa4b67d719df9d6b5ec"
+    },
+    {
+      "path": "src/storyloom-collection-polish.mjs",
+      "uid": "ea26e035ccdc5713e599a577068194de3328b16f"
+    },
+    {
+      "path": "src/storyloom-collection-shelf.mjs",
+      "uid": "7e1f969b66ccf6ac0304c5e7da1531976b24d9c5"
+    },
+    {
+      "path": "src/storyloom-collections-major.mjs",
+      "uid": "b32897c40b655758a4bc353ca3ad622a6171624c"
+    },
+    {
+      "path": "src/storyloom-collections-v3.mjs",
+      "uid": "fcfd6ad1abf536912e70044c65158f4e17a29838"
+    },
+    {
+      "path": "src/storyloom-compact-book-details.mjs",
+      "uid": "01d164f8cf54fb21c6931c65d3e0a06df8442c3a"
+    },
+    {
+      "path": "src/storyloom-dashboard-backup-qa.mjs",
+      "uid": "9cbd41bd103330a8b0da02e5def40481b16f42a5"
+    },
+    {
+      "path": "src/storyloom-dashboard-bulk.css",
+      "uid": "9474a3a952e68c45deaba4c11624cb4d8e8fa897"
+    },
+    {
+      "path": "src/storyloom-dashboard-bulk.js",
+      "uid": "802802eef7075ad88e32f9abbeb9359804bbbc26"
+    },
+    {
+      "path": "src/storyloom-dashboard-bulk.mjs",
+      "uid": "3112e7684c3479782da8d38090b83395b8d6dd2e"
+    },
+    {
+      "path": "src/storyloom-dashboard-polish.mjs",
+      "uid": "ce22713d609a79dc888605c103e3869cd14ff0f6"
+    },
+    {
+      "path": "src/storyloom-dashboard-v2.mjs",
+      "uid": "5342c6f39f4f5ef1c3689818ec2afde2f10bebfa"
+    },
+    {
+      "path": "src/storyloom-detail-design.mjs",
+      "uid": "2cff45c0e9701fe2810722e06e916aa70f6915bb"
+    },
+    {
+      "path": "src/storyloom-detail-routes.css",
+      "uid": "794d90713335a3e73925b8305baa0641773c4157"
+    },
+    {
+      "path": "src/storyloom-detail-routes.js",
+      "uid": "06d1f53ae9b90b86c1728ff10b76d899942312d2"
+    },
+    {
+      "path": "src/storyloom-detail-routes.mjs",
+      "uid": "1ed4dd64b26f7d7d6ff0948eace05a4609363436"
+    },
+    {
+      "path": "src/storyloom-detail-stability.css",
+      "uid": "bff3e10067d54ad25b70a0640d3c6d28adac58bd"
+    },
+    {
+      "path": "src/storyloom-detail-stability.js",
+      "uid": "934d1f47a6709067e4b86f9cb0a63054544c2ed0"
+    },
+    {
+      "path": "src/storyloom-detail-stability.mjs",
+      "uid": "a90e6402cb5fd9f968973ba9dcc029b03ba5f624"
+    },
+    {
+      "path": "src/storyloom-dialog-consistency.mjs",
+      "uid": "e4043723c223e94958efaf038ced88768af0ae8f"
+    },
+    {
+      "path": "src/storyloom-discover-layout-repair.css",
+      "uid": "ef193ad23df9b757cd79cfe339e770c32d735d4a"
+    },
+    {
+      "path": "src/storyloom-discover-layout-repair.mjs",
+      "uid": "3d5ea25244dc22e638870ab261458ea9518fba3a"
+    },
+    {
+      "path": "src/storyloom-editorial-accessibility.mjs",
+      "uid": "a1174015f98a1ddead1a7f943065c7ab72ff7ba0"
+    },
+    {
+      "path": "src/storyloom-editorial-redesign.css",
+      "uid": "c6bbc96ca510819888a2dfd5304a073d6b50a405"
+    },
+    {
+      "path": "src/storyloom-editorial-redesign.mjs",
+      "uid": "8e68e0dcf5be78efcd7acd2659568b8fed47fcc4"
+    },
+    {
+      "path": "src/storyloom-fast-feedback.css",
+      "uid": "5fd031b2b6294dde6a2be1d5e76937d275d9b90c"
+    },
+    {
+      "path": "src/storyloom-fast-feedback.js",
+      "uid": "29d9de0e51b04e23a544c4b4255bdc952b84bafb"
+    },
+    {
+      "path": "src/storyloom-fast-feedback.mjs",
+      "uid": "48b97929fa3d4bcff733eef87c85bb093a343642"
+    },
+    {
+      "path": "src/storyloom-focused-layout.mjs",
+      "uid": "f6448314a231186963fb12bba10ad4259dd66ada"
+    },
+    {
+      "path": "src/storyloom-indexed-collections.mjs",
+      "uid": "76715b5d9a9870b5c0734c5deb323294702bb86c"
+    },
+    {
+      "path": "src/storyloom-major-experience.css",
+      "uid": "1a8cc00d4755f6a5707b027346ab7ff3cbd437f8"
+    },
+    {
+      "path": "src/storyloom-major-experience.mjs",
+      "uid": "6707b08ef590a3bdeb3a4b7886cae41469accfcd"
+    },
+    {
+      "path": "src/storyloom-motion-polish.mjs",
+      "uid": "3b9fd6d4262de4731d0d612e1bbcec3b2db193d8"
+    },
+    {
+      "path": "src/storyloom-native-motion.css",
+      "uid": "acb8cd9dfd2d49d3943a972260ba53035ba79439"
+    },
+    {
+      "path": "src/storyloom-native-motion.js",
+      "uid": "173026c6847186c6d95911cc191857bea08e35dd"
+    },
+    {
+      "path": "src/storyloom-native-motion.mjs",
+      "uid": "b7b2f391ad09ac49a032e9f770ac3d694d9970b5"
+    },
+    {
+      "path": "src/storyloom-navigation-release.mjs",
+      "uid": "a41e6539bb89696a631057457eff61c258e4e255"
+    },
+    {
+      "path": "src/storyloom-navigation-v2.mjs",
+      "uid": "b4364eef6f1f953d68fa81ce48de5b2cf26514bd"
+    },
+    {
+      "path": "src/storyloom-new-reader-discovery.mjs",
+      "uid": "7af98f6f0c28e1be26cc5a54c3282085e84a087d"
+    },
+    {
+      "path": "src/storyloom-next-release.mjs",
+      "uid": "2d72489764a81b6da0a66148c2c717a1bdc499c0"
+    },
+    {
+      "path": "src/storyloom-page-identities.mjs",
+      "uid": "0d26c9be4ec0bdf2437e4a3e28374aa8bea4abd9"
+    },
+    {
+      "path": "src/storyloom-passport-interests.mjs",
+      "uid": "83aba9fda3426c64117153865cc80addf8551d04"
+    },
+    {
+      "path": "src/storyloom-personal-collections.mjs",
+      "uid": "67dd9a1ac6c283741aed9a804dea5449ea82dab8"
+    },
+    {
+      "path": "src/storyloom-portable-collections.mjs",
+      "uid": "80168aece79f8e95ce7e37c18f1edec7f341b380"
+    },
+    {
+      "path": "src/storyloom-portable-experience.css",
+      "uid": "79315b47b980e2f286e29acef3759e02d5d14759"
+    },
+    {
+      "path": "src/storyloom-portable-experience.mjs",
+      "uid": "25a32ef89999168d31c0aba09d27ec2e0e24f21d"
+    },
+    {
+      "path": "src/storyloom-public-history.mjs",
+      "uid": "af2c0f0161be2e82d947972732d88f8df1823c72"
+    },
+    {
+      "path": "src/storyloom-reader-navigation.css",
+      "uid": "2891fcec65fd8acafef7094d42e5fb47cf373040"
+    },
+    {
+      "path": "src/storyloom-reader-navigation.js",
+      "uid": "730bc77be45290a5222902797c0366ac8ef36cd5"
+    },
+    {
+      "path": "src/storyloom-reader-navigation.mjs",
+      "uid": "29173d904795b4fda7e9eb3958c9f476c02c8b4c"
+    },
+    {
+      "path": "src/storyloom-reading-pulse.mjs",
+      "uid": "eed3992a55af13c6b1b82184e38bebf2b55cd49c"
+    },
+    {
+      "path": "src/storyloom-release-overlay.css",
+      "uid": "66754a76a2277e18dea8ba2b12213d1abb2a109e"
+    },
+    {
+      "path": "src/storyloom-release-overlay.js",
+      "uid": "8a9c3b1475f1d964c469e0915fd5fa25156b3a82"
+    },
+    {
+      "path": "src/storyloom-release-overlay.mjs",
+      "uid": "c58c8ace5c58d45a28fe36e1be77bca66bc71d5a"
+    },
+    {
+      "path": "src/storyloom-review-journal.mjs",
+      "uid": "87cae2d769327d24d43b1fa4590fbdcf4e886e70"
+    },
+    {
+      "path": "src/storyloom-seed-v30.mjs",
+      "uid": "dd27e88c636ff94fbfa58011f4fc3d03847b521e"
+    },
+    {
+      "path": "src/storyloom-shared-synopsis.mjs",
+      "uid": "d0c70786a6bc884de19f9c560af5c083dac876f4"
+    },
+    {
+      "path": "src/storyloom-sidebar-az.mjs",
+      "uid": "55d2e9a28039d94ae7948c76d9cf1b6ca4e940e3"
+    },
+    {
+      "path": "src/storyloom-synopsis-motion.mjs",
+      "uid": "68968e257547ce634f49a3c8a99cd83d359d4ff1"
+    },
+    {
+      "path": "src/storyloom-tropes-collections.mjs",
+      "uid": "ff6d1c261161cf882134ace8ff5327d9cbe2e148"
+    },
+    {
+      "path": "src/sw.template.js",
+      "uid": "7ddb79682e8823f8de164bf8492b539909877400"
+    },
+    {
+      "path": "src/tests/account-library-regression.test.mjs",
+      "uid": "78b8d3df593ee2e17b7c08be960b47df10105c3e"
+    },
+    {
+      "path": "src/tests/actual-component-motion-v3.test.mjs",
+      "uid": "2967a4f6248d142a5625015e4819118128ccd7b5"
+    },
+    {
+      "path": "src/tests/auth-admission.test.mjs",
+      "uid": "61a09c4f29532b0029dcd0269fd045f4c8b97787"
+    },
+    {
+      "path": "src/tests/auto-backup.test.mjs",
+      "uid": "475f5530b5dc3c1a6693b3474a135acdee5a7325"
+    },
+    {
+      "path": "src/tests/blended-collections.test.mjs",
+      "uid": "575ec9608d5a7170a8aa2f9ddb088a4a49db1994"
+    },
+    {
+      "path": "src/tests/catalogue-bulk-plan.test.mjs",
+      "uid": "d95443314f91755c6d94e05e19163ee3e2d5e57b"
+    },
+    {
+      "path": "src/tests/catalogue-bulk-verified.test.mjs",
+      "uid": "04c4db50e75cf685dcec7fe071dcd9417b54d867"
+    },
+    {
+      "path": "src/tests/catalogue-cmu-enrichment.test.mjs",
+      "uid": "858221f43c88c897736bf1376023f9f3b4122cb6"
+    },
+    {
+      "path": "src/tests/catalogue-cover-backfill.test.mjs",
+      "uid": "1c32343bb5b6a3b2de4e5d8cef3457a0d209b1fb"
+    },
+    {
+      "path": "src/tests/catalogue-enrichment-selection.test.mjs",
+      "uid": "b851cd3d3e861d62e1a4953afc3b3647b1cb5920"
+    },
+    {
+      "path": "src/tests/catalogue-enrichment-sync-diagnostics.test.mjs",
+      "uid": "ea6161e964f3e1dfbbd0277a969fa70d8ab94e6b"
+    },
+    {
+      "path": "src/tests/catalogue-licensed-corpus-v10.test.mjs",
+      "uid": "98a11f8a2bb268f7f0f25fc2e1cb247bfafb25a6"
+    },
+    {
+      "path": "src/tests/catalogue-major-batch.test.mjs",
+      "uid": "68c6445d3b5307a0b23fa1ad2892838b7ad36759"
+    },
+    {
+      "path": "src/tests/catalogue-metadata-overlay.test.mjs",
+      "uid": "b78da744b2f3f6c397dba2cd99bb97502ebc672d"
+    },
+    {
+      "path": "src/tests/catalogue-quality.test.mjs",
+      "uid": "7ca29f65468b546867a2dd060f8c8c7611e7a7ba"
+    },
+    {
+      "path": "src/tests/catalogue-search-service.test.mjs",
+      "uid": "045c1bdc87af44f295c95d1cd405e3b9431305f3"
+    },
+    {
+      "path": "src/tests/catalogue-subtitle-v11.test.mjs",
+      "uid": "e2acf1128b77b549ec4be03d4b10bbab5d71c268"
+    },
+    {
+      "path": "src/tests/catalogue-variant.test.mjs",
+      "uid": "e5559faf98088e71543eff87c3875ef5910eb2bc"
+    },
+    {
+      "path": "src/tests/catalogue-wikidata-goodbooks.test.mjs",
+      "uid": "6207c4a132e54d499640f95df893cbe636d824f8"
+    },
+    {
+      "path": "src/tests/catalogue-wikimedia.test.mjs",
+      "uid": "4468306b6e0f5d268ad80ba36709838d2b73cf71"
+    },
+    {
+      "path": "src/tests/cloud.test.mjs",
+      "uid": "e249984183ab5be1a393ca9fdbfb756e10b16674"
+    },
+    {
+      "path": "src/tests/collection-catalogue.test.mjs",
+      "uid": "7e5107b54f5f4f5df5faacdeed939b7c13ec7ced"
+    },
+    {
+      "path": "src/tests/collection-index.test.mjs",
+      "uid": "f47d3514da138b2a0f8357b171c5e072e66d3d7b"
+    },
+    {
+      "path": "src/tests/content-sync-resume.test.mjs",
+      "uid": "3739cb1b91159802a6af1ffa41020e042efe1f5b"
+    },
+    {
+      "path": "src/tests/cross-device-restore.test.mjs",
+      "uid": "403e32ba54eab5eb09ec3da6808bc5a3a9f8f0fb"
+    },
+    {
+      "path": "src/tests/dashboard-layout.test.mjs",
+      "uid": "b0010d24a7dd357b809c6ca810b8e612c5a89e09"
+    },
+    {
+      "path": "src/tests/deployment-config.test.mjs",
+      "uid": "8aa6a7590721edd1d8f5b7591ed9f80c48679acb"
+    },
+    {
+      "path": "src/tests/device-cache-motion.test.mjs",
+      "uid": "77349e7a2529b5933ae0c0392c9b5d8c4188e950"
+    },
+    {
+      "path": "src/tests/editorial-discovery.test.mjs",
+      "uid": "35a700af05cb755d315833a0ae3978836e8db364"
+    },
+    {
+      "path": "src/tests/goodbooks-catalogue.test.mjs",
+      "uid": "7a122e52fe91f6663deccde9fdcccf3b75bfae1a"
+    },
+    {
+      "path": "src/tests/healthcheck.test.mjs",
+      "uid": "bebe8f5d0814705cbd1d102188352aa08edd97e2"
+    },
+    {
+      "path": "src/tests/home-utility-release.test.mjs",
+      "uid": "26bc8ff8130c63d83986353fa368112177ab36e6"
+    },
+    {
+      "path": "src/tests/inline-book-search.test.mjs",
+      "uid": "2b725db319f99624e5563b8b4e1fbb6ec91111a2"
+    },
+    {
+      "path": "src/tests/local-search-cache.test.mjs",
+      "uid": "e592556acfe17154f27233f8d9678978e97a452b"
+    },
+    {
+      "path": "src/tests/motion-rhythm-v2.test.mjs",
+      "uid": "aa52e7a2cec0fa59e0df270a182b2a79ea8c7b14"
+    },
+    {
+      "path": "src/tests/onboarding-edge.test.mjs",
+      "uid": "99b9f742584cbd59e18bbd6f68e5670a450d3307"
+    },
+    {
+      "path": "src/tests/pdf-auto.test.mjs",
+      "uid": "95b91d9778553e99d483f3f0b5e6fe8f88dd6049"
+    },
+    {
+      "path": "src/tests/pdf-sweep.test.mjs",
+      "uid": "fbe551fd7084156187df8b1787bba0c928b0c54d"
+    },
+    {
+      "path": "src/tests/persistent-rate.test.mjs",
+      "uid": "f7b6ea33b944673fac3f5abdb2c2346c79f4c84d"
+    },
+    {
+      "path": "src/tests/portable-backup.test.mjs",
+      "uid": "f5bdbe9c125f76aaca934b584f59f28942ca15ca"
+    },
+    {
+      "path": "src/tests/preview-deploy.test.mjs",
+      "uid": "ff808dc15df3423b746f444da03a13d24b08b076"
+    },
+    {
+      "path": "src/tests/quiet-fast-reader.test.mjs",
+      "uid": "7729c9a16ce4295cf31ce28c1a448bc7cfc60b67"
+    },
+    {
+      "path": "src/tests/rate-limit.test.mjs",
+      "uid": "34c003aecc28e5dc1ce47ab64423ccbfcaaf3688"
+    },
+    {
+      "path": "src/tests/reader-passport.test.mjs",
+      "uid": "e75971f31072259a9aafc650eb383fd38bfed5cd"
+    },
+    {
+      "path": "src/tests/reader-portability.test.mjs",
+      "uid": "c15cd38b25a95109db2a58071b741ed8937703f2"
+    },
+    {
+      "path": "src/tests/recovery.test.mjs",
+      "uid": "1a20005a71d22914d550da79bc95543f0644d291"
+    },
+    {
+      "path": "src/tests/related-catalogue-cache.test.mjs",
+      "uid": "728afb98217b5d1f1c6af3766c7138563dfc689a"
+    },
+    {
+      "path": "src/tests/restart-fixture.pdf",
+      "uid": "fea3ac943e294287cedb95c2deb174906e44ee4b"
+    },
+    {
+      "path": "src/tests/review-journal.test.mjs",
+      "uid": "912e3c1d880e4e41fa8d604c88616d5f829e2dbd"
+    },
+    {
+      "path": "src/tests/runtime-release.test.mjs",
+      "uid": "9815e8506dff71c02f0f63a404bfa604846505f6"
+    },
+    {
+      "path": "src/tests/session-sync-v3.test.mjs",
+      "uid": "53b08382d6ca6fa03b6187ba60f7f2acaaecd2f4"
+    },
+    {
+      "path": "src/tests/shared-catalogue.test.mjs",
+      "uid": "d41aa10ac10991ade050d0aa72c542bb6ed20960"
+    },
+    {
+      "path": "src/tests/strict-inline-search.test.mjs",
+      "uid": "310d1bd98ecc5c2ce98656e9b45fe1fc980fffc3"
+    },
+    {
+      "path": "src/tests/sync-and-catalogue-quality.test.mjs",
+      "uid": "be9328ed4f33b14ab7fc56f090c42ea310d81cbf"
+    },
+    {
+      "path": "src/tests/sync-layout.test.mjs",
+      "uid": "d41ba50ca36643500f5258495a095ba06a4298e9"
+    },
+    {
+      "path": "src/tests/transfer-budget.test.mjs",
+      "uid": "f65697ae832af3c583e381bcdbf299dbe152663d"
+    },
+    {
+      "path": "src/tests/trending-feed.test.mjs",
+      "uid": "7972d8bf7661d05e7a078a8ef362bca7b3c17910"
+    },
+    {
+      "path": "src/tests/turso.test.mjs",
+      "uid": "2db640e2b216fb053a9ebaacd36a049fd0b503c6"
+    },
+    {
+      "path": "src/tests/unified-search-details.test.mjs",
+      "uid": "4ccb99bbeaeed3ffe049cd9cc01fdbb5df94f550"
+    },
+    {
+      "path": "src/tests/vercel-routing.test.mjs",
+      "uid": "9b3707765e9c237000cbae73023427d80880d0df"
+    },
+    {
+      "path": "src/tests/verified-device-sync.test.mjs",
+      "uid": "1fb0e03ed0dfcfb26e0b3c92e929bb420d663c85"
+    },
+    {
+      "path": "src/theme-body-init.js",
+      "uid": "8001f7057e1c76dd7c1c72ca9b5c90ce3479df6f"
+    },
+    {
+      "path": "src/theme-first-paint.js",
+      "uid": "290629a93b73140e893e2f8d2994f6daabcd8a80"
+    },
+    {
+      "path": "src/theme-ready.js",
+      "uid": "2c29809121dffe20bea3bfd5a70cfd5c044ac1ca"
+    },
+    {
+      "path": "src/trusted-device-original.mjs",
+      "uid": "478a49f05fdd57bf0f0efb4aee5e9a03e4bdf386"
+    },
+    {
+      "path": "src/unify-search-details.mjs",
+      "uid": "2157936c591001fff36d2b57d3410cf786833422"
+    },
+    {
+      "path": "src/vercel.json",
+      "uid": "bec1e7becd70745f5f1d5bd02e5e8669cb10885b"
+    },
+    {
+      "path": "src/verify-build.mjs",
+      "uid": "34f5975b8d111376a647d0166ad91b7fccb31dae"
+    },
+    {
+      "path": "src/verify-device-sync.mjs",
+      "uid": "65f4968f1fb6972fab0320a21e00ee4395c01ca9"
+    },
+    {
+      "path": "src/verify-hosted.mjs",
+      "uid": "36e0821a51c5b3d92b0ab6b448fee53931f1d28a"
+    },
+    {
+      "path": "src/work-identity-original.mjs",
+      "uid": "820bd198e50ce51660450a9849909b0506ef6466"
+    },
+    {
+      "path": "src/work-identity-vertical-tests.mjs",
+      "uid": "7304bbed0ebd85ca6f4671fa8b8d9a2fc7e891cf"
+    },
+    {
+      "path": "src/work-row-dedup.js",
+      "uid": "1267bc2887760773701cbd25edb1ba681d285654"
+    },
+    {
+      "path": "out/api/auth-options",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-ed78bf90fd6d8a7b3b517d031b267d1d3e",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/catalogue",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-fab8afbfe9f6be346f9b6698b7753e3a73",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/cloud",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-2492e74797dec18c8e8f39b80003be0652",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/collection-books",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-98bbbe979f0c7d4c42c763f7985bcd95fb",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/firebase-session",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-0d41074250f335d738d9f44a7fb67daf82",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/health",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-4062f345db76eff97d9a69956408aad007",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/library-key",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-6d7e41b4af5cf7b08a39c785563380d1c1",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/login",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-3181b9c8a51065cb123ade3a65e62ab78a",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/trending",
+      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-9de1145390b2d1f912e83d9ed78a220b6b",
+      "type": "lambda"
+    }
+  ]
+}
