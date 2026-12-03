@@ -1,0 +1,41 @@
+# Storyloom development tracker
+Updated 2026-12-03. Statuses distinguish fixture verification from integrated and released work.
+
+## Baseline
+- Production deployment dpl_6Jg1gNDpJVyuv8duKr2JL5p72eHL previously verified READY and assigned storyloom-cloud.vercel.app.
+- Source reference dpl_EHKR877J9dgBQJYuPQHc1bKQNL83.
+- 514 source hashes recorded in recovery/deployed-source.sha1.
+- Private repository and develop branch established. Main remains initial repository, not a production source snapshot.
+- No automatic deployments configured by this work.
+
+## Work register
+| ID | Work | Status | Acceptance / next step |
+|---|---|---|---|
+| SRC-01 | Source recovery | Inventory committed | Recover full bytes; verify SHA-1; reject truncation; exclude credentials and personal records |
+| SRC-02 | Import exact baseline | Pending | Full sanitized source on develop, reproducible build |
+| INT-01 | Integrate cumulative patches | Pending | Apply in build order, preserve latest functions, test complete app |
+| UX-01 | Collections | Fixture tested | Moderate 2:3 covers, equal rows, responsive grid, top-right cross, no Done, search and pagination |
+| UX-02 | Discover | Fixture tested | No orphan heading, preserved completed-series/standalone eligibility |
+| UX-03 | Reading queue | Fixture tested | Short aligned instructions; preserve manual order and eligibility |
+| UX-04 | Recently finished | Fixture tested | Swipeable mobile shelf, no accidental navigation, consistent covers, desktop preservation |
+| NAV-01 | Detail pages | Component tested | Book, author, series and collection pages; contextual back, browser history, scroll/filter restoration, optional new tabs |
+| DASH-01 | Dashboard customization | Staged | Drag/drop, keyboard reorder, saved preferences, existing widgets retained |
+| READ-01 | Session logging | Staged | Compact dashboard widget, native timer, safe manual logging, no duplicate sessions |
+| READ-02 | Reading rhythm | Staged | Valid seven-day totals and pace; empty states |
+| CAT-01 | Explore | Staged | Independent discovery, remote and library books, deduplication, bounded search and retries |
+| CAT-02 | Covers/descriptions | Pending | Verified matching, lawful provenance, bulk enrichment and measurable coverage |
+| CAT-03 | Authors and collections | Staged | Useful distinct layouts, integrated catalogue results |
+| UX-05 | Site-wide content audit | Partial | Inspect actual rendered pages, eliminate duplicate sections and technical text |
+| QA-01 | Responsive and accessibility | Partial | Check all pages at 320/390/768/1280/1440 widths, light/dark, keyboard, focus, overflow |
+| QA-02 | Functional regression | Pending | Test all actual links, controls, sorting, filters, loading/errors, PDF and sessions |
+| QA-03 | New user experience | Pending | Empty, single-book and large libraries; no mandatory import |
+| SYNC-01 | Account and device sync | Pending | Same account same library; preserve records, no redundant conflict prompts |
+| RIGHTS-01 | Copyright and licensing | Partial | Field-level rights evidence, renderer enforcement, unresolved gate remains blocking |
+| REL-01 | Release | Pending | Integrated build, regression results, preview validation, explicit production decision, rollback reference |
+| GIT-01 | Repository setup | Done | Private repo and develop branch verified; no source-complete claim |
+
+## Page audit acceptance
+Dashboard: actionable reading activity, balanced widgets. Library: efficient finding and organizing. Discover: eligible next reads, distinct from Explore. Explore: catalogue discovery for new and established users. Collections: aligned bookshelf and clear close. Series: reading order and gaps. Authors: organized bibliography. Reading Journey: full session history. Insights: meaningful reading patterns. Queue: priority and reorder. PDF reader: usable reading area, orientation and resume. Settings: simple preferences and account controls. All pages: spacing, responsive layout, focus, loading and error states, content relevance, no duplicate functionality.
+
+## Release discipline
+Do not mark fixture tests as full-app tests. Do not promote incomplete packages. No secrets, personal backups, recovery keys, or private reading records in Git. Prior recorded staged unit results 41/41 are historical, not rerun by this commit. Source retrieval remains blocked by truncated large-file responses.
