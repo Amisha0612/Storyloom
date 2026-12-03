@@ -39,3 +39,15 @@ Dashboard: actionable reading activity, balanced widgets. Library: efficient fin
 
 ## Release discipline
 Do not mark fixture tests as full-app tests. Do not promote incomplete packages. No secrets, personal backups, recovery keys, or private reading records in Git. Prior recorded staged unit results 41/41 are historical, not rerun by this commit. Source retrieval remains blocked by truncated large-file responses.
+
+
+## Deployment reconciliation — current checkpoint
+- Live dpl_H4rMi3NJGh9YP7DU4c7tpYawRgDW: initial UX/motion overlay. Production HTTP 200 verified; live HTML contains shortened Queue instructions. Full visual checks not performed.
+- UX-02 reopened: user reports hanging Discover heading. Delivered HTML confirms legacy shared header, separate Explore and Next reads sections. Prior conditional fix insufficient.
+- Motion settings reopened: delivered HTML moves sl104Palette into .sl40-settings-section, but initial overlay targets .sl104-setting-card. Actual settings control availability not confirmed.
+- dpl_3hWPPxLj9KnnP9KPWfPHzqkh2abg: Collections close and living bookshelf preview READY; browser behavior not verified.
+- dpl_FcRetQvB8trpBYpoUbBMyGJmYE9x: cumulative preview READY; 319 tests passed, zero failures; native timer, detail and celebration hooks matched in build. Production not promoted; effects not browser-verified.
+- dpl_wnxKuXG5r3zPrSFeWEhJZvgiVZ43: submitted cumulative repair preview; route-specific header suppression preserves legacy DOM and eligible-read logic, corrects Appearance mount, improves responsive Explore controls. Build and rendered behavior pending.
+- Still not integrated: DASH-01, READ-01 compact session widget, READ-02, NAV-01 dedicated detail pages, PDF flip, cross-device motion preference, broader catalogue enrichment and complete rights clearance. Do not infer completed from old patch files.
+- SHA-reference redeploy approach preserves latest deployed source inventory and enables guarded build overlays. Exact editable baseline in Git remains incomplete.
+- Release gate: check actual served HTML for new marker and repaired mount, then test Discover/Next reads and Appearance in real browser before promoting; repeat across Collections, Queue and dashboard. Do not treat READY alone as feature verification.
