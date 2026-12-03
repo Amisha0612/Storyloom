@@ -70,3 +70,10 @@ Do not mark fixture tests as full-app tests. Do not promote incomplete packages.
 
 ## Major release policy
 V10 production deployment dpl_CYVAFxQUhRy9osfF3TccDYcppzfd: BUILDING; live alias observed dpl_CS3rNQ5Zm8BmiSDkLDc32buC1LvZ. User requests no more small releases. After confirming V10 production activation, group remaining author/collection navigation, direct-link/history reliability, portable preferences, catalogue/new-reader improvements, site-wide UI and accessibility, licensing and functional QA into a major cumulative release. Maintain preview-only inventory and promote the combined verified release once, not per patch. Do not claim browser verification from baseline test counts alone.
+
+## Major release inventory — V13
+- V10 production dpl_CYVAFxQUhRy9osfF3TccDYcppzfd confirmed live in earlier check.
+- V11 dpl_GctKJMz6sa1tw1XuwacKWjcvf24m READY: full viewport author bibliography, detail-first public discovery, mobile history coordination, pointer feedback fix, responsive/accessibility refinements.
+- V12 dpl_9ynPBeirtCgG6gcnwi32mU8SEsWJ READY: per-profile motion preference in backup/restore, responsive collection controls; 319 baseline regression tests and seven added preference assertions passed. Real two-device sync verification pending.
+- V13 dpl_6bS6diZ7UQ5zoUepvVXWjwWpdGJv submitted: cumulative V11/V12 plus public author and editorial collection direct-link restore attempt, open in new tab/copy link, responsive collection grid and cover dimensions, six new route parser assertions. Personal collections excluded from new public link mechanism. Build/browser verification pending. Source inventory recovered 13 omitted references from prior complete inventory; unchanged shared hashes except build configuration.
+- Hold production for combined major release; preserve V11–V13 together. Outstanding: same-tab collection/author history, authenticated reload paths, catalogue enrichment with evidence, rights clearance, cross-device checks, new-user and comprehensive browser QA. No catalogue/database mutation in this batch.
