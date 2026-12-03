@@ -101,3 +101,6 @@ V10 production deployment dpl_CYVAFxQUhRy9osfF3TccDYcppzfd: BUILDING; live alias
 
 ## V17 production release request
 - User explicitly requested production release of latest preview. V10 dpl_CYVAFxQUhRy9osfF3TccDYcppzfd confirmed as prior live alias and rollback reference; V17 preview dpl_8nGWREK6d1cac7ceQ5RB6z3UcfPn READY with static and sampled build regression evidence. Production redeploy dpl_ExC2x9eNsJZHAngXHGMe7NLbexmG submitted, initially INITIALIZING; verify READY and live alias before claiming release. Full browser verification and catalogue enrichment remain outstanding. No intentional database mutation.
+
+## V18 public detail history
+- V18 dpl_2bR196gBFENWhnjkxjmPJmRNJkD9 submitted: same-tab public author/editorial collection history, popstate restoration and close handling. Private collections excluded from new public route hook. Recovered 20 omitted source references; original shared hashes matched except configuration; reconstructed truncated build command from known cumulative stages. Syntax/build guard added; browser behavior and build completion not yet verified. Remaining authenticated reload, cross-device, full QA, catalogue enrichment and licensing gates stay open.
