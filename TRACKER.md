@@ -51,3 +51,11 @@ Do not mark fixture tests as full-app tests. Do not promote incomplete packages.
 - Still not integrated: DASH-01, READ-01 compact session widget, READ-02, NAV-01 dedicated detail pages, PDF flip, cross-device motion preference, broader catalogue enrichment and complete rights clearance. Do not infer completed from old patch files.
 - SHA-reference redeploy approach preserves latest deployed source inventory and enables guarded build overlays. Exact editable baseline in Git remains incomplete.
 - Release gate: check actual served HTML for new marker and repaired mount, then test Discover/Next reads and Appearance in real browser before promoting; repeat across Collections, Queue and dashboard. Do not treat READY alone as feature verification.
+
+## Cumulative release checkpoint
+- dpl_EYF5cDqRja3BNW28xuBzPZFQ2X18: production READY at last verified rollout, Discover repair, Collections and native motion included.
+- dpl_8zqWu9fAz4hzzcgVovEKCAiPrVQS: dashboard bulk and fast feedback preview READY, 319 baseline tests passed; build integration markers verified, browser interactions still pending.
+- dpl_CS3rNQ5Zm8BmiSDkLDc32buC1LvZ: production redeploy of dashboard preview requested; verify live alias before claiming active.
+- Source listing truncated by one file; recovered src/source/scripts/091-inline.js from preceding complete inventory; shared hashes unchanged except vercel.json.
+- dpl_AcwugzpSY48bwmTqZRNb9ABM4QUH: cumulative reader/navigation preview submitted. PDF post-commit page animation, context back buttons and focus/scroll return hooks. Build and browser verification pending.
+- Dedicated URL detail pages, browser history, author and collection routing, cross-device preference sync, catalogue enrichment, rights gate and comprehensive UX/QA remain pending. Contextual modal controls are not full detail-page navigation.
