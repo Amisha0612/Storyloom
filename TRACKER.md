@@ -92,3 +92,9 @@ V10 production deployment dpl_CYVAFxQUhRy9osfF3TccDYcppzfd: BUILDING; live alias
 
 ## V17 checkpoint
 - V16 READY. V17 dpl_8nGWREK6d1cac7ceQ5RB6z3UcfPn submitted: prioritize native collection search and suppress duplicate shelf filter, clear hidden filter state, improve mobile controls, accessible dialog headings and Escape handling for non-native collection dialogs. Recovered 19 omitted source references; shared baseline hashes matched except build configuration. Build/browser acceptance pending. Production unchanged. Remaining full route/history, catalogue rights/enrichment, cross-device and comprehensive QA gates stay open.
+
+## V17 automated regression audit
+- V17 READY, delivered preview HTTP 200. Static delivered HTML audit excludes script/style/comment contents: 302 IDs, no duplicates; 22/22 explicit label targets exist; 109 static buttons identified (not click tested); all 15 cumulative style markers present.
+- Seven of eight static fragment targets resolve; #home is intentionally intercepted by inline sw878Navigate('reading') handler, so not a missing static anchor defect. Runtime handler behavior still untested.
+- V17 build logs confirm seven motion-preference assertions, six public route assertions, one four-test baseline group with zero failures, V17 integration marker and completed build. Log sampling prevents asserting an exhaustive regression count.
+- Full browser QA, live button clicks, layout/contrast, animation timing, authenticated flows and two-device sync remain open. No production or data mutation.
