@@ -1,0 +1,2 @@
+
+(()=>{const add=document.createElement('button');add.type='button';add.textContent='+ Add book';add.className='secondary';add.onclick=()=>openAddBook();const profile=document.createElement('button');profile.type='button';profile.textContent='Profiles & imports';profile.className='secondary';profile.onclick=()=>sw8ProfilesUI();const bar=document.createElement('div');bar.className='sw81-actions';bar.append(profile);const nav=document.querySelector('.sw7-nav');if(nav)nav.after(bar);else document.body.prepend(bar);})();

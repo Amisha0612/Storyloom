@@ -1,0 +1,8 @@
+
+let sw890Last=performance.now(),sw890Input=sw890Last,sw890WasActive=false,sw890Previous=null;
+function sw890Active(){return !sw954Restoring&&!!pdfDoc&&!!pdfSession&&!document.hidden&&document.hasFocus()&&document.querySelector('.tab.active')?.dataset.tab==='pdfReader'}
+function sw890Tick(){const now=performance.now(),active=sw890Active(),session=pdfSession;if(session&&session===sw890Previous&&active&&sw890WasActive){session.activeMs=(session.activeMs||0)+Math.max(0,Math.min(now-sw890Last,1500,sw890Input+120000-sw890Last))}sw890Last=now;sw890WasActive=active;sw890Previous=session;}
+function sw890Record(b){const session=pdfSession;if(!session||!b)return false;const minutes=Math.floor((session.activeMs||0)/60000),pages=session.pages||0;if(!minutes&&!pages)return false;const key=session.id+'|'+session.startedAt,ss=trackerData.sessions||[];let entry=ss.find(x=>x.pdfSessionId===key);if(entry&&entry.minutes===minutes&&entry.pages===pages)return false;if(!entry){entry={id:session.id,title:b.title,author:b.author,date:localDateString(new Date(session.startedAt)),mood:'PDF reading',thought:'PDF: '+pdfFileName,pdfSessionId:key};ss.unshift(entry)}entry.minutes=minutes;entry.pages=pages;trackerData.sessions=ss;return true;}
+function sw890Flush(){sw890Tick();if(sw954Restoring)return;if(pdfSession){const b=sw833VisibleBooks().find(x=>bookKey(x)===pdfSession.id);if(sw890Record(b))persistTracker()}}
+for(const event of ['pointerdown','pointermove','keydown','wheel','touchstart'])document.addEventListener(event,()=>{if(sw890Active())sw890Input=performance.now()},{passive:true});
+setInterval(sw890Flush,1000);document.addEventListener('visibilitychange',sw890Flush);window.addEventListener('blur',sw890Flush);window.addEventListener('pagehide',sw890Flush);

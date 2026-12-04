@@ -1,0 +1,755 @@
+{
+  "schema": 1,
+  "parts": [
+    {
+      "slot": "SL_SOURCE_SLOT_001",
+      "kind": "style",
+      "file": "styles/001-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_002",
+      "kind": "style",
+      "file": "styles/002-sw863-nav-design.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_003",
+      "kind": "style",
+      "file": "styles/003-sl61w-release-polish.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_004",
+      "kind": "script",
+      "file": "scripts/001-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_005",
+      "kind": "style",
+      "file": "styles/004-sl63h-mobile-layout.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_006",
+      "kind": "script",
+      "file": "scripts/002-sw829NormalizeProfiles.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_007",
+      "kind": "script",
+      "file": "scripts/003-slRC3Object.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_008",
+      "kind": "script",
+      "file": "scripts/004-catalogue-or-library-data.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_009",
+      "kind": "script",
+      "file": "scripts/005-workshopRows.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_010",
+      "kind": "script",
+      "file": "scripts/006-apply.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_011",
+      "kind": "script",
+      "file": "scripts/007-button.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_012",
+      "kind": "script",
+      "file": "scripts/008-sw8Start.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_013",
+      "kind": "script",
+      "file": "scripts/009-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_014",
+      "kind": "style",
+      "file": "styles/005-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_015",
+      "kind": "script",
+      "file": "scripts/010-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_016",
+      "kind": "script",
+      "file": "scripts/011-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_017",
+      "kind": "style",
+      "file": "styles/006-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_018",
+      "kind": "script",
+      "file": "scripts/012-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_019",
+      "kind": "style",
+      "file": "styles/007-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_020",
+      "kind": "script",
+      "file": "scripts/013-place.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_021",
+      "kind": "style",
+      "file": "styles/008-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_022",
+      "kind": "script",
+      "file": "scripts/014-compare.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_023",
+      "kind": "style",
+      "file": "styles/009-sw836-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_024",
+      "kind": "script",
+      "file": "scripts/015-sw836-ui.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_025",
+      "kind": "style",
+      "file": "styles/010-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_026",
+      "kind": "script",
+      "file": "scripts/016-data.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_027",
+      "kind": "style",
+      "file": "styles/011-sw840-stability.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_028",
+      "kind": "script",
+      "file": "scripts/017-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_029",
+      "kind": "script",
+      "file": "scripts/018-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_030",
+      "kind": "style",
+      "file": "styles/012-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_031",
+      "kind": "script",
+      "file": "scripts/019-checkpoint.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_032",
+      "kind": "script",
+      "file": "scripts/020-sl997Audit.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_033",
+      "kind": "script",
+      "file": "scripts/021-invalidate.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_034",
+      "kind": "script",
+      "file": "scripts/022-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_035",
+      "kind": "script",
+      "file": "scripts/023-sw871Script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_036",
+      "kind": "script",
+      "file": "scripts/024-apply.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_037",
+      "kind": "script",
+      "file": "scripts/025-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_038",
+      "kind": "style",
+      "file": "styles/013-sw881-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_039",
+      "kind": "script",
+      "file": "scripts/026-sw881Read.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_040",
+      "kind": "script",
+      "file": "scripts/027-sl64PdfCrc.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_041",
+      "kind": "script",
+      "file": "scripts/028-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_042",
+      "kind": "script",
+      "file": "scripts/029-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_043",
+      "kind": "style",
+      "file": "styles/014-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_044",
+      "kind": "script",
+      "file": "scripts/030-queue.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_045",
+      "kind": "script",
+      "file": "scripts/031-sw890-activity.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_046",
+      "kind": "style",
+      "file": "styles/015-sw891-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_047",
+      "kind": "script",
+      "file": "scripts/032-sw891-activity.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_048",
+      "kind": "style",
+      "file": "styles/016-sw892-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_049",
+      "kind": "script",
+      "file": "scripts/033-sw892-patterns.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_050",
+      "kind": "script",
+      "file": "scripts/034-sw893-records.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_051",
+      "kind": "script",
+      "file": "scripts/035-sw896-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_052",
+      "kind": "script",
+      "file": "scripts/036-sw898-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_053",
+      "kind": "style",
+      "file": "styles/017-sw907-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_054",
+      "kind": "script",
+      "file": "scripts/037-sw921Date.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_055",
+      "kind": "script",
+      "file": "scripts/038-sw907-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_056",
+      "kind": "style",
+      "file": "styles/018-sw914-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_057",
+      "kind": "script",
+      "file": "scripts/039-sw914-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_058",
+      "kind": "style",
+      "file": "styles/019-sw921-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_059",
+      "kind": "script",
+      "file": "scripts/040-sw921-prefs.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_060",
+      "kind": "style",
+      "file": "styles/020-sw928-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_061",
+      "kind": "script",
+      "file": "scripts/041-sw928Actions.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_062",
+      "kind": "style",
+      "file": "styles/021-sw930-declutter.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_063",
+      "kind": "script",
+      "file": "scripts/042-sw930-declutter-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_064",
+      "kind": "style",
+      "file": "styles/022-sw931-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_065",
+      "kind": "script",
+      "file": "scripts/043-sw931-unified.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_066",
+      "kind": "style",
+      "file": "styles/023-sw932-clean.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_067",
+      "kind": "script",
+      "file": "scripts/044-sw932-clean-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_068",
+      "kind": "style",
+      "file": "styles/024-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_069",
+      "kind": "script",
+      "file": "scripts/045-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_070",
+      "kind": "style",
+      "file": "styles/025-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_071",
+      "kind": "script",
+      "file": "scripts/046-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_072",
+      "kind": "style",
+      "file": "styles/026-base.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_073",
+      "kind": "script",
+      "file": "scripts/047-sw939-gallery.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_074",
+      "kind": "style",
+      "file": "styles/027-sw942-bookshelf.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_075",
+      "kind": "script",
+      "file": "scripts/048-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_076",
+      "kind": "style",
+      "file": "styles/028-sw971-refinement.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_077",
+      "kind": "script",
+      "file": "scripts/049-sl981-settings-relocation.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_078",
+      "kind": "style",
+      "file": "styles/029-sl982-polish.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_079",
+      "kind": "script",
+      "file": "scripts/050-apply.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_080",
+      "kind": "style",
+      "file": "styles/030-sl989-daily-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_081",
+      "kind": "script",
+      "file": "scripts/051-sl989-daily.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_082",
+      "kind": "style",
+      "file": "styles/031-sl990-polish.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_083",
+      "kind": "script",
+      "file": "scripts/052-sl990-library-ui.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_084",
+      "kind": "style",
+      "file": "styles/032-sl992-responsive-audit.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_085",
+      "kind": "script",
+      "file": "scripts/053-sl992-dialog-keys.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_086",
+      "kind": "style",
+      "file": "styles/033-sl101-refinements.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_087",
+      "kind": "script",
+      "file": "scripts/054-sl101-ui.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_088",
+      "kind": "script",
+      "file": "scripts/055-sl105-studio.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_089",
+      "kind": "script",
+      "file": "scripts/056-sl106-features.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_090",
+      "kind": "style",
+      "file": "styles/034-sl114-shared-wallpaper.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_091",
+      "kind": "script",
+      "file": "scripts/057-sl116-sources.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_092",
+      "kind": "script",
+      "file": "scripts/058-sl118RatingRefresh.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_093",
+      "kind": "style",
+      "file": "styles/035-sl1021PdfLayout.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_094",
+      "kind": "script",
+      "file": "scripts/059-sl1035-tools.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_095",
+      "kind": "script",
+      "file": "scripts/060-sl1034-dashboard.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_096",
+      "kind": "style",
+      "file": "styles/036-sl1037PdfWorkspace.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_097",
+      "kind": "script",
+      "file": "scripts/061-sl15MobileReader.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_098",
+      "kind": "style",
+      "file": "styles/037-sl17Polish.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_099",
+      "kind": "script",
+      "file": "scripts/062-sl19-chapter-order.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_100",
+      "kind": "style",
+      "file": "styles/038-sl20-page-spacing.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_101",
+      "kind": "script",
+      "file": "scripts/063-sl1037-library-finder.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_102",
+      "kind": "style",
+      "file": "styles/039-sl1037cp23.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_103",
+      "kind": "script",
+      "file": "scripts/064-sl24bulk.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_104",
+      "kind": "style",
+      "file": "styles/040-sl25style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_105",
+      "kind": "script",
+      "file": "scripts/065-sl25-features.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_106",
+      "kind": "style",
+      "file": "styles/041-sl28-secondary-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_107",
+      "kind": "script",
+      "file": "scripts/066-sl28-secondary-layout.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_108",
+      "kind": "style",
+      "file": "styles/042-sl28-highlight-covers.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_109",
+      "kind": "style",
+      "file": "styles/043-sl30-queue-layout.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_110",
+      "kind": "script",
+      "file": "scripts/067-sl34-searchable-dropdowns.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_111",
+      "kind": "style",
+      "file": "styles/044-sl35-upgrades-css.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_112",
+      "kind": "script",
+      "file": "scripts/068-sl35-breakdown-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_113",
+      "kind": "style",
+      "file": "styles/045-sl36-home-queue-consistency.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_114",
+      "kind": "script",
+      "file": "scripts/069-sl37-upgrades.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_115",
+      "kind": "style",
+      "file": "styles/046-sl38-refinements.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_116",
+      "kind": "script",
+      "file": "scripts/070-sl39-workflow.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_117",
+      "kind": "style",
+      "file": "styles/047-sl40-responsive.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_118",
+      "kind": "script",
+      "file": "scripts/071-sl40-navigation.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_119",
+      "kind": "style",
+      "file": "styles/048-sl41-layout-corrections.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_120",
+      "kind": "script",
+      "file": "scripts/072-sl43-reader-controls.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_121",
+      "kind": "style",
+      "file": "styles/049-sl44-series-css.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_122",
+      "kind": "script",
+      "file": "scripts/073-sl44-series-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_123",
+      "kind": "style",
+      "file": "styles/050-sl45-css.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_124",
+      "kind": "script",
+      "file": "scripts/074-sl45-series-tools.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_125",
+      "kind": "style",
+      "file": "styles/051-sl46-scrollbars.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_126",
+      "kind": "script",
+      "file": "scripts/075-sl46-scrollbar-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_127",
+      "kind": "style",
+      "file": "styles/052-sl46-tier-card-css.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_128",
+      "kind": "style",
+      "file": "styles/053-sl49-accessibility.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_129",
+      "kind": "script",
+      "file": "scripts/076-sl49-landmarks.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_130",
+      "kind": "script",
+      "file": "scripts/077-sl52-audit-tools.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_131",
+      "kind": "style",
+      "file": "styles/054-sl58-placement.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_132",
+      "kind": "script",
+      "file": "scripts/078-sl58-labels.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_133",
+      "kind": "style",
+      "file": "styles/055-sl59-authors-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_134",
+      "kind": "script",
+      "file": "scripts/079-sl59-authors-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_135",
+      "kind": "style",
+      "file": "styles/056-sl61-library-control-visibility.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_136",
+      "kind": "script",
+      "file": "scripts/080-sl61p-mobile.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_137",
+      "kind": "script",
+      "file": "scripts/081-sl61q-mobile-editorial-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_138",
+      "kind": "script",
+      "file": "scripts/082-sl61r-reader-polish.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_139",
+      "kind": "script",
+      "file": "scripts/083-sl61r-collections.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_140",
+      "kind": "script",
+      "file": "scripts/084-sl61s-mobile-finish.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_141",
+      "kind": "script",
+      "file": "scripts/085-sl61t-mobile-interactions.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_142",
+      "kind": "script",
+      "file": "scripts/086-sl61u-navigation-history.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_143",
+      "kind": "script",
+      "file": "scripts/087-sl63h-mobile-experience.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_144",
+      "kind": "script",
+      "file": "scripts/088-sl63h-native-controls.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_145",
+      "kind": "style",
+      "file": "styles/057-sl63i-onboarding-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_146",
+      "kind": "script",
+      "file": "scripts/089-sl63i-onboarding-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_147",
+      "kind": "style",
+      "file": "styles/058-sl63j-entry-style.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_148",
+      "kind": "script",
+      "file": "scripts/090-sl63j-entry-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_149",
+      "kind": "script",
+      "file": "scripts/091-inline.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_150",
+      "kind": "style",
+      "file": "styles/059-sl1038-touch-a11y.css"
+    }
+  ]
+}

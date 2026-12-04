@@ -1,0 +1,59 @@
+
+/* Stylesheet: sl63h-mobile-layout */
+
+/* Shared tab alignment: the injected Series shortcut has the same box model as its siblings. */
+html body #sl49-main>.sw7-sub:not(:empty){display:flex!important;align-items:center!important;align-content:center!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%!important;gap:6px!important;scrollbar-width:thin}
+html body #sl49-main>.sw7-sub>button{display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;flex:0 0 auto!important;box-sizing:border-box!important;height:44px!important;min-height:44px!important;max-height:44px!important;line-height:1.2!important;white-space:nowrap!important;margin:0!important;padding:8px 12px!important;vertical-align:middle!important;transform:none!important;position:static!important}
+@media(min-width:761px){html body #sl49-main>.sw7-sub>button.sl61p-mobile-only{display:none!important}}
+#sl63hPageScrub,#sl63hAccountShortcut{display:none}
+@media(max-width:760px){
+html body #sl49-main>.sw7-sub{scrollbar-width:none!important;scroll-padding-inline:8px;overscroll-behavior-x:contain}
+html body #sl49-main>.sw7-sub>button.sl61p-mobile-only{display:inline-flex!important}
+html body #sl61pShelves{align-items:center!important;flex-wrap:nowrap!important;overflow-x:auto!important;overscroll-behavior-x:contain;scrollbar-width:none}
+html body #sl61pShelves>button{height:44px!important;min-height:44px!important;flex:0 0 auto!important;margin:0!important;align-self:center!important;white-space:nowrap!important}
+html body #sl61pTopActions{gap:4px!important}html body #sl63hAccountShortcut{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;flex:0 0 44px;border-radius:14px!important}#sl63hAccountShortcut svg{width:22px;height:22px}
+html body #readingPage>.sl63h-current{border-radius:20px!important;padding:14px!important;margin:10px 0 14px!important;background:linear-gradient(145deg,var(--paper),var(--soft))!important;box-shadow:0 6px 18px #0000000a}
+html body #readingPage>.sl63h-current .sectionhead{margin-bottom:8px!important}html body #readingPage>.sl63h-current .sectionhead h2{font-size:21px!important}
+html body #readingPage>.challenge-card{padding:14px!important;border-radius:18px!important}html body #readingPage>.challenge-card .challenge-controls{gap:6px!important}html body #readingPage>.challenge-card .challenge-kicker{font-size:11px!important}
+html body #bookDetailsBackdrop:not([hidden]){padding:0!important}html body #bookDetailsBackdrop .book-details-modal{width:100%!important;max-width:none!important;max-height:100dvh!important;height:100dvh!important;margin:0!important;border-radius:0!important;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(16px,env(safe-area-inset-bottom))!important;overscroll-behavior:contain;box-sizing:border-box!important}
+html body #bookDetailsBackdrop .book-details-modal :is(button,a){scroll-margin:12px}
+html body #sw878Dialog[open]{max-height:calc(100dvh - env(safe-area-inset-top))!important;overscroll-behavior:contain}
+html body #sl63hPageScrub:not([hidden]){display:flex!important;align-items:center;gap:10px;padding:8px 12px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+#sl63hPageScrub input{min-width:0;flex:1;accent-color:var(--accent);height:36px}#sl63hPageScrub output{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #sl40Dock{grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important}html body #sl40Dock button{min-height:50px!important;justify-content:center!important;align-items:center!important}
+html body #sw7Extra .sw7-panel{border-radius:16px!important}html body #sw7Extra .sw7-controls label{max-width:100%}
+html body #sl997CloudPanel input{max-width:100%;min-width:0}html body #sl997CloudPanel .sw7-controls{align-items:center}
+}
+
+
+/* Stylesheet: sl63h-native-polish */
+
+#sl63hReaderTools{display:none}
+@media(max-width:760px){
+html body #pdfReaderPage.sl63h-pdf-ready .pdf-controls{display:flex!important;gap:6px!important;justify-content:space-between!important;align-items:center!important;padding:8px!important;border-radius:14px!important}
+html body #pdfReaderPage.sl63h-pdf-ready #sl63hReaderTools{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;min-width:44px;flex:0 0 auto}
+html body #pdfReaderPage.sl63h-pdf-ready:not(.sl63h-tools-open) .pdf-controls>[data-sl63h-extra]{display:none!important}
+html body #pdfReaderPage.sl63h-pdf-ready .pdf-controls>:is(button,label){min-height:44px!important;box-sizing:border-box}
+html body #pdfReaderPage.sl63h-pdf-ready .pdf-controls>label:first-of-type{white-space:nowrap;font-size:12px!important}
+html body #pdfReaderPage.sl63h-pdf-ready .pdf-controls :is(#pdfPrev,#pdfNext){font-size:13px!important;padding:7px 8px!important}
+html body #pdfReaderPage.sl63h-pdf-ready #sl63hPageScrub{margin-bottom:6px!important;padding-block:3px!important}
+html body #bookDetailsBackdrop .modalclose{min-height:44px!important;min-width:44px!important;border-radius:14px!important}
+html body #sl40Dock{box-shadow:0 -3px 18px #0000000c!important;border-top:1px solid var(--line)!important}
+html body #sl40Dock button{touch-action:manipulation!important;line-height:1.15!important}
+html body #sl49-main>.sw7-sub>button{touch-action:manipulation}
+}
+
+
+/* Stylesheet: sl63p-accessibility */
+html body :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--ink,#252525)!important;outline-offset:3px!important} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}html body *,html body *::before,html body *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+
+/* Stylesheet: sl63v-pdf-text-style */
+.sl63v-pdf-text{width:min(100%,850px);box-sizing:border-box;margin:0 auto 12px;padding:10px 14px;background:var(--card,#fff);color:var(--ink,#222);border:1px solid var(--line);border-radius:10px;text-align:left}.sl63v-pdf-text[hidden]{display:none!important}.sl63v-pdf-text summary{cursor:pointer;font-weight:600;min-height:32px;display:list-item;padding:4px}html body #pdfReaderPage #pdfStage .sw844-pdf-scroll #sl63vPdfText[open]~#pdfCanvas:not([hidden]){display:none!important}html body #pdfReaderPage #pdfStage[data-sl43-fit="page"]>.sw844-pdf-scroll:has(#sl63vPdfText:not([hidden])){grid-template-rows:auto minmax(0,1fr)!important}html body #pdfReaderPage #pdfStage>.sw844-pdf-scroll:has(#sl63vPdfText[open]:not([hidden])){display:block!important;overflow:auto!important;touch-action:pan-y!important}#sl63vPdfTextContent{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:clamp(1rem,2.2vw,1.2rem);user-select:text;text-align:start}#sl63vPdfTextContent:focus-visible,.sl63v-pdf-text summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}.sl63v-sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+
+/* Stylesheet: sl1038ModalLayerFix */
+
+/* Dialogs must sit above persistent phone navigation; native dialogs keep their top layer. */
+html body .tracker-backdrop{z-index:60}
+html body .modalback{z-index:50}
+html body .insight-detail-backdrop{z-index:60}
+@media(max-width:900px),(pointer:coarse){html body :is(.tracker-modal,.modal,.insight-detail,.book-details-modal){overscroll-behavior:contain;scroll-padding-bottom:24px} }

@@ -1,0 +1,18 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const paths=readdirSync('source/scripts').filter(f=>f.endsWith('.js')).map(f=>'source/scripts/'+f);
+const file=paths.find(f=>readFileSync(f,'utf8').includes("if(typeof sl997Disconnect==='function')sl997Disconnect(true,true);const safetyBackupCreated="));if(!file)throw Error('Import disconnect missing');
+let s=readFileSync(file,'utf8');
+const anchor="if(typeof sl997Disconnect==='function')sl997Disconnect(true,true);const safetyBackupCreated=";
+s=s.replace(anchor,"if(typeof sl997Cloud!=='undefined'&&sl997Cloud.key){clearInterval(sl997Cloud.timer);sl997Cloud.timer=null;sl997Cloud.revision=null;}const safetyBackupCreated=");
+writeFileSync(file,s);
+const auth=paths.find(f=>readFileSync(f,'utf8').includes('async function sl998Restore()'));if(!auth)throw Error('Cloud restore missing');
+let a=readFileSync(auth,'utf8');
+const review="await input.onchange({target:input});if(sl997Cloud.key&&sl998Same(JSON.stringify(data),sl997Snapshot()))";
+if(!a.includes(review))throw Error('Restore review mismatch');
+a=a.replace(review,"await input.onchange({target:input});if(sl997Cloud.key&&sl998Same(JSON.stringify(data),sl997Snapshot()))");
+const end="catch(e){sl997CloudStatus('Restore could not start: '+e.message)}finally{sl997Cloud.busy=false}";
+if(a.includes(end))a=a.replace(end,"catch(e){sl997CloudStatus('Restore could not start: '+e.message)}finally{sl997Cloud.busy=false;sl43Refresh();}");
+writeFileSync(auth,a);
+execFileSync(process.execPath,['--check',file],{stdio:'inherit'});execFileSync(process.execPath,['--check',auth],{stdio:'inherit'});execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+console.log('IMPORT_SESSION_GUARD_FIXED');

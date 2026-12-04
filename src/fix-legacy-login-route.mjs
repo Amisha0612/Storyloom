@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const files=readdirSync('source/scripts').filter(f=>f.endsWith('.js')).map(f=>'source/scripts/'+f);
+const target=files.find(f=>readFileSync(f,'utf8').includes('function sl42Mount()'));
+if(!target)throw Error('Missing identity mount');
+let s=readFileSync(target,'utf8');
+const anchor="panel.dataset.sl44Mode=linked()?'link':signup?'signup':'signin';";
+if(!s.includes(anchor))throw Error('Missing account mode anchor');
+s=s.replace(anchor,anchor+"$('sl42Legacy').textContent='Sign in with Storyloom username';");
+s += "\n;(()=>{function refresh(){const legacy=document.getElementById('sl42Legacy');if(!legacy)return;const panel=legacy.closest('[data-sl44-mode]');if(!panel)return;if(panel.dataset.sl44Mode!=='signin'){legacy.style.removeProperty('display');return;}legacy.hidden=false;legacy.style.setProperty('display','inline-flex','important');if(legacy.textContent!=='Sign in with Storyloom username')legacy.textContent='Sign in with Storyloom username';const email=document.getElementById('sl42EmailPassword');if(email){const form=email.closest('form')||email.parentElement?.parentElement;for(const field of form?.querySelectorAll('input')||[]){if(field.type==='email'){field.placeholder='Your email address (not username)';field.autocomplete='email';}}}}let scheduled=false;const observer=new MutationObserver(()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;refresh();});});function start(){observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-sl44-mode']});refresh();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();\n";
+writeFileSync(target,s);
+execFileSync(process.execPath,['--check',target],{stdio:'inherit'});
+execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});

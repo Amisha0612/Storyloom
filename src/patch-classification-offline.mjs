@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+let s=readFileSync('build.mjs','utf8');
+const lists=[...s.matchAll(/\[[^\[\]\n]{0,2000}\]/g)].filter(m=>m[0].includes("'index.html'")&&m[0].includes("'pdf-cache-files.js'")&&!m[0].includes("'catalogue-classifications.json'"));
+const calls=[...s.matchAll(/await\s+exportClassificationIndex\(dist\)\s*;?/g)];
+console.log('CLASSIFICATION_BUILD_INVENTORY_DIAGNOSTIC',s.split('\n').filter(x=>/exportClassificationIndex|integrity|precach|pdf-cache-files\.js|buildId|mkdtemp/.test(x)).map(x=>x.slice(0,600)).join('\n'));
+if(!lists.length||calls.length!==1)throw Error('Classification build anchors changed');
+s=s.replace(calls[0][0],'');
+s=s.replace(/\[[^\[\]\n]{0,2000}\]/g,v=>v.includes("'index.html'")&&v.includes("'pdf-cache-files.js'")&&!v.includes("'catalogue-classifications.json'")?v.replace("'pdf-cache-files.js'","'pdf-cache-files.js','catalogue-classifications.json'"):v);
+const anchor="dist=await mkdtemp('.storyloom-build-');";
+if(!s.includes(anchor))throw Error('Missing temporary build directory anchor');
+s=s.replace(anchor,anchor+'await exportClassificationIndex(dist);');
+writeFileSync('build.mjs',s);
+console.log('CLASSIFICATION_OFFLINE_INTEGRITY_PATCHED',lists.length);

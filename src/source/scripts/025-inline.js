@@ -1,0 +1,1 @@
+(()=>{const launch=document.getElementById('sw878Launch');launch.onclick=()=>window.sl47Show();document.body.append(launch);launch.title='Search books, series and pages (Ctrl / ⌘ + K)';})();

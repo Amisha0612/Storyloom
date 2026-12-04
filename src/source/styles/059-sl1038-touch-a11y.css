@@ -1,0 +1,119 @@
+
+/* Stylesheet: sl1038-touch-a11y */
+
+/* Comfortable touch targets on compact and touch-enabled layouts, without resizing covers. */
+@media (max-width: 900px), (pointer: coarse) {
+ html body button.sl59-author-link[data-sl59-author], html body button.sl59-author-link {
+   display:inline-flex!important; align-items:center!important; min-height:32px!important; min-width:24px!important;
+   max-width:100%!important; white-space:normal!important; overflow-wrap:anywhere!important; line-height:1.3!important;
+   padding-block:5px!important; vertical-align:middle!important;
+ }
+ html body input[type=checkbox], html body input[type=radio] {
+   width:24px!important; height:24px!important; min-width:24px!important; min-height:24px!important;
+   flex-shrink:0!important; vertical-align:middle!important; margin-block:3px!important;
+ }
+ html body input[type=color] {min-width:32px!important; min-height:32px!important;}
+}
+
+
+/* Stylesheet: sl1038-landscape-targets */
+@media (max-width:900px), (pointer:coarse) {html body button.book-title-button, html body #recentFinished button.book-title-button {min-height:32px!important;min-width:24px!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;padding-block:4px!important;max-width:100%!important;}}
+/* Author bibliography and in-place book details, all screen sizes. */
+html body #sw878Dialog.sl61s-author-mode .sl61s-author-result{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;gap:4px 10px!important;align-items:center;min-width:0;min-height:72px!important;text-align:left!important;overflow-wrap:anywhere}
+html body #sw878Dialog .sl61s-author-cover{display:block!important;grid-row:1/span 2;width:48px;height:72px;overflow:hidden;border-radius:5px;min-width:48px}
+html body #sw878Dialog .sl61s-author-cover>.cover-placeholder{width:48px!important;height:72px!important;min-height:72px!important;padding:2px!important;box-sizing:border-box;line-height:1.15!important;font-size:8px!important}
+html body #sw878Dialog .sl61s-author-cover img,html body #sw878Dialog .sl-author-detail-cover img{width:100%!important;height:100%!important;object-fit:contain!important}
+html body #sw878Dialog.sl-author-detail-mode .sw36-palette-input{display:none!important}
+html body #sw878Dialog .sl-author-detail-head{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:start}
+html body #sw878Dialog .sl-author-detail-cover{width:92px;height:138px;overflow:hidden;border-radius:6px}
+html body #sw878Dialog .sl-author-detail-cover>.cover-placeholder{width:92px!important;height:138px!important;min-height:138px!important;box-sizing:border-box}
+html body #sw878Dialog .sl-author-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body #sw878Dialog .sl-author-facts>div{display:grid;gap:3px;padding:9px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+html body #sw878Dialog .sl-author-facts small{color:var(--muted);font-size:12px}html body #sw878Dialog .sl-author-about{line-height:1.6;overflow-wrap:anywhere}
+html body #sw7Extra .sl104-advanced #sl981SettingsTools,html body #sw7Extra .sl104-advanced #sl39BackupReview{box-sizing:border-box;width:100%!important;max-width:100%!important;margin:12px 0!important;min-width:0}
+html body #sw7Extra .sl104-advanced>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+html body #sw7Extra .sl104-advanced>summary::before{content:'▸'}html body #sw7Extra .sl104-advanced[open]>summary::before{content:'▾'}
+@media(max-width:360px){html body #sw878Dialog .sl-author-detail-head{grid-template-columns:76px minmax(0,1fr);gap:10px}html body #sw878Dialog .sl-author-detail-cover,html body #sw878Dialog .sl-author-detail-cover>.cover-placeholder{width:76px!important;height:114px!important;min-height:114px!important}}
+
+/* 10.38 dashboard action polish: scoped to the affected author links and recent cards. */
+html body :is(#recentFinished,#currentlyReading,#seriesGrid,#sw7Extra) button.sl59-author-link[data-sl59-author]{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;border-radius:0!important;text-decoration:underline!important;text-underline-offset:2px;text-align:left!important;font-weight:500!important;transform:none!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body :is(#recentFinished,#currentlyReading,#seriesGrid,#sw7Extra) button.sl59-author-link[data-sl59-author]:hover{color:var(--ink)!important;text-decoration:underline!important}
+html body #readingPage #recentFinished .readingrow .book-actions>button.smallbtn{width:auto!important;min-width:54px!important;max-width:100%!important;min-height:36px!important;padding:6px 12px!important;flex:0 0 auto!important;background:transparent!important;background-image:none!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)!important;font-weight:600!important;white-space:nowrap!important;border-radius:8px!important;transform:none!important}
+html body #readingPage #recentFinished .readingrow .book-actions>button.smallbtn:hover{background:var(--soft)!important}
+html body #readingPage #recentFinished .readingrow .book-actions>button.smallbtn:focus-visible,html body :is(#recentFinished,#currentlyReading,#seriesGrid,#sw7Extra) button.sl59-author-link[data-sl59-author]:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+@media(max-width:900px),(pointer:coarse){html body #readingPage #recentFinished .readingrow .book-actions>button.smallbtn{min-height:44px!important;min-width:54px!important}html body #readingPage #recentFinished .readingrow .book-actions{margin-top:auto!important;align-items:center!important}html body #readingPage #recentFinished .readingrow .muted .sl59-author-link{padding-block:3px!important;min-height:32px!important}}
+
+/* Reader-facing author actions: one neutral typographic treatment across all views. */
+html body button.sl59-author-link:is([data-sl59-author],#sl59BookAuthor,#sl59SeriesAuthor){
+ appearance:none!important;display:inline-block!important;box-sizing:border-box!important;
+ width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;
+ padding:2px 0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;background-image:none!important;box-shadow:none!important;
+ color:var(--muted)!important;font:inherit!important;font-weight:500!important;line-height:1.35!important;
+ text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:3px;
+ text-align:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+ transform:none!important;letter-spacing:normal!important;text-transform:none!important;vertical-align:baseline!important;
+}
+html body button.sl59-author-link:is([data-sl59-author],#sl59BookAuthor,#sl59SeriesAuthor):hover{color:var(--ink)!important}
+html body button.sl59-author-link:is([data-sl59-author],#sl59BookAuthor,#sl59SeriesAuthor):focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px!important}
+html body #bookDetailsBackdrop button#sl59BookAuthor,html body #backdrop button#sl59SeriesAuthor{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;
+ padding:6px 12px!important;border:1px solid var(--line)!important;border-radius:8px!important;color:var(--ink)!important;
+ background:var(--paper)!important;font-size:13px!important;text-decoration:none!important;font-weight:600!important;text-align:center!important;
+}
+html body #bookDetailsBackdrop .sw964-author-actions{align-items:center!important;gap:8px!important;min-width:0!important;margin-top:8px!important}
+@media(max-width:900px),(pointer:coarse){html body button.sl59-author-link[data-sl59-author]{min-height:32px!important;padding-block:5px!important}html body #bookDetailsBackdrop button#sl59BookAuthor,html body #backdrop button#sl59SeriesAuthor{min-height:44px!important}}
+/* Avoid nested scroll containers: one independently scrolling results region, with a fixed header. */
+html body #sw878Dialog.sl61s-author-mode[open]{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;height:min(820px,88dvh)!important;max-height:88dvh!important;overflow:hidden!important;overscroll-behavior:contain!important;min-width:0!important}
+html body #sw878Dialog.sl61s-author-mode[open]>.sw36-palette-head,html body #sw878Dialog.sl61s-author-mode[open]>.sw36-palette-input{flex:0 0 auto!important;position:static!important;min-width:0!important}
+html body #sw878Dialog.sl61s-author-mode[open] #sw878Results{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;align-content:start!important;padding-bottom:12px!important;scrollbar-gutter:stable}
+html body #sw878Dialog.sl61s-author-mode[open] #sw878Results>*{flex-shrink:0!important;min-width:0!important}
+@media(max-width:760px){html body #sw878Dialog.sl61s-author-mode[open]{height:100dvh!important;max-height:100dvh!important}html body #sw878Dialog.sl61s-author-mode[open] #sw878Results{scrollbar-gutter:auto}}
+/* Authors directory: a compact A–Z index rather than a wall of repeated cards. */
+html body #sl59Authors .sl59-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 24px!important;padding:0!important;min-width:0!important}
+html body #sl59Authors .sl59-letter{grid-column:1/-1;font:600 14px/1.4 system-ui,sans-serif!important;color:var(--muted)!important;border-bottom:1px solid var(--line);padding:14px 0 6px!important;margin:0!important;min-height:0!important}
+html body #sl59Authors .sl59-card{display:grid!important;grid-template-columns:42px minmax(0,1fr) 44px!important;gap:12px!important;align-items:center!important;align-content:center!important;padding:10px 2px!important;min-height:80px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html body #sl59Authors .sl59-card .sl59-avatar{width:42px!important;height:42px!important;border-radius:50%!important;flex:none;font-size:14px!important}
+html body #sl59Authors .sl59-author-info{display:grid;gap:2px;min-width:0;align-content:center}
+html body #sl59Authors .sl59-card .sl59-name-action{font:600 15px/1.3 system-ui,sans-serif!important;display:block!important;width:100%!important;text-align:left!important;min-height:32px!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body #sl59Authors .sl59-card .sl59-name-action:hover{text-decoration:underline;text-underline-offset:3px}
+html body #sl59Authors .sl59-card p{font-size:12px!important;line-height:1.4!important;margin:0!important}
+html body #sl59Authors .sl59-card [data-sl60-favourite]{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;font-size:22px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+html body #sl59Authors .sl59-card [data-sl60-favourite][aria-pressed=true]{color:var(--accent)!important;background:var(--soft)!important}
+html body #sl59Authors .sl59-card button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+@media(max-width:760px){html body #sl59Authors .sl59-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}html body #sl59Authors .sl59-card{gap:10px!important}}
+/* 10.39: focused, device-independent account experience */
+#sl997CloudPanel{container-type:inline-size;overflow:visible}
+#sl997CloudPanel .sl39-auth{width:min(100%,440px);margin:1rem auto;padding:0;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:22px;box-sizing:border-box;overflow:hidden;background:var(--panel,transparent)}
+#sl997CloudPanel .sl39-auth[hidden]{display:none!important}
+#slNewCloudSignIn>summary{display:none}
+#sl997CloudPanel .sl39-auth-inner{padding:clamp(18px,5vw,30px);box-sizing:border-box;min-width:0}
+#sl997CloudPanel .sl39-brand{text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:-.04em;margin:0 0 20px;color:var(--accent,#8b74b8)}
+#sl997CloudPanel .sl39-auth h2{text-align:center;font-size:1.45rem;line-height:1.2;margin:0 0 8px}
+#sl997CloudPanel .sl39-subtitle{text-align:center;margin:0 0 24px;color:var(--muted);font-size:.95rem}
+#sl997CloudPanel .sl39-auth form{display:grid;gap:16px;min-width:0}
+#sl997CloudPanel .sl39-auth label{display:grid;gap:7px;font-size:.9rem;font-weight:600;min-width:0}
+#sl997CloudPanel .sl39-auth input:not([type=checkbox]){width:100%;box-sizing:border-box;min-width:0;min-height:46px;font-size:16px;border-radius:12px;padding:10px 12px}
+#sl997CloudPanel .sl39-password{display:flex;align-items:center;gap:7px;min-width:0}
+#sl997CloudPanel .sl39-password input{flex:1;min-width:0;width:0!important}
+#sl997CloudPanel .sl39-password button{flex:none;min-height:44px;padding:8px 12px}
+#sl997CloudPanel .sl39-auth .sl39-check{display:flex;align-items:center;gap:8px;font-weight:400;flex-wrap:wrap}
+#sl997CloudPanel .sl39-check[hidden]{display:none!important}
+#sl997CloudPanel .sl39-auth form>button{min-height:46px;border-radius:12px;width:100%;font-weight:650}
+#sl997CloudPanel .sl39-switch{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;font-size:.9rem;margin:16px 0 6px}
+#sl997CloudPanel #sl39Legacy{margin-top:18px;border:0;border-top:1px solid var(--line,rgba(128,128,128,.25));padding-top:10px;font-size:.86rem}
+#sl997CloudPanel #sl39Legacy label{margin:10px 0}
+#sl997CloudPanel #sl39Legacy summary{font-size:.85rem;color:var(--muted)}
+#sl997CloudPanel #sl997Status:empty{display:none}
+html[data-storyloom-cloud] .sl39-maintenance{display:none!important}
+
+html[data-storyloom-cloud] #sl997Auto,html[data-storyloom-cloud] #sl10Sync,html[data-storyloom-cloud] #sl63cEnroll,html[data-storyloom-cloud] #sl63cEnrollToken,html[data-storyloom-cloud] #sl63cEnrollName,html[data-storyloom-cloud] #sl63cEnrollPassword{display:none!important}
+html[data-storyloom-cloud] #sl63cSecurity label:has(#sl63cEnrollToken),html[data-storyloom-cloud] #sl63cSecurity label:has(#sl63cEnrollName),html[data-storyloom-cloud] #sl63cSecurity label:has(#sl63cEnrollPassword){display:none!important}
+@media(max-width:480px){#sl997CloudPanel .sl39-auth{margin:.75rem 0;width:100%;border-radius:16px}#sl997CloudPanel .sl39-auth-inner{padding:18px}#sl997CloudPanel .sl39-auth .sl39-switch button{min-height:44px}}
+/* Designed sample covers are self-contained; no broken third-party image requests. */
+.cover-placeholder.sl39-demo-cover{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.55em;box-sizing:border-box;isolation:isolate;position:relative;text-align:center;padding:9%;overflow:hidden;color:#fff9e9!important;background:var(--demo-bg,#506750)!important;border:1px solid rgba(255,255,255,.25);aspect-ratio:2/3}
+.sl39-demo-cover::before{content:'';position:absolute;inset:6%;border:1px solid rgba(255,240,205,.55);border-radius:3px;pointer-events:none}
+.sl39-demo-cover .sl39-demo-ornament{font-size:clamp(12px,2.6vw,28px);line-height:1;color:#efdab1}
+.sl39-demo-cover strong{font-family:Georgia,serif;font-size:clamp(8px,1.3vw,14px);font-weight:500;line-height:1.13;overflow-wrap:anywhere}
+.sl39-demo-cover small{font-family:Georgia,serif;font-size:clamp(6px,1vw,10px);line-height:1.2;color:#f6e8d4;overflow-wrap:anywhere}
+.sl39-demo-1{--demo-bg:linear-gradient(150deg,#7b4658,#472d3c)}.sl39-demo-2{--demo-bg:linear-gradient(150deg,#557a65,#294d40)}.sl39-demo-3{--demo-bg:linear-gradient(150deg,#876250,#513a35)}.sl39-demo-4{--demo-bg:linear-gradient(150deg,#826d95,#4b405e)}.sl39-demo-5{--demo-bg:linear-gradient(150deg,#377f84,#21444d)}.sl39-demo-6{--demo-bg:linear-gradient(150deg,#927342,#5b4529)}

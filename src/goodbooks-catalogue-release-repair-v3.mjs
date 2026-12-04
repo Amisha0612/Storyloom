@@ -1,0 +1,11 @@
+import {execFileSync} from 'node:child_process';import {readFileSync,writeFileSync} from 'node:fs';import assert from 'node:assert/strict';
+execFileSync(process.execPath,['goodbooks-catalogue-release-session-v3.mjs'],{stdio:'inherit'});
+const style='source/styles/059-sl1038-touch-a11y.css';let css=readFileSync(style,'utf8');
+assert(css.includes('font-size:.88rem;line-height:1.4;'));
+css=css.replace('font-size:.88rem;line-height:1.4;','font-size:.88rem;');writeFileSync(style,css);
+const auth=readFileSync('source/scripts/020-sl997Audit.js','utf8');
+const signatures=['sl63hRemembered','sl63hBoundAccount','sl997Connect','sl42Marker','sl42Renew'].map(name=>[name,new RegExp('(?:async )?function '+name+'\\s*\\(').test(auth)]);
+const connect=auth.slice(auth.indexOf('async function sl997Connect('),auth.indexOf('async function sl997Push('));
+console.log('SESSION_RESTORE_DIAGNOSTIC',JSON.stringify({signatures,hasRemembered:connect.includes('sl63hRemembered()'),hasManagedKey:connect.includes('library-key'),hasRememberWrite:connect.includes('sl63hRememberWrite('),hasProvider:connect.includes('provider')}));
+execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+console.log('SESSION_SYNC_V3_BUILD_REPAIR_APPLIED');

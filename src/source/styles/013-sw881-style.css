@@ -1,0 +1,9 @@
+
+/* Source: sw881-style */
+
+#currentlyReading .sw881-desk{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px;border-radius:18px;margin-bottom:12px}
+#currentlyReading .sw881-desk .thumb{width:76px;height:114px;overflow:hidden;border-radius:8px;padding:0}
+#currentlyReading .sw881-desk .thumb img{width:100%;height:100%;object-fit:contain}
+.sw881-progress-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:12px 0 5px;color:var(--muted)}
+#currentlyReading .sw881-desk .book-actions{display:flex;flex-direction:column;gap:8px}
+@media(max-width:600px){#currentlyReading .sw881-desk{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:12px}#currentlyReading .sw881-desk .thumb{width:60px;height:90px}#currentlyReading .sw881-desk .book-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}

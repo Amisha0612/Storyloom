@@ -1,0 +1,10 @@
+
+/* Source: sl46-scrollbars */
+
+/* Keep scrolling enabled. Hide only the browser-drawn scrollbar, not overflow. */
+html:not([data-sl46-scrollbars="visible"]),html:not([data-sl46-scrollbars="visible"]) *{scrollbar-width:none!important;scrollbar-gutter:auto!important;-ms-overflow-style:none!important}
+html:not([data-sl46-scrollbars="visible"])::-webkit-scrollbar,html:not([data-sl46-scrollbars="visible"]) *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#sl46Scrollbars{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;min-height:44px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--line) 40%,transparent);border-radius:10px;background:var(--paper);color:var(--ink)}
+#sl46Scrollbars input{width:18px;height:18px;flex:none;accent-color:var(--accent)}#sl46Scrollbars span{flex:1 1 180px;min-width:0}#sl46Scrollbars small{display:block;color:var(--muted);font-weight:normal}
+.sw844-pdf-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(forced-colors:active){html:not([data-sl46-scrollbars="visible"]),html:not([data-sl46-scrollbars="visible"]) *{scrollbar-width:auto!important}html:not([data-sl46-scrollbars="visible"])::-webkit-scrollbar,html:not([data-sl46-scrollbars="visible"]) *::-webkit-scrollbar{display:initial!important;width:auto!important;height:auto!important}}

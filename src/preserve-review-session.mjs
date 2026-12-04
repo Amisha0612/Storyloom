@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const paths=readdirSync('source/scripts').filter(f=>f.endsWith('.js')).map(f=>'source/scripts/'+f);
+const file=paths.find(f=>readFileSync(f,'utf8').includes('async function sl998Restore()'));if(!file)throw Error('Restore function missing');
+let s=readFileSync(file,'utf8');
+const anchor="sl997Disconnect(true,true);sl997Cloud.busy=false;const transfer=new DataTransfer();";
+if(!s.includes(anchor))throw Error('Restore disconnect anchor missing');
+s=s.replace(anchor,"clearInterval(sl997Cloud.timer);sl997Cloud.timer=null;sl997Cloud.revision=null;sl997Cloud.busy=false;const transfer=new DataTransfer();");
+const finish="await input.onchange({target:input});}catch(e){sl997CloudStatus('Restore could not start: '+e.message)}";
+if(!s.includes(finish))throw Error('Restore finish anchor missing');
+s=s.replace(finish,"await input.onchange({target:input});if(sl997Cloud.key&&sl998Same(JSON.stringify(data),sl997Snapshot())){sl997Cloud.revision=remote.revision;sl997Cloud.last=sl997Snapshot();sl997CloudStatus('Cloud library restored on this device.');}}catch(e){sl997CloudStatus('Restore could not start: '+e.message)}");
+const end="finally{sl997Cloud.busy=false}}\nasync function sl998MergePreview";
+if(s.includes(end))s=s.replace(end,"finally{sl997Cloud.busy=false;if(sl997Cloud.key&&sl997Cloud.revision!==null&&!sl997Cloud.timer)sl997Auto();sl43Refresh();}}\nasync function sl998MergePreview");
+writeFileSync(file,s);execFileSync(process.execPath,['--check',file],{stdio:'inherit'});execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+console.log('RESTORE_SESSION_PRESERVED');

@@ -1,0 +1,54 @@
+
+/* Source: sl41-layout-corrections */
+
+/* A third explicit row prevents the collapsed navigator from consuming the reader's flexible row. */
+html body #pdfReaderPage .pdf-layout>div:not(.pdf-side):has(>#sl25PdfNav:not([hidden])){grid-template-rows:auto auto minmax(0,1fr)!important;align-content:stretch!important;gap:6px!important}
+html body #pdfReaderPage #sl25PdfNav{align-self:start!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:0 12px!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important;background:var(--paper)!important;overflow:auto;max-height:32vh}
+html body #pdfReaderPage #sl25PdfNav[hidden]{display:none!important}
+html body #pdfReaderPage #sl25PdfNav:not([open]){max-height:none!important;overflow:hidden!important}
+html body #pdfReaderPage #sl25PdfNav:not([open])>:not(summary){display:none!important}
+html body #pdfReaderPage #sl25PdfNav>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:40px!important;padding:6px 0!important;margin:0!important;font:600 13px/1.3 system-ui,sans-serif!important;list-style:none!important;color:var(--ink)!important;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer}
+html body #pdfReaderPage #sl25PdfNav>summary::after,html body #sl39BackupReview>summary::after{content:'⌄';font-size:16px;line-height:1;flex:none}
+html body #pdfReaderPage #sl25PdfNav[open]>summary::after,html body #sl39BackupReview[open]>summary::after{transform:rotate(180deg)}
+html body #pdfReaderPage #sl25PdfNav[open]{padding-bottom:8px!important}
+/* Reserve a row for the mobile scrubber, and let expanded chapter/search controls grow without covering the canvas. */
+html body #pdfReaderPage .pdf-layout>div:not(.pdf-side):has(>#sl63hPageScrub:not([hidden])):has(>#sl25PdfNav:not([hidden])){grid-template-rows:auto auto auto minmax(0,1fr)!important;}
+html body #pdfReaderPage .pdf-layout>div:not(.pdf-side):has(>#sl25PdfNav[open]:not([hidden])):has(>#pdfStage #pdfCanvas:not([hidden])){height:auto!important;grid-template-rows:auto auto minmax(200px,55dvh)!important;}
+html body #pdfReaderPage .pdf-layout>div:not(.pdf-side):has(>#sl63hPageScrub:not([hidden])):has(>#sl25PdfNav[open]:not([hidden])):has(>#pdfStage #pdfCanvas:not([hidden])){height:auto!important;grid-template-rows:auto auto auto minmax(200px,55dvh)!important;}
+@media(max-height:500px) and (max-width:1000px){html body #pdfReaderPage .pdf-layout>div:not(.pdf-side):has(>#sl25PdfNav:not([hidden])):has(>#pdfStage #pdfCanvas:not([hidden])){height:auto!important;grid-template-rows:auto auto minmax(180px,55dvh)!important;}html body #pdfReaderPage .pdf-layout>div:not(.pdf-side):has(>#sl63hPageScrub:not([hidden])):has(>#sl25PdfNav:not([hidden])):has(>#pdfStage #pdfCanvas:not([hidden])){height:auto!important;grid-template-rows:auto auto auto minmax(180px,55dvh)!important;}}
+
+html body #pdfReaderPage #sl25PdfNav .sl25-controls{gap:6px!important;margin:4px 0!important}
+/* Balanced, content-sized summaries: no giant vertical cover stacks. */
+@media(min-width:901px){
+html body #yearHighlights .year-highlight-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important}
+html body #yearHighlights .year-highlight-layout>:is(.year-highlight-books,.year-highlight-metrics){display:flex!important;flex-direction:column!important;align-self:stretch!important;height:auto!important;min-height:0!important;padding:12px!important}
+html body #yearHighlights .year-highlight-book-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:7px!important;flex:1!important;align-items:stretch!important}
+html body #yearHighlights .year-highlight-book-grid .highlight-card{padding:8px!important;gap:3px!important;min-height:0!important;justify-content:flex-start!important;text-align:center!important}
+html body #yearHighlights .year-highlight-book-grid .highlight-card>b{font-size:clamp(17px,1.5vw,22px)!important;line-height:1.15!important}
+html body #yearHighlights .year-highlight-book-grid .highlight-card>span{font-size:11px!important;min-height:0!important;line-height:1.3!important}
+html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book{flex:0 1 auto!important;margin:4px 0 0!important;gap:4px!important;justify-content:start!important}
+html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book .year-book-cover{width:min(100%,76px)!important;height:auto!important;aspect-ratio:2/3!important;max-height:114px!important}
+html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book small{font-size:11px!important;line-height:1.3!important;min-height:0!important}
+html body #yearHighlights .year-highlight-stats-grid{flex:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;align-items:stretch!important;gap:7px!important}
+html body #yearHighlights .year-highlight-stats-grid .highlight-card{min-height:0!important;justify-content:center!important}
+}
+/* Cover all recommendation, curated-collection and discovery rail book card variants. */
+html body #discoverPage :is(.discovery-book,.sw907-book,.sw968-match,.sl983-result,.sw963-card,.sw942-groups .sw7-book,.sw899-tile,.sw895-book){border:1px solid color-mix(in srgb,var(--ink) 18%,var(--paper))!important;border-radius:12px!important;box-shadow:none!important;box-sizing:border-box!important}
+html body.sw54-dark #discoverPage :is(.discovery-book,.sw907-book,.sw968-match,.sl983-result,.sw963-card,.sw942-groups .sw7-book,.sw899-tile,.sw895-book),html body.sw54-dark #discoverPage #recommendations:not(.sw870-surprise)>.discovery-book,html body.sw54-dark #discoverPage #recommendations.sw870-surprise>.discovery-book,html body.sw54-dark #discoverPage #sw907Collections .sw907-book,html body.sw54-dark #discoverPage #sw967Tropes .sl983-result{border:1px solid color-mix(in srgb,var(--ink) 34%,var(--paper))!important}
+html body #sl39BackupReview{min-height:0!important;height:auto!important;max-height:none!important;padding:0 12px!important;margin:8px 0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--paper)!important;box-shadow:none!important;align-self:start!important;grid-column:1/-1!important}
+html body #sl39BackupReview:not([open])>:not(summary){display:none!important}
+html body #sl39BackupReview>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;list-style:none!important;cursor:pointer;min-height:44px!important;padding:6px 0!important;margin:0!important;font:600 14px/1.35 system-ui,sans-serif!important;color:var(--ink)!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #sl39BackupReview[open]{padding-bottom:12px!important}
+html body #sl39BackupReview input{max-width:100%!important;min-width:0!important}
+html body #sl39BackupReview p:empty{display:none!important}
+
+
+/* Source: sl43-reader-fit */
+
+/* One document row, with the scroll viewport filling the stage, on all screen widths. */
+html body #pdfReaderPage .pdf-layout:has(#pdfCanvas:not([hidden]))>div:not(.pdf-side){height:clamp(300px,calc(100dvh - 120px),1100px)!important;min-height:0!important;scroll-margin-top:12px!important}
+html body #pdfReaderPage .pdf-layout #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{height:100%!important;min-height:0!important;max-height:none!important;width:100%!important;box-sizing:border-box!important;scrollbar-gutter:auto!important}
+html body #pdfReaderPage .pdf-layout #pdfStage[data-sl43-fit="page"]>.sw844-pdf-scroll{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center!important;overflow:hidden!important}
+html body #pdfReaderPage #pdfStage[data-sl43-fit="page"] #pdfCanvas:not([hidden]){flex:none!important;margin:0!important;max-width:none!important;max-height:none!important}
+html body #sl43FitPage[aria-pressed="true"]{border-color:var(--accent)!important;color:var(--ink)!important;background:var(--soft)!important}
+@media(max-width:760px){html body #pdfReaderPage .pdf-layout:has(#pdfCanvas:not([hidden]))>div:not(.pdf-side){height:clamp(280px,calc(100dvh - 130px),900px)!important;scroll-margin-top:8px!important}html body #pdfReaderPage #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{padding:6px!important}}

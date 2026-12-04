@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const file='source/scripts/020-sl997Audit.js';let s=readFileSync(file,'utf8');
+const a="const $=id=>document.getElementById(id),tools=$('slNewCloudConnected');if(!tools||cloud.dataset.sl43Organized)return;";
+if(!s.includes(a))throw Error('Account organizer anchor missing');
+s=s.replace(a,"const $=id=>cloud.querySelector('#'+id)||document.getElementById(id),tools=$('slNewCloudConnected');if(!tools||cloud.dataset.sl43Organized)return;");
+s=s.replace("if(sl997Cloud.busy||sl42Pending||sw954Restoring||sw956ImportBusy)return;for(const b of d.querySelectorAll('button'))","if(sl997Cloud.busy||sl42Pending||sw954Restoring||sw956ImportBusy||!sl63kCheck())return;sw890Flush();for(const b of d.querySelectorAll('button'))");
+writeFileSync(file,s);
+execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check',file],{stdio:'inherit'});

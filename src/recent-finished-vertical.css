@@ -1,0 +1,7 @@
+
+/* Recently finished: vertical list on all screen sizes. */
+html body #readingPage #recentFinished{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:10px!important;overflow:visible!important;scroll-snap-type:none!important;padding:2px 0 6px!important;overscroll-behavior-inline:auto!important;}
+html body #readingPage #recentFinished>.readingrow{width:100%;min-width:0;max-width:100%;box-sizing:border-box;scroll-snap-align:none!important;min-height:0!important;padding:12px!important;gap:12px!important;}
+html body #readingPage #recentFinished .readingrow img{max-width:76px;max-height:114px;object-fit:contain;}
+html body #readingPage #recentFinished>.empty-state{grid-column:1/-1;min-width:0;}
+@media(max-width:760px){html body #readingPage #recentFinished>.readingrow{padding:10px!important;gap:10px!important;}html body #readingPage #recentFinished .readingrow img{max-width:62px;max-height:93px;}}

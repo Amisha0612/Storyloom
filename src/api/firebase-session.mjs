@@ -1,0 +1,2 @@
+import cloud from './cloud.mjs';
+export default async function nativeFirebase(req,res){if(req.url!=='/api/firebase-session'){res.writeHead(400,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify({error:'Invalid account request'}));}if(req.method!=='POST'){res.writeHead(405,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify({error:'Method not allowed'}));}return cloud(req,res);}

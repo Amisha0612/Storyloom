@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const file='classification-details-ui.js';
+let source=readFileSync(file,'utf8');
+const anchor="const kinds=[['Genres',groups.genres],['Subjects',groups.subjects],['Moods',groups.moods],['Tropes',groups.tropes]];";
+const chipAnchor="const chip=document.createElement('span');chip.textContent=item;chips.append(chip);";
+const wrapAnchor="chips.className='sl-book-chips';";
+if(!source.includes(anchor)||!source.includes(chipAnchor)||!source.includes(wrapAnchor))throw Error('Classification display anchor changed');
+source=source.replace(anchor,()=> 'groups=slCleanClassificationDisplay(groups);'+anchor);
+source=source.replace(wrapAnchor,()=>wrapAnchor+"chips.style.display='flex';chips.style.flexWrap='wrap';chips.style.gap='6px 8px';");
+source=source.replace(chipAnchor,()=> "const chip=document.createElement('span');chip.textContent=item;chip.style.cursor='default';chips.append(chip);");
+writeFileSync(file,readFileSync('clean-classification-display.js','utf8')+'\n'+source);
+execFileSync(process.execPath,['--test','clean-classification-display-tests.mjs'],{stdio:'inherit'});
+console.log('CLEAN_STATIC_CLASSIFICATIONS_APPLIED');
+await import('./prepare-classification-release.mjs');

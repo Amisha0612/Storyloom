@@ -1,0 +1,20 @@
+
+/* Source: sl20-page-spacing */
+
+/* Shared page rhythm: spacing between major sections, not individual book tiles. */
+html body {--sl20-section-gap:28px;--sl20-top-gap:18px;}
+html body main.wrap>section[id$="Page"]>.sl979-pagehead{padding-top:var(--sl20-top-gap)!important;margin-bottom:var(--sl20-section-gap)!important;}
+html body #readingPage:not([hidden]){row-gap:var(--sl20-section-gap)!important;}
+html body #readingPage>.sl979-pagehead{margin-bottom:0!important;}
+html body main.wrap>section[id$="Page"]:not(#readingPage)>:is(.panel,.insightgrid,.hubgrid,.sl988-missing-section){margin-block:var(--sl20-section-gap)!important;}
+html body main.wrap>section[id$="Page"]:not(#readingPage)>.sl979-pagehead+:is(.panel,.insightgrid,.hubgrid){margin-top:0!important;}
+html body #sw7Extra>:is(.sw7-panel,.sw931-group){margin-block:var(--sl20-section-gap)!important;}
+html body #sw7Extra>.sw7-panel:first-child{margin-top:var(--sl20-top-gap)!important;}
+html body #sw7Extra>.sw7-panel>.sl979-extrahead{margin-bottom:var(--sl20-section-gap)!important;}
+@media(max-width:760px){html body{--sl20-section-gap:20px;--sl20-top-gap:14px;}}
+
+
+/* Source: sl1037-library-finder-style */
+
+#sl1037Finder{margin:0 0 24px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card,var(--soft));}
+#sl1037Finder[hidden]{display:none!important}#sl1037Finder h3{margin:0 0 6px}#sl1037Finder p{margin:6px 0 12px}#sl1037Finder .finder-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#sl1037Finder .finder-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#sl1037Finder .finder-row strong{overflow-wrap:anywhere}#sl1037Finder small{display:block;color:var(--muted);margin-top:4px}@media(max-width:600px){#sl1037Finder .finder-row{grid-template-columns:1fr}#sl1037Finder{padding:12px;margin-bottom:20px}}

@@ -1,0 +1,3 @@
+import {readFileSync,writeFileSync} from 'node:fs';let s=readFileSync('session-recovery-behavior.mjs','utf8');const a=s.indexOf('rep("if(slDeviceRestoreContext&&');const b=s.indexOf('\n',a);if(a<0||b<=a)throw Error('Redundant assertion correction missing');s=s.slice(0,a)+s.slice(b+1);const anchor='write(f,s);\n// Keep cache';if(!s.includes(anchor))throw Error('Visibility patch missing');s=s.replace(anchor,()=>String.raw`rep("if(identity)identity.hidden=active?!link:legacy;","if(identity)identity.hidden=slStartupRestoring||(active?!link:legacy);");
+write(f,s);
+// Keep cache`);writeFileSync('session-recovery-patched.mjs',s);await import('./session-recovery-patched.mjs');

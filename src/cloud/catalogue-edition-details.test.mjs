@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {catalogueEditionDetails as lookup} from './catalogue-edition-details.mjs';
+const row={id:'grw:1',data:JSON.stringify({title:'Sample',author:'Author',description:'A synopsis.'})};
+test('exact edition lookup uses both identifier paths',async()=>{let calls=0;const db={execute:async q=>{calls++;assert.deepEqual(q.args,['123','123']);assert.match(q.sql,/catalogue_identifiers/);return {rows:[row]}}};assert.equal((await lookup(db,'123')).description,'A synopsis.');assert.equal(calls,1)});
+test('ambiguous or invalid edition IDs never return a synopsis',async()=>{assert.equal(await lookup({execute:async()=>({rows:[row,{...row,id:'grw:2'}]})},'123'),null);assert.equal(await lookup({execute:async()=>{throw Error('must not query')}},'abc'),null)});

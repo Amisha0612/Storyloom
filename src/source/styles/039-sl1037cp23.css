@@ -1,0 +1,12 @@
+
+/* Source: sl1037cp23 */
+
+html body :is(.sectionhead,.sl979-pagehead,.sl979-extrahead,.sl105-intro,.sw942-intro,.sl986-queue-heading) p,html body .sl995-intro{max-width:none!important;width:auto!important;white-space:normal;overflow-wrap:break-word}
+html body :is(.sectionhead,.sl979-pagehead,.sl979-extrahead)>div:first-child{flex:1 1 300px;min-width:0;max-width:100%}
+html body .sl105-intro p{display:block}
+#sl1037DnfReview{margin-block:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+#sl1037DnfReview .finder-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+
+/* Source: sl24style */
+#sl24Bulk{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:14px}#sl24Bulk summary{cursor:pointer;font-weight:650}#sl24Bulk .sl24tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}#sl24Bulk .sl24tools input{flex:1;min-width:120px}#sl24List{max-height:320px;overflow:auto}#sl24List label{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#sl24List input{width:auto;flex:none}#sl24Health{margin:12px 0;color:var(--muted)}@media(max-width:600px){#sl24Bulk button,#sl24Bulk select{min-height:44px}}

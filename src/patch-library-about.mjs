@@ -1,0 +1,11 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync} from 'node:fs';
+const file='source/scripts/004-catalogue-or-library-data.js';
+const anchor="sl991RenderSynopsis(desc,info?.description||b.description||'',b);";
+let s=readFileSync(file,'utf8');
+if(s.split(anchor).length!==2)throw Error('Saved About rendering anchor changed');
+s=s.replace(anchor,()=>anchor+'slRefreshSavedAbout(desc,b,info);');
+writeFileSync(file,readFileSync('library-about-client.js','utf8')+'\n'+s);
+execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+execFileSync(process.execPath,['source/assemble.mjs','--check'],{stdio:'inherit'});
+console.log('SAVED_ABOUT_FALLBACK_APPLIED');

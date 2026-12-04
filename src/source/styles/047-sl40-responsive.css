@@ -1,0 +1,52 @@
+
+/* Source: sl40-responsive */
+
+#sl40Dock,#sl40More{display:none}
+#sl40More[open]{display:block}
+#sl40More{box-sizing:border-box;width:min(450px,calc(100% - 20px));max-height:calc(100dvh - 32px);padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 12px 60px #0005}
+#sl40More::backdrop{background:#16121e88}
+#sl40More header{display:flex;align-items:center;justify-content:space-between;padding:0!important;margin-bottom:12px;gap:8px}
+#sl40More h2{font-size:21px;margin:0;color:var(--ink)}
+#sl40More .sl40-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sl40More button{min-height:48px;white-space:normal;overflow-wrap:anywhere;margin:0;line-height:1.25}
+#sl40More button[aria-current=page]{outline:2px solid var(--accent);outline-offset:-2px}
+html body:not([data-sw844-page=settings]) #sl39BackupReview{display:none!important}
+@media(max-width:760px){
+ html body header:has(.sw869-brand) .head{gap:8px!important;padding-top:4px!important;padding-bottom:4px!important}
+ html body header:has(.sw869-brand) .sw869-brand>p{display:none!important}
+ html body header:has(.sw869-brand) .sw869-brand{margin:0!important}
+ html body header:has(.sw869-brand) .sw869-controls{margin:0!important;padding:0!important}
+ html body .sw7-sub{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;scrollbar-width:thin;padding-bottom:5px!important}
+ html body .sw7-sub>button{flex:0 0 auto!important;white-space:nowrap!important;min-height:44px}
+ html body .sw7-nav{display:none!important}
+ html body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ html body main.wrap{padding-bottom:20px!important;min-width:0}
+ html body #sl40Dock{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0002;box-sizing:border-box;}
+ html body #sl40Dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;min-width:0;max-width:100%;padding:4px 1px!important;margin:0!important;border:1px solid transparent;border-radius:10px;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;font:600 11px/1.15 system-ui,sans-serif;white-space:nowrap}
+ html body #sl40Dock button[aria-current=page]{background:var(--soft)!important;color:var(--accent)!important;border-color:var(--line)}
+ html body #sl40Dock svg{width:21px;height:21px;flex:none}
+ html body[data-sw844-page] #sw878Launch{display:none!important}
+ html body[data-sw844-page=reading] #sw965Top,html body #sw965Top{bottom:calc(78px + env(safe-area-inset-bottom))!important;right:10px!important}
+ html body header .sw848-header-actions{gap:6px!important}
+ html body header .sw848-header-actions button{min-height:44px;font-size:12px;padding:7px 10px!important}
+ html body #readingPage>.sectionhead .section-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px!important}
+ html body #readingPage>.sectionhead .section-actions button{min-width:0;min-height:44px;white-space:normal;margin:0!important}
+ html body #readingPage>.sectionhead .section-actions button:last-child:nth-child(odd){grid-column:1/-1}
+ html body #sw7Extra .sl117-queue-filters{align-items:start!important}
+ html body #sw7Extra .sl117-queue-filters label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ html body #sw7Extra .sl117-queue-filters select{width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;font-size:13px!important}
+ html body :is(.sw7-sub,.sw871-chapters){scrollbar-width:thin}
+ html body #pdfReaderPage .pdf-layout:not(:has(#pdfCanvas:not([hidden])))>div:not(.pdf-side){height:auto!important;grid-template-rows:auto!important;min-height:0!important;gap:6px!important}
+ html body #pdfReaderPage .pdf-layout:not(:has(#pdfCanvas:not([hidden]))) .pdf-controls{display:none!important}
+ html body #pdfReaderPage .pdf-layout:not(:has(#pdfCanvas:not([hidden]))) #pdfStage:not(:fullscreen):not(.sw844-pdf-full){height:auto!important;min-height:0!important}
+ html body #pdfReaderPage .pdf-layout:not(:has(#pdfCanvas:not([hidden]))) #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{height:auto!important;min-height:110px!important;max-height:none!important}
+ html body #pdfReaderPage .pdf-layout:not(:has(#pdfCanvas:not([hidden]))) #pdfStage .pdf-state{min-height:100px!important;padding:12px!important;box-sizing:border-box}
+ html body #pdfReaderPage .pdf-controls button{min-height:44px!important}
+ html body #pdfReaderPage .pdf-layout:has(#pdfCanvas:not([hidden]))>div:not(.pdf-side){height:clamp(300px,calc(100dvh - 154px),900px)!important}
+ html body #pdfReaderPage .pdf-layout:has(#pdfCanvas:not([hidden])) #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{height:100%!important}
+ html body #pdfReaderPage .sl15-pdf-quick button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ html body .sl34-dropdown .sl34-search{font-size:16px!important}
+}
+@media(max-width:360px){html body #sl40Dock button{font-size:10px}html body #sl40More{padding:12px}html body #sl40More .sl40-menu-grid{gap:6px}}
+@media(min-width:761px){html body #sl40Dock{display:none!important}}
+@media(prefers-reduced-motion:reduce){#sl40Dock *,#sl40More *{animation:none!important;transition:none!important}}

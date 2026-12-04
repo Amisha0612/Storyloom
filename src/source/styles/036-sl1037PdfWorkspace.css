@@ -1,0 +1,30 @@
+
+/* Source: sl1037PdfWorkspace */
+
+/* Keep the reading pane independent of the setup sidebar and allow controls to wrap. */
+html body #pdfReaderPage .pdf-layout>div:not(.pdf-side){grid-template-rows:auto minmax(240px,1fr);height:auto!important;min-height:var(--sl1021-height)!important;max-width:100%;}
+html body #pdfReaderPage .pdf-controls{max-width:100%;box-sizing:border-box;flex-wrap:wrap!important;align-items:center;}
+html body #pdfReaderPage .pdf-controls button{min-height:44px;min-width:44px;white-space:normal;}
+html body #pdfReaderPage .pdf-controls label{max-width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+html body #pdfReaderPage .pdf-side input,html body #pdfReaderPage .pdf-side select{max-width:100%;box-sizing:border-box;}
+html body #pdfReaderPage #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{height:clamp(240px,65dvh,850px);text-align:left;}
+html body #pdfReaderPage #pdfStage:not(:fullscreen):not(.sw844-pdf-full) #pdfCanvas:not([hidden]){margin-inline:auto;}
+@media(max-width:760px){html body #pdfReaderPage .pdf-layout>div:not(.pdf-side){min-height:0!important;}html body #pdfReaderPage .pdf-layout>.pdf-side{height:auto!important;min-height:0!important;}html body #pdfReaderPage .pdf-controls{position:relative!important;top:auto!important;}html body #pdfReaderPage #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{height:clamp(240px,68dvh,700px);}}
+
+
+/* Source: sl1037CosmeticPolish */
+
+html body[data-sw844-page="settings"] #sw7Extra:not([hidden]){padding-bottom:0!important;margin-bottom:0!important;min-height:0!important}
+html body[data-sw844-page="settings"] #sl981SettingsTools{margin:12px 0 28px!important}
+html body #readingPage .sl979-pagehead .section-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+html body #readingPage .sl979-pagehead .section-actions button{min-height:44px;white-space:normal}
+@media(min-width:901px){html body #yearHighlights .year-highlight-layout{align-items:stretch!important}html body #yearHighlights :is(.year-highlight-books,.year-highlight-metrics){display:flex;flex-direction:column;min-height:0}html body #yearHighlights :is(.year-highlight-book-grid,.year-highlight-stats-grid){flex:1;grid-auto-rows:1fr}html body #yearHighlights .year-highlight-book-grid .hubcard{display:flex;flex-direction:column}html body #yearHighlights .sl981-highlight-book{margin-top:auto}}
+@media(max-width:900px){html body #yearHighlights .year-highlight-layout{align-items:start!important}}
+html body #yearHighlights .hubcard{overflow-wrap:anywhere}
+
+
+/* Source: sl15Polish */
+
+@media(min-width:901px){#yearHighlights .year-highlight-book-grid .hubcard{padding:15px;justify-content:space-between}#yearHighlights .year-highlight-book-grid .hubcard>b{font-size:clamp(21px,2vw,30px)}#yearHighlights .year-highlight-book-grid .hubcard>span{font-size:13px;min-height:0}#yearHighlights .year-highlight-book-grid .year-book-cover{height:clamp(150px,17vw,230px)}#yearHighlights .year-highlight-book-grid .sl981-highlight-book small{font-size:13px;line-height:1.4;min-height:0}}
+.sl15-queue-add{padding:12px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.sl15-queue-add summary{cursor:pointer;font-weight:600}.sl15-queue-add input{width:100%;margin:10px 0}.sl15-add-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.sl15-add-row span{min-width:0;overflow-wrap:anywhere}.sl15-pdf-quick{display:none}
+@media(max-width:760px){#pdfReaderPage .sl15-pdf-quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#pdfReaderPage .sl15-pdf-quick button{min-height:44px;flex:1}#pdfReaderPage .pdf-layout>.pdf-side.sl15-folded{display:none!important}#pdfReaderPage .pdf-layout{gap:8px!important}#pdfReaderPage>.panel{padding:8px!important}#pdfReaderPage .pdf-controls{gap:4px!important}#pdfReaderPage .pdf-controls .sw888-hint{display:none}#pdfReaderPage .pdf-controls button{padding:6px 9px}#pdfReaderPage .pdf-controls label{font-size:12px}.sl15-add-row{flex-wrap:wrap}.sl15-add-row button{min-height:44px}}

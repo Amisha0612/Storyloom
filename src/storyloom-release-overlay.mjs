@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+let h=readFileSync('index.html','utf8');
+assert(!h.includes('storyloom-release-overlay-v1'));
+assert.equal(h.split('</body>').length,2);
+const old='Drag the handle or use the arrows to reorder. Select a cover or title to open book details. Automatic suggestions remain eligible reads; manually added books may include rereads or paused series. Saved manual order is preserved.';
+const short='Drag or use the arrows to reorder your books. Your reading order is saved automatically.';
+assert(h.includes(old)||h.includes(short),'Queue anchor missing');
+h=h.replaceAll(old,short);
+const css=readFileSync('storyloom-release-overlay.css','utf8');
+const js=readFileSync('storyloom-release-overlay.js','utf8');
+assert(!js.includes('</script>'));
+h=h.replace('</body>',()=>'<style id="storyloom-release-overlay-v1">'+css+'</style><script>'+js+'</script></body>');
+writeFileSync('index.html',h);
+console.log('STORYLOOM RELEASE OVERLAY applied; original navigation build preserved');

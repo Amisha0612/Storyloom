@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const p='prepare-standard-source-import.mjs';let s=readFileSync(p,'utf8');
+const from="const repoResp=await fetch('https://api.github.com/orgs/standardebooks/repos?per_page=100&type=public&sort=created&direction=desc',";
+if(s.split(from).length!==2)throw Error('Repository page anchor changed');
+s=s.replace(from,"const repoResp=await fetch('https://api.github.com/orgs/standardebooks/repos?per_page=100&type=public&sort=created&direction=desc&page=4',");
+const marker="const repos=(await repoResp.json()).filter";
+if(s.split(marker).length!==2)throw Error('Repository collection anchor changed');
+s=s.replace(marker,"const extraResponse=await fetch('https://api.github.com/orgs/standardebooks/repos?per_page=100&type=public&sort=created&direction=desc&page=5',{headers:{'User-Agent':'Storyloom catalogue import','Accept':'application/vnd.github+json'},signal:AbortSignal.timeout(20000)});if(!extraResponse.ok)throw Error('Second source page HTTP '+extraResponse.status);const repos=[...await repoResp.json(),...await extraResponse.json()].filter");
+if(!s.includes('.slice(0,65)'))throw Error('Batch size anchor changed');
+s=s.replace('.slice(0,65)','.slice(0,200)');
+s=s.replace('let requests=1,sourceErrors=0','let requests=2,sourceErrors=0');
+writeFileSync(p,s);
+await import('./prepare-standard-source-import.mjs');

@@ -1,0 +1,12 @@
+
+/* Secondary Settings tools share the same containing panel and horizontal edges. */
+html body #sw7Extra .sw7-panel > #sl39BackupReview,html body[data-sw844-page="settings"] #sw7Extra .sw7-panel > #sl981SettingsTools{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:12px 0!important;min-width:0!important;align-self:stretch!important;}
+html body #sw7Extra .sw7-panel > #sl39BackupReview{padding:0 14px!important;}
+html body #sw7Extra .sw7-panel > #sl39BackupReview[open]{padding:0 14px 12px!important;}
+html body #sw7Extra .sw7-panel > #sl39BackupReview > summary{min-height:44px!important;}
+html body #sl981SettingsTools :is(#importGoodreadsCsv,#importBackup,#backup){display:none!important;}
+html body #sl981SettingsTools .sw816-label:first-child{display:none!important;}
+html body #sw7Extra .sw7-panel > #sl981SettingsTools{padding:12px 14px!important;}
+html body #sw7Extra .sw7-panel > #sl981SettingsTools > h2{font:600 16px/1.4 system-ui,sans-serif!important;}
+html body #sw7Extra .sw7-panel > #sl37Heatmap{margin-top:16px!important;}
+html body #sw7Extra .sl58-secondary{margin-top:12px!important;}

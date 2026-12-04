@@ -1,0 +1,372 @@
+
+/* Source: sw971-refinement */
+
+#yearBookGallery{container-type:inline-size}html body #yearBookGallery .year-book-gallery{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;align-items:start!important}html body #yearBookGallery .year-book-tile{padding:6px!important;min-height:0!important;gap:4px!important;border-radius:12px!important;box-shadow:none!important;height:auto!important;min-width:0!important}html body #yearBookGallery .year-gallery-cover{width:100%!important;max-width:84px!important;height:auto!important;aspect-ratio:2/3!important;margin:0 auto!important}html body #yearBookGallery .year-gallery-title{min-height:0!important;-webkit-line-clamp:2;font-size:11px!important}html body #yearBookGallery .year-book-tile small{min-height:0!important;-webkit-line-clamp:1}html body #yearBookGallery .year-gallery-date,html body #yearBookGallery .year-gallery-meta{font-size:10px!important;overflow-wrap:anywhere;line-height:1.25;padding:3px 4px!important} @container (min-width:900px){html body #yearBookGallery .year-book-gallery{grid-template-columns:repeat(8,minmax(0,1fr))!important}}@container (max-width:620px){html body #yearBookGallery .year-book-gallery{grid-template-columns:repeat(4,minmax(0,1fr))!important}}@container (max-width:400px){html body #yearBookGallery .year-book-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@container (max-width:270px){html body #yearBookGallery .year-book-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body .sw968-match{align-items:flex-start!important;text-align:left!important;min-width:0}html body .sw968-match>span{min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}html body .sw968-match>span small:last-child{color:var(--muted);font-size:11px}html body .sw968-dna-summary{border:0!important;border-radius:20px!important;box-shadow:none!important}html body .sw968-dna-bar{border-radius:10px!important}
+
+/* 9.71: keep original reading-room structure, with modest spacing refinement. */
+html body #readingPage>.sectionhead{align-items:center!important;gap:10px 14px!important;flex-wrap:wrap}
+html body #readingPage>.sectionhead .section-actions{align-items:center;gap:8px}
+html body #readingPage .sw871-chapters{gap:8px!important;align-items:center;flex-wrap:wrap}
+html body #readingPage .sw871-chapters button{border-radius:12px!important}
+html body #readingPage #sw935Snapshot{border-radius:18px!important;min-width:0}
+html body #readingPage #sw935Cards>:is(.sw935-card,.sw936-spotlight){min-width:0}
+html body #readingPage #sw935Cards :is(.sw935-card,.sw936-tile){box-shadow:none!important;border-radius:14px!important}
+html body #readingPage #recentFinished{display:flex!important;flex-direction:column!important;overflow:visible!important;max-width:100%!important}
+html body #readingPage #recentFinished .readingrow{min-width:0;max-width:100%;align-items:center}
+html body #readingPage #recentFinished .readingrow>div{min-width:0}
+html body #readingPage #recentFinished .book-actions{align-items:center;gap:6px;flex-wrap:wrap}
+html body #readingPage #recentFinished .book-actions a{align-self:center}
+html body #readingPage :is(.empty-state,.empty),html body #insightsPage :is(.empty-state,.empty){grid-column:1/-1!important;min-width:0;max-width:100%;width:auto!important;overflow-wrap:break-word}
+@media(max-width:600px){html body #readingPage>.sectionhead .section-actions{width:auto;max-width:100%;flex-wrap:wrap}html body #readingPage #recentFinished .readingrow{grid-template-columns:44px minmax(0,1fr)!important}html body #readingPage #recentFinished .book-actions{grid-column:2}}
+
+
+/* Source: sw972-lovable-editorial */
+
+/* Adapted from the inspected Reading Studio: feature hierarchy, serif display, soft surfaces. Keep all semantic theme variables. */
+html body #readingPage{--sw972-display:Georgia,'Times New Roman',serif;min-width:0}
+html body #readingPage .sw871-edition{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 14px}
+html body #readingPage>.sectionhead h2{font-family:var(--sw972-display);font-weight:500;font-size:clamp(30px,4vw,48px)!important;letter-spacing:-.045em}
+html body #readingPage>.sectionhead{margin-block:16px 26px!important}html body #readingPage .sw871-chapters{margin-bottom:18px!important}html body #readingPage .sw871-chapters button{background:var(--soft)!important;color:var(--ink)!important;border-color:transparent!important}
+html body #readingPage .panel:has(>#currentlyReading){background:transparent!important;border:0!important;box-shadow:none!important;padding:clamp(4px,1vw,14px)!important;margin-block:24px 36px!important;min-width:0}
+html body #readingPage .panel:has(>#currentlyReading)>.sectionhead{margin:0 0 16px!important}html body #readingPage .panel:has(>#currentlyReading)>.sectionhead h2{font:500 22px/1.2 var(--sw972-display)!important}
+.sw972-feature,.sw972-emptyhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,180px);gap:clamp(18px,4vw,44px);align-items:center;min-width:0;padding:clamp(18px,4vw,38px);border-radius:26px;background:linear-gradient(125deg,var(--soft),var(--paper));overflow:hidden}
+.sw972-eyebrow{font-size:10px!important;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:var(--muted);margin:0 0 9px}
+html body #readingPage :is(.sw972-feature,.sw972-emptyhero) h3{font:500 clamp(26px,4.2vw,46px)/1.13 var(--sw972-display)!important;letter-spacing:-.035em;margin:0 0 12px;overflow-wrap:break-word}
+html body #readingPage :is(.sw972-feature,.sw972-emptyhero) h3 em{font-weight:500;color:var(--accent)}
+html body #readingPage .sw972-title{display:inline!important;font:inherit!important;font-style:italic!important;color:var(--ink)!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;min-height:0!important;white-space:normal!important;text-align:left;vertical-align:baseline;transform:none!important;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}.sw972-title:hover{text-decoration-color:var(--accent)!important}
+.sw972-feature-copy{min-width:0}.sw972-feature-copy .track-progress{height:7px!important;background:var(--paper)!important;max-width:440px;margin:16px 0 8px}.sw972-feature-copy .track-progress i{background:var(--accent)!important}.sw972-feature-copy .book-actions{margin-top:18px;gap:8px!important}
+html body #readingPage .sw972-feature-cover{display:flex;align-items:center;justify-content:center;justify-self:center;aspect-ratio:2/3;width:min(100%,165px);height:auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:6px 10px 10px 6px!important;overflow:hidden;background:var(--paper)!important;box-shadow:8px 15px 28px #0003!important;transform:rotate(2deg);position:relative}.sw972-feature-cover img,.sw972-feature-cover .cover-placeholder{width:100%!important;height:100%!important;min-height:0!important;object-fit:contain!important;border-radius:inherit!important}.sw972-feature-cover:after{content:'';position:absolute;inset:0 auto 0 0;width:7px;background:linear-gradient(90deg,#0002,transparent);pointer-events:none}
+.sw972-bookart{display:flex;align-items:center;justify-content:center;min-width:0;height:155px;gap:3px}.sw972-bookart span{width:22%;height:85%;border-radius:5px 8px 8px 5px;background:var(--accent);box-shadow:4px 8px 13px #0002;transform:rotate(-8deg);opacity:.75;border-left:4px solid #0002}.sw972-bookart span:nth-child(2){height:96%;background:var(--sw43-hero-end);transform:rotate(3deg)}.sw972-bookart span:nth-child(3){height:75%;background:var(--accent);transform:rotate(12deg);opacity:.42}
+html body #readingPage .challenge-card{border:0!important;box-shadow:none!important;border-radius:24px!important;margin-block:20px 30px!important}html body #readingPage .challenge-card h2{font:500 clamp(25px,3vw,36px)/1.2 var(--sw972-display)!important}
+html body #readingPage .panel:has(>#recentFinished){border:0!important;box-shadow:none!important;background:transparent!important;padding:clamp(4px,1vw,14px)!important;margin-block:28px!important}
+html body #readingPage #recentFinished .readingrow{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent)!important;border-radius:10px!important;padding:11px 4px!important}
+html body #readingPage #recentFinished .book-title-button{font:500 16px/1.3 var(--sw972-display)!important}html body #readingPage #recentFinished .readingrow .thumb{box-shadow:2px 4px 10px #0002!important;border-radius:5px!important}
+html body #readingPage #sw935Snapshot{background:transparent!important;box-shadow:none!important;border:0!important;padding:clamp(4px,1vw,14px)!important;margin-block:30px!important}
+html body #readingPage #sw935Cards>.sw935-card{background:var(--soft)!important;border-radius:18px!important;padding:16px!important}html body #readingPage #sw935Cards>.sw935-card strong{font:500 clamp(25px,3vw,38px)/1.15 var(--sw972-display)!important}
+html body #readingPage .sw972-journey{display:flex!important;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;grid-column:1/-1;min-width:0;padding:clamp(20px,4vw,34px)!important;border:0!important;border-radius:24px!important;background:var(--sw43-hero)!important;color:#fff!important;box-shadow:none!important}.sw972-journey .sw972-eyebrow,.sw972-journey small{color:#fff!important;opacity:.9}.sw972-journey strong{font:500 clamp(22px,3vw,34px)/1.2 var(--sw972-display)!important;white-space:normal}
+@media(min-width:761px){html body .sw7-nav .sw37-brand-text strong{font:italic 600 24px/1.15 Georgia,serif!important;letter-spacing:-.04em}html body .sw7-nav>button[aria-current=true]{box-shadow:none!important;border-radius:12px!important;background:var(--soft)!important}html body .sw7-nav .sw37-nav-footer{border-top:1px solid color-mix(in srgb,var(--line) 25%,transparent)}html body.sw87-collapsed .sw7-nav .sw37-brand-text{display:none!important}}
+@media(max-width:600px){.sw972-feature,.sw972-emptyhero{grid-template-columns:minmax(0,1fr) minmax(70px,100px);gap:12px;padding:16px;border-radius:20px}.sw972-bookart{height:105px}.sw972-feature-copy .book-actions button{font-size:12px;padding:8px 10px;min-height:40px}.sw972-emptyhero button{margin:4px 0;white-space:normal}.sw972-feature-cover{transform:none!important}html body #readingPage #recentFinished .readingrow{grid-template-columns:42px minmax(0,1fr)!important}}
+@media(max-width:360px){.sw972-feature,.sw972-emptyhero{grid-template-columns:minmax(0,1fr)}.sw972-feature-cover,.sw972-bookart{display:none!important}}
+@media(prefers-reduced-motion:reduce){.sw972-feature-cover{transform:none!important}}
+
+
+/* Source: sw973-open-reading-studio */
+
+/* Reading Studio: open editorial canvas, one surface per feature, no nested cards. */
+html body.sw72-home main.wrap{background:transparent!important;border:0!important;box-shadow:none!important}
+html body.sw72-home main.wrap>.library-status{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:4px 0 12px!important;gap:12px!important}
+html body.sw72-home main.wrap>.library-status .library-sync-status:not([data-kind="error"]){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;padding:4px 0!important}
+html body.sw72-home main.wrap>.library-status .library-maintenance>summary{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 2px!important;color:var(--muted)!important;text-decoration:underline;text-underline-offset:4px}
+html body #readingPage{--sw973-section-space:clamp(26px,4vw,46px);--sw973-hairline:color-mix(in srgb,var(--line) 50%,transparent)}
+html body #readingPage>.panel,html body #readingPage>.panel:has(>#currentlyReading),html body #readingPage>.panel:has(>#recentFinished),html body #readingPage>#sw935Snapshot{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:var(--sw973-section-space) 0!important;border-radius:0!important}
+html body #readingPage>.panel>.sectionhead{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;margin:0 0 18px!important}
+html body #readingPage>.panel h2{font:500 clamp(23px,2.7vw,30px)/1.2 Georgia,serif!important;letter-spacing:-.025em}
+html body #readingPage .sw36-homebar{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0 0 8px!important}
+html body #readingPage .sw36-homebar>.muted{display:none!important}
+html body #readingPage .sw36-homebar>button{margin-left:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;text-decoration:underline;text-underline-offset:4px;padding-inline:0!important}
+html body #readingPage .sw871-chapters{border:0!important;box-shadow:none!important;background:transparent!important;gap:6px 18px!important;padding:0!important;margin:0 0 16px!important}
+html body #readingPage .sw871-chapters button{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;padding:6px 0!important;min-height:36px!important;border-radius:8px!important;text-align:left}
+html body #readingPage .sw871-chapters button:hover{color:var(--accent)!important;text-decoration:underline;text-underline-offset:4px}
+/* Feature hero is open, like Lovable's current-read section, not another enclosing card. */
+html body #readingPage :is(.sw972-feature,.sw972-emptyhero){background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:12px 0 18px!important;overflow:visible!important;gap:clamp(18px,4vw,48px)}
+html body #readingPage .sw972-feature-copy .track-progress{background:var(--soft)!important}
+html body #readingPage #currentlyReading .readingrow,html body #readingPage #recentFinished .readingrow{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:0!important;border-radius:0!important;padding:12px 0!important}
+html body #readingPage :is(#currentlyReading,#recentFinished) .readingrow+.readingrow{border-top:1px solid var(--sw973-hairline)!important}
+html body #readingPage :is(#currentlyReading,#recentFinished) .readingrow .thumb{border:0!important;background:transparent!important;box-shadow:2px 5px 10px #0002!important}
+html body #readingPage :is(#currentlyReading,#recentFinished) .readingrow .book-actions .secondary{background:transparent!important;box-shadow:none!important;border:0!important;color:var(--accent)!important}
+html body #readingPage :is(#currentlyReading,#recentFinished)>.empty-state{background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;padding:6px 0!important}
+/* Challenge stays a single accent surface with the original working progress bar. */
+html body #readingPage>.challenge-card{border:0!important;outline:0!important;box-shadow:none!important;margin:var(--sw973-section-space) 0!important;padding:clamp(18px,3vw,32px)!important;overflow:hidden}
+html body #readingPage .challenge-controls{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:12px!important}
+html body #readingPage .challenge-input input.goal-compact-input{border:0!important;background:#ffffff16!important;box-shadow:none!important;border-radius:10px!important}
+html body #readingPage .challenge-input input.goal-compact-input:focus-visible{outline:2px solid var(--sw43-hero-text)!important;outline-offset:2px!important}
+/* Readable numbers, not three tiles within a tile. Spotlight entries form one open list. */
+html body #readingPage #sw935Cards{gap:18px 22px!important;align-items:start!important}
+html body #readingPage #sw935Cards>.sw935-card{border:0!important;box-shadow:none!important;background:transparent!important;outline:0!important;padding:8px 0!important;border-radius:8px!important;min-height:0!important}
+html body #readingPage #sw935Cards>.sw935-card:hover{background:var(--soft)!important}
+html body #readingPage #sw935Cards>.sw935-card small{color:var(--muted)!important}
+html body #readingPage #sw935Cards>.sw936-spotlight{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;padding-top:18px;border:0!important;box-shadow:none!important;background:transparent!important;border-top:1px solid var(--sw973-hairline)!important}
+html body #readingPage #sw935Cards .sw936-tile{border:0!important;box-shadow:none!important;background:transparent!important;outline:0!important;padding:8px 0!important;border-radius:8px!important;min-height:0!important;align-self:start}
+html body #readingPage #sw935Cards .sw936-tile:hover{background:var(--soft)!important}
+html body #readingPage #sw935Cards .sw936-tile strong{font:500 17px/1.3 Georgia,serif!important}
+html body #readingPage #sw935Cards .sw936-tile small:first-child{font-size:10px!important;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)!important}
+html body #readingPage #sw935Cards .sw972-journey{margin-top:8px!important;box-shadow:none!important;border:0!important}
+/* Keep keyboard focus visible on links, buttons and editable controls. */
+html body #readingPage :is(button,a,input,select,summary):focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px!important}
+html body #readingPage .challenge-input input.goal-compact-input:focus-visible{outline-color:var(--sw43-hero-text)!important}
+/* Quiet navigation, no boxes around each icon or the theme group. */
+@media(min-width:761px){
+html body .sw7-nav{background:var(--sw37-nav-bg,var(--paper))!important;border-right:0!important;box-shadow:none!important}
+html body .sw7-nav>button:not(.sw87-nav-toggle) svg{background:transparent!important;padding:2px!important;color:inherit!important}
+html body .sw7-nav>button:not([aria-current=true]):hover{box-shadow:none!important}
+html body .sw7-nav>button[aria-current=true]:after{display:none!important}
+html body .sw7-nav .sw87-nav-toggle{border:0!important;box-shadow:none!important}
+html body .sw7-nav .sw37-nav-footer{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 2px!important}
+html body .sw7-nav .sw37-nav-footer button{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .sw7-nav .sw37-nav-footer button:hover{background:var(--soft)!important}
+}
+@media(max-width:700px){html body #readingPage #sw935Cards>.sw936-spotlight{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}html body #readingPage #sw935Cards>.sw935-card{padding:8px 4px!important}html body #readingPage .sw871-chapters{gap:4px 12px!important}html body #readingPage .sw871-chapters button{font-size:11px!important}html body #readingPage .sw972-feature,html body #readingPage .sw972-emptyhero{gap:12px!important;padding:8px 0!important}}
+
+
+/* Source: sw975-insights */
+
+html body #insightsPage .sw975-dna-panel{border:0!important;box-shadow:none!important;background:transparent!important;margin:30px 0!important;padding:0!important}
+#insightsPage .sw975-dna-panel>h2{font:500 clamp(27px,3vw,38px)/1.2 Georgia,serif!important;margin:0 0 5px!important;letter-spacing:-.035em}
+.sw975-dna-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 8px}.sw975-dna-tools select{max-width:180px;min-width:100px;border-radius:99px!important}.sw975-dna-tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft,var(--bg));border-radius:99px;padding:4px}.sw975-dna-tabs button{background:transparent!important;color:var(--muted)!important;padding:7px 13px!important;border:0!important;box-shadow:none!important;border-radius:99px!important;font-size:12px}.sw975-dna-tabs button[aria-pressed=true]{background:var(--paper)!important;color:var(--ink)!important;box-shadow:0 2px 8px #0000000b!important}
+.sw975-dna-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(12px,3vw,40px)}.sw975-radar{min-width:0;color:var(--accent,var(--plum));text-align:center}.sw975-radar svg{display:block;width:100%;max-width:540px;height:auto;margin:auto;overflow:visible}.sw975-radar-grid{stroke:var(--line);stroke-width:1.2}.sw975-ring-label{fill:var(--muted);font:9px system-ui;opacity:.85}.sw975-radar-shape{stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.sw975-radar-strand{cursor:pointer;outline:none}.sw975-dot-halo{fill:currentColor;opacity:.15}.sw975-dot{fill:currentColor;stroke:var(--paper);stroke-width:1.6}.sw975-axis-label{fill:var(--ink);font:600 13px system-ui}.sw975-axis-value{fill:var(--muted);font:11px system-ui}.sw975-radar-strand:is(:hover,:focus-visible,.sw975-selected) .sw975-axis-label{fill:currentColor}.sw975-radar-strand:is(:hover,:focus-visible,.sw975-selected) .sw975-dot-halo{opacity:.38}.sw975-radar-strand:focus-visible rect{stroke:currentColor;stroke-width:1.5}.sw975-dna-story{min-width:0;overflow-wrap:anywhere;padding:12px 0}.sw975-eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;color:var(--muted)}.sw975-dna-story h3{font:500 clamp(29px,4vw,48px)/1.08 Georgia,serif!important;letter-spacing:-.04em;color:var(--accent,var(--plum));margin:10px 0!important}.sw975-dna-story p{color:var(--muted);line-height:1.6;margin:10px 0 20px}.sw975-coverage{display:grid;grid-template-columns:1fr auto;gap:7px;color:var(--muted);font-size:12px;margin:18px 0}.sw975-coverage b{color:var(--ink)}.sw975-meter{grid-column:1/-1;height:6px;border-radius:99px;background:var(--soft,var(--line));overflow:hidden}.sw975-meter i{display:block;height:100%;border-radius:99px;background:var(--accent,var(--plum))}.sw975-dna-note{font-size:11px;margin:4px 0 14px}.sw975-dna-more{border-top:1px solid var(--line);padding:12px 0;margin:8px 0}.sw975-dna-more summary{cursor:pointer;color:var(--accent,var(--plum));font-weight:650}.sw975-dna-more .sw968-dna-chart{margin-top:10px}.sw975-explorer-link{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--accent,var(--plum))!important;padding-left:0!important}.sw975-dna-empty{padding:40px 10px;color:var(--muted)}.sw975-dna-empty span{font-size:55px;color:var(--accent,var(--plum))}.sw975-small-strands{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.sw975-strand-card{background:var(--soft,var(--bg))!important;color:var(--ink)!important;border:0!important;box-shadow:none!important;padding:16px!important;display:grid;gap:5px;min-width:100px}.sw975-strand-card b{font:30px Georgia,serif;color:var(--accent,var(--plum))}.sw975-strand-card span{font-size:12px}
+/* Open editorial insights: retain visual separation without enclosing each chart. */
+html body #insightsPage>.insightgrid>.panel,html body #insightsPage>.panel:has(#authorChart),html body #insightsPage>.panel:has(#monthlyTrends){background:transparent!important;box-shadow:none!important;border:0!important;padding:12px 0!important;margin-top:16px!important}html body #insightsPage>.insightgrid{gap:clamp(18px,3vw,42px)!important}html body #insightsPage>.sectionhead h2{font:500 clamp(28px,4vw,42px)/1.15 Georgia,serif!important;letter-spacing:-.035em}html body #insightStats .hubcard,html body #yearCompare .hubcard{box-shadow:none!important;border:0!important;background:var(--soft,var(--paper))!important;border-radius:16px!important}html body #insightsPage .sw855-filters{background:transparent!important;padding-left:0!important;padding-right:0!important}html body #insightsPage .trend-month{border:0!important;box-shadow:none!important;background:transparent!important}html body #insightsPage .trend-month:hover{background:var(--soft,var(--paper))!important}
+@media(max-width:700px){.sw975-dna-layout{grid-template-columns:1fr;gap:0}.sw975-dna-story{padding-top:0}.sw975-radar svg{max-width:460px}.sw975-dna-tools{margin-top:12px}.sw975-dna-tabs button{padding:6px 10px!important}.sw975-dna-note{margin-top:12px}.sw975-dna-story h3{font-size:32px!important}}
+@media(max-width:380px){.sw975-dna-tabs{border-radius:15px}.sw975-dna-tabs button{font-size:11px;padding:6px 8px!important}}
+
+
+/* Source: sl977-page-audit */
+
+/* 9.77: editorial page system. One surface per functional group; whitespace between independent sections. */
+html body{--sl-section-gap:clamp(22px,3.2vw,38px);--sl-item-gap:clamp(12px,1.8vw,22px);--sl-divider:color-mix(in srgb,var(--ink) 11%,transparent)}
+html body :is(#readingPage,#insightsPage,#discoverPage,#seriesPage,#completePage,#missingPage,#booksPage,#standalonePage,#pdfReaderPage,#sw7Extra){min-width:0;max-width:100%;box-sizing:border-box}
+html body :is(#readingPage,#insightsPage,#discoverPage,#seriesPage,#completePage,#missingPage,#booksPage,#standalonePage,#pdfReaderPage)> .sectionhead{gap:12px 20px!important;flex-wrap:wrap;align-items:flex-start!important;margin-bottom:22px!important}
+html body :is(#insightsPage,#discoverPage,#seriesPage,#completePage,#missingPage,#booksPage,#standalonePage,#pdfReaderPage,#sw7Extra) .sectionhead>div{min-width:0;max-width:100%;overflow-wrap:break-word}
+html body :is(#insightsPage,#discoverPage,#seriesPage,#completePage,#missingPage,#booksPage,#standalonePage,#pdfReaderPage)> .sectionhead h2,html body #sw7Extra>.sw7-panel>h2{font:500 clamp(26px,3vw,38px)/1.18 Georgia,serif!important;letter-spacing:-.035em!important;margin:0 0 7px!important}
+html body :is(#insightsPage,#discoverPage,#seriesPage,#missingPage,#readingPage,#sw7Extra) :is(.panel,.sw7-panel,.sw968-explorer)>h2{font:500 clamp(21px,2.2vw,29px)/1.24 Georgia,serif!important;letter-spacing:-.025em;margin-bottom:9px}
+/* Separate groups without nested cards. */
+html body :is(#insightsPage,#discoverPage)> .panel,html body #discoverPage>.insightgrid>.panel,html body #insightsPage>.insightgrid>.panel,html body #sw7Extra>.sw7-panel,html body #seriesPage>.radar-panel{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;border-radius:0!important;margin:var(--sl-section-gap) 0!important;min-width:0}
+html body :is(#insightsPage,#discoverPage)> .panel:not(:first-of-type),html body #seriesPage>.radar-panel+ .sw-section-label{padding-top:18px!important;border-top:1px solid var(--sl-divider)!important}
+html body #insightsPage>.insightgrid,html body #discoverPage>.insightgrid{gap:var(--sl-section-gap)!important;margin:var(--sl-section-gap) 0!important;align-items:start}
+html body :is(#insightsPage,#discoverPage)>.insightgrid>.panel{margin:0!important}
+html body #insightsPage #insightStats,html body #insightsPage #yearCompare{gap:var(--sl-item-gap)!important}
+html body #insightsPage :is(#insightStats,#yearCompare)>.hubcard{background:var(--soft)!important;box-shadow:none!important;border:0!important;border-radius:14px!important;min-width:0;overflow-wrap:break-word}
+html body #insightsPage :is(.insight-author-row,.insight-bar-row){border:0!important;box-shadow:none!important;min-width:0}
+html body #insightsPage .insight-author-row{background:transparent!important;padding:10px 6px!important;border-radius:9px!important}
+html body #insightsPage .insight-author-row+.insight-author-row{border-top:1px solid var(--sl-divider)!important}
+html body #insightsPage .insight-author-row:hover{background:var(--soft)!important}
+html body #insightsPage .sw855-filters{background:var(--soft)!important;border:0!important;box-shadow:none!important;border-radius:14px!important;padding:12px!important;margin:18px 0 10px!important}
+html body #insightsPage .sw975-dna-panel{padding:20px 0 0!important;margin:var(--sl-section-gap) 0!important}
+html body #insightsPage .sw975-dna-layout{min-width:0;gap:clamp(16px,3vw,34px)!important}
+html body #insightsPage .sw975-radar{padding-inline:6px;min-width:0;max-width:100%}
+html body #insightsPage .sw975-dna-tools{gap:10px!important}
+html body #insightsPage .sw975-dna-tabs{max-width:100%;border-radius:16px}
+html body #insightsPage #sw862Share{padding-top:24px!important}
+/* Discover: retain the soft hero; open all secondary tools. */
+html body #discoverPage .sw870-hero{border:0!important;box-shadow:none!important;border-radius:18px!important;margin-bottom:22px!important}
+html body #discoverPage .sw870-discovery .reading-tools{border:0!important;box-shadow:none!important;background:var(--soft)!important;min-width:0}
+html body #discoverPage .sw968-explorer{border:0!important;border-top:1px solid var(--sl-divider)!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:24px 0 0!important;margin:var(--sl-section-gap) 0!important}
+html body #discoverPage .sw54-fold{border:0!important;border-top:1px solid var(--sl-divider)!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:14px 0!important;margin:18px 0!important}
+html body #discoverPage .sw54-fold>.panel{background:transparent!important;box-shadow:none!important;border:0!important;padding:14px 0 0!important;margin:0!important}
+html body #discoverPage #recommendations:not(.sw870-surprise)>.discovery-book{border:0!important;box-shadow:none!important;background:var(--soft)!important;border-radius:14px!important;padding:12px!important;min-width:0;max-width:100%;overflow:visible!important}
+html body #discoverPage .sw870-surprise .discovery-book{border:0!important;box-shadow:none!important}
+html body #discoverPage .sw968-match{border:0!important;box-shadow:none!important;background:var(--soft)!important;padding:10px!important;border-radius:12px!important;min-width:0;max-width:100%;height:auto!important;white-space:normal!important}
+html body #discoverPage .sw968-match:hover{background:var(--plumbg)!important}
+html body #discoverPage :is(#questList,#relationshipMap)>.hubcard{border:0!important;box-shadow:none!important;background:var(--soft)!important;border-radius:14px!important}
+html body #discoverPage .discover-jumps{gap:8px 16px!important;flex-wrap:wrap;min-width:0}
+html body #discoverPage .discover-jumps a{border:0!important;box-shadow:none!important;background:transparent!important;padding:6px 0!important;text-decoration:none;white-space:normal;max-width:100%}
+/* Collection galleries: one quiet surface per book/series, no outline around cover + controls. */
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .grid{gap:var(--sl-item-gap)!important;align-items:stretch;min-width:0}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tile,html body #sw7Extra :is(.sw963-card,.sw37-card){border:0!important;box-shadow:none!important;background:var(--paper)!important;border-radius:16px!important;min-width:0;max-width:100%;height:auto!important;align-self:stretch}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tile:hover,html body #sw7Extra :is(.sw963-card,.sw37-card):hover{box-shadow:0 5px 16px #0000000b!important}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tilebody{padding:12px!important;gap:7px!important;min-width:0;max-width:100%}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tile :is(.bookcover,.coverwall){border:0!important;box-shadow:none!important;background:var(--soft)!important;min-width:0}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tile .tilefoot{border:0!important;padding:8px 0 0!important;gap:6px!important;justify-content:flex-start!important;min-width:0}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tile .tilefoot>.secondary{border:0!important;box-shadow:none!important;background:var(--soft)!important;color:var(--ink)!important}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tile .tilefoot>:is(button,a){white-space:normal!important;overflow-wrap:break-word;max-width:100%;min-width:0;text-align:center}
+html body :is(#seriesProgressOverview,#seriesRadar) .series-progress-card{border:0!important;box-shadow:none!important;background:var(--paper)!important;min-width:0;max-width:100%}
+html body #missingPage>h3,html body #seriesPage>.sw-section-label{margin:var(--sl-section-gap) 0 12px!important;clear:both}
+/* Dynamic pages: calendar, Wrapped, favourites, queue, graph, moods, deck, journey, awards, settings. */
+html body #sw7Extra .sw963-card{background:transparent!important;padding:6px!important;overflow:visible!important}
+html body #sw7Extra .sw963-cover{border:0!important;box-shadow:none!important}
+html body #sw7Extra .sw963-copy{padding:0 2px!important;min-width:0;overflow-wrap:break-word}
+html body #sw7Extra .sw963-menu summary{border:0!important;background:var(--soft)!important;box-shadow:none!important}
+html body #sw7Extra .sw37-queue-row{border:0!important;box-shadow:none!important;background:transparent!important;border-bottom:1px solid var(--sl-divider)!important;border-radius:0!important;padding:12px 0!important;min-width:0}
+html body #sw7Extra :is(.sw7-row,.sw37-journey-row){border-bottom:1px solid var(--sl-divider)!important;padding-block:12px!important}
+html body #sw7Extra .sw966-wrap{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:var(--sl-section-gap) 0!important}
+html body #sw7Extra .sw966-recap{border:0!important;box-shadow:none!important;border-radius:18px!important;background:var(--soft)!important}
+html body #sw7Extra .sw7-day{border:0!important;box-shadow:none!important;border-radius:8px!important;min-width:0;white-space:normal!important}
+html body #sw7Extra .sw7-calendar{gap:5px!important;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+html body #sw7Extra .sw7-scroll{max-width:100%;overflow-x:auto}
+/* PDF: one setup surface and one working document frame. Preserve focus mode/zoom/scrolling. */
+html body #pdfReaderPage>.panel{min-width:0}
+html body #pdfReaderPage .pdf-side{border:0!important;box-shadow:none!important;background:var(--soft)!important;border-radius:16px!important;padding:14px!important;min-width:0;max-width:100%;overflow-wrap:break-word}
+html body #pdfReaderPage .pdf-layout{gap:18px!important;min-width:0}
+html body #pdfReaderPage .pdf-layout>div{min-width:0;max-width:100%}
+html body #pdfReaderPage .pdf-controls{gap:7px!important;flex-wrap:wrap!important;min-width:0;max-width:100%}
+html body #pdfReaderPage .pdf-controls>*{min-width:0;max-width:100%;white-space:normal!important}
+html body #pdfReaderPage .pdf-side :is(input,select,button,details){max-width:100%;min-width:0}
+html body #pdfReaderPage .pdf-side button{white-space:normal;overflow-wrap:break-word}
+/* Reading room finishing touches, no changes to its layout. */
+html body #readingPage :is(.sw851-calendar,.sw852-timer){border:0!important;box-shadow:none!important;background:var(--soft)!important;border-radius:14px!important;padding:14px!important}
+html body #readingPage #yearBookGallery,html body #readingPage #rereadReconciliation{border:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important;border-radius:0!important}
+html body #readingPage #yearBookGallery .year-book-tile{border:0!important;box-shadow:none!important;background:transparent!important}
+/* Shared spacing and overlap safety, restricted to page content. Never hide overflow globally. */
+html body :is(#readingPage,#insightsPage,#discoverPage,#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#pdfReaderPage,#sw7Extra) :is(.section-actions,.book-actions,.reading-tools,.sw7-controls,.sw37-actions,.sw968-controls,.sw856-pagination,.tilefoot){min-width:0;max-width:100%;flex-wrap:wrap;gap:8px;align-items:center}
+html body :is(#readingPage,#insightsPage,#discoverPage,#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#pdfReaderPage,#sw7Extra) :is(.section-actions,.book-actions,.reading-tools,.sw7-controls,.sw37-actions,.sw968-controls,.sw856-pagination,.tilefoot)>*{min-width:0;max-width:100%}
+html body :is(#readingPage,#insightsPage,#discoverPage,#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#pdfReaderPage,#sw7Extra) :is(.grid,.hubgrid,.insightgrid,.sw37-grid,.sw7-grid,.sw963-gallery,.sw968-results)>*{min-width:0;max-width:100%}
+html body :is(#readingPage,#insightsPage,#discoverPage,#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#pdfReaderPage,#sw7Extra) :is(.sectionhead h2,.sectionhead p,.tilebody h3,.tilebody .muted,.sw37-card strong,.sw37-card small,.sw968-match span){overflow-wrap:anywhere}
+html body :is(#readingPage,#insightsPage,#discoverPage,#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#sw7Extra) :is(.grid,.hubgrid,.insightgrid,.sw37-grid,.sw7-grid,.sw963-gallery,.sw968-results)>:is(.empty,.empty-state,.sw942-empty){grid-column:1/-1!important;border:0!important;box-shadow:none!important;background:var(--soft)!important;border-radius:14px!important;padding:18px!important;white-space:normal;overflow-wrap:break-word}
+html body :is(#insightsPage,#discoverPage,#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#pdfReaderPage,#sw7Extra) :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px!important}
+/* Insight result dialog: separate rows, not a card around every book. */
+html body .insight-detail-book{background:transparent!important;border:0!important;border-bottom:1px solid var(--sl-divider)!important;box-shadow:none!important;border-radius:0!important;padding:10px 0!important;min-width:0}
+html body .insight-detail-book>div{min-width:0;overflow-wrap:break-word}
+@media(max-width:760px){
+html body :is(#insightsPage,#discoverPage)> .panel,html body #sw7Extra>.sw7-panel{margin:26px 0!important}
+html body #insightsPage>.insightgrid,html body #discoverPage>.insightgrid{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+html body #insightsPage .sw975-dna-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html body #insightsPage .sw975-radar svg{max-width:min(100%,460px);overflow:hidden}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage)>.sectionhead>div{width:100%;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage)>.sectionhead>div:first-child{display:block}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tilebody{padding:9px!important}
+html body :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage) .tile .tilefoot>:is(button,a){font-size:11px!important}
+html body #discoverPage .sw968-results{grid-template-columns:minmax(0,1fr)!important}
+html body #discoverPage .sw968-controls>*{flex-basis:100%}
+html body #discoverPage #recommendations:not(.sw870-surprise)>.discovery-book{grid-template-columns:72px minmax(0,1fr)!important;gap:10px!important;padding:10px!important}
+html body #sw7Extra .sw37-queue-row{grid-template-columns:20px 42px minmax(0,1fr)!important}
+html body #sw7Extra .sw37-queue-row>.sw37-actions{grid-column:2/-1}
+html body #sw7Extra .sw966-numbers{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #pdfReaderPage .pdf-layout{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+html body #readingPage #recentFinished .readingrow{grid-template-columns:42px minmax(0,1fr)!important}
+html body #readingPage #recentFinished .book-actions{grid-column:2!important;justify-content:flex-start!important}
+}
+@media(max-width:420px){html body #insightsPage .sw975-dna-tabs{width:100%;justify-content:space-between}html body #insightsPage .sw975-dna-tabs button{flex:1 1 auto;white-space:normal}html body #sw7Extra .sw7-day{min-height:38px;padding:3px!important;font-size:10px!important}html body #discoverPage .sw968-match{gap:8px!important}html body #pdfReaderPage .pdf-side{padding:11px!important}}
+
+
+
+/* Source: sl979-consistent-pages */
+
+/* Shared editorial page heading and section rhythm, without a new enclosing card. */
+html body{--sl979-title-size:clamp(28px,3.4vw,40px);--sl979-heading-size:clamp(21px,2.4vw,28px);--sl979-section-gap:clamp(28px,3.6vw,44px)}
+html body main.wrap>.library-status:has(#goodreadsSyncState[data-kind="idle"]),html body main.wrap>.library-status:has(#goodreadsSyncState:empty){display:none!important}
+html body main.wrap>.library-status{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin:8px 0 14px!important;min-width:0}
+html body main.wrap>.library-status #goodreadsSyncState{width:100%;max-width:100%;padding:10px 13px!important;border-radius:10px!important;overflow-wrap:anywhere;font-size:12px}
+html body main.wrap>section>.sl979-pagehead,html body #sw7Extra>.sw7-panel>.sl979-extrahead{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px 16px!important;border:0!important;border-bottom:1px solid var(--sl978-rule)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0 18px!important;margin:0 0 22px!important;min-width:0;max-width:100%}
+html body main.wrap>section>.sl979-pagehead h2,html body #sw7Extra>.sw7-panel>.sl979-extrahead h2{font:500 var(--sl979-title-size)/1.12 Georgia,serif!important;letter-spacing:-.04em!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow-wrap:anywhere;color:var(--ink)!important}
+html body main.wrap>section>.sl979-pagehead p,html body #sw7Extra>.sw7-panel>.sl979-extrahead p{font:400 13px/1.55 system-ui,sans-serif!important;color:var(--muted)!important;margin:7px 0 0!important;max-width:72ch;overflow-wrap:anywhere}
+html body main.wrap>section>.sl979-pagehead>div:first-child{flex:1 1 310px;min-width:0;max-width:100%;width:auto!important;display:block!important}
+html body main.wrap>section>.sl979-pagehead>div:not(:first-child){flex:0 1 auto;min-width:0;max-width:100%;width:auto!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body main.wrap>section>.sl979-pagehead :is(button,select,a){max-width:100%;white-space:normal!important;overflow-wrap:break-word}
+html body #sw7Extra>.sw7-panel:first-child{margin-top:0!important;padding-top:0!important}
+html body #readingPage>.sw871-edition{margin:0 0 8px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.065em}
+html body #readingPage>.sw871-chapters{margin:0 0 18px!important;padding:0!important;gap:6px 14px!important;flex-wrap:wrap}
+html body #readingPage>.sw871-chapters button{min-height:32px!important;font-size:12px!important}
+html body #readingPage>.sl979-pagehead{margin-top:0!important}
+/* Align the smaller headings, including direct dashboard headings formerly overridden by old CSS. */
+html body :is(#readingPage,#insightsPage,#discoverPage,#seriesPage)> .panel> .sectionhead{padding:10px 14px!important;background:var(--sl978-band)!important;border:0!important;border-inline-start:3px solid var(--accent)!important;border-radius:0 12px 12px 0!important;margin:0 0 16px!important;box-shadow:none!important;gap:10px 14px!important;flex-wrap:wrap!important;align-items:center!important}
+html body :is(#readingPage,#insightsPage,#discoverPage,#seriesPage)> .panel> .sectionhead h2,html body :is(#readingPage,#insightsPage,#discoverPage,#seriesPage)>.panel>h2,html body :is(#insightsPage,#discoverPage)>.insightgrid>.panel>h2{font:500 var(--sl979-heading-size)/1.25 Georgia,serif!important;letter-spacing:-.025em!important;overflow-wrap:anywhere}
+html body :is(#readingPage,#insightsPage,#discoverPage)> .panel,html body #seriesPage>.radar-panel{margin-block:var(--sl979-section-gap)!important;padding-top:18px!important;border-top:1px solid var(--sl978-rule)!important}
+html body #readingPage>.panel:has(>#currentlyReading),html body #readingPage>.panel:has(>#recentFinished),html body #readingPage>#sw935Snapshot{margin-block:var(--sl979-section-gap)!important;padding-top:18px!important;border-top:1px solid var(--sl978-rule)!important}
+html body :is(#readingPage,#insightsPage,#discoverPage,#seriesPage,#missingPage)>h3,html body #sw7Extra>.sw931-group>summary{font:500 var(--sl979-heading-size)/1.25 Georgia,serif!important;letter-spacing:-.025em!important}
+/* Shared top bar and compact library popover, not a second accordion. */
+html body header .wrap.head{gap:12px 18px!important;padding-block:14px 10px!important;align-items:center!important}
+html body header .head .sw974-wordmark h1{font-size:clamp(29px,3.6vw,42px)!important}
+html body .sw974-mark{width:42px;height:42px;flex-basis:42px;border-radius:13px}
+html body header .head>.sw869-brand>p{margin-left:55px!important;font-size:10px!important;letter-spacing:.08em!important}
+html body #sw816-trigger{min-height:38px!important;padding:8px 12px!important;gap:7px!important;border:0!important;background:var(--soft)!important;box-shadow:none!important;border-radius:10px!important}
+html body #sw816-trigger:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+html body #sw816-pop{width:min(350px,calc(100vw - 24px));overscroll-behavior:contain}
+html body #sw816-pop .sl979-maintenance-body{display:flex;flex-direction:column;gap:7px;padding:0 4px 4px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+html body #sw816-pop .sl979-maintenance-body .library-maintenance-actions{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+html body #sw816-pop .sl979-maintenance-body .library-maintenance-actions button{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;min-height:38px;height:auto!important;padding:8px 10px!important;white-space:normal!important;text-align:left;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;border-radius:9px}
+html body #sw816-pop .sl979-maintenance-body .library-maintenance-actions button:hover{background:var(--soft)!important}
+html body #sw816-pop .sl979-maintenance-body .backup-reminder{display:flex;flex-direction:column;gap:5px;padding:8px 10px!important;margin:0!important;font-size:11px;line-height:1.45;background:var(--soft)!important;border:0!important;border-radius:8px}
+html body #sw816-pop .sl979-maintenance-body .library-storage-status:not([hidden]){margin:0!important;font-size:11px;line-height:1.45}
+html body #sw816-pop .sl979-maintenance-body .library-storage-status[hidden]{display:none!important}
+html body #sw816-pop .sl979-maintenance-body #backupReminderAction{display:none!important} /* same Export backup action above */
+html body .sw7-nav .sw37-profile{font-weight:650;font-size:12px!important;color:var(--ink);padding:5px 8px!important;line-height:1.4}
+@media(max-width:760px){html body main.wrap>section>.sl979-pagehead,html body #sw7Extra>.sw7-panel>.sl979-extrahead{gap:10px!important;padding:6px 0 14px!important;margin-bottom:18px!important}html body main.wrap>section>.sl979-pagehead>div:first-child{flex-basis:100%}html body :is(#readingPage,#insightsPage,#discoverPage)> .panel{margin-block:28px!important;padding-top:14px!important}html body .sw974-mark{width:36px;height:36px;flex-basis:36px;border-radius:11px}html body header .head>.sw869-brand>p{margin-left:49px!important}html body #sw816-trigger{margin-left:0!important}}
+
+
+/* Source: sl980-dynamic-details */
+
+html body #sw967Tropes .sl980-selection{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 8px;min-width:0}
+html body #sw967Tropes .sl980-selection button{min-height:32px;border-radius:99px!important;font-size:12px;flex:0 0 auto}
+html body #sw967Tropes .sl980-selection button[aria-pressed=true]{background:var(--accent)!important;color:var(--accent-contrast)!important}
+html body #sw967Tropes .sl980-selection span{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+html body #sw967Tropes .sw968-chips{align-items:center;gap:8px 12px;margin:14px 0 20px}
+html body #sw967Tropes .sl980-chip{display:inline-flex!important;align-items:center;gap:7px;min-height:38px;max-width:100%;white-space:normal;text-align:left;line-height:1.25;transition:background .18s,color .18s,transform .18s;box-shadow:none!important}
+html body #sw967Tropes .sl980-cloud .sl980-chip{font-family:Georgia,serif;font-size:var(--sl980-weight);font-weight:500;border:0!important;background:transparent!important;color:var(--ink)!important;padding:7px 10px!important}
+html body #sw967Tropes .sl980-cloud .sl980-chip[aria-pressed=true]{background:var(--soft)!important;color:var(--accent)!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+html body #sw967Tropes .sl980-count{font:600 11px/1 system-ui,sans-serif;opacity:.75;flex:none}
+.sl980-mood-icon{font-size:17px;line-height:1;flex:none}.sl980-match-count{color:var(--accent)!important;font-weight:600!important}
+html body #sw858Binge .sl980-timeline{padding:0 0 0 22px!important;margin:22px 0!important;list-style:none;border-left:2px solid var(--line)}
+html body #sw858Binge .sl980-timeline li{position:relative;padding:0 0 18px 5px;min-width:0;overflow-wrap:anywhere;margin:0!important}
+html body #sw858Binge .sl980-timeline li:last-child{padding-bottom:0}
+.sl980-timeline li:before{content:'';position:absolute;left:-28px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
+.sl980-timeline .sl980-date{display:block;color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:11px;margin-bottom:4px}.sl980-timeline li strong{font:500 19px/1.25 Georgia,serif;display:block}.sl980-timeline li p{color:var(--muted);margin:4px 0!important}
+html body #sw858Binge .sl980-timeline li button{margin:6px 0!important}
+html body .sw7-nav>button svg{transition:transform .18s ease,color .18s ease}
+html body .sw975-radar-strand .sw975-dot,html body .sw975-radar-strand .sw975-dot-halo{transition:r .18s ease,opacity .18s ease}
+@media(hover:hover) and (pointer:fine){html body #sw967Tropes .sl980-chip:hover{transform:translateY(-2px)}html body .sw7-nav>button:hover svg{transform:translateX(2px)}html body :is(.bookmini,.bookcard,.sw968-match,.sw856-tile) :is(.miniimg,.sw968-mini,.coverwall){transition:transform .2s ease,filter .2s ease;transform-origin:center}html body :is(.bookmini,.bookcard,.sw968-match,.sw856-tile):hover :is(.miniimg,.sw968-mini,.coverwall){transform:translateY(-2px);filter:drop-shadow(0 3px 4px #00000018)}}
+@media(max-width:600px){html body #sw967Tropes .sl980-cloud .sl980-chip{font-size:calc(var(--sl980-weight)*.88)}html body #sw967Tropes .sl980-selection span{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html body #sw967Tropes .sl980-chip,html body .sw7-nav>button svg,html body .sw975-radar-strand *,html body :is(.bookmini,.bookcard,.sw968-match,.sw856-tile) :is(.miniimg,.sw968-mini,.coverwall){transition:none!important;transform:none!important}}
+
+
+/* Source: sl981-refinements */
+
+/* Use the shared display face for headings and neutral sans-serif for reading controls. */
+html body{--sl981-display:Georgia,'Times New Roman',serif;--sl981-edge:color-mix(in srgb,var(--ink) 14%,transparent)}
+html body main.wrap :is(.sl979-pagehead,.sl979-extrahead) h2{font-family:var(--sl981-display)!important}
+html body #readingPage :is(.sectionhead h2,.challenge-main h2,.year-highlight-group-head h3,.sw972-feature-copy h3){font-family:var(--sl981-display)!important;font-weight:500!important;letter-spacing:-.035em}
+html body #readingPage>.sl979-pagehead h2{font-size:clamp(30px,4vw,44px)!important}
+html body #readingPage .sw871-edition{letter-spacing:.13em!important}
+/* A small number of intentional boundaries, rather than nested rectangles. */
+html body #readingPage>.challenge-card,html body #readingPage>.panel:has(>#recentFinished),html body #readingPage>.panel:has(>#currentlyReading){border:1px solid var(--sl981-edge)!important;border-radius:18px!important;background:var(--paper)!important;padding:clamp(14px,2vw,24px)!important;box-shadow:0 5px 20px #00000005!important;min-width:0}
+html body #readingPage>.panel:has(>#recentFinished)>.sectionhead{margin-bottom:6px!important}
+html body #readingPage #recentFinished{gap:0!important;margin:0!important;padding:0!important}
+html body #readingPage #recentFinished .readingrow{margin:0!important;padding:7px 0!important;gap:9px!important;min-height:0!important;border-bottom:1px solid var(--sl981-edge)!important;border-radius:0!important}
+html body #readingPage #recentFinished .readingrow:last-child{border-bottom:0!important}
+html body #readingPage #recentFinished .readingrow :is(.miniimg,.cover-placeholder){max-height:58px!important}
+html body #readingPage #recentFinished .readingrow .book-actions{margin:0!important;gap:5px!important}
+/* PDF workspace: frame the working areas, not their enclosing wrapper. */
+html body #pdfReaderPage>.panel{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+html body #pdfReaderPage .pdf-side,html body #pdfReaderPage #pdfStage{border:1px solid var(--sl981-edge)!important;border-radius:15px!important;background:var(--paper)!important;box-shadow:none!important;min-width:0}
+html body #pdfReaderPage .pdf-controls{border:1px solid var(--sl981-edge)!important;border-radius:12px!important;background:var(--paper)!important;padding:8px!important;margin-top:10px!important;gap:6px!important;flex-wrap:wrap}
+/* Inline metadata. Small viewports may wrap rather than truncate meaningful data. */
+@media(min-width:1050px){html body :is(#bookGrid,#standaloneGrid){grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))!important}}
+html body .tile .sl981-book-meta{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:4px 7px!important;font-size:11px!important;line-height:1.35;min-width:0;margin:5px 0}
+html body .tile .sl981-book-meta .muted{font-size:11px!important;margin:0!important;min-width:0;overflow-wrap:anywhere}
+html body .tile .sl981-book-meta .shelf{margin:0!important;padding:2px 6px!important;font-size:10px!important;white-space:nowrap!important}
+html body .sl981-series-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+html body .tile .sl981-series-status{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--muted)!important;padding:0!important;font:600 10px/1.35 system-ui,sans-serif!important;margin:0!important;letter-spacing:0!important}
+html body #completePage .sl981-series-status[title="Publication status: Verified complete"]{display:none!important}
+html body #sw7Extra .sw963-gallery{grid-template-columns:repeat(var(--sl981-cols,4),minmax(0,1fr))!important;gap:clamp(7px,1vw,13px)!important}
+html body #sw7Extra .sw963-card{min-width:0!important;padding:4px!important;gap:5px!important}
+html body #sw7Extra .sw963-cover{padding:4px!important;aspect-ratio:2/3!important;min-height:0!important}
+html body #sw7Extra .sw963-copy :is(b,small){overflow-wrap:anywhere;font-size:clamp(10px,1vw,12px)!important;line-height:1.3!important}
+html body #sw7Extra .sw963-meta{flex-wrap:wrap!important;gap:3px!important}
+html body #sw7Extra .sw963-menu button{max-width:100%;white-space:normal!important;font-size:10px!important;padding:5px!important}
+/* One page separator, no empty navigation bands. */
+html body .sw7-sub:empty{display:none!important;margin:0!important;padding:0!important;border:0!important;min-height:0!important}
+html body :is(#discoverPage,#insightsPage)>.sl979-pagehead{border-bottom:0!important;margin-bottom:14px!important;padding-bottom:4px!important}
+html body #discoverPage>.sw870-discovery,html body #insightsPage>.year-highlights{border-top:0!important;margin-top:12px!important}
+html body #discoverPage .sl981-collections{margin:18px 0 20px!important;padding:14px 0!important;border-top:1px solid var(--sl981-edge)!important;border-bottom:1px solid var(--sl981-edge)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html body #discoverPage .sl981-collections h3{font:500 20px/1.3 var(--sl981-display)!important;margin:0 0 5px!important}
+html body #discoverPage .sl981-collections .sw907-chips{margin:8px 0!important;gap:6px!important}
+html body #discoverPage .sl981-collections .sw907-chips button{font-size:11px!important;padding:6px 10px!important;min-height:32px!important}
+/* Cover and title read as one visual unit. */
+html body .year-highlight-book-grid .highlight-card{min-height:0!important;min-width:0!important;padding:10px!important;text-align:left!important}
+html body .sl981-highlight-book{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;min-width:0;margin-top:8px}
+html body .sl981-highlight-book .year-book-cover{flex:0 0 38px!important;width:38px!important;height:56px!important;margin:0!important;padding:0!important;min-height:0!important}
+html body .sl981-highlight-book .year-book-cover :is(img,.cover-placeholder){width:100%!important;height:100%!important;object-fit:contain!important}
+html body .sl981-highlight-book small{flex:1;min-width:0;margin:0!important;font-size:11px!important;text-align:left!important;overflow-wrap:anywhere!important;white-space:normal!important}
+/* Dedicated DNA subpage; preserve genuine proportions with a readable guide. */
+html body #insightsPage .sw975-dna-panel{display:none!important}
+html body #sw7Extra .sw975-dna-panel{display:block!important;border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;margin:0!important}
+html body #sw7Extra .sw975-dna-panel>h2{display:none!important}
+html body #sw7Extra .sw975-dna-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)!important;gap:clamp(12px,2.5vw,30px)!important}
+html body #sw7Extra .sw975-radar svg{max-width:720px!important;overflow:visible!important;width:100%!important}
+html body .sw975-axis-spoke{stroke:var(--muted);stroke-opacity:.46;stroke-width:1.4}
+html body .sl981-guide{stroke:currentColor;stroke-dasharray:4 5;stroke-opacity:.46;stroke-width:1.35;pointer-events:none}
+html body .sw975-radar-strand:is(:hover,.sw975-selected,:focus-visible) .sl981-guide{stroke-opacity:.85;stroke-width:2}
+html body #sw7Extra .sw975-axis-label{font-size:15px!important}
+html body #sw7Extra .sw975-axis-value{font-size:13px!important}
+html body #sw7Extra .sw975-dna-more{margin:18px 0!important;border:1px solid var(--sl981-edge)!important;border-radius:13px!important;padding:8px 13px!important;background:var(--paper)!important}
+html body #sw7Extra .sl981-dna-action{display:flex;justify-content:flex-start;margin:14px 0 4px;padding-left:2px}
+html body #sw7Extra .sw975-explorer-link{background:var(--accent)!important;color:var(--accent-contrast)!important;border:0!important;padding:10px 18px!important;min-height:38px;border-radius:99px!important;box-shadow:none!important;white-space:normal!important;text-align:left}
+html body #sw7Extra .sw975-explorer-link::after{content:' ↗';margin-left:5px}
+html body #sl981SettingsTools{display:none!important}
+html body[data-sw844-page="settings"] #sl981SettingsTools{display:block!important;margin:24px 0;padding:18px;border:1px solid var(--sl981-edge);border-radius:16px;background:var(--paper)}
+html body #sl981SettingsTools h2{font:500 24px/1.2 var(--sl981-display);margin:0 0 8px}
+html body #sl981SettingsTools #sw816-trigger{margin:8px 0 0!important}
+html body .sl981-add{border-radius:99px!important;padding:8px 15px!important;min-height:38px!important}
+@media(min-width:1050px){html body header .sw869-controls{display:none!important}}
+@media(max-width:1049px){html body header .sw869-controls{min-width:0!important}html body header .sw848-header-actions{display:flex!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:5px!important}}
+@media(max-width:760px){html body #sw7Extra .sw975-dna-layout{grid-template-columns:minmax(0,1fr)!important}html body #sw7Extra .sw975-radar svg{max-width:100%!important}html body #readingPage #recentFinished .readingrow .book-actions{grid-column:2/-1!important}html body #sw7Extra .sw963-copy b{font-size:11px!important}html body #sw7Extra .sw963-meta .shelf{font-size:9px!important;padding:2px 4px!important}}

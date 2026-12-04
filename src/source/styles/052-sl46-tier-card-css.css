@@ -1,0 +1,15 @@
+
+/* Source: sl46-tier-card-css */
+
+/* Identical card geometry in ranked tiers and the unranked grid. */
+html body #sw7Extra .sl995-tier-books,html body.sw54-compact #sw7Extra .sl995-tier-books{--sl46-tier-width:132px;--sl46-cover-width:100px;--sl46-cover-height:150px;grid-template-columns:repeat(auto-fill,minmax(0,var(--sl46-tier-width)))!important;justify-content:start;align-items:start;gap:10px!important}
+html body #sw7Extra .sl995-tier-books>.sl995-tier-book{box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--sl46-cover-height) 54px 32px 40px;gap:6px!important;padding:6px!important;align-items:start;width:100%;min-width:0;min-height:0;height:auto!important;max-height:none!important}
+html body #sw7Extra .sl995-tier-book>.sl995-cover{width:var(--sl46-cover-width)!important;height:var(--sl46-cover-height)!important;max-width:100%!important;max-height:none!important;margin:0 auto!important;aspect-ratio:2/3;align-self:start}
+html body #sw7Extra .sl995-tier-book>.sl995-book-title{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden!important;min-height:0!important;height:54px!important;line-height:18px!important;font-size:13px!important;align-self:start;overflow-wrap:anywhere}
+html body #sw7Extra .sl995-tier-book>small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:0;height:32px;line-height:16px;font-size:11px;overflow-wrap:anywhere}
+html body #sw7Extra .sl995-tier-book>select{box-sizing:border-box;align-self:end;width:100%;height:40px!important;min-height:40px!important;margin:0!important}
+@media(max-width:760px){html body #sw7Extra .sl995-tier-books,html body.sw54-compact #sw7Extra .sl995-tier-books{--sl46-tier-width:112px;--sl46-cover-width:86px;--sl46-cover-height:129px;gap:8px!important}}
+
+
+/* Source: sl47-global-search-style */
+#sw878Dialog .sl47-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:3px 4px}#sw878Dialog .sl47-status{color:var(--muted);font-size:12px;margin:4px 8px 8px;overflow-wrap:anywhere}#sw878Dialog .sl47-detail{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;overflow-wrap:anywhere}#sw878Dialog .sl47-detail h3,#sw878Dialog .sl47-detail p{margin:0}#sw878Dialog .sl47-cover{width:90px;height:135px;object-fit:contain;border-radius:5px}#sw878Dialog .sl47-synopsis{white-space:pre-line;line-height:1.55}#sw878Dialog .sl47-actions a{color:var(--ink);text-decoration:underline;font-size:13px}#sw878Dialog .sw36-palette-row>button:last-child{white-space:normal;text-align:center;max-width:115px;min-height:44px}@media(max-width:420px){#sw878Dialog .sw36-palette-row{grid-template-columns:minmax(0,1fr) 94px}#sw878Dialog .sw36-palette-row>button:last-child{font-size:12px;padding:7px}}

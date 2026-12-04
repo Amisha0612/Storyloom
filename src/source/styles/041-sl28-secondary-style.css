@@ -1,0 +1,11 @@
+
+/* Source: sl28-secondary-style */
+
+html body :is(#booksPage,#insightsPage) .sl28-secondary{margin-block:12px!important;min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-sizing:border-box}
+html body .sl28-secondary>summary{cursor:pointer;line-height:1.5;font-weight:650;overflow-wrap:anywhere;min-height:28px}
+html body .sl28-secondary>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+html body #booksPage #sl28LibraryTools{margin-top:var(--sl20-section-gap,24px);display:grid;gap:8px;min-width:0}
+html body #booksPage #sl28LibraryTools>details{margin:0!important}
+html body #booksPage #sl28LibraryTools>h3{margin:0 0 4px;font-size:1rem}
+html body #sl28LibraryTools #sl24Bulk .sw930-tools{margin:12px 0 0!important}
+@media(max-width:600px){html body .sl28-secondary>summary{min-height:40px;align-content:center}html body :is(#booksPage,#insightsPage) .sl28-secondary{padding:10px 12px}}

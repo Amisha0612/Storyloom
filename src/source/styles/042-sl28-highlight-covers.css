@@ -1,0 +1,22 @@
+
+/* Stylesheet: sl28-highlight-covers */
+
+html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book .year-book-cover{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;border-radius:0!important}
+html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book .year-book-cover .cover-placeholder:has(img){background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:100%!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center;overflow:visible!important}
+html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book .year-book-cover img{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;display:block!important;border-radius:3px!important}
+@media(min-width:901px){html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book .year-book-cover{width:min(100%,180px)!important;height:auto!important;aspect-ratio:2/3!important;flex:0 0 auto!important;align-self:center!important}}
+@media(max-width:900px){html body #yearHighlights .year-highlight-book-grid .sl981-highlight-book .year-book-cover{width:48px!important;height:72px!important;flex:0 0 48px!important}}
+
+
+/* Stylesheet: sl29-home-discovery-contrast */
+
+/* Use the same section-heading component and palette as the rest of Home. */
+html body #readingPage #sw935Snapshot>.sectionhead h2{font-family:var(--sl981-display,Georgia,serif)!important;font-size:var(--sl979-heading-size,22px)!important;font-weight:500!important;line-height:1.25!important;letter-spacing:-.035em!important;margin:0!important;color:var(--ink)!important}
+html body #readingPage>.challenge-card .challenge-kicker,html body #readingPage>.challenge-card :is(.challenge-footer,.challenge-input label,.challenge-footer a){color:var(--ink)!important;opacity:1!important}
+html body #readingPage #sw935Cards>.sl990-stat,html body #readingPage #sw935Cards .sw936-tile{background:var(--paper)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--ink) 18%,var(--paper))!important;box-shadow:none!important}
+html body #readingPage #sw935Cards>.sl990-stat:hover,html body #readingPage #sw935Cards .sw936-tile:hover{background:var(--soft)!important}
+html body #readingPage #sw935Cards .sl990-stat-icon{color:var(--ink)!important;opacity:.8}
+/* Previously the discovery cards explicitly removed borders, even in dark mode. */
+html body #discoverPage #recommendations:not(.sw870-surprise)>.discovery-book,html body #discoverPage #recommendations.sw870-surprise>.discovery-book,html body #discoverPage .sw968-match,html body #discoverPage .sw963-card{border:1px solid color-mix(in srgb,var(--ink) 21%,var(--paper))!important;box-shadow:none!important}
+html body.sw54-dark #discoverPage #recommendations:not(.sw870-surprise)>.discovery-book,html body.sw54-dark #discoverPage #recommendations.sw870-surprise>.discovery-book,html body.sw54-dark #discoverPage .sw968-match,html body.sw54-dark #discoverPage .sw963-card{border-color:color-mix(in srgb,var(--ink) 33%,var(--paper))!important}
+html body #discoverPage :is(.discovery-book,.sw968-match,.sw963-card):focus-within{border-color:var(--accent)!important}

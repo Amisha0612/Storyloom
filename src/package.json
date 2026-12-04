@@ -1,0 +1,27 @@
+{
+  "name": "storyloom-cloud",
+  "version": "10.38.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run source:check && node smoke-pdf.mjs && node build.mjs && node verify-build.mjs",
+    "start": "node cloud/server.mjs",
+    "account": "node cloud/accounts.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "audit:release": "node audit-release.mjs",
+    "verify:hosted": "node verify-hosted.mjs",
+    "backup:status": "node ops/backup.mjs status",
+    "backup:now": "node ops/backup.mjs now",
+    "backup:portable": "node ops/portable-backup.mjs",
+    "source:check": "node source/assemble.mjs --check",
+    "source:assemble": "node source/assemble.mjs --write",
+    "source:test": "node source/test.mjs",
+    "turso:admin": "node ops/turso-admin.mjs"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438",
+    "@libsql/client": "0.18.0"
+  }
+}

@@ -1,0 +1,1 @@
+(()=>{const greeting=document.getElementById('sw898Greeting');function greet(){const h=new Date().getHours();if(greeting)greeting.textContent=h<12?'Good morning, reader':h<18?'Good afternoon, reader':'Good evening, reader'}greet();document.querySelector('[data-tab="reading"]')?.addEventListener('click',greet);})();

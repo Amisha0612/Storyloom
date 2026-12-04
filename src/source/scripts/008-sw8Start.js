@@ -1,0 +1,3 @@
+function sw8Start(){const name=document.getElementById('sw8name').value.trim()||'My library';const root=document.getElementById('sw8panel');if(root.classList.contains('welcome')&&swProfile.id==='fresh'){try{swNative.setItem('sw8.profiles',JSON.stringify([{id:'fresh',name}]));swNative.setItem('sw8.active','fresh');location.reload()}catch(e){alert('Could not save your profile. Browser storage may be unavailable.')}}else sw8Create(name)}
+if(!swProfiles.length){swProfiles=[{id:'fresh',name:'My library'}];try{swNative.setItem('sw8.profiles',JSON.stringify(swProfiles));swNative.setItem('sw8.active','fresh')}catch(e){console.warn(e)}sw8ProfilesUI(true)}
+ 

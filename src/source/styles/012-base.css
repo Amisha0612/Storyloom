@@ -1,0 +1,3 @@
+
+/* Source: legacy base */
+.sw852-timer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px;margin:12px 0;border:1px solid var(--line,#8884);border-radius:12px}.sw852-timer .section-actions{display:flex;flex-wrap:wrap;gap:8px}.sw852-timer button:disabled{opacity:.45;cursor:not-allowed}

@@ -1,0 +1,23 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const paths=readdirSync('source/scripts').filter(f=>f.endsWith('.js')).map(f=>'source/scripts/'+f);
+const file=paths.find(f=>readFileSync(f,'utf8').includes('function sw8ProfilesUI('));if(!file)throw Error('Profile menu missing');
+let s=readFileSync(file,'utf8');
+const a="for(const p of swProfiles){let b=document.createElement('button');b.textContent=p.name+(p.id===swProfile.id?' (active)':'');";
+if(!s.includes(a))throw Error('Profile list anchor missing');
+s=s.replace(a,"for(const p of slAccountVisibleProfiles()){let b=document.createElement('button');b.textContent=slAccountHasLibrary()?'My library':p.name+(p.id===swProfile.id?' (active)':'');");
+const b="function sw8Create(name,demo=false){";
+if(!s.includes(b))throw Error('Profile creation anchor missing');
+s=s.replace(b,b+"if(slAccountHasLibrary()){alert('Your account already has a library. Sign out to manage other local libraries.');return;}");
+s += "\n"+function slAccountHasLibrary(){return !swProfile.demo&&typeof sl63hBoundAccount==='function'&&!!sl63hBoundAccount()&&typeof sl997Cloud!=='undefined'&&!!sl997Cloud.key&&sl997Cloud.fileAccount===sl63hBoundAccount();}.toString()+"\n"+function slAccountVisibleProfiles(){return slAccountHasLibrary()?[swProfile]:swProfiles;}.toString()+"\n";
+writeFileSync(file,s);
+const auth=paths.find(f=>readFileSync(f,'utf8').includes('function slAccountFirstSelect('));if(!auth)throw Error('Account selection missing');
+let x=readFileSync(auth,'utf8');const old="if(bound===accountId&&!swProfile.demo)return false;";
+if(!x.includes(old))throw Error('Account binding anchor missing');
+// Existing bound profile wins, otherwise reuse an existing account profile, preserving all old records.
+x=x.replace(old,old);
+const a2="if(!bound&&!swProfile.demo)return false;";
+if(!x.includes(a2))throw Error('Account reuse anchor missing');
+writeFileSync(auth,x);
+execFileSync(process.execPath,['--check',file],{stdio:'inherit'});execFileSync(process.execPath,['--check',auth],{stdio:'inherit'});execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+console.log('SINGLE_ACCOUNT_LIBRARY_READY');

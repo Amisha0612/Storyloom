@@ -1,0 +1,36 @@
+
+/* Source: sl38-refinements */
+
+html body #readingPage>#sw935Snapshot{background:var(--sl36-card-bg,var(--paper))!important;border:1px solid color-mix(in srgb,var(--ink) 18%,var(--paper))!important;border-radius:18px!important;padding:18px!important;box-shadow:none!important}
+html body #readingPage #sw935Cards :is(.sl990-stat,.sw936-tile,.sw935-card){border:1px solid color-mix(in srgb,var(--ink) 9%,var(--paper))!important;box-shadow:none!important}
+html body #yearHighlights .year-highlight-layout{align-items:start!important}
+html body #yearHighlights .year-highlight-metrics{min-height:0!important;height:auto!important;align-self:start!important;padding:12px!important}
+html body #yearHighlights .year-highlight-stats-grid{flex:0 0 auto!important;grid-auto-rows:auto!important;gap:8px!important;align-items:start!important}
+html body #yearHighlights .year-highlight-stats-grid :is(.hubcard,.highlight-card){height:auto!important;min-height:0!important;padding:7px 9px!important;gap:2px!important;justify-content:center!important}
+html body #yearHighlights .year-highlight-stats-grid .highlight-card :is(span,small){line-height:1.2!important;margin:0!important}
+@media(min-width:1100px){html body #yearHighlights .year-highlight-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body #yearHighlights .year-highlight-stats-grid .highlight-card b{font-size:clamp(17px,1.6vw,23px)!important;line-height:1.2!important}
+html body #sl25PdfNav[hidden]{display:none!important}
+html body #sl25PdfNav:not([open]){padding:0 12px!important;margin:8px 0!important;min-height:0!important;height:auto!important}
+html body #sl25PdfNav>summary{min-height:40px!important;display:flex!important;align-items:center;cursor:pointer}
+html body #sl25PdfNav button[hidden],html body #sl25PdfNav p:empty{display:none!important}
+html body :is(#insightsPage,#sw7Extra) details.sl28-secondary:not([open]),html body #insightsPage>details:not([open]),html body #insightsPage .sl25-panel:not([open]){height:auto!important;min-height:0!important;padding:0 14px!important;margin:10px 0!important}
+html body :is(#insightsPage,#sw7Extra) details.sl28-secondary>summary,html body #insightsPage>details>summary,html body #insightsPage .sl25-panel>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:10px 0!important;min-height:44px!important;cursor:pointer;background:none!important;box-shadow:none!important;color:var(--ink)!important;list-style:none}
+html body #insightsPage details>summary::-webkit-details-marker{display:none}
+html body #insightsPage>details>summary::after,html body #insightsPage .sl25-panel>summary::after{content:'›';font-size:20px;line-height:1;flex:0 0 auto;transform:rotate(90deg)}
+html body #insightsPage>details[open]>summary::after,html body #insightsPage .sl25-panel[open]>summary::after{transform:rotate(-90deg)}
+html body[data-sl105-shelf=wood] :is(#bookGrid,.sw963-gallery,.sl35-shelf-sample){background:repeating-linear-gradient(2deg,transparent 0 6px,#4b28151c 7px,transparent 9px 17px),repeating-linear-gradient(0deg,#98663a22 0 1px,transparent 2px 80px),linear-gradient(115deg,#d2ac80,#b58557 52%,#dfbb8b)!important;box-shadow:inset 0 0 18px #5232173d!important}
+html body.sw54-dark[data-sl105-shelf=wood] :is(#bookGrid,.sw963-gallery,.sl35-shelf-sample){background:repeating-linear-gradient(2deg,transparent 0 6px,#160e0933 7px,transparent 9px 17px),linear-gradient(115deg,#69472e,#4d301e 52%,#805638)!important;box-shadow:inset 0 0 20px #0005!important}
+html body[data-sl105-shelf=wood] :is(#bookGrid>.tile,.sw963-card,.sl35-shelf-demo){border-bottom:8px solid #855435!important;box-shadow:0 4px 4px #29170c38!important}
+html body #readingDNA .sw975-radar-shape{stroke-width:4!important;stroke-linejoin:round!important;stroke-linecap:round!important}
+html body #readingDNA .sw975-dot{stroke-width:2!important;r:7px}
+html body #readingDNA .sl981-guide{stroke-width:2!important;stroke-opacity:.65!important}
+@media(max-width:620px){html body #readingPage>#sw935Snapshot{padding:12px!important}}
+
+
+/* Source: sl39-style */
+
+html body .sw37-queue-row.sl39-pinned{border-inline-start:3px solid var(--accent,var(--ink))!important}
+html body .sl39-pin-tag{font-weight:650;color:var(--ink)}
+html body .sl39-repair-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+html body .sl39-preflight-result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}

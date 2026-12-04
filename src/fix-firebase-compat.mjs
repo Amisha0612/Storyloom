@@ -1,0 +1,21 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const edit=(f,fn)=>{const s=readFileSync(f,'utf8'),n=fn(s);if(n===s)throw Error('Expected update: '+f);writeFileSync(f,n);};
+const replace=(s,a,b)=>{if(!s.includes(a))throw Error('Missing anchor: '+a.slice(0,100));return s.replace(a,b);};
+edit('source/scripts/020-sl997Audit.js',s=>{
+ s=replace(s,"await sl42Renew();const token=sl997Cloud.token,payload=","if(sl997Cloud.provider==='firebase')await sl42Renew();const token=sl997Cloud.token,payload=");
+ s=replace(s,"const expected=link?sl997Cloud.fileAccount:sl63hBoundAccount();","const expected=(link||refresh)?sl997Cloud.fileAccount:sl63hBoundAccount();");
+ s=replace(s,"async function sl42Finish(user,link=false){const v=await sl42Exchange(user,{link});","async function sl42Finish(user,link=false){const profile=swProfile.id,bound=sl63hBoundAccount();const v=await sl42Exchange(user,{link});if(swProfile.id!==profile||sl63hBoundAccount()!==bound)throw Error('Reading profile changed. Select your intended profile and sign in again.');");
+ s=replace(s,"if(linkButton)linkButton.hidden=sl997Cloud.provider==='firebase';","if(linkButton)linkButton.hidden=sl997Cloud.provider==='firebase'||host.dataset.sl42Enabled!=='1';host.dataset.sl42Provider=sl997Cloud.provider||'';");
+ s=replace(s,"panel.dataset.sl42Enabled=enabled?'1':'0';setBusy(false);","panel.dataset.sl42Enabled=enabled?'1':'0';setBusy(false);slNewCloudVisibility();");
+ s=replace(s,"$('sl39ShowSignup').onclick=()=>show(true);","$('sl39ShowSignup').onclick=()=>{sl42UseLegacy(false);$('sl42Toggle')?.click();};");
+ s=replace(s,"$('sl42EmailPassword').value='';signup=false;mode();status(signup?'Check your inbox.':'Check your inbox for the verification link, then sign in again.');","$('sl42EmailPassword').value='';signup=false;mode();status('Check your inbox for the verification link, then sign in again.');");
+ s=replace(s,"if(!r.user.emailVerified){if(signup)await auth.sendEmailVerification(r.user);","if(!r.user.emailVerified){if(signup)await auth.sendEmailVerification(r.user);$('sl42Resend').hidden=false;");
+ s=replace(s,"sl997CloudStatus('Connected to '+account.account+'. No cloud snapshot yet. Save your first encrypted backup only if this is the intended account.');","sl997CloudStatus(credential?'Signed in. Your library is ready to sync.':'Connected to '+account.account+'. No cloud snapshot yet. Save your first backup only if this is the intended account.');");
+ return s;
+});
+edit('cloud/firebase-auth.mjs',s=>replace(s,"||!claims.email_verified)","||claims.email_verified!==true)"));
+edit('source/scripts/007-button.js',s=>replace(s,'id="sl42Resend">Resend verification email','id="sl42Resend" hidden>Resend verification email'));
+edit('source/styles/059-sl1038-touch-a11y.css',s=>s+'\nhtml body #sw7Extra #sl997CloudPanel #sl42Resend[hidden],html body #sw7Extra #sl997CloudPanel #sl42LinkIdentity[hidden],html body #sw7Extra #sl997CloudPanel[data-sl42-provider="firebase"] #sl63cSecurity{display:none!important}\n');
+execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check','source/scripts/020-sl997Audit.js'],{stdio:'inherit'});

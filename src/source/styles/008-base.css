@@ -1,0 +1,3 @@
+
+/* Source: legacy base */
+#sw834SyncDialog{width:min(760px,94vw);max-height:85vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px}#sw834SyncDialog::backdrop{background:var(--sw42-17131d-cc,#17131dcc)}.sw834-row{padding:13px 0;border-bottom:1px solid var(--line)}.sw834-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px}.sw834-actions label{display:flex;gap:5px;align-items:center}.sw834-actions a{color:var(--plum)}#sw834SyncDialog h2{margin:0}#sw834ReviewList{margin:12px 0}
