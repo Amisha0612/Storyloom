@@ -1,0 +1,15 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+execFileSync(process.execPath,['goodbooks-catalogue-release-previous.mjs'],{stdio:'inherit'});
+const f='source/scripts/020-sl997Audit.js';let s=readFileSync(f,'utf8');
+const anchor='function slDeviceSyncPlan(local,remote,revision,remoteMatchesLast,localMatchesBaseline,exact){';
+assert.equal(s.split(anchor).length,2);
+const helper="function slDeviceReadingContentEqual(a,b){\n if(!a||!b||a.demoProfile||b.demoProfile||!a.base||!b.base||!a.trackerData||!b.trackerData)return false;\n const reading=x=>{const y={...x};delete y.coverCache;delete y.bookDetailCache;delete y.uiPreferences;return y;};\n return slDeviceSemanticEqual(reading(a),reading(b));\n}\n";
+s=s.replace(anchor,helper+anchor+"\n if(Number(revision)>0&&slDeviceReadingContentEqual(local,remote))return 'same';");
+writeFileSync(f,s);
+const style='source/styles/059-sl1038-touch-a11y.css';
+const css="\n/* Storyloom motion: original CSS, inspired by Uiverse and FreeFrontend interaction patterns. */\n@media (prefers-reduced-motion:no-preference){\n html body button:not(:disabled):not([aria-disabled=\"true\"]){transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,box-shadow 180ms ease,scale 120ms ease;}\n html body button:not(:disabled):not([aria-disabled=\"true\"]):active{scale:.98;}\n html body dialog[open]{animation:slMotionDialog 180ms cubic-bezier(.2,.7,.3,1) both;}\n @keyframes slMotionDialog{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}\n html body .sl61s-author-cover img,html body .sl-author-detail-cover img{transition:scale 180ms ease;}\n @media (hover:hover) and (pointer:fine){\n html body .sl61s-author-result:hover .sl61s-author-cover img{scale:1.035;}\n html body .book-card,html body .series-card{transition:box-shadow 180ms ease,translate 180ms ease;}\n html body .book-card:hover,html body .series-card:hover{translate:0 -2px;}\n }\n}\n@media (prefers-reduced-motion:reduce){\n html body button,html body dialog,html body .sl61s-author-cover img,html body .book-card,html body .series-card{animation:none!important;transition:none!important;scale:1!important;translate:none!important;}\n}\n";
+if(!readFileSync(style,'utf8').includes('/* Storyloom motion:'))appendFileSync(style,css);
+execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});
+console.log('STORYLOOM_MOTION_AND_SYNC_PATCH_APPLIED');

@@ -1,0 +1,12 @@
+function slClassIndexFold(v){return String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’'‘]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+function slClassIndexTitle(v){return slClassIndexFold(String(v||'').replace(/\s*\([^()]+,\s*(?:book\s*)?#\s*\d+(?:\.\d+)?\)\s*$/i,''));}
+function slClassIndexAuthor(v){return slClassIndexFold(String(v||'').replace(/\s+(?:and|&)\s+|[,;]\s*/gi,' '));}
+function slCreateClassificationLookup(data){
+ if(!data||data.version!==1||!Array.isArray(data.labels)||!Array.isArray(data.rows)||data.rows.length>50000||data.labels.length>10000)return null;
+ const ids=new Map(),titles=new Map(),add=(m,k,v)=>{if(!k)return;const a=m.get(k)||[];if(!a.includes(v))a.push(v);m.set(k,a)};
+ for(const row of data.rows){if(!Array.isArray(row)||row.length!==9)continue;const [id,gr,title,original,author,...groups]=row;if(typeof id!=='string'||!title||!author||!groups.every(v=>Array.isArray(v)&&v.length<=40&&v.every(n=>Number.isInteger(n)&&n>=0&&n<data.labels.length)))continue;add(ids,id,row);if(gr)add(ids,'gr:'+gr,row);for(const k of new Set([title,original].filter(Boolean)))add(titles,k+'|'+author,row);}
+ function lookup(b){if(!b)return null;const author=slClassIndexAuthor(b.author||b.author_text||(Array.isArray(b.authors)?b.authors.join(', '):''));const keys=[b.title,b.originalTitle].map(slClassIndexTitle).filter(Boolean);if(!author||!keys.length)return null;
+ const compatible=r=>r[4]===author&&keys.some(k=>k===r[2]||k===r[3]);const candidates=[...new Set([b.workId,b.goodreadsId&&'gr:'+b.goodreadsId,b.bookId&&'gr:'+b.bookId,...(Array.isArray(b.alternateBookIds)?b.alternateBookIds.map(v=>'gr:'+v):[])].filter(Boolean).flatMap(k=>ids.get(String(k))||[]))].filter(compatible);
+ const matches=candidates.length?candidates:[...new Set(keys.flatMap(k=>titles.get(k+'|'+author)||[]))];if(matches.length!==1)return null;const row=matches[0],out={version:1,source:{name:'Goodbooks-10k community tags and Storyloom synopsis analysis',url:'https://github.com/zygmuntz/goodbooks-10k',license:'CC BY-SA 4.0',licenseURL:'https://creativecommons.org/licenses/by-sa/4.0/'}};['genres','subjects','moods','tropes'].forEach((k,i)=>out[k]=row[i+5].map(n=>data.labels[n]).filter(v=>typeof v==='string'&&v.length<=100));return out;}
+ return {lookup,count:data.rows.length};
+}

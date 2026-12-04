@@ -1,0 +1,26 @@
+import{readFileSync,writeFileSync,readdirSync}from'node:fs';import{execFileSync}from'node:child_process';import assert from'node:assert/strict';
+const read=f=>readFileSync(f,'utf8'),write=(f,s)=>writeFileSync(f,s),replace=(s,a,b)=>{assert(s.includes(a),'PDF anchor missing: '+a.slice(0,150));return s.replace(a,()=>b)};
+let core,storage;for(const name of readdirSync('source/scripts')){if(!name.endsWith('.js'))continue;const p='source/scripts/'+name,s=read(p);if(s.includes('async function openPdfFile(file,forcedKey='))core=p;if(s.includes("$('sw882Save').onclick=()=>run("))storage=p;}assert(core&&storage,'PDF modules unavailable');let s=read(core);
+const end="updatePdfBookMeta();renderPdfBookmarks();renderReadingHub();renderInsights();renderBookActivity();return true}catch(e)";
+s=replace(s,end,"updatePdfBookMeta();renderPdfBookmarks();renderReadingHub();renderInsights();renderBookActivity();Promise.resolve().then(()=>window.slPdfKeepOpenedCopy?.({file,id,hash:fileHash,current:stillCurrent})).catch(e=>{if(stillCurrent()&&pdfActiveBookKey===id){const status=document.getElementById('sw882Status');if(status)status.textContent='PDF opened, but could not be kept on this device. '+(e.message||'Local storage unavailable.');}});return true}catch(e)");
+const prior="document.getElementById('pdfState').textContent='Different PDF edition not opened. Your saved reading position is unchanged.'";
+s=replace(s,prior,"document.getElementById('pdfState').textContent='Different PDF edition not opened. Your saved reading position is unchanged. Choose the original PDF, or open this edition again and accept the page-number warning.'");
+write(core,s);let d=read(storage);
+d=replace(d,"$('sw882Save').onclick=()=>run(",read('pdf-keep-opened.js')+"\n$('sw882Save').onclick=()=>run(");
+d=replace(d,"if(!v)throw new Error('No stored PDF for this book.');","if(!v){if(pdfDoc&&pdfOpenedFile&&pdfActiveBookKey===k){const f=pdfOpenedFile;await slPdfKeepOpenedCopy({file:f,id:k,hash:getTrack(selectedPdfBook()).pdfContentSha256||'',current});return;}status('No PDF file is saved on this device for this book. Choose the original PDF to reopen it, or use Recover older stored PDFs below. Your saved page is retained.');$('sw884Library').open=true;await refreshLibrary();return;}");
+d=replace(d,"status(opened===true&&pdfDoc&&pdfActiveBookKey===k?'Stored PDF opened.':'PDF could not be rendered. Use Open PDF in browser if available.');","status(opened===true&&pdfDoc&&pdfActiveBookKey===k?'Stored PDF opened.':String($('pdfState')?.textContent||'').includes('Different PDF edition not opened')?'Stored file is a different edition. Your previous position is retained. Open stored PDF again to accept the edition warning, or choose the original file.':'Stored PDF was not opened. Your saved reading position is retained.');");
+d=replace(d,"if(!visible.length){host.textContent='No stored PDFs match this library.';return;}","if(!visible.length){host.textContent=rows.length?'No stored PDFs match the books in this library. Existing unmatched files have not been deleted.':'No PDF files are saved for this profile on this device. Your reading progress is separate. Choose a PDF to keep a local copy automatically, or recover older stored PDFs below.';return;}");
+d=replace(d,"open.textContent='Resume';remove.textContent='Remove';","open.textContent='Resume';remove.textContent='Remove';");
+// Avoid nesting run() and clicking a second handler when resuming from the stored list.
+d=replace(d,"$('sw882Open').click();","await openStoredPdf(k=>k===r.key?selected:null,r.key,current);");
+// Named helper directly opens the stored record for both entry points.
+const start="$('sw882Open').onclick=()=>run(async()=>{const k=key(),current=sl65PdfOwner(),v=await operation('readonly',k,undefined,current);";
+d=replace(d,start,"async function openStoredPdf(selected,k,current){const v=await operation('readonly',k,undefined,current);");
+const guard="if(!current()||key()!==k)return;if(!v)";
+d=replace(d,guard,"if(!current()||key()!==k||!selected(k))return;if(!v)");
+const close=":'Stored PDF was not opened. Your saved reading position is retained.');});";
+d=replace(d,close,":'Stored PDF was not opened. Your saved reading position is retained.');}\n$('sw882Open').onclick=()=>run(()=>openStoredPdf(k=>selectedPdfBook(),key(),sl65PdfOwner()));");
+write(storage,d);
+const template='source/template.html';let h=read(template);h=replace(h,'Your PDF stays on your device. Progress is saved locally; reopen the PDF after refreshing.','Your PDF is kept on this device after a successful open. Use Open stored PDF to resume. Reading progress is saved separately.');write(template,h);
+const fresh='storyloom-shell-10.40.7-pdf-storage',old='storyloom-shell-10.40.6-autosync';for(const p of [template,'sw.template.js',...['source/scripts','source/styles'].flatMap(d=>readdirSync(d).filter(n=>/\.(js|css)$/.test(n)).map(n=>d+'/'+n))]){const x=read(p);if(x.includes(old))write(p,x.replaceAll(old,fresh));}
+for(const f of [core,storage])execFileSync('node',['--check',f],{stdio:'inherit'});execFileSync('node',['source/assemble.mjs','--write'],{stdio:'inherit'});write('tests/pdf-storage-repair.test.mjs',read('pdf-storage-repair-tests.mjs'));execFileSync('node',['--test','tests/pdf-storage-repair.test.mjs'],{stdio:'inherit'});console.log('PDF_STORAGE_RECOVERY_VERIFIED');

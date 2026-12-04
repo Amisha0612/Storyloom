@@ -1,0 +1,25 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const filename='verify-build.mjs';
+let source=readFileSync(filename,'utf8');
+const before="const core=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','pdf-cache-files.js','sw.js'];";
+const after="const core=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','pdf-cache-files.js','sw.js','catalogue-classifications.json'];";
+const marker="const root=await realpath(directory);";
+if(!source.includes(before)||!source.includes(marker))throw Error('Classification release verifier changed');
+source=source.replace(before,after).replace(marker,marker+`
+ const classification=JSON.parse((await bytes('catalogue-classifications.json')).toString('utf8'));
+ assert(classification.version===1&&Array.isArray(classification.labels)&&Array.isArray(classification.rows),'Invalid classification index');
+ assert(classification.labels.every(v=>typeof v==='string'&&v.trim()&&v.length<=100),'Invalid classification labels');
+ assert(classification.rows.every(r=>Array.isArray(r)&&r.length===9&&r.slice(0,5).every(v=>typeof v==='string')&&r.slice(5).every(g=>Array.isArray(g)&&g.every(i=>Number.isInteger(i)&&i>=0&&i<classification.labels.length))),'Invalid classification rows');
+ if(process.env.VERCEL==='1')assert(classification.rows.length>0,'Empty hosted classification index');
+`);
+writeFileSync(filename,source);
+const testFile='tests/runtime-release.test.mjs';
+let tests=readFileSync(testFile,'utf8');
+const fixtureAnchor="try{for(const n of files)await write(n,'synthetic asset '+n);";
+if(!tests.includes(fixtureAnchor))throw Error('Release fixture changed');
+tests=tests.replace(fixtureAnchor,fixtureAnchor+"await write('catalogue-classifications.json',JSON.stringify({version:1,labels:['Fantasy'],rows:[['fixture:1','1','fixture title','','fixture author',[0],[],[],[]]]}));");
+writeFileSync(testFile,tests);
+const hook='pdf-storage-repair.mjs';
+const extra=readFileSync('patch-classification-offline.mjs','utf8');
+writeFileSync(hook,readFileSync(hook,'utf8')+'\nawait import("./patch-classification-offline.mjs");\n');
+await import('./prepare-trusted-device.mjs');

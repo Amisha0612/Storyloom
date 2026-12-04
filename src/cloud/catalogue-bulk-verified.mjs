@@ -1,0 +1,14 @@
+export const fold=x=>String(x??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const names=b=>Array.isArray(b.authors)&&b.authors.length?b.authors:typeof b.author==='string'?[b.author]:[];
+export function wikiTitle(b){const t=String(b.originalTitle||b.title||'').trim();if(t.length<3||t.length>140||/\b(?:box(?:ed)? set|omnibus|volume|vol\.?\s*\d|preview|abridged|collected|complete works)\b|[|#]/i.test(t))return '';return t;}
+export function articleMatch(b,page){if(!page||page.missing||page.pageprops?.disambiguation!==undefined||!page.fullurl||typeof page.extract!=='string')return null;const t=wikiTitle(b);const a=names(b);if(!t||a.length!==1||typeof a[0]!=='string'||fold(a[0]).split(' ').length<2)return null;
+const title=String(page.title||'').replace(/\s*\((?:novel|book|memoir|novella|short story|play|poetry collection|collection)\)\s*$/i,'');
+if(fold(title)!==fold(t))return null;const content=page.extract.trim();if(content.length<140||content.length>3000)return null;const first=fold(content.slice(0,450)),author=fold(a[0]);if(!(' '+first+' ').includes(' '+author+' '))return null;
+if(!/\b(?:novel|book|novella|memoir|anthology|collection|play|short story|autobiography|biography|poem)\b/i.test(content.slice(0,300)))return null;
+const raw=content.slice(0,320);const year=Number(b.publishedDate);const match=raw.match(/\b((?:17|18|19|20)\d{2})\s+(?:historical\s+|fictional\s+|fantasy\s+|science fiction\s+|romance\s+|mystery\s+|nonfiction\s+|gothic\s+|dystopian\s+){0,3}(?:novel|book|novella|memoir|collection)\b/i);
+if(Number.isInteger(year)&&year>0&&match&&Math.abs(Number(match[1])-year)>1)return null;
+const u=new URL(page.fullurl);if(u.protocol!=='https:'||u.hostname!=='en.wikipedia.org'||!u.pathname.startsWith('/wiki/'))return null;
+return {description:content+'\n\nSource: Wikipedia contributors, '+page.title+' ('+page.fullurl+'). CC BY-SA 4.0; introductory extract.',descriptionSource:page.fullurl,descriptionLicense:'https://creativecommons.org/licenses/by-sa/4.0/',descriptionAttribution:'Wikipedia contributors, '+page.title,descriptionKind:'article introduction'};
+}
+export function localKey(b){const title=String(b.originalTitle||b.title||'');const a=names(b);const year=Number(b.publishedDate);if(a.length!==1||typeof a[0]!=='string'||!Number.isInteger(year)||year<1||!wikiTitle(b)||!fold(a[0])||!fold(title))return null;return fold(title)+'|'+fold(a[0])+'|'+year;}
+export function safeReuse(target,peers){const key=localKey(target);if(!key)return null;const group=peers.filter(b=>localKey(b)===key);if(group.length!==1)return null;const p=group[0];if(p.descriptionSource!=='Storyloom original editorial synopsis'||String(p.description||'').trim().length<80||String(target.description??'').trim())return null;return {description:p.description,descriptionSource:p.descriptionSource,descriptionReuseEvidence:'exact title, single author, publication year; unique other catalogue work'};}

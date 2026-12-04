@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
+const s=readFileSync('source/scripts/020-sl997Audit.js','utf8');
+const start=s.indexOf('function slDeviceCanonical('),end=s.indexOf('function slDeviceSyncPlan(',start);
+assert(start>=0&&end>start);
+const {eq}=vm.runInNewContext(s.slice(start,end)+';({eq:slDeviceReadingContentEqual})');
+const a={app:'Storyloom',base:{books:[{bookId:'1',title:'A',author:'Writer',rating:4,shelf:'read',coverUrl:'one',description:'old'}],series:[]},trackerData:{books:{'1':{rating:4}},sessions:[{page:2}],libraryBase:{books:[{bookId:'1',title:'A',description:'a'}],series:[]}},overrides:{},coverCache:{a:'x'},uiPreferences:{theme:'dark'}};
+test('imported metadata, cache and device appearance alone are not reading conflicts',()=>{const b=structuredClone(a);b.base.books[0].coverUrl='two';b.base.books[0].description='new';b.trackerData.libraryBase.books[0].description='b';b.coverCache={a:'y'};b.uiPreferences={theme:'light'};assert(eq(a,b));assert.equal(a.base.books[0].description,'old');});
+test('real changes still require review, including notes, ratings, identities and user overrides',()=>{for(const mutate of [b=>b.base.books[0].rating=1,b=>b.base.books[0].bookId='2',b=>b.trackerData.sessions[0].page=9,b=>b.overrides['1']={description:'my correction'},b=>b.base.books[0].shelf='want-to-read']){const b=structuredClone(a);mutate(b);assert(!eq(a,b));}});
+test('session retry and compact review are additive and require remembered credentials',()=>{const js=readFileSync('source/scripts/091-inline.js','utf8').split('/* Storyloom persistent session and compact sync */').at(-1);new vm.Script(js).runInNewContext({});assert(js.includes('sl63hRemembered().token!==initial.token'));assert(js.includes('Library sync needs review'));assert(!js.includes('sl63hRememberWrite(null)'));});

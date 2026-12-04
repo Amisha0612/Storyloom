@@ -1,0 +1,74 @@
+/* Storyloom adaptive reading layout. The existing content remains mounted, navigable, and editable. */
+html.sl-theme-boot{background:var(--sl-boot-background,#fbf8f2)!important;color:var(--sl-boot-ink,#372e3e)!important;}
+html.sl-theme-boot body{visibility:hidden!important;}
+html.sl-theme-boot::after{content:"Storyloom";position:fixed;inset:0;display:grid;place-items:center;font:500 1.45rem/1.4 Georgia,serif;letter-spacing:.05em;color:var(--sl-boot-ink,#372e3e);pointer-events:none;}
+html.sl-theme-boot *,html.sl-theme-boot *::before,html.sl-theme-boot *::after{transition:none!important;animation:none!important;}
+/* Improve visual rhythm and dense content without removing sections. */
+html body #readingPage>.panel:has(#sessionList)>.sectionhead,
+html body #readingPage>.panel:has(#notesList)>.sectionhead{margin-bottom:14px!important;}
+html body #readingPage #recentFinished{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;gap:12px!important;align-items:stretch;}
+html body #readingPage #recentFinished>.readingrow{min-width:0;min-height:0;align-items:start;gap:10px!important;margin:0!important;padding:10px!important;}
+html body #readingPage #recentFinished>.empty-state{grid-column:1/-1;}
+html body #readingPage #recentFinished .readingrow img{object-fit:contain;aspect-ratio:2/3;}
+html body #readingPage .year-highlights .sectionhead{align-items:flex-start!important;}
+html body #readingPage #hubStats,html body #readingPage #yearHighlights,html body #insightsPage #insightStats,html body #insightsPage #yearCompare{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))!important;gap:10px!important;align-items:stretch;}
+html body #readingPage #hubStats>*,html body #readingPage #yearHighlights>*,html body #insightsPage #insightStats>*,html body #insightsPage #yearCompare>*{min-width:0;overflow-wrap:anywhere;}
+html body #readingPage #sessionList{gap:14px!important;}
+html body #readingPage #sessionList>*{min-width:0;}
+html body #readingPage #sessionList .journal-entry{padding:14px!important;}
+html body #readingPage #sessionList .pillrow{gap:7px!important;flex-wrap:wrap!important;}
+html body #insightsPage .insightgrid{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important;gap:16px!important;}
+html body #discoverPage .discover-jumps,html body #readingPage .sw871-chapters{gap:8px!important;}
+html body #discoverPage .discover-jumps a,html body #readingPage .sw871-chapters button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:normal;}
+html body #readingPage .sl-monthly-comparison-wrap{overflow:auto;max-width:100%;}
+html body #readingPage .sl-monthly-comparison th,html body #readingPage .sl-monthly-comparison td{padding:11px 16px!important;}
+@media (min-width:1050px){
+ /* Reading activity stays in one section, but independent tools share horizontal space. */
+ html body #readingPage>.panel:has(#sessionList){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px!important;align-items:start;}
+ html body #readingPage>.panel:has(#sessionList)>.sectionhead,
+ html body #readingPage>.panel:has(#sessionList)>#sessionList{grid-column:1/-1;}
+ html body #readingPage>.panel:has(#sessionList)>.sw852-timer{grid-column:1/-1;margin:0!important;}
+ html body #readingPage>.panel:has(#sessionList)>#sw851Calendar,html body #readingPage>.panel:has(#sessionList)>#sw853Panel{min-width:0;margin:0!important;}
+ html body #readingPage #sessionList{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;}
+ html body #readingPage #sessionList>.empty-state{grid-column:1/-1;}
+ html body #readingPage .year-highlights .hubgrid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))!important;}
+ html body #insightsPage #yearCompare{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;}
+}
+@media (max-width:760px){
+ html body #readingPage .sl979-pagehead h2,html body #insightsPage .sl979-pagehead h2,html body #discoverPage .sl979-pagehead h2{font-size:clamp(23px,5.8vw,28px)!important;line-height:1.16!important;}
+ html body #readingPage>.panel,html body #insightsPage>.panel,html body #discoverPage>.panel{padding:12px!important;margin-block:0 14px!important;border-radius:14px!important;}
+ html body #readingPage .sectionhead,html body #insightsPage .sectionhead,html body #discoverPage .sectionhead{gap:8px!important;margin-bottom:10px!important;}
+ html body #readingPage .sectionhead p,html body #insightsPage .sectionhead p,html body #discoverPage .sectionhead p{font-size:13px!important;line-height:1.4!important;margin-top:4px!important;}
+ html body #readingPage .sw871-edition{margin:6px 0!important;}
+ html body #readingPage .sw871-chapters,html body #discoverPage .discover-jumps{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:4px;gap:7px!important;padding:2px 2px 8px!important;max-width:100%;overscroll-behavior-inline:contain;}
+ html body #readingPage .sw871-chapters button,html body #discoverPage .discover-jumps a{flex:0 0 auto!important;min-height:44px!important;white-space:nowrap!important;scroll-snap-align:start;padding:8px 12px!important;}
+ html body #readingPage #hubStats,html body #readingPage #yearHighlights,html body #insightsPage #insightStats,html body #insightsPage #yearCompare{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-block:8px 14px!important;}
+ html body #readingPage #hubStats>*,html body #readingPage #yearHighlights>*,html body #insightsPage #insightStats>*,html body #insightsPage #yearCompare>*{padding:10px!important;min-height:0!important;}
+ /* Show a peek of the next card; scroll horizontally, keep every existing action accessible. */
+ html body #readingPage #recentFinished{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(82%,300px);gap:10px!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:2px 2px 10px!important;overscroll-behavior-inline:contain;align-items:stretch;}
+ html body #readingPage #recentFinished>.readingrow{scroll-snap-align:start;min-width:0;max-width:100%;margin:0!important;min-height:0!important;gap:9px!important;}
+ html body #readingPage #recentFinished>.empty-state{grid-column:auto;min-width:0;}
+ html body #readingPage #recentFinished .readingrow .book-actions{gap:5px!important;flex-wrap:wrap!important;}
+ html body #readingPage #recentFinished .readingrow .book-title-button{line-height:1.25!important;text-align:left!important;}
+ html body #readingPage #recentFinished .readingrow img{max-width:76px;max-height:114px;object-fit:contain;}
+ html body #readingPage #sessionList{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;}
+ html body #readingPage #sessionList .journal-entry{padding:12px!important;}
+ html body #readingPage #sessionList .pillrow{display:flex!important;gap:7px!important;}
+ html body #readingPage .sl-monthly-comparison th,html body #readingPage .sl-monthly-comparison td{padding:9px 11px!important;}
+ html body #readingPage .sw852-timer{gap:10px!important;padding:12px!important;}
+ html body #readingPage .sw852-timer .section-actions{display:flex!important;flex-wrap:wrap!important;gap:7px!important;}
+ html body #readingPage .sw852-timer .section-actions button{min-height:44px!important;flex:1 1 auto!important;}
+ html body #insightsPage .insightgrid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;}
+ html body #insightsPage .reading-tools,html body #discoverPage .reading-tools{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:end;}
+ html body #insightsPage .reading-tools label,html body #discoverPage .reading-tools label{min-width:0;flex:1 1 132px;}
+ html body #insightsPage .reading-tools select,html body #discoverPage .reading-tools select{max-width:100%;min-height:44px!important;font-size:16px!important;}
+ /* Cover grid stays readable; the existing list toggle is respected. */
+ html body:not([data-sl61p-layout="list"]) #booksPage #bookGrid,
+ html body #standalonePage #standaloneGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+ html body #booksPage #bookGrid>*,html body #standalonePage #standaloneGrid>*,html body #seriesPage #seriesGrid>*{min-width:0;overflow-wrap:anywhere;}
+ html body #booksPage #bookGrid .empty-state,html body #standalonePage #standaloneGrid .empty-state{grid-column:1/-1;}
+ html body #seriesPage #seriesRadar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;}
+ html body #seriesPage #seriesRadar button{padding:9px!important;min-height:60px!important;}
+}
+@media(max-width:360px){html body #readingPage #recentFinished{grid-auto-columns:90%;}html body #readingPage #hubStats,html body #readingPage #yearHighlights,html body #insightsPage #insightStats{gap:6px!important;}html body #readingPage #hubStats>*,html body #readingPage #yearHighlights>*{padding:8px!important;}}
+@media(prefers-reduced-motion:reduce){html body #readingPage #recentFinished,html body #readingPage .sw871-chapters,html body #discoverPage .discover-jumps{scroll-behavior:auto!important;scroll-snap-type:none;}}

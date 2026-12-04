@@ -1,0 +1,31 @@
+/* Display-only cleanup. Never mutate library data or discovery labels. */
+function slCleanClassificationDisplay(groups={}){
+ const kinds=['genres','subjects','moods','tropes'];
+ const fold=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[\u2010-\u2015_-]+/g,' ').replace(/\s+/g,' ').trim();
+ const aliases={'romantic fantasy':'romantasy','fantasy romance':'romantasy'};
+ const key=v=>aliases[fold(v)]||fold(v);
+ const format=v=>key(v)==='romantasy'?'Romantasy':String(v).trim().replace(/\s+/g,' ');
+ const clean={...groups};
+ for(const kind of kinds){
+  const seen=new Set();clean[kind]=[];
+  for(const v of Array.isArray(groups[kind])?groups[kind]:[]){
+   if(typeof v!=='string'||!key(v)||seen.has(key(v)))continue;
+   seen.add(key(v));clean[kind].push(kind==='genres'?format(v):v.trim().replace(/\s+/g,' '));
+  }
+ }
+ const genreKeys=new Set(clean.genres.map(key));
+ const covered=new Set();
+ if(genreKeys.has('romantasy')){covered.add('romance');covered.add('fantasy');}
+ if(genreKeys.has('dark romance'))covered.add('romance');
+ if(genreKeys.has('dark fantasy'))covered.add('fantasy');
+ if(genreKeys.has('historical romance')||genreKeys.has('contemporary romance')||genreKeys.has('paranormal romance')||genreKeys.has('sports romance'))covered.add('romance');
+ clean.genres=clean.genres.filter(v=>!covered.has(key(v)));
+ // An exact repeated tag belongs to its more descriptive category, not every section.
+ const used=new Set();
+ for(const kind of ['tropes','genres','moods','subjects']){
+  clean[kind]=clean[kind].filter(v=>{const k=key(v);if(used.has(k))return false;used.add(k);return true;});
+ }
+ // Keep broad genre echoes out of subjects as well.
+ clean.subjects=clean.subjects.filter(v=>!covered.has(key(v)));
+ return clean;
+}

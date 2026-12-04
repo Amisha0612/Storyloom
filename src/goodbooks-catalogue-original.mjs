@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync} from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+const f='cloud/catalogue.mjs';let s=readFileSync(f,'utf8');const swap=(a,b)=>{assert(s.includes(a),a.slice(0,120));s=s.replace(a,b);};
+swap("start+=60","start+=120");swap("valid.slice(start,start+60)","valid.slice(start,start+120)");
+swap("fold([row.title,row.author].join(' '))","fold([row.title,row.originalTitle,row.author].join(' '))");
+swap("tokens=fold(title+' '+author).split(' ')","tokens=fold(title+' '+(row.originalTitle||'')+' '+author).split(' ')");
+swap("if(title===q.norm)return 250;","if(title===q.norm||fold(row.originalTitle)===q.norm)return 250;");
+swap("b.score-a.score||a.row.title.localeCompare(b.row.title)","b.score-a.score||(b.row.cataloguePopularity||0)-(a.row.cataloguePopularity||0)||a.row.title.localeCompare(b.row.title)");
+swap("rank(b,q)-rank(a,q)||a.title.localeCompare(b.title)","rank(b,q)-rank(a,q)||(b.cataloguePopularity||0)-(a.cataloguePopularity||0)||a.title.localeCompare(b.title)");
+swap("name|pgname","name|pgname|grname");
+const cache="if(cached){const old=JSON.parse(cached.result);return {...old,rows:old.rows,ok:true,cached:true,shared:true};}";
+swap(cache,"if(cached){const old=JSON.parse(cached.result);const merged=new Map([...indexed.rows,...old.rows].map(b=>[b.workId,b]));return {...old,rows:[...merged.values()].sort((a,b)=>rank(b,q)-rank(a,q)||(b.cataloguePopularity||0)-(a.cataloguePopularity||0)||a.title.localeCompare(b.title)).slice(0,48),ok:true,cached:true,shared:true};}");
+writeFileSync(f,s);
+const p='source/scripts/057-sl116-sources.js';let b=readFileSync(p,'utf8');
+b=b.replace("'title','author','workId','isbn13'","'title','originalTitle','author','workId','sourceDataset','sourceLicense','sourceAttribution','isbn13'");
+const q='source/scripts/015-sw836-ui.js';let x=readFileSync(q,'utf8');const anchor="const links=[['Goodreads',bookUrl(book)],";assert(x.includes(anchor));x=x.replace(anchor,anchor+"...(b.sourceDataset?[[b.sourceAttribution||'Catalogue dataset',b.sourceDataset],['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']]:[]),");
+writeFileSync(p,b);writeFileSync(q,x);
+for(const file of [f,p,q,'cloud/goodbooks.mjs','ops/import-goodbooks.mjs'])execFileSync(process.execPath,['--check',file],{stdio:'inherit'});execFileSync(process.execPath,['source/assemble.mjs','--write'],{stdio:'inherit'});console.log('GOODBOOKS_CATALOGUE_INTEGRATED');
