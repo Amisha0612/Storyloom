@@ -14,7 +14,7 @@ export function applyUx(input){
    // V21 changes the legacy filter heading, without changing its behavior.
    if(name==='series filters' && !html.includes(before)){
      const current=before.replace("label.textContent='Explore the listed reading order';","label.textContent='Filter reading order';");
-     assert.equal(html.split(current).length,2,'Expected one V21 series filter implementation');
+     assert.equal(html.split(current).length,2,'Missing or ambiguous release anchor: series filters (V21)');
      html=html.replace(current,()=>after);changes.push(name);continue;
    }
    // V8 adds a native page turn and the edition-position write after canvas
