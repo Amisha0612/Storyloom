@@ -1,6 +1,7 @@
 import {execFileSync} from 'node:child_process';
 
-// The V30 preparation stages transform the source in order before asset verification.
+// Existing production transformation sequence retained; the new UX layer runs
+// after Work's verified appearance/search changes, never on stale source modules.
 const stages = [
   'storyloom-navigation-release.mjs',
   'storyloom-release-overlay.mjs',
@@ -34,10 +35,13 @@ const stages = [
   'storyloom-catalogue-repair.mjs',
   'storyloom-appearance-repair.mjs',
   'storyloom-search-navigation.mjs',
-  'ops/repair-reviewed-catalogue.mjs',
-  'build.mjs',
+  'storyloom-next-ux.mjs',
 ];
 
-for (const stage of stages) {
-  execFileSync(process.execPath, [stage], {stdio:'inherit'});
-}
+const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
+for(const stage of stages)run(stage);
+run('--test','tests/storyloom-next-ux.test.mjs','tests/actual-component-motion-v3.test.mjs','tests/motion-rhythm-v2.test.mjs','tests/dashboard-layout.test.mjs','tests/catalogue-canonical.test.mjs');
+run('smoke-pdf.mjs');
+run('build.mjs'); // build.mjs verifies asset and offline-cache integrity before publishing dist.
+// Catalogue maintenance is executed separately from this UI release.
+// Do not mutate production data from a preview or an ordinary asset build.

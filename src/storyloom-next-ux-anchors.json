@@ -1,0 +1,67 @@
+[
+  [
+    "series filters",
+    "function sw897Controls(s,books){if(sw897SeriesId!==s.id){sw897SeriesId=s.id;sw897Filter='all'}const grid=document.getElementById('mBookGrid');let root=document.getElementById('sw897Filters');if(!root){root=document.createElement('div');root.id='sw897Filters';root.className='sw897-filters';grid.before(root)}root.replaceChildren();const label=document.createElement('div');label.className='muted';label.textContent='Explore the listed reading order';root.append(label);const group=document.createElement('div');group.className='sw897-buttons';group.setAttribute('role','group');group.setAttribute('aria-label','Filter series reading order');for(const [value,name] of [['all','All titles'],['main','Main books'],['extras','Extras'],['library','In library'],['unread','Unread in library'],['missing','Missing'],['upcoming','Upcoming'],['uncertain','Unconfirmed']]){const count=books.filter(x=>sw897Match(x,value)).length;const btn=document.createElement('button');btn.type='button';btn.className='secondary smallbtn';btn.textContent=name+' · '+count;btn.setAttribute('aria-pressed',String(sw897Filter===value));btn.onclick=()=>{sw897Filter=value;shelfwisePages.detail=1;renderSeriesDetailPage();root.querySelectorAll('button')[['all','main','extras','library','unread','missing','upcoming','uncertain'].indexOf(value)]?.focus()};group.append(btn)}root.append(group);return books.filter(x=>sw897Match(x,sw897Filter))}",
+    "function sw897Controls(s,books){if(sw897SeriesId!==s.id){sw897SeriesId=s.id;sw897Filter='all'}const grid=document.getElementById('mBookGrid');let root=document.getElementById('sw897Filters');if(!root){root=document.createElement('div');root.id='sw897Filters';root.className='sw897-filters';grid.before(root)}root.replaceChildren();const group=document.createElement('div');group.className='sw897-buttons';group.setAttribute('role','group');group.setAttribute('aria-label','Filter reading order');const primary=[['all','All books'],['library','In library'],['missing','Not in your library']],extra=[['main','Main books'],['extras','Extras'],['unread','Unread in library'],['upcoming','Upcoming'],['uncertain','Unconfirmed']].filter(([v])=>{const count=books.filter(x=>sw897Match(x,v)).length;return count>0&&count<books.length});if(![...primary,...extra].some(([v])=>v===sw897Filter))sw897Filter='all';const choose=v=>{sw897Filter=v;shelfwisePages.detail=1;renderSeriesDetailPage();(root.querySelector('[data-series-filter=\"'+v+'\"]')||root.querySelector('[data-series-filter=more]'))?.focus()};for(const [value,name] of primary){const count=books.filter(x=>sw897Match(x,value)).length;const btn=document.createElement('button');btn.type='button';btn.className='secondary smallbtn';btn.dataset.seriesFilter=value;btn.textContent=name+' · '+count;btn.setAttribute('aria-pressed',String(sw897Filter===value));btn.onclick=()=>choose(value);group.append(btn)}if(extra.length){const select=document.createElement('select');select.setAttribute('aria-label','More reading order filters');select.dataset.seriesFilter='more';select.add(new Option('More filters',''));for(const [value,name] of extra)select.add(new Option(name+' · '+books.filter(x=>sw897Match(x,value)).length,value));select.value=extra.some(([v])=>v===sw897Filter)?sw897Filter:'';select.onchange=()=>choose(select.value||'all');group.append(select)}root.append(group);return books.filter(x=>sw897Match(x,sw897Filter))}"
+  ],
+  [
+    "PDF snapshot",
+    " // Commit visible pixels only after the new reading position has been saved.\n",
+    " // Commit visible pixels only after the new reading position has been saved.\n const slTurn=window.slPageTurn?.capture(canvas,{direction:target>pdfCurrent?1:-1,eligible:pageChanged&&Math.abs(target-pdfCurrent)===1&&!stagedCanvas&&!alreadySaved});\n"
+  ],
+  [
+    "PDF turn",
+    "pdfCurrent=target;void sl63vPdfText.update();",
+    "pdfCurrent=target;window.slPageTurn?.play(slTurn,canvas);void sl63vPdfText.update();"
+  ],
+  [
+    "author profile",
+    "authorHero.append(name,metrics);list.append(authorHero)}",
+    "authorHero.append(name,metrics);list.append(authorHero);window.slAuthorProfile?.(authorHero,bib.name,rows.map(b=>b.title))}"
+  ],
+  [
+    "author auto search",
+    "if(bib&&!own.length&&!sl63gAutoAttempted&&!sl47Busy&&dialog.open)",
+    "if(bib&&!sl63gAutoAttempted&&!sl47Busy&&dialog.open)"
+  ],
+  [
+    "series label",
+    "Review missing books · ",
+    "Explore remaining books · "
+  ],
+  [
+    "series help",
+    "Add selected published catalogue titles to Want to Read. Upcoming titles are excluded.",
+    "Add published books to your Want to Read shelf."
+  ],
+  [
+    "series source title",
+    "s.textContent='Series information & sources';d.append(s);e.before(d);d.append(e,links)",
+    "s.textContent='Publication information';d.append(s);const originalParent=e.parentNode;const modal=e.closest('.modal');d.append(e,links);(modal||originalParent).append(d)"
+  ],
+  [
+    "queue reduced motion",
+    "const entries=new Map(),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;",
+    "const entries=new Map(),reduced=()=>document.documentElement.dataset.slMotion==='minimal'||matchMedia('(prefers-reduced-motion: reduce)').matches;"
+  ],
+  [
+    "palette-based wallpaper",
+    "if(['starry','aurora','sunset','frost','gothic','forest','autumn','cherry','lavender'].includes(id)){glow(moonX,moonY,h*.34,dark?'#c8d5ff32':'#fff0b98a');orb(moonX,moonY,Math.min(w,h)*.055,dark?'#e4e7e9':'#fff0c5',.88)}",
+    "if(['starry','aurora','sunset','frost','gothic','forest','autumn','cherry','lavender'].includes(id)){const warm=id==='sunset'||id==='autumn',halo=warm?(dark?'#c8d5ff32':'#fff0b98a'):mix(p.bg,p.ornament,dark?.65:.48)+(dark?'32':'70'),moon=warm?(dark?'#e4e7e9':'#fff0c5'):mix(p.bg,p.ornament,dark?.78:.35);glow(moonX,moonY,h*.34,halo);orb(moonX,moonY,Math.min(w,h)*.055,moon,.88)}"
+  ],
+  [
+    "successful add",
+    "(series){activeSeriesDetail=series;activeSeriesBooks=orderedKnown(series);renderSeriesDetailPage()}}return true}",
+    "(series){activeSeriesDetail=series;activeSeriesBooks=orderedKnown(series);renderSeriesDetailPage()}}window.slReleaseMotion?.confirm(shelf==='read'?'finished':'added');return true}"
+  ],
+  [
+    "successful completion",
+    "d shelf does not imply a known finish date. */if(!persistTracker()){rollback();return}sw831Refresh()}",
+    "d shelf does not imply a known finish date. */if(!persistTracker()){rollback();return}sw831Refresh();if(chosenShelf==='read'&&old.shelf!=='read')window.slReleaseMotion?.confirm('finished')}"
+  ],
+  [
+    "book detail transition",
+    "back.style.display='flex';hydrateCovers(back);const refresh=document.getElementById('refreshOpenBookDetails');",
+    "back.style.display='flex';hydrateCovers(back);window.slReleaseMotion?.detail(enc);const refresh=document.getElementById('refreshOpenBookDetails');"
+  ]
+]
