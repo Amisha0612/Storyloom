@@ -10,7 +10,7 @@ Use Node.js 22 and a clean checkout. The V30 preparation scripts generate applic
 
 ```sh
 npm install --ignore-scripts --omit=dev --no-audit --no-fund
-sh -ec "$(node -p "require('./vercel.json').buildCommand")"
+node release-production.mjs
 ```
 
 With Playwright and Chromium available, run `node tests/check-reading-navigation.cjs dist/index.html`. Set `CHROMIUM_PATH` when using a separately installed Chromium executable.
