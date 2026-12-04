@@ -8,7 +8,7 @@ function createReadingEdition(select){
  const top=E('div','sl-edition-feature'),copy=E('div','sl-edition-copy'),kicker=E('small','sl-edition-kicker'),title=E('h3','sl-edition-title'),author=E('p','sl-edition-author'),desc=E('p','sl-edition-desc'),actions=E('div','sl-edition-actions'),visual=E('div','sl-edition-art');
  const heading=E('div','sl-edition-shelf-head'),shelfTitle=E('h3',null,'Ready for your next chapter'),controls=E('div','sl-edition-shelf-controls'),rail=E('div','sl-edition-shelf');
  rail.setAttribute('aria-label','Book selections');rail.tabIndex=0;
- const more=B('Explore books','secondary sl-edition-text',()=>nav('discover')),prev=B('‹','secondary sl-edition-arrow',()=>scroll(-1)),next=B('›','secondary sl-edition-arrow',()=>scroll(1));prev.setAttribute('aria-label','Previous books');next.setAttribute('aria-label','Next books');
+ const more=B('Explore books','secondary sl-edition-text',()=>nav(items.some(r=>!r.public&&r.t?.shelf==='to-read')?'nextReads':'discover')),prev=B('‹','secondary sl-edition-arrow',()=>scroll(-1)),next=B('›','secondary sl-edition-arrow',()=>scroll(1));prev.setAttribute('aria-label','Previous books');next.setAttribute('aria-label','Next books');
  controls.append(more,prev,next);heading.append(shelfTitle,controls);copy.append(kicker,title,author,desc,actions);top.append(copy,visual);root.append(top,heading,rail);
  let current=null,items=[],index=0,stamp='',pending=false;
  const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&D.documentElement.dataset.slMotion!=='minimal';

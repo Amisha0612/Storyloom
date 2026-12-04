@@ -13,7 +13,7 @@ export function integrateReadingEdition(html,css,js){
  replace("const rank=[find(w=>w.node.querySelector('#currentlyReading')),","const rank=['sl-v2-reading-edition',find(w=>w.node.querySelector('#currentlyReading')),");
  replace("const visible=['sl-v2-shortcuts'","const visible=['sl-v2-reading-edition','sl-v2-shortcuts'");
  replace('if(saved){order=slDashboardOrder(order,initial.order,rank);}',"if(saved){order=slDashboardOrder(order,initial.order,rank);if(!initial.order.includes('sl-v2-reading-edition')){order=order.filter(id=>id!=='sl-v2-reading-edition');order.unshift('sl-v2-reading-edition');hidden.delete('sl-v2-reading-edition');}}");
- replace("homebar.append(B('Customise dashboard',","homebar.append(B('Customize dashboard',");
+ replace("const slDashCustomize=B('Customise dashboard',","const slDashCustomize=B('Customize dashboard',");
  replace('</body>','<style id="storyloom-reading-edition-v36">'+css+'</style></body>');
  return html;
 }
