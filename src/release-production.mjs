@@ -37,11 +37,12 @@ const stages = [
   'storyloom-search-navigation.mjs',
   'storyloom-next-ux.mjs',
   'storyloom-home-polish.mjs',
+  'storyloom-refinements-v38.mjs',
 ];
 
 const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
 for(const stage of stages)run(stage);
-run('--test','qa/home-polish.test.mjs','qa/storyloom-next-ux.test.mjs','tests/actual-component-motion-v3.test.mjs','tests/motion-rhythm-v2.test.mjs','tests/dashboard-layout.test.mjs','tests/catalogue-canonical.test.mjs');
+run('--test','qa/refinements-v38.test.mjs','qa/home-polish.test.mjs','qa/storyloom-next-ux.test.mjs','tests/actual-component-motion-v3.test.mjs','tests/motion-rhythm-v2.test.mjs','tests/dashboard-layout.test.mjs','tests/catalogue-canonical.test.mjs');
 run('smoke-pdf.mjs');
 run('build.mjs'); // build.mjs verifies asset and offline-cache integrity before publishing dist.
 // Catalogue maintenance is executed separately from this UI release.
