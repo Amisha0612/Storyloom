@@ -10,7 +10,7 @@ export function integrateReadingEdition(html,css,js){
  new Script(runtime);
  const replace=(a,b)=>{assert.equal(html.split(a).length,2,'Reading Edition anchor: '+a.slice(0,100));html=html.replace(a,()=>b)};
  replace('window.slRegisterDashboardWidgets(entries);','entries.unshift('+runtime+');window.slRegisterDashboardWidgets(entries);');
- replace("const rank=[ 'sl-v2-shortcuts',","const rank=[ 'sl-v2-reading-edition','sl-v2-shortcuts',");
+ replace("const rank=[find(w=>w.node.querySelector('#currentlyReading')),","const rank=['sl-v2-reading-edition',find(w=>w.node.querySelector('#currentlyReading')),");
  replace("const visible=['sl-v2-shortcuts'","const visible=['sl-v2-reading-edition','sl-v2-shortcuts'");
  replace('if(saved){order=slDashboardOrder(order,initial.order,rank);}',"if(saved){order=slDashboardOrder(order,initial.order,rank);if(!initial.order.includes('sl-v2-reading-edition')){order=order.filter(id=>id!=='sl-v2-reading-edition');order.unshift('sl-v2-reading-edition');hidden.delete('sl-v2-reading-edition');}}");
  replace("homebar.append(B('Customise dashboard',","homebar.append(B('Customize dashboard',");
