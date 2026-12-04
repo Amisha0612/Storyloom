@@ -8,7 +8,7 @@ test('cumulative UX overlay is present and repeatable without duplicate injectio
  assert.equal(html.split('id="storyloom-next-ux-v31"').length,2);
  assert.equal(html.split('id="storyloom-next-ux-v31-script"').length,2);
  assert.equal(applyUx(html).html,html);
- for(const [name,,after] of pairs)assert(html.includes(after)||(name==='author auto search'&&html.includes('if(!sl63gAutoAttempted&&!sl47Busy&&dialog.open&&q.length>=2)'))||(name==='book detail transition'&&html.includes("window.slReleaseMotion?.detail(enc);const refresh="))||(name==='successful completion'&&html.includes("window.slNativeMotion?.celebrate();window.slReleaseMotion?.confirm('finished')")),name);
+ for(const [name,,after] of pairs)assert(html.includes(after)||(name==='author auto search'&&html.includes('if(!sl63gAutoAttempted&&!sl47Busy&&dialog.open&&q.length>=2)'))||(name==='PDF turn'&&html.includes('pdfCurrent=target;window.slPageTurn?.play(slTurn,canvas);const editionIdentity'))||(name==='book detail transition'&&html.includes("window.slReleaseMotion?.detail(enc);const refresh="))||(name==='successful completion'&&html.includes("window.slNativeMotion?.celebrate();window.slReleaseMotion?.confirm('finished')")),name);
 });
 test('PDF turn follows successful persistence and visible page commit',()=>{
  const i=html.indexOf('const slTurn=window.slPageTurn?.capture');
@@ -24,6 +24,12 @@ test('unknown release input fails closed',()=>{
 test('native detail and completion hooks coexist with route navigation, without duplicate book-cover animation',()=>{
  let baseline=html.replace(/<style id="storyloom-next-ux-v31">[\s\S]*?<\/style>\s*<script id="storyloom-next-ux-v31-script">[\s\S]*?<\/script>/,'');
  for(const [name,before,after] of pairs){if(baseline.includes(after))baseline=baseline.replace(after,()=>before);}
+ const [,,pdfAfter]=pairs.find(x=>x[0]==='PDF turn');
+ const pdfBefore=pairs.find(x=>x[0]==='PDF turn')[1];
+ const editionTurn="const slTurnDirection=target>pdfCurrent?1:-1;pdfCurrent=target;if(pageChanged&&!stagedCanvas&&!alreadySaved)window.slReaderNavigation?.turn(canvas,slTurnDirection);const editionIdentity";
+ if(baseline.includes("pdfCurrent=target;window.slPageTurn?.play(slTurn,canvas);const editionIdentity"))baseline=baseline.replace("pdfCurrent=target;window.slPageTurn?.play(slTurn,canvas);const editionIdentity",editionTurn);
+ if(baseline.includes(pdfBefore))baseline=baseline.replace(pdfBefore,editionTurn+"=null;void sl63vPdfText.update();");
+ baseline=baseline.replace("label.textContent='Explore the listed reading order';","label.textContent='Filter reading order';");
  const [,,detail]=pairs.find(x=>x[0]==='book detail transition');
  const [,,completion]=pairs.find(x=>x[0]==='successful completion');
  const originalDetail=pairs.find(x=>x[0]==='book detail transition')[1];
@@ -37,4 +43,6 @@ test('native detail and completion hooks coexist with route navigation, without 
  assert(!out.includes("run(document.getElementById('bookDetailsCover'),'sl29-flip')"));
  assert(out.includes("window.slNativeMotion?.celebrate();window.slReleaseMotion?.confirm('finished')"));
  assert(out.includes("window.slDetailRoute?.opened('book',enc)"));
+ assert(out.includes('pdfCurrent=target;window.slPageTurn?.play(slTurn,canvas);const editionIdentity'));
+ assert(!out.includes('window.slReaderNavigation?.turn(canvas,slTurnDirection)'));
 });

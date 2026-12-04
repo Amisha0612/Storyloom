@@ -11,6 +11,27 @@ export function applyUx(input){
  for(const [name,before,after] of anchors){
    if(html.includes(after)){changes.push(`${name}: already present`);continue;}
    if(name==='author auto search'&&html.includes('if(!sl63gAutoAttempted&&!sl47Busy&&dialog.open&&q.length>=2)')){changes.push(`${name}: newer automatic search preserved`);continue;}
+   // V21 changes the legacy filter heading, without changing its behavior.
+   if(name==='series filters' && !html.includes(before)){
+     const current=before.replace("label.textContent='Explore the listed reading order';","label.textContent='Filter reading order';");
+     assert.equal(html.split(current).length,2,'Expected one V21 series filter implementation');
+     html=html.replace(current,()=>after);changes.push(name);continue;
+   }
+   // V8 adds a native page turn and the edition-position write after canvas
+   // commit. Preserve edition tracking, replace only the visual effect.
+   if(name==='PDF turn' && !html.includes(before)){
+     const current="const slTurnDirection=target>pdfCurrent?1:-1;pdfCurrent=target;if(pageChanged&&!stagedCanvas&&!alreadySaved)window.slReaderNavigation?.turn(canvas,slTurnDirection);const editionIdentity";
+     assert.equal(html.split(current).length,2,'Expected one V8 PDF commit');
+     html=html.replace(current,"pdfCurrent=target;window.slPageTurn?.play(slTurn,canvas);const editionIdentity");changes.push(name);continue;
+   }
+   // V21 wraps publication metadata. Unwrap it before relocating the existing
+   // dynamic details element so a second, empty summary never remains.
+   if(name==='series source title'){
+     const wrapped='<details class="sl21-series-evidence"><summary>Sources &amp; publication notes</summary><div class="evidence" id="evidence"></div><div class="modaltools" id="mLinks"></div></details>';
+     if(html.includes(wrapped)){assert.equal(html.split(wrapped).length,2);html=html.replace(wrapped,'<div class="evidence" id="evidence"></div><div class="modaltools" id="mLinks"></div>');}
+     const sync="const sync=()=>{d.open=!mobile.matches};mobile.addEventListener('change',sync)";
+     if(html.includes(sync)){assert.equal(html.split(sync).length,2);html=html.replace(sync,"const sync=()=>{d.open=false};mobile.addEventListener('change',sync)");}
+   }
    // Current production injects route and motion hooks before this stage. Keep
    // the route callback, replace only the overlapping visual effect.
    if(name==='book detail transition' && !html.includes(before)){
