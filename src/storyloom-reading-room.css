@@ -1,0 +1,72 @@
+/* V33 reading room: new opening composition + semantic native-widget treatment.
+   All styling is confined to Home. Native order, visibility, sizes and handlers stay intact. */
+html body #readingPage[data-reading-room=v33]{--room-rule:color-mix(in srgb,var(--ink) 11%,transparent);--room-gap:clamp(24px,3vw,42px);gap:var(--room-gap) clamp(20px,3vw,36px)!important;align-content:start}
+html body #readingPage[data-reading-room=v33]>.sl-room-opening{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;align-items:center!important;gap:12px clamp(20px,4vw,64px)!important;position:relative;grid-column:1/-1!important;order:-100!important;margin:0!important;padding:clamp(20px,4vw,54px) clamp(16px,3vw,42px) 20px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--paper) 92%,var(--accent))!important;background-image:radial-gradient(ellipse at 84% 45%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 65%)!important;overflow:visible!important;min-height:340px}
+html body #readingPage[data-reading-room=v33] .sl-room-copy{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0;position:relative;z-index:2}
+html body #readingPage[data-reading-room=v33] .sl-room-mast{display:flex;flex-direction:column;gap:5px;margin-bottom:18px}
+html body #readingPage[data-reading-room=v33] .sl-room-edition{font-size:10px;font-weight:650;letter-spacing:.2em;color:var(--muted)}
+html body #readingPage[data-reading-room=v33] .sl-room-original-greeting h2{font:500 14px/1.4 var(--sl36-body-font,system-ui,sans-serif)!important;letter-spacing:0!important;margin:0!important;color:var(--ink)!important}
+html body #readingPage[data-reading-room=v33] .sl-room-original-greeting>p{display:none!important}
+html body #readingPage[data-reading-room=v33] .sl-room-kicker{font-size:10px;font-weight:700;letter-spacing:.13em;color:var(--muted)}
+html body #readingPage[data-reading-room=v33] .sl-room-title{font:500 clamp(31px,4.1vw,58px)/1.04 var(--sl36-heading-font,Georgia,serif)!important;letter-spacing:-.035em;color:var(--ink)!important;margin:0!important;max-width:19ch;overflow-wrap:anywhere}
+html body #readingPage[data-reading-room=v33] .sl-room-description{font:400 14px/1.65 var(--sl36-body-font,system-ui,sans-serif)!important;color:var(--muted)!important;margin:0 0 8px!important;max-width:46ch}
+html body #readingPage[data-reading-room=v33] .sl-room-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:6px}
+html body #readingPage[data-reading-room=v33] .sl-room-primary{min-height:44px!important;border-radius:7px!important;padding:10px 20px!important;font-weight:600!important}
+html body #readingPage[data-reading-room=v33] :is(.sl-room-link,.sl-room-next){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-size:13px!important;min-height:44px!important;padding:5px 3px!important;text-decoration:underline;text-underline-offset:5px}
+html body #readingPage[data-reading-room=v33] .sl-room-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--room-rule);padding-top:12px;margin-top:12px}
+html body #readingPage[data-reading-room=v33] .sl-room-tools .section-actions{display:flex!important;flex-wrap:wrap;gap:8px!important}
+html body #readingPage[data-reading-room=v33] .sl-room-tools button.secondary{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--muted)!important;padding:5px 8px!important}
+html body #readingPage[data-reading-room=v33] .sl-room-art{min-width:0;min-height:265px;display:grid;place-items:center}
+html body #readingPage[data-reading-room=v33] .sl-room-cover-stage{position:relative;width:min(100%,365px);height:clamp(240px,25vw,325px);isolation:isolate;display:flex;align-items:center;justify-content:center}
+html body #readingPage[data-reading-room=v33] .sl-room-book{border:0!important;background:transparent!important;padding:0!important;display:block!important;overflow:hidden;min-height:0!important;aspect-ratio:2/3;box-shadow:0 12px 28px #0003!important;border-radius:5px!important;position:absolute;transition:transform .25s ease}
+html body #readingPage[data-reading-room=v33] .sl-room-book img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
+html body #readingPage[data-reading-room=v33] .sl-room-book>:not(img){width:100%!important;height:100%!important;box-sizing:border-box}
+html body #readingPage[data-reading-room=v33] .sl-room-book-main{width:52%!important;max-width:184px;z-index:3;left:24%;transform:rotate(-4deg)}
+html body #readingPage[data-reading-room=v33] .sl-room-book-side{width:37%!important;max-width:132px;z-index:1}
+html body #readingPage[data-reading-room=v33] .sl-room-side-0{left:4%;transform:rotate(-13deg) translateY(12px)}
+html body #readingPage[data-reading-room=v33] .sl-room-side-1{right:1%;transform:rotate(12deg) translateY(16px)}
+html body #readingPage[data-reading-room=v33] .sl-room-book-main:hover{transform:rotate(0) translateY(-5px)}
+html body #readingPage[data-reading-room=v33] .sl-room-book-side:focus-visible{z-index:4}
+html body #readingPage[data-reading-room=v33] .sl-room-illustration{height:245px;display:flex;align-items:center;gap:9px;transform:rotate(-5deg)}
+html body #readingPage[data-reading-room=v33] .sl-room-illustration>span{writing-mode:vertical-rl;display:grid;place-items:center;letter-spacing:.2em;font:600 12px Georgia,serif;border-radius:4px;box-shadow:4px 8px 14px #0002;color:var(--ink);height:85%;width:42px;background:color-mix(in srgb,var(--accent) 27%,var(--paper));border-left:3px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+html body #readingPage[data-reading-room=v33] .sl-room-illustration>.sl-room-spine-b{height:100%;width:57px;background:color-mix(in srgb,var(--accent) 48%,var(--paper))}
+html body #readingPage[data-reading-room=v33] .sl-room-illustration>.sl-room-spine-c{height:72%;width:37px;background:var(--soft);transform:rotate(9deg)}
+/* The feed is a continuous canvas, with section rhythm instead of separate boxes. */
+html body #readingPage[data-reading-room=v33]>[data-room-role]{min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html body #readingPage[data-reading-room=v33]>[data-room-role]:not([data-room-role=session]):not([data-room-role=shortcuts]){padding-top:clamp(14px,2vw,22px)!important;border-top:1px solid var(--room-rule)!important}
+html body #readingPage[data-reading-room=v33]>[data-room-role]>.sectionhead{margin:0 0 16px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body #readingPage[data-reading-room=v33]>[data-room-role] :is(.sectionhead h2,h3){font:600 clamp(20px,2.1vw,25px)/1.25 var(--sl36-heading-font,Georgia,serif)!important;letter-spacing:-.015em;color:var(--ink)!important}
+html body #readingPage[data-reading-room=v33]>[data-room-role]>.sectionhead p{font-size:12px!important;color:var(--muted)!important}
+html body #readingPage[data-reading-room=v33]>#slHomeUtilities,html body #readingPage[data-reading-room=v33]>.sw36-homebar{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body #readingPage[data-reading-room=v33]>[data-room-role=session]{border-block:1px solid var(--room-rule)!important;padding:10px 0!important}
+html body #readingPage[data-reading-room=v33] :is(#sw935Cards,#hubStats,#yearHighlights){gap:12px 22px!important}
+html body #readingPage[data-reading-room=v33] :is(#sw935Cards,#hubStats,#yearHighlights)>*{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:8px 0!important;text-align:left!important;min-height:0!important}
+html body #readingPage[data-reading-room=v33] :is(#sw935Cards,#hubStats,#yearHighlights)>* :is(strong,b){font-variant-numeric:tabular-nums;font-size:clamp(24px,3vw,34px)!important}
+html body #readingPage[data-reading-room=v33] .sl-signature-shortcuts{display:flex!important;flex-wrap:wrap;gap:6px 18px!important}
+html body #readingPage[data-reading-room=v33] .sl-signature-shortcut{flex:1 1 140px;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0!important;border-radius:6px!important}
+html body #readingPage[data-reading-room=v33] .sl-signature-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+html body #readingPage[data-reading-room=v33] .challenge-controls{border:0!important;background:transparent!important;box-shadow:none!important}
+html body #readingPage[data-reading-room=v33] .goal-progress{height:5px!important;box-shadow:none!important}
+html body #readingPage[data-reading-room=v33] :is(#currentlyReading,#recentFinished) .readingrow{border:0!important;border-bottom:1px solid var(--room-rule)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:12px 0!important;margin:0!important}
+html body #readingPage[data-reading-room=v33] :is(#currentlyReading,#recentFinished) .readingrow:last-child{border-bottom:0!important}
+html body #readingPage[data-reading-room=v33] .sl-v2-collection-grid{gap:clamp(14px,2vw,28px)!important}
+html body #readingPage[data-reading-room=v33] .sl-v2-collection-card{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-width:0!important}
+html body #readingPage[data-reading-room=v33] .sl-v2-collection-card .sl-editorial-cover-strip{background:transparent!important;padding:12px 0!important;justify-content:flex-start}
+html body #readingPage[data-reading-room=v33] .sl-v2-collection-card .sl-editorial-copy{padding:0!important}
+html body #readingPage[data-reading-room=v33] [data-room-role=quote]{padding-block:24px!important}
+html body #readingPage[data-reading-room=v33] [data-room-role=quote] blockquote{font:italic 500 clamp(21px,3vw,31px)/1.45 var(--sl36-heading-font,Georgia,serif)!important;max-width:60ch;background:transparent!important;border:0!important;padding:0!important}
+html body #readingPage[data-reading-room=v33] :is(button,a,summary,input,select):focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+html body #readingPage[data-reading-room=v33]>:is([hidden],.sw37-hidden),html body #readingPage[data-reading-room=v33] .sl-room-opening [hidden]{display:none!important}
+@media(max-width:760px){
+ html body #readingPage[data-reading-room=v33]{gap:28px!important}
+ html body #readingPage[data-reading-room=v33]>.sl-room-opening{grid-template-columns:1fr!important;min-height:0;padding:20px 16px 12px!important;gap:8px!important}
+ html body #readingPage[data-reading-room=v33] .sl-room-art{min-height:220px;grid-row:2}
+ html body #readingPage[data-reading-room=v33] .sl-room-cover-stage{width:min(100%,275px);height:225px}
+ html body #readingPage[data-reading-room=v33] .sl-room-title{font-size:clamp(29px,8vw,43px)!important}
+ html body #readingPage[data-reading-room=v33] .sl-room-mast{margin-bottom:8px}
+ html body #readingPage[data-reading-room=v33] .sl-room-tools{padding-top:8px;margin-top:4px}
+ html body #readingPage[data-reading-room=v33] .sl-room-illustration{height:190px}
+ html body #readingPage[data-reading-room=v33] .sl-v2-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){html body #readingPage[data-reading-room=v33] .sl-room-book{transition:none!important}}
+html[data-sl-motion=minimal] body #readingPage[data-reading-room=v33] .sl-room-book{transition:none!important}
