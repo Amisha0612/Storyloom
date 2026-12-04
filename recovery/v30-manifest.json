@@ -1,7 +1,7 @@
 {
   "deployment": "dpl_4oGPFSwtvxELBkkQQEzzUH1pS4Wh",
-  "total": 566,
-  "listed": 543,
+  "source_file_count": 566,
+  "hash": "SHA-1",
   "files": [
     {
       "path": "src/.vercelignore",
@@ -1308,6 +1308,134 @@
       "uid": "a62a58cf18b7c689a028489c6a5af777601b2897"
     },
     {
+      "path": "src/source/scripts/060-sl1034-dashboard.js",
+      "uid": "bf4f3164f9eb12c3a02b64576665db9a8dc9ddf5"
+    },
+    {
+      "path": "src/source/scripts/061-sl15MobileReader.js",
+      "uid": "02e82a5e1d04c9d10934776d459fd7c22bc26721"
+    },
+    {
+      "path": "src/source/scripts/062-sl19-chapter-order.js",
+      "uid": "fbc5ce2398fed0c82478a88821e434a907314dbf"
+    },
+    {
+      "path": "src/source/scripts/063-sl1037-library-finder.js",
+      "uid": "6a8f22baff624f89207d36ed6d876ed75dad3468"
+    },
+    {
+      "path": "src/source/scripts/064-sl24bulk.js",
+      "uid": "858cffd7524c7d8097e483df16b8790bda3a933d"
+    },
+    {
+      "path": "src/source/scripts/065-sl25-features.js",
+      "uid": "395dcb43d70ba64fbe290f84f2450e83d2f3fc77"
+    },
+    {
+      "path": "src/source/scripts/066-sl28-secondary-layout.js",
+      "uid": "04edf0a0c6c1dabb8d443a31f66086c328de1e32"
+    },
+    {
+      "path": "src/source/scripts/067-sl34-searchable-dropdowns.js",
+      "uid": "6544f3c3c67f951e27a094a729317ba6ff898a9c"
+    },
+    {
+      "path": "src/source/scripts/068-sl35-breakdown-script.js",
+      "uid": "d2afc32bf7adaf2dc4d528e9f292148d7c770fab"
+    },
+    {
+      "path": "src/source/scripts/069-sl37-upgrades.js",
+      "uid": "cd1eaf31a05fa40605c9d8d1ca5827729d063d6c"
+    },
+    {
+      "path": "src/source/scripts/070-sl39-workflow.js",
+      "uid": "97ed38b854cc5c2caedf28379fcec5a752e69950"
+    },
+    {
+      "path": "src/source/scripts/071-sl40-navigation.js",
+      "uid": "05ab8572b8bcd289d5771da34e931f4472cdeb6a"
+    },
+    {
+      "path": "src/source/scripts/072-sl43-reader-controls.js",
+      "uid": "a6b7127e0d25911abde5e4b4c81dfb6d8811ec49"
+    },
+    {
+      "path": "src/source/scripts/073-sl44-series-script.js",
+      "uid": "9ab4f8f57c3aaaa80ed7c2ecdc9ed1bfaa4659a4"
+    },
+    {
+      "path": "src/source/scripts/074-sl45-series-tools.js",
+      "uid": "f1f9f7b05cc6bf4f597b68f45cf699ceb0551bab"
+    },
+    {
+      "path": "src/source/scripts/075-sl46-scrollbar-script.js",
+      "uid": "253d9614f7f33ade75fc4edd0e2cb2123d09e704"
+    },
+    {
+      "path": "src/source/scripts/076-sl49-landmarks.js",
+      "uid": "13012481f0dd21bbee22b62f1164eed504865bc6"
+    },
+    {
+      "path": "src/source/scripts/077-sl52-audit-tools.js",
+      "uid": "98f541ba4a69b36ba0cf6946b2768e66e1ba5f66"
+    },
+    {
+      "path": "src/source/scripts/078-sl58-labels.js",
+      "uid": "77cbe3f61346900c9b8c834d54b973aa00d8c04b"
+    },
+    {
+      "path": "src/source/scripts/079-sl59-authors-script.js",
+      "uid": "fa0d7a6018f4e51d1c18521e357999bed19ca86c"
+    },
+    {
+      "path": "src/source/scripts/080-sl61p-mobile.js",
+      "uid": "74ec1b5e9f0082d18ad2a8b4441d5579fad9aded"
+    },
+    {
+      "path": "src/source/scripts/081-sl61q-mobile-editorial-script.js",
+      "uid": "eb96d87ed5da3b2080bee8242a2db11983ae5db0"
+    },
+    {
+      "path": "src/source/scripts/082-sl61r-reader-polish.js",
+      "uid": "d6555018db4877523be5cdc8f08fb93df413439a"
+    },
+    {
+      "path": "src/source/scripts/083-sl61r-collections.js",
+      "uid": "b589cb3c7e33826188bae4b9d312bc93b82e74eb"
+    },
+    {
+      "path": "src/source/scripts/084-sl61s-mobile-finish.js",
+      "uid": "4f28039b7a1071d72cbdca5bd00d0630003fd47b"
+    },
+    {
+      "path": "src/source/scripts/085-sl61t-mobile-interactions.js",
+      "uid": "01e4d0e2fefdbba48b89841357ee812d6e6d9050"
+    },
+    {
+      "path": "src/source/scripts/086-sl61u-navigation-history.js",
+      "uid": "2410b8c1938095996dcb44e440455a1662123353"
+    },
+    {
+      "path": "src/source/scripts/087-sl63h-mobile-experience.js",
+      "uid": "0f0515657dc44c52b1d199727b36d25206d0a285"
+    },
+    {
+      "path": "src/source/scripts/088-sl63h-native-controls.js",
+      "uid": "875dfe45f74a7297433cf7f20ef61ffbb64a6aaa"
+    },
+    {
+      "path": "src/source/scripts/089-sl63i-onboarding-script.js",
+      "uid": "d13c00b2969ec9c79f049e8a794722caaf29b865"
+    },
+    {
+      "path": "src/source/scripts/090-sl63j-entry-script.js",
+      "uid": "08f20e40c47181cb80fbf06ecd838044f5803665"
+    },
+    {
+      "path": "src/source/scripts/091-inline.js",
+      "uid": "cbb9d098942ac28212404ede2210ced676765f2d"
+    },
+    {
       "path": "src/source/styles/001-base.css",
       "uid": "279d229abd1c727fe75d38835e74d7dffceadd24"
     },
@@ -2138,51 +2266,6 @@
     {
       "path": "src/work-row-dedup.js",
       "uid": "1267bc2887760773701cbd25edb1ba681d285654"
-    },
-    {
-      "path": "out/api/auth-options",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-ed78bf90fd6d8a7b3b517d031b267d1d3e",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/catalogue",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-fab8afbfe9f6be346f9b6698b7753e3a73",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/cloud",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-2492e74797dec18c8e8f39b80003be0652",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/collection-books",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-98bbbe979f0c7d4c42c763f7985bcd95fb",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/firebase-session",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-0d41074250f335d738d9f44a7fb67daf82",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/health",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-4062f345db76eff97d9a69956408aad007",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/library-key",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-6d7e41b4af5cf7b08a39c785563380d1c1",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/login",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-3181b9c8a51065cb123ade3a65e62ab78a",
-      "type": "lambda"
-    },
-    {
-      "path": "out/api/trending",
-      "uid": "team_vrqAUTAPWBfZhYG65esusS4q-9de1145390b2d1f912e83d9ed78a220b6b",
-      "type": "lambda"
     }
   ]
 }

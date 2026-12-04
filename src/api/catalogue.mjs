@@ -1,3 +1,4 @@
+import {canonicalResults} from '../cloud/catalogue-canonical.mjs';
 import {catalogueDB,querySpec,searchCatalogue,catalogueCounts} from '../cloud/catalogue.mjs';
 import {createCatalogueSearch,annotate} from '../cloud/catalogue-search-service.mjs';
 import {improveCatalogue} from '../cloud/catalogue-result-quality.mjs';
@@ -13,6 +14,6 @@ export default async function catalogue(req,res){
   let spec;try{spec=querySpec(url.searchParams.get('q'),url.searchParams.get('mode'),Number(url.searchParams.get('page')||0),url.searchParams.get('authorId')||'');}catch{return send(400,{error:'Invalid search query'});}
   const result=await shared.search(spec,{expand:url.searchParams.get('expand')!=='0'});
   const enriched=await hydrateCatalogueMetadata(result,await catalogueDB());
-  return send(200,improveCatalogue(annotate(enriched)));
+  return send(200,improveCatalogue(annotate(await canonicalResults(enriched,await catalogueDB()))));
  }catch(e){return send(503,{ok:false,rows:[],error:'Catalogue temporarily unavailable'});}
 }

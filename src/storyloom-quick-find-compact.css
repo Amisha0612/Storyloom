@@ -1,0 +1,21 @@
+/* Keep the search controls together. Book detail and author profile layouts have their own rules. */
+html body #sw878Dialog[open]:not(.sl-author-detail-mode):not(.sl-major-author-page) {
+  padding: clamp(10px, 2vw, 16px) !important;
+}
+html body #sw878Dialog[open]:not(.sl-author-detail-mode) > .sw36-palette-head {
+  margin: 0 !important;
+  padding: 0 0 8px !important;
+}
+html body #sw878Dialog[open]:not(.sl-author-detail-mode) > .sw36-palette-input {
+  margin: 0 !important;
+  padding: 0 0 10px !important;
+}
+html body #sw878Dialog[open]:not(.sl-author-detail-mode) #sw878Query {
+  margin: 0 !important;
+}
+html body #sw878Dialog#sw878Dialog.sl-major-author-page[open]:not(.sl-author-detail-mode) {
+  height: fit-content !important;
+}
+html body #sw878Dialog#sw878Dialog.sl-major-author-page[open]:not(.sl-author-detail-mode) #sw878Results {
+  flex: 0 1 auto !important;
+}
