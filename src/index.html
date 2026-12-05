@@ -2327,8 +2327,10 @@ const sl981DNA=document.querySelector('.sw975-dna-panel'),sl981DNAParking=docume
 let sl981LastCols=0;
 function sl1037ShelfColumns(width,density){const w=Math.max(0,width-36);const base=w>=1500?10:w>=1250?9:w>=790?8:w>=620?6:w>=430?4:w>=305?3:2;return density==='large'?Math.max(1,Math.floor(base*0.65)):density==='compact'?Math.min(12,base+1):base}
 function sl1037Density(value){return ["normal","large","compact"].includes(value)?value:"normal"}
-function sl1037CollectionAdd(shelves,name,keys){name=String(name||'').trim();if(!name||name.length>100||shelves.some(s=>String(s.name).trim().toLowerCase()===name.toLowerCase()))return null;return [...shelves,{name,bookKeys:[...new Set(keys.filter(k=>typeof k==='string'&&k))]}]}
-function sl1037CollectionMerge(shelves,index,keys){if(!Number.isInteger(index)||!shelves[index])return null;return shelves.map((s,i)=>i===index?{...s,bookKeys:[...new Set([...(s.bookKeys||[]),...keys.filter(k=>typeof k==='string'&&k)])]}:s)}
+function sl1037CollectionKeys(keys){return Array.isArray(keys)&&keys.every(k=>typeof k==='string'&&k.trim()===k&&k.length>0&&k.length<=2048)}
+function sl1037CollectionValid(shelves){return Array.isArray(shelves)&&shelves.every(s=>s&&typeof s==='object'&&!Array.isArray(s)&&typeof s.name==='string'&&s.name.trim().length>0&&s.name.trim().length<=100&&sl1037CollectionKeys(s.bookKeys))}
+function sl1037CollectionAdd(shelves,name,keys){if(!sl1037CollectionValid(shelves)||typeof name!=='string'||!sl1037CollectionKeys(keys))return null;name=name.trim();if(!name||name.length>100||shelves.some(s=>s.name.trim().toLowerCase()===name.toLowerCase()))return null;return [...shelves,{name,bookKeys:[...new Set(keys)]}]}
+function sl1037CollectionMerge(shelves,index,keys){if(!sl1037CollectionValid(shelves)||!Number.isInteger(index)||!shelves[index]||!sl1037CollectionKeys(keys))return null;return shelves.map((s,i)=>i===index?{...s,bookKeys:[...new Set([...s.bookKeys,...keys])]}:s)}
 function sl981Columns(){return sl1037ShelfColumns(extra.clientWidth,sl1037Density(trackerData.storyloomShelfDensity))}
 window.addEventListener('resize',()=>{clearTimeout(window.sl981Resize);window.sl981Resize=setTimeout(()=>{if(active==='shelf'&&sl981Columns()!==sl981LastCols)renderExtra()},150)});
 // Personal tiers and future reading dates are saved inside the existing profile backup.
