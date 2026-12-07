@@ -1,13 +1,13 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {Script} from 'node:vm';
 import assert from 'node:assert/strict';
-function slPrivacyBound(profile, storage){try{const prefix='sw8.'+profile.id+'.',bound=storage.getItem(prefix+'storyloom.cloud.boundAccount')||'',linked=storage.getItem(prefix+'storyloom.firebase.connected')||'';if(bound&&linked&&bound!==linked)return null;return bound||linked}catch{return null}}
+function slPrivacyBound(profile, storage){try{const prefix='sw8.'+profile.id+'.',bound=storage.getItem(prefix+'storyloom.cloud.boundAccount')||'',linked=storage.getItem(prefix+'storyloom.firebase.connected')||'';if(bound&&linked&&bound!==linked)return null;const account=bound||linked;return account&&!/^[a-f0-9]{32}$/.test(account)?null:account}catch{return null}}
 
 function slPrivacyValidSession(session,profile,account,epoch,now){return !!session&&session.profile===profile&&session.account===account&&/^[a-f0-9]{32}$/.test(account||'')&&/^[a-f0-9]{64}$/.test(session.token||'')&&session.epoch===epoch&&Number.isFinite(session.until)&&session.until>now}
 
 function slPrivacyGuest(profiles,active,remembered,storage){const local=profiles.filter(p=>!p.demo&&slPrivacyBound(p,storage)==='');const p=local.find(x=>x.id===active)||local.find(x=>x.id===remembered)||local[0];if(p)return p;let id='guest';for(let i=0;i<100;i++){const bound=slPrivacyBound({id},storage);if(!profiles.some(x=>x.id===id)&&bound==='')return {id,name:'Guest library',demo:false};if(bound===null)break;id='guest-'+Math.random().toString(36).slice(2,12)}return {id:'guest-'+Math.random().toString(36).slice(2,12),name:'Guest library',demo:false}}
 
-function slPrivacyVisible(profiles,current,authorized,storage){if(slPrivacyBound(current,storage))return authorized?[current]:[];return profiles.filter(p=>slPrivacyBound(p,storage)==='')}
+function slPrivacyVisible(profiles,current,authorized,storage){const bound=slPrivacyBound(current,storage);if(bound===null)return [];if(bound!=='')return authorized?[current]:[];return profiles.filter(p=>slPrivacyBound(p,storage)==='')}
 
 function slPrivacyBoot(){
  let active='',guest='',session=null,blocked=false;
@@ -23,7 +23,7 @@ function slPrivacyBoot(){
  if(profile&&profile.demo&&slPrivacyBound(profile,swNative)==='')return {profile,session:null};
  const local=slPrivacyGuest(swProfiles,active,guest,swNative);
  if(!swProfiles.some(p=>p.id===local.id))swProfiles.push(local);
- try{sessionStorage.removeItem('storyloom.accountSession.v40');swNative.setItem('sw8.profiles',JSON.stringify(swProfiles));swNative.setItem('storyloom.guestProfile',local.id);if(!account)swNative.setItem('sw8.active',local.id)}catch{}
+ try{sessionStorage.removeItem('storyloom.accountSession.v40');swNative.setItem('sw8.profiles',JSON.stringify(swProfiles));swNative.setItem('storyloom.guestProfile',local.id);if(!profile||account==='')swNative.setItem('sw8.active',local.id)}catch{}
  return {profile:local,session:null};
 }
 
@@ -31,7 +31,7 @@ function slPrivacyGate(locked){if(locked)document.documentElement.setAttribute('
 
 function slPrivacyEpoch(profile){try{return swNative.getItem('storyloom.accountEpoch.'+profile)||''}catch{return null}}
 
-function slPrivacySessionCurrent(){try{const v=slPrivacySession,account=slPrivacyBound(swProfile,swNative),epoch=slPrivacyEpoch(swProfile.id);return !!v&&swNative.getItem('sw8.active')===swProfile.id&&(v.native?v.profile===swProfile.id&&v.account===account&&v.epoch===epoch:slPrivacyValidSession(v,swProfile.id,account,epoch,Date.now()))}catch{return false}}
+function slPrivacySessionCurrent(){try{const v=slPrivacySession,account=slPrivacyBound(swProfile,swNative),epoch=slPrivacyEpoch(swProfile.id);return !!v&&typeof account==='string'&&/^[a-f0-9]{32}$/.test(account)&&epoch!==null&&swNative.getItem('sw8.active')===swProfile.id&&(v.native?v.profile===swProfile.id&&v.account===account&&v.epoch===epoch:slPrivacyValidSession(v,swProfile.id,account,epoch,Date.now()))}catch{return false}}
 
 function slPrivacyWriteSession(session){sessionStorage.setItem('storyloom.accountSession.v40',JSON.stringify(session));sessionStorage.removeItem('storyloom.signedOut.v40')}
 
@@ -145,8 +145,8 @@ export function applyAccountPrivacy(html){
  const apiStart=html.indexOf("async function sl997Api("),apiEnd=html.indexOf("function sl997B64(",apiStart);assert(apiStart>=0&&apiEnd>apiStart,'Cloud API boundary');let api=html.slice(apiStart,apiEnd);assert(api.includes("sl63hRememberWrite(null);"),'Revocation hook');api=api.replace("sl63hRememberWrite(null);","if(slPrivacyAuthorized)slPrivacyLeave(false);sl63hRememberWrite(null);");html=html.slice(0,apiStart)+api+html.slice(apiEnd);
  html=html.replaceAll("fetch(slCloudApiURL('api/logout'),{method:'POST',cache:'no-store'","fetch(slCloudApiURL('api/logout'),{method:'POST',keepalive:true,cache:'no-store'");
  const runtime=function(){
-  const check=()=>{if(slPrivacySession&&!slPrivacySessionCurrent())slPrivacyLeave(false)};
-  window.addEventListener('storage',e=>{if(e.key===null||e.key==='storyloom.accountEpoch.'+swProfile.id||e.key==='sw8.active')check()});window.addEventListener('pagehide',()=>{if(slPrivacyAuthorized)slPrivacyGate(true)});window.addEventListener('pageshow',()=>{check();if(slPrivacyAuthorized&&!slPrivacyLeaving&&slPrivacySessionCurrent())slPrivacyGate(false)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+  const check=()=>{if(slPrivacySession&&!slPrivacySessionCurrent())slPrivacyLeave(false);else if(!slPrivacySession&&slPrivacyBound(swProfile,swNative)!==''){slPrivacyGate(true);slPrivacyLeaving=true;location.reload()}};
+  window.addEventListener('storage',e=>{if(e.key===null||e.key==='storyloom.accountEpoch.'+swProfile.id||e.key==='sw8.active'||e.key===swPrefix+'storyloom.cloud.boundAccount'||e.key===swPrefix+'storyloom.firebase.connected')check()});window.addEventListener('pagehide',()=>{if(slPrivacyAuthorized)slPrivacyGate(true)});window.addEventListener('pageshow',()=>{check();if(slPrivacyAuthorized&&!slPrivacyLeaving&&slPrivacySessionCurrent())slPrivacyGate(false)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   function init(){const host=document.getElementById('sl997CloudPanel');if(host&&!host.querySelector('#sl40AccountLogout')){const b=document.createElement('button');b.id='sl40AccountLogout';b.type='button';b.className='secondary';b.textContent='Sign out';b.onclick=()=>slPrivacyLeave(true);host.prepend(b)}const b=document.getElementById('sl40AccountLogout');if(b)b.hidden=!slPrivacyAuthorized||!!sl997Cloud.key;}
   const status=sl997CloudStatus;sl997CloudStatus=function(...args){const r=status.apply(this,args);init();return r};init();if(slPrivacySession&&!slPrivacySession.native)slPrivacyResume();if(slPrivacySession?.native&&typeof slStartupRestoreAutomatically==='function')slStartupRestoreAutomatically();
   if(slPrivacySession){const gate=document.createElement('section');gate.id='sl40AccountGate';gate.setAttribute('aria-label','Open your library');const title=document.createElement('h2');title.textContent='Opening your library';const copy=document.createElement('p');copy.textContent='Sign in to see your private books.';const guest=document.createElement('button');guest.type='button';guest.textContent='Continue as guest';guest.onclick=()=>slPrivacyLeave(true);gate.append(title,copy,guest);document.body.append(gate)}
