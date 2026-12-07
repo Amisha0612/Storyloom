@@ -56,3 +56,13 @@ test('Undo rejects cross-library, stale-owner and active-session restoration',()
  const checks=new Script(h.slice(a,b)+';({scope:sl40UndoScope,available:sl40UndoAvailable,busy:sl40UndoBusy})').runInNewContext(context);
  const entry={scope:'sw8.one.',owner};assert.equal(checks.available(entry),true);assert.equal(checks.available({scope:'sw8.two.',owner}),false);assert.equal(checks.available({scope:'sw8.one.',owner:{}}),false);state.active='two';assert.equal(checks.available(entry),false);state.active='one';assert.equal(checks.busy(),false);nodes.sw852Reset.disabled=false;assert.equal(checks.busy(),true);nodes.sw852Reset.disabled=true;nodes.sessionBackdrop.style.display='flex';assert.equal(checks.busy(),true);nodes.sessionBackdrop.style.display='none';context.pdfSession={};assert.equal(checks.busy(),true);context.pdfSession=null;context.sw956ImportBusy=true;assert.equal(checks.busy(),true);
 });
+
+test('book dossier retains a unique semantic About heading and native book controls',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../storyloom-editorial-v40.css',import.meta.url),'utf8');
+ assert.equal(h.split('id="sl40AboutHeading"').length,2);
+ assert.match(h,/id="bookDetailsDescription" aria-labelledby="sl40AboutHeading"/);
+ for(const id of ['bookDetailsTitle','bookDetailsAuthor','bookDetailsCover','bookDetailsFacts','bookDetailsActions','bookDetailsSource'])assert.equal(h.split('id="'+id+'"').length,2,id);
+ assert.match(css,/#bookDetailsFacts \.book-details-fact\{[^}]*border:0!important/);
+ assert.match(css,/#bookDetailsDescription::before\{content:none!important/);
+ assert.match(css,/\.sl40-book-primary\{[^}]*background:var\(--ink\)/);
+});
