@@ -100,3 +100,15 @@ test('saved shelf changes use guarded tracker persistence and reject stale rule 
  assert.match(source,/owner\.storyloomSmartShelves=next/);assert.match(source,/JSON\.stringify\(readRules\(\)\)!==rulesBaseline/);
  assert.match(source,/if\(!persistTracker\(\)\)throw Error\('save failed'\)/);
 });
+
+test('Series explorer searches title and author, preserves selection and offers an empty-state action',()=>{
+ const source=readFileSync(new URL('../storyloom-editorial-v40.mjs',import.meta.url),'utf8'),a=source.indexOf('const replacement=`function graph(root){'),b=source.indexOf('`;',a);assert.ok(a>=0&&b>a);
+ const code=source.slice(a+'const replacement=`'.length,b);
+ const node=(tag,cls,txt)=>({tag,cls,textContent:txt||'',children:[],value:'',disabled:false,append(...ns){this.children.push(...ns);if(this.tag==='select'&&!this.value&&ns.length)this.value=ns[0].value},replaceChildren(...ns){this.children=ns;if(this.tag==='select')this.value=ns[0]?.value||''},setAttribute(k,v){this[k]=v}});
+ const root=node('main'),nav=[],opened=[],series=[{id:'a',name:'Alpha',author:'Ada'},{id:'b',name:'Beta',author:'Bryn'},{id:'c',name:'Cancelled',author:'Ada',abandoned:true}];
+ const graph=new Script(code+';graph').runInNewContext({E:node,B:(txt,fn)=>Object.assign(node('button','',txt),{onclick:fn}),title:(r,t)=>r.append(node('h2','',t)),BASE:{series},abandonedSeries:s=>s.abandoned,visible:()=>[{b:{bookId:'one'}}],ids:r=>[r.b.bookId],bookKey:b=>b.bookId,orderedKnown:s=>s.id==='a'?[{number:1,title:'First',book:{bookId:'one'}},{number:2,title:'Second'}]:[],sw833SeriesExcluded:()=>false,card:r=>node('article','',r.b.bookId),hydrateCovers:()=>{},openSeries:id=>opened.push(id),window:{sw878Navigate:id=>nav.push(id)},encodeURIComponent});
+ graph(root);const [search,select]=root.children[1].children,area=root.children[3];assert.equal(select.children.length,2);assert.equal(area.children[1].children[1].textContent,'one');assert.equal(area.children[2].children[1].textContent,'Second');
+ search.value='Bryn';search.oninput();assert.equal(select.value,'b');assert.equal(area.children[0].textContent,'Beta');area.children.at(-1).onclick();assert.deepEqual(opened,['b']);
+ search.value='unknown';search.oninput();assert.equal(select.disabled,true);assert.equal(area.children[0].textContent,'No matching series');
+ series.splice(0);const empty=node('main');graph(empty);assert.equal(empty.children[3].children[0].textContent,'Your next adventure awaits');empty.children[3].children.at(-1).onclick();assert.deepEqual(nav,['books']);
+});
