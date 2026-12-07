@@ -84,3 +84,19 @@ test('automatic shelves separate ownership, reading status and loan dates',()=>{
 test('period goals count valid logged activity without inventing dates',()=>{const source=readFileSync(new URL('../storyloom-editorial-v40.mjs',import.meta.url),'utf8');const a=source.indexOf('function sl40GoalCount(goal,done,counts,today,sessions){'),b=source.indexOf('\n }\n',a);assert.ok(a>=0&&b>a);const count=new Script(source.slice(a,b+3)+';sl40GoalCount').runInNewContext({validTrackerDate:v=>/^\d{4}-\d{2}-\d{2}$/.test(v)});const logs=[{date:'2026-12-06',minutes:20,pages:10},{date:'2026-12-06',minutes:10,pages:5},{date:'2026-11-30',minutes:50,pages:40},{date:'2026-12-08',minutes:100,pages:100},{date:'',minutes:10,pages:10},{date:'2026-12-07',minutes:Infinity,pages:-3}];assert.equal(count({type:'minutes',period:'month'},[],{},'2026-12-07',logs),30);assert.equal(count({type:'days',period:'month'},[],{},'2026-12-07',logs),1);assert.equal(count({type:'logged-pages',period:'year'},[],{},'2026-12-07',logs),55);assert.equal(count({type:'books'},[],{books:12},'2026-12-07',logs),12)});
 
 test('compound automatic shelves require both rules, preserve existing saved shelves and reject malformed rules',()=>{const source=readFileSync(new URL('../storyloom-editorial-v40.mjs',import.meta.url),'utf8');const a=source.indexOf('function sl40SmartMatches(b,mode,today){'),b=source.indexOf('\n }\n',a);assert.ok(a>=0&&b>a);const match=new Script(source.slice(a,b+3)+';sl40SmartMatches').runInNewContext({validTrackerDate:v=>/^\d{4}-\d{2}-\d{2}$/.test(v)});const today='2026-12-07',book={ownership:'owned',shelf:'to-read',pages:200};assert.equal(match(book,'saved:owned+short:Weekend reads',today),true);assert.equal(match({...book,pages:400},'saved:owned+short:Weekend reads',today),false);assert.equal(match({...book,ownership:'borrowed'},'saved:owned+short:Weekend reads',today),false);assert.equal(match(book,'saved:owned:My library',today),true);assert.equal(match(book,'owned+all',today),false);assert.equal(match(book,'owned+short+unrated',today),false)});
+
+test('portable smart shelf rules validate named filters without accepting malformed data',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40ValidSmartRules(items){'),b=h.indexOf('function validateShelfwiseBackup(d){',a);
+ assert.ok(a>=0&&b>a);const validate=new Script(h.slice(a,b)+';sl40ValidSmartRules').runInNewContext({});
+ assert.equal(validate([{name:'Weekend',mode:'owned+short'}]),true);
+ assert.equal(validate([]),true);assert.equal(validate([{name:'Weekend',mode:'owned+all'}]),false);
+ assert.equal(validate([{name:'Weekend',mode:'owned+owned'}]),false);
+ assert.equal(validate([{name:'Weekend',mode:'owned'},{name:'Weekend',mode:'short'}]),false);
+ assert.equal(validate([{name:'  ',mode:'owned'}]),false);assert.equal(validate({}),false);
+ assert.match(h.slice(b,b+350),/storyloomSmartShelves/);
+});
+test('saved shelf changes use guarded tracker persistence and reject stale rule edits',()=>{
+ const source=readFileSync(new URL('../storyloom-editorial-v40.mjs',import.meta.url),'utf8');
+ assert.match(source,/owner\.storyloomSmartShelves=next/);assert.match(source,/JSON\.stringify\(readRules\(\)\)!==rulesBaseline/);
+ assert.match(source,/if\(!persistTracker\(\)\)throw Error\('save failed'\)/);
+});
