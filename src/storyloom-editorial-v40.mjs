@@ -497,9 +497,9 @@ export function applyEditorial(html,css){
  new MutationObserver(syncScope).observe(seriesPage,{attributes:true,attributeFilter:['data-atlas-public']});syncScope();
  const mk=(tag,cls,txt)=>{const e=D.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  const sub=D.querySelector('.sw7-sub');if(sub){const rename=()=>{for(const b of sub.querySelectorAll('[data-series-view]')){const label={series:'All worlds',complete:'Publication complete',missing:'My progress',graph:'Explorer'}[b.dataset.seriesView];if(label&&b.textContent!==label)b.textContent=label}};rename();new MutationObserver(rename).observe(sub,{childList:true,subtree:true})}
- const completedStat=mk('div','sl-universe-headstat');completedStat.append(mk('strong','','0'),mk('span','','books completed'));head.append(completedStat);
+ const completedStat=mk('div','sl-universe-headstat');completedStat.append(mk('strong','','0'),mk('span','','books completed'));completedStat.title='Unique completed main-series books, including recorded prior finishes';head.append(completedStat);
  const stages=mk('div','sl-universe-stages');stages.setAttribute('role','group');stages.setAttribute('aria-label','Filter by personal reading progress');
- for(const [value,label] of [['all','All worlds'],['in_progress','In progress'],['caught_up','Completed'],['not_started','Not started']]){const button=mk('button','',label);button.type='button';button.dataset.universeStage=value;button.onclick=()=>{seriesPage.dataset.universeStage=value;sl62dSeriesFilter='all';shelfwisePages.series=1;render()};stages.append(button)}
+ for(const [value,label] of [['all','All worlds'],['in_progress','In progress'],['caught_up','Completed'],['not_started','Not started']]){const button=mk('button','',label);button.type='button';button.dataset.universeStage=value;if(value==='caught_up')button.title='All known main books read; publication may still be ongoing';button.onclick=()=>{seriesPage.dataset.universeStage=value;sl62dSeriesFilter='all';shelfwisePages.series=1;render()};stages.append(button)}
  (toolbar||head).prepend(stages);
  radar?.addEventListener('click',e=>{if(e.target.closest('.sl62d-radar-item'))seriesPage.dataset.universeStage='all'},true);
  const syncStage=()=>{const publicMode=seriesPage.dataset.atlasPublic==='true';completedStat.hidden=publicMode;stages.hidden=publicMode;completedStat.firstElementChild.textContent=seriesPage.dataset.universeCompleted||'0';for(const button of stages.children)button.setAttribute('aria-pressed',String(button.dataset.universeStage===(seriesPage.dataset.universeStage||'all')))};
@@ -574,7 +574,7 @@ export function applyEditorial(html,css){
  const syncWorldPage=()=>{const open=seriesDialog.style.display==='flex';D.body.classList.toggle('sl-world-open',open);if(open){window.scrollTo(0,0)}else modal.scrollTop=0};
  new MutationObserver(syncWorldPage).observe(seriesDialog,{attributes:true,attributeFilter:['style']});syncWorldPage();
  // Sidebar navigation is still available when exploring a world.
- D.addEventListener('click',e=>{if(seriesDialog.style.display!=='flex')return;const nav=e.target.closest?.('.sw7-nav button,.sw7-sub button');if(nav&&!seriesDialog.contains(nav)){seriesDialog.style.display='none';D.body.classList.remove('sl-world-open')}},true);
+ D.addEventListener('click',e=>{if(seriesDialog.style.display!=='flex')return;const nav=e.target.closest?.('.sw7-nav button,.sw7-sub button,button[data-sl40-page]:not([data-sl40-page="more"]):not([data-sl40-page="search"])');if(nav&&!seriesDialog.contains(nav)){seriesDialog.style.display='none';D.body.classList.remove('sl-world-open')}},true);
  let pathMode='path',pathSeries='',pathSelection='',pathFilter='',pathZoom=1;
  const rowKey=x=>JSON.stringify([x.title,x.number??null,x.bookType||'',x.kind||'']);
  const paintSequence=(s,books,p)=>{
