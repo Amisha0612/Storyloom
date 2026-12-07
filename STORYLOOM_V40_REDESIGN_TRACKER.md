@@ -78,3 +78,9 @@ Release only after the cumulative build, automated tests, rendered review and ac
 - Home: ten distinct curated titles in a public discovery shelf; real seven-day reading activity chart for readers with sessions; pages-only days count toward active days. New readers can explore without creating personal history.
 - PDF onboarding now supports opening an authorized local PDF without prior library entry. Calendar guidance describes dated finishes rather than implying session-only entries. Public author directory no longer requires imported books to suppress onboarding.
 - Two more regression tests added. New batch requires cumulative build and rendered review; no production promotion.
+
+## V40 consistency and duplication batch
+- Home recommended defaults: only Living Library checked; optional widgets remain registered. Removed legacy automatic Daily Chapter activation; existing saved layouts are intended to remain unchanged. New-reader hero and public bookshelf use disjoint titles; returning readers with no eligible reads get one public shelf instead of a redundant fallback. Feature tour uses open editorial typography instead of repeated boxes.
+- Discover: remove legacy Collections jump and embedded hub from the Discover page; retain dedicated Collections tab/route and contextual empty-state links.
+- Theme and surface source review: Home widgets, Series radar and cards, Authors directory, Collections covers and labels, Reading Journey, year comparison, tiers, planner, queue, awards, Help, PDF setup, dashboard studio and shared book/collection dialogs now use theme tokens and fewer decorative borders. Selected states, control outlines and drag feedback remain.
+- Added three regression tests for dashboard defaults and duplicate discovery content. Browser-based visual checks of every route and theme remain open; source review does not constitute visual sign-off.
