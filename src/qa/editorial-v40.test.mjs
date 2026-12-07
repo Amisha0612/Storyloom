@@ -151,3 +151,10 @@ test('release calendar uses valid all-day dates and safely escapes text fields',
  assert.equal(make({title:'Book',date:'2027-02-30'},new Date('2026-12-07T00:00:00Z')),null);
  const raw=make({title:'A, book;\nEND:VEVENT',series:'Saga',date:'2027-02-28'},new Date('2026-12-07T00:00:00Z'));assert.ok(raw);assert.match(raw,/DTSTART;VALUE=DATE:20270228/);assert.match(raw,/SUMMARY:A\\, book\\;\\nEND:VEVENT/);assert.equal(raw.split('\r\nEND:VEVENT\r\n').length,2);assert.ok(raw.split('\r\n').every(line=>new TextEncoder().encode(line).length<=75));
 });
+
+test('preferred edition resolves only within the same grouped work and retains canonical identity',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40EditionChoice('),b=h.indexOf('function sl40EditionInfo(',a);assert.ok(a>=0&&b>a);
+ const choose=new Script(h.slice(a,b)+';sl40EditionChoice').runInNewContext({});
+ const records={a:{page:123,preferredEdition:'b'},b:{page:50,preferredEdition:'c'}};const before=JSON.stringify(records);
+ assert.equal(choose(['a','b','c'],records,'a'),'b');assert.equal(choose(['a','b','c'],records,'b'),'c');assert.equal(choose(['a','b'],{a:{preferredEdition:'outside'}},'a'),'a');assert.equal(choose(['a','b'],{b:{preferredEdition:'a'}},'a'),'a');assert.equal(choose(['a','b'],{},'outside'),'');assert.equal(JSON.stringify(records),before);
+});
