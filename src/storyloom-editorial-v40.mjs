@@ -362,6 +362,28 @@ export function applyEditorial(html,css){
  }
  }
 
+ // Keep reading order prominent; preserve research and planning as optional disclosures.
+ const seriesDialog=D.getElementById('backdrop');
+ if(seriesDialog){
+ const modal=seriesDialog.querySelector('.modal'),intro=seriesDialog.querySelector('.modalintro'),grid=D.getElementById('mBookGrid'),evidence=D.getElementById('evidence'),links=D.getElementById('mLinks'),binge=D.getElementById('sw858Binge'),covers=D.getElementById('mCovers');
+ if(modal&&intro&&grid){
+ const extra=D.createElement('details');extra.className='sl40-series-extra';const label=D.createElement('summary');label.textContent='Sources & series planning';extra.append(label);
+ for(const node of [evidence,links,binge].filter(Boolean))extra.append(node);
+ grid.after(extra);
+ if(covers){covers.hidden=true;covers.setAttribute('aria-hidden','true')}
+ const order=grid.previousElementSibling;
+ if(order?.classList.contains('sectionhead')){const copy=order.querySelector('p');if(copy)copy.remove()}
+ new MutationObserver(()=>{if(seriesDialog.style.display==='none')extra.open=false}).observe(seriesDialog,{attributes:true,attributeFilter:['style']});
+ }
+ }
+ // Series pointer lighting follows the cursor without moving the cards.
+ if(seriesPage){
+ seriesPage.addEventListener('pointermove',event=>{
+ if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.slMotion==='minimal')return;
+ const card=event.target.closest?.('#seriesGrid > .sw868-series');if(!card)return;const box=card.getBoundingClientRect();
+ card.style.setProperty('--sl-series-x',(event.clientX-box.left)+'px');card.style.setProperty('--sl-series-y',(event.clientY-box.top)+'px');
+ },{passive:true});
+ }
  // Series browsing: show the collection first and keep advanced reading paths accessible.
  if(seriesPage){
  const header=seriesPage.querySelector(':scope > .sectionhead'),grid=D.getElementById('seriesGrid'),radar=D.getElementById('seriesRadar')?.closest('.radar-panel');
