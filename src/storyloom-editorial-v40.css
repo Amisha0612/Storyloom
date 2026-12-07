@@ -1538,3 +1538,26 @@ html body #seriesPage .sl-world-gallery-info{border-bottom:0;padding-bottom:4px}
 html body #missingPage .sl983-series-jump,html body #sw7Extra .sl-universe-explorer .sl40-explorer-controls{border-block:0!important}
 @media(max-width:1050px){html body #seriesPage .sl-universe{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){html body #seriesPage .sl-universe-inspector{padding:13px!important;gap:10px}html body #seriesPage .sl-universe-field{min-height:350px!important}html body #seriesPage .sl-universe-field:has(.sl-universe-node:nth-of-type(9)){min-height:520px!important}}
+
+/* Concept 03 world detail: one workspace, selected volume, and compact volume strip. */
+html body #backdrop.sl-world-page .sl-atlas-detail[data-sequence-view="path"]>.sectionhead:has(#mProgress){display:none!important}
+html body #backdrop.sl-world-page .sl-sequence-progress{border:0;padding:0;gap:8px}
+html body #backdrop.sl-world-page .sl-sequence-ministats{border-block:1px solid var(--line);padding:10px 0;margin:0}
+html body #backdrop.sl-world-page .sl-sequence-note{border:0!important;padding:0!important;margin:0!important;background:none!important;font-size:12px}
+html body #backdrop.sl-world-page .sl-sequence-status{background:color-mix(in srgb,var(--accent) 12%,var(--paper));padding:4px 7px;border-radius:3px}
+html body #backdrop.sl-world-page .sl-sequence-number{border-radius:50%}
+html body #backdrop.sl-world-page .sl-sequence-toolbar{margin:0 0 10px;padding:0!important}
+html body #backdrop.sl-world-page .sl-sequence-footer{justify-content:flex-start;flex-wrap:wrap;gap:14px}
+html body #backdrop.sl-world-page .sl-sequence-footer>span:last-child{margin-left:auto}
+.sl-world-action-label{font-size:10px;letter-spacing:.11em;font-weight:700;color:var(--muted)}
+.sl-world-volume-jump{display:grid;gap:7px}.sl-world-volume-buttons{display:flex;flex-wrap:wrap;gap:5px}
+html body #backdrop.sl-world-page .sl-world-volume-buttons button{min-width:28px;min-height:28px;padding:4px 6px!important;font-size:11px!important;border-radius:4px!important}
+html body #backdrop.sl-world-page .sl-world-volume-buttons button[aria-pressed=true]{background:var(--accent)!important;color:var(--accent-contrast,var(--accent-ink,#fff))!important}
+html body #backdrop.sl-world-page .sl-world-evidence-link{background:none!important;border:0!important;box-shadow:none!important;text-align:left;padding:0!important;color:var(--accent)!important;font-size:12px!important;min-height:28px}
+.sl-world-all-volumes{margin:22px 0 12px;min-width:0}.sl-world-volumes-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:10px}.sl-world-volumes-head h3{font:500 26px Georgia,serif;margin:0}
+.sl-world-volume-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+html body #backdrop.sl-world-page .sl-world-volume-item{display:flex!important;align-items:center;gap:10px;min-width:0;text-align:left;white-space:normal;background:none!important;border:0!important;border-radius:5px!important;box-shadow:none!important;padding:8px!important;color:var(--ink)!important}
+html body #backdrop.sl-world-page .sl-world-volume-item[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+.sl-world-volume-item .sl-universe-cover{width:42px}.sl-world-volume-item strong{font:500 15px/1.2 Georgia,serif;display:block;overflow-wrap:anywhere}.sl-world-volume-item small{display:block;font-size:10px;margin-top:4px}.sl-world-volume-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+@media(max-width:1050px){.sl-world-volume-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sl-world-volumes-head h3{font-size:23px}.sl-world-volume-item strong{font-size:13px}.sl-world-volume-item .sl-universe-cover{width:36px}html body #backdrop.sl-world-page .sl-world-volume-buttons button{min-width:36px;min-height:36px}html body #backdrop.sl-world-page .sl-sequence-footer>span:last-child{margin-left:0}}
