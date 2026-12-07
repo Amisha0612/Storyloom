@@ -158,3 +158,17 @@ test('preferred edition resolves only within the same grouped work and retains c
  const records={a:{page:123,preferredEdition:'b'},b:{page:50,preferredEdition:'c'}};const before=JSON.stringify(records);
  assert.equal(choose(['a','b','c'],records,'a'),'b');assert.equal(choose(['a','b','c'],records,'b'),'c');assert.equal(choose(['a','b'],{a:{preferredEdition:'outside'}},'a'),'a');assert.equal(choose(['a','b'],{b:{preferredEdition:'a'}},'a'),'a');assert.equal(choose(['a','b'],{},'outside'),'');assert.equal(JSON.stringify(records),before);
 });
+
+test('tandem logging validates separate books, time allocation and single journal thought',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40SessionEntries('),b=h.indexOf('function saveSession(){',a);assert.ok(a>=0&&b>a);const plan=new Script(h.slice(a,b)+';sl40SessionEntries').runInNewContext({});
+ const one={id:'a',title:'A',minutes:20,pages:10},two={id:'b',title:'B',minutes:15,pages:7};const entries=plan(one,two,'2026-12-07','Cozy','Thought');
+ assert.equal(entries.length,2);assert.equal(entries.reduce((n,e)=>n+e.minutes,0),35);assert.equal(entries.reduce((n,e)=>n+e.pages,0),17);assert.equal(entries[0].thought,'Thought');assert.equal(entries[1].thought,'');assert.equal(entries[1].sessionKind,'tandem');
+ assert.equal(plan(one,{...two,id:'a'},'2026-12-07','',''),null);assert.equal(plan(one,{...two,id:''},'2026-12-07','',''),null);assert.equal(plan(one,{...two,minutes:1430},'2026-12-07','',''),null);assert.equal(plan(one,{...two,minutes:0,pages:0},'2026-12-07','',''),null);assert.equal(plan({...one,id:''},null,'2026-12-07','','').length,1);
+});
+test('session save keeps historical reading positions and rolls back both tandem records on failure',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40SessionEntries('),b=h.indexOf('function daysBetween(',a);assert.ok(a>=0&&b>a);
+ const trackerData={sessions:[],books:{a:{shelf:'currently-reading',page:40,total:100},b:{shelf:'read',page:200,total:200}}},books=[{bookId:'a',title:'A'},{bookId:'b',title:'B'}];
+ const nodes=Object.fromEntries(Object.entries({sessionDate:'2026-12-07',sessionBook:'a',sessionMinutes:'20',sessionPages:'10',sl40TandemBook:'b',sl40TandemMinutes:'15',sl40TandemPages:'7',sessionMood:'Cozy',sessionThought:'Thought'}).map(([id,value])=>[id,{value}]));nodes.sl40Tandem={open:true};nodes.sl40SessionProgress={checked:false};
+ let ok=true,closed=0;const ctx={trackerData,document:{getElementById:id=>nodes[id]},sl63kCheck:()=>true,sw954Restoring:false,sw956ImportBusy:false,localDateString:()=> '2026-12-07',validTrackerDate:()=>true,sw833VisibleBooks:()=>books,bookKey:b=>b.bookId,getTrack:b=>trackerData.books[b.bookId],slRC5Snapshot:()=>{const before=JSON.stringify(trackerData);return ()=>Object.assign(trackerData,JSON.parse(before))},persistTracker:()=>ok,closeSession:()=>closed++,renderReadingHub:()=>{},renderInsights:()=>{},render:()=>{},alert:()=>{}};
+ const save=new Script(h.slice(a,b)+';saveSession').runInNewContext(ctx);save();assert.equal(trackerData.sessions.length,2);assert.equal(trackerData.books.a.page,40);assert.equal(trackerData.books.b.page,200);nodes.sl40SessionProgress.checked=true;save();assert.equal(trackerData.books.a.page,50);assert.equal(trackerData.books.b.page,200);const before=JSON.stringify(trackerData);ok=false;save();assert.equal(JSON.stringify(trackerData),before);assert.equal(closed,2);
+});
