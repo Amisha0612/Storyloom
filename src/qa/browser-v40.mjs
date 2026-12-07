@@ -50,5 +50,27 @@ try{
  }catch(e){details.errors.push(e.message)}report.push(details);
  report.push({width:size.width,route:'runtime',errors:[...new Set(errors)]});await context.close();
  }
+ // Account privacy uses synthetic local records and a mocked identity endpoint.
+ // No real account, password, cloud data, or production service is contacted.
+ const privacy={width:390,route:'account-privacy',errors:[]};let pc;
+ try{
+ pc=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ const account='a'.repeat(32),token='b'.repeat(64),other='c'.repeat(32);
+ await pc.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==base)return route.abort();if(u.pathname==='/api/account'||(u.pathname==='/api/cloud'&&u.searchParams.get('slRoute')==='account'))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({accountId:account,account:'fixture'})});return route.continue()});
+ const first=await pc.newPage();
+ await first.addInitScript(({account,other,token})=>{if(localStorage.getItem('privacy.fixture.seeded'))return;localStorage.setItem('privacy.fixture.seeded','1');localStorage.setItem('sw8.profiles',JSON.stringify([{id:'private-a',name:'Private reader A'},{id:'private-b',name:'Private reader B'},{id:'guest',name:'Guest library'}]));localStorage.setItem('sw8.private-a.storyloom.cloud.boundAccount',account);localStorage.setItem('sw8.private-b.storyloom.cloud.boundAccount',other);localStorage.setItem('storyloom.guestProfile','guest');localStorage.setItem('sw8.active','private-a');for(const [id,book] of [['private-a','private-marker'],['private-b','other-private-marker'],['guest','guest-marker']])localStorage.setItem('sw8.'+id+'.shelfwise.tracker.v1',JSON.stringify({books:{[book]:{shelf:'to-read'}},sessions:[],customBooks:[{bookId:book,title:book,author:'Fixture',pages:100}],libraryBase:{books:[],series:[],version:8}}));sessionStorage.setItem('storyloom.accountSession.v40',JSON.stringify({profile:'private-a',account,token,epoch:'',until:Date.now()+600000,session:true,remember:false}));},{account,other,token});
+ await first.goto(base,{waitUntil:'domcontentloaded'});await first.waitForFunction(()=>typeof slPrivacyAuthorized!=='undefined'&&slPrivacyAuthorized===true&&!document.documentElement.hasAttribute('data-sl40-account-gate'),{},{timeout:30000});
+ assert.equal(await first.evaluate(()=>swProfile.id),'private-a');assert.equal(await first.evaluate(()=>!!trackerData.books['private-marker']),true);
+ assert.deepEqual(await first.evaluate(()=>slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative).map(p=>p.id)),['private-a']);
+ const guest=await pc.newPage();await guest.goto(base,{waitUntil:'domcontentloaded'});await guest.waitForFunction(()=>typeof swProfile!=='undefined'&&typeof trackerData!=='undefined'&&typeof window.sw878Navigate==='function',{},{timeout:30000});
+ assert.equal(await guest.evaluate(()=>swProfile.id),'guest');assert.equal(await guest.evaluate(()=>!!trackerData.books['private-marker']),false);assert.equal(await guest.evaluate(()=>!!trackerData.books['guest-marker']),true);assert.deepEqual(await guest.evaluate(()=>slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative).map(p=>p.id)),['guest']);
+ assert.equal(await first.evaluate(()=>slPrivacyAuthorized),true);
+ await first.evaluate(()=>slPrivacyLeave(true));await first.waitForFunction(()=>typeof swProfile!=='undefined'&&swProfile.id==='guest'&&typeof trackerData!=='undefined'&&!document.documentElement.hasAttribute('data-sl40-account-gate'),{},{timeout:30000});
+ assert.equal(await first.evaluate(()=>!!trackerData.books['private-marker']),false);assert.equal(await first.evaluate(()=>!!trackerData.books['guest-marker']),true);
+ await first.reload({waitUntil:'domcontentloaded'});await first.waitForFunction(()=>typeof window.sw878Navigate==='function',{},{timeout:30000});
+ assert.equal(await first.evaluate(()=>swProfile.id),'guest');assert.deepEqual(await first.evaluate(()=>slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative).map(p=>p.id)),['guest']);assert.equal(await first.evaluate(()=>{const original=window.alert;try{window.alert=()=>{};return sw957SwitchProfile('private-a')}finally{window.alert=original}}),false);
+ assert.equal(await first.evaluate(()=>!!localStorage.getItem('sw8.private-a.shelfwise.tracker.v1')),true);
+ }catch(e){privacy.errors.push(e.message)}finally{if(pc)await pc.close();report.push(privacy)}
+
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await writeFile(output+'/report.json',JSON.stringify(report,null,2))}
 const failed=report.filter(r=>r.errors.length);console.log(JSON.stringify({checks:report.length,failed:failed.length,failures:failed},null,2));assert.equal(failed.length,0,'Browser release checks failed; inspect screenshots and report');
