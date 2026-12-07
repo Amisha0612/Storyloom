@@ -18,12 +18,12 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const routes=[['reading','#readingPage'],['books','#booksPage'],['standalone','#standalonePage'],['authors','#sl59Authors'],['collections','#slStoryloomCollections'],['nextReads','#discoverPage'],['series','#seriesPage'],['complete','#completePage'],['missing','#missingPage'],['pdfReader','#pdfReaderPage'],['insights','#insightsPage'],...['shelf','favorites','tiers','personalQueue','planner','dna','calendar','wrapped','compare','awards','graph','settings','themeStudio','undo','help'].map(r=>[r,'#sw7Extra'])];
-const sizes=[{width:1440,height:1000},{width:1024,height:768},{width:390,height:844},{width:320,height:740}];
+const sizes=[{width:1440,height:1000},{width:1280,height:800},{width:1024,height:768},{width:390,height:844},{width:360,height:800},{width:320,height:740}];
 const report=[];let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  for(const size of sizes){
- const context=await browser.newContext({viewport:size,serviceWorkers:'block',reducedMotion:'reduce'});
+ const context=await browser.newContext({viewport:size,isMobile:size.width<=760,hasTouch:size.width<=760,deviceScaleFactor:size.width<=760?2:1,serviceWorkers:'block',reducedMotion:'reduce'});
  // Prevent fixture browsing from sending personal or catalogue requests outside this test server.
  await context.route('**/*',route=>{const url=new URL(route.request().url());return url.origin===base?route.continue():route.abort()});
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -33,8 +33,8 @@ try{
  await page.evaluate(r=>window.sw878Navigate(r),route);
  await page.locator(selector).first().waitFor({state:'visible',timeout:7000});
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
- const result=await page.evaluate(sel=>{const n=document.querySelector(sel),doc=document.documentElement;return {pageOverflow:Math.max(0,doc.scrollWidth-doc.clientWidth),width:n.getBoundingClientRect().width,headings:[...n.querySelectorAll('h1,h2')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,8)}},selector);
- Object.assign(entry,result);if(result.pageOverflow>3)entry.errors.push('Document horizontal overflow '+result.pageOverflow+'px');
+ const result=await page.evaluate(sel=>{const n=document.querySelector(sel),doc=document.documentElement;return {pageOverflow:Math.max(0,doc.scrollWidth-doc.clientWidth),viewport:doc.clientWidth,scale:window.visualViewport?.scale??1,width:n.getBoundingClientRect().width,overflowing:[...n.querySelectorAll('*')].filter(x=>x.getClientRects().length&&x.getBoundingClientRect().right>doc.clientWidth+3&&!x.closest('.sw895-rail,.sw7-scroll,.activity-scroll')).slice(0,8).map(x=>({tag:x.tagName,id:x.id,cls:String(x.className).slice(0,100),right:Math.round(x.getBoundingClientRect().right)})),headings:[...n.querySelectorAll('h1,h2')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,8)}},selector);
+ Object.assign(entry,result);if(result.pageOverflow>3)entry.errors.push('Document horizontal overflow '+result.pageOverflow+'px');if(size.width<=760&&(result.viewport!==size.width||Math.abs(result.scale-1)>.02))entry.errors.push('Mobile viewport not at native scale: '+result.viewport+' / '+result.scale);
  await page.screenshot({path:output+'/'+size.width+'-'+route+'.png',fullPage:false,animations:'disabled'});
  }catch(e){entry.errors.push(e.message)}report.push(entry);
  }
@@ -42,9 +42,9 @@ try{
  await page.evaluate(()=>window.sw878Navigate('reading'));
  await page.locator('#ll-new .ll-public-volume').first().click({timeout:5000});
  const modal=page.locator('#bookDetailsBackdrop>.book-details-modal');await modal.waitFor({state:'visible',timeout:7000});
- const result=await modal.evaluate(n=>{const fact=n.querySelector('.book-details-fact'),about=n.querySelector('#bookDetailsDescription');return {aboutHeading:n.querySelectorAll('#sl40AboutHeading').length,factBorder:fact?getComputedStyle(fact).borderTopWidth:null,aboutBorder:getComputedStyle(about).borderTopWidth,overflow:Math.max(0,n.scrollWidth-n.clientWidth),primary:n.querySelectorAll('.sl40-book-primary').length}});
+ const result=await modal.evaluate(n=>{const fact=n.querySelector('.book-details-fact'),about=n.querySelector('#bookDetailsDescription');return {aboutHeading:n.querySelectorAll('#sl40AboutHeading').length,factBorder:fact?getComputedStyle(fact).borderTopWidth:null,aboutBorder:getComputedStyle(about).borderTopWidth,overflow:Math.max(0,n.scrollWidth-n.clientWidth),primary:n.querySelectorAll('.sl40-book-primary').length,rect:{left:n.getBoundingClientRect().left,right:n.getBoundingClientRect().right,top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom},viewport:{width:document.documentElement.clientWidth,height:window.innerHeight},scrollHeight:n.scrollHeight,clientHeight:n.clientHeight}});
  Object.assign(details,result);if(result.aboutHeading!==1||result.aboutBorder!=='0px'||(result.factBorder&&result.factBorder!=='0px')||result.overflow>3||result.primary!==1)details.errors.push('Book dossier layout acceptance failed');
- await page.screenshot({path:output+'/'+size.width+'-book-details.png',animations:'disabled'});
+ if(result.rect.left< -2||result.rect.right>result.viewport.width+2||result.rect.top< -2||result.rect.bottom>result.viewport.height+2)details.errors.push('Dialog outside viewport');await page.screenshot({path:output+'/'+size.width+'-book-details.png',animations:'disabled'});await modal.evaluate(n=>{n.scrollTop=n.scrollHeight});const scrolled=await modal.evaluate(n=>n.scrollHeight-n.clientHeight-n.scrollTop);if(scrolled>3)details.errors.push('Cannot reach bottom of Book Details');await page.screenshot({path:output+'/'+size.width+'-book-details-bottom.png',animations:'disabled'});
  }catch(e){details.errors.push(e.message)}report.push(details);
  report.push({width:size.width,route:'runtime',errors:[...new Set(errors)]});await context.close();
  }
