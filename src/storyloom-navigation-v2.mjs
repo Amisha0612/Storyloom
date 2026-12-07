@@ -15,7 +15,7 @@ edit(navFile,(rep)=>{
  rep("decorateNav(b,label);nav.append(b);","decorateNav(b,label);if(['Library','Reading journey'].includes(label))b.dataset.slNavStart='true';nav.append(b);");
  rep("if(k==='books')window.sl61AddAuthorTab?.(sub,c)","if(k==='books')c.dataset.sl61LibraryBooks='true'");
  rep("!['journey','queue','moods','deck','standalone'].includes(k)","!['journey','queue','moods','deck','standalone','graph'].includes(k)");
- rep("function go(k){if(k==='standalone')","function go(k){if(k==='graph')k='series';if(k==='authors'){go('books');active='authors';window.sl61SwitchLibrary?.(true);navigation();return;}if(k==='standalone')");
+ rep("function go(k){if(k==='standalone')","function go(k){if(k==='authors'){go('books');active='authors';window.sl61SwitchLibrary?.(true);navigation();return;}if(k==='graph')k='series';if(k==='standalone')");
  rep("document.getElementById(active+'Page'):extra","document.getElementById(active+'Page'):active==='authors'?document.getElementById('booksPage'):extra");
 });
 const author=find("window.sl59OpenAuthors=()=>{window.sw878Navigate('books');switchView(true)}");
