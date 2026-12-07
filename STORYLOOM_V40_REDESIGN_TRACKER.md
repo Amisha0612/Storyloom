@@ -421,3 +421,11 @@ Each page must receive its own inspection and be marked verified only after rend
 ## Reading activity correction workflow
 - 5c3cf29: in-place thought editing with account guard and rollback.
 - 9628dfb: integrated searchable reading activity history, pagination and single-session corrections for date/minutes/pages. Current book positions and completion records unchanged; tandem entries intentionally read-only. Embedded script syntax and three helper smoke cases checked; cumulative regression and browser audit pending. Full linked tandem correction remains open.
+
+
+## Cumulative Home redesign and sign-in follow-up — 2026-12-07
+- 07417c5 / 359215c: reading-first Home, integrated existing timer, editorial cover layout and new-reader composition. Both automated release audits passed (47844660057, 47851014521).
+- a4acdc3: distinguishes interrupted Google popup authentication from blocked popups; clearer retry guidance, no changes to account bindings. Audit 47853464896 passed. Actual Google authentication and account restoration remain unverified; error handling alone is not a fix for the underlying failure.
+- d5d9a6f: responsive spacing, covers, history rows, controls and narrow-screen refinements. Audit: [{"id":47853863266,"status":"in_progress","conclusion":null}].
+- b3edb0c: removes conflicting late Home layout overrides, simplifies timer framing, improves surrounding quote/history alignment, shared page heading and toolbar wrapping, Discover and Collections spacing, PDF controls and book-detail touch targets. Audit: [{"id":47854407982,"status":"pending","conclusion":null}].
+- Remaining release gates: current cumulative audit, human visual review, real Google sign-in and cross-device sync, other open reader/catalogue work. No further production promotion or private data mutation.
