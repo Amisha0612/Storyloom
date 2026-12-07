@@ -500,3 +500,10 @@ html body main.sl40-editorial .sl40-library-tools{margin:0 0 24px;padding:0 0 14
 .sl40-ownership-editor[open]{padding-bottom:14px}
 .sl40-ownership-editor :is(input,select){max-width:100%;min-height:44px;box-sizing:border-box}
 @media(max-width:420px){.sl40-journal-controls>select{flex:1 1 100%}.sl40-journal-entry p{line-height:1.65}}
+
+/* Automatic shelves remain part of the existing library controls. */
+.sl40-smart-shelf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;color:var(--muted)}
+.sl40-smart-shelf select{min-height:44px;max-width:100%;color:var(--ink);background:var(--paper)}
+#seriesPage .radar-panel[hidden],#sl40LibraryHealth[hidden]{display:none!important}
+.sl40-library-tools #sl40LibraryHealth:not([hidden]){padding:14px 0;background:transparent;min-width:0}
+@media(max-width:480px){.sl40-smart-shelf{width:100%}.sl40-smart-shelf select{flex:1 1 160px;min-width:0}}
