@@ -1,0 +1,52 @@
+// Optional browser release gate. Run from src after release-production.mjs and
+// installing Playwright + Chromium. Local static assets only; never sign in or
+// mutate a hosted library. Screenshots are evidence, not automatic design approval.
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import assert from 'node:assert/strict';
+const root=resolve('dist'),output=resolve('qa-artifacts/v40');
+await mkdir(output,{recursive:true});
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.wasm':'application/wasm','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{
+ try{const url=new URL(req.url,'http://localhost');if(url.pathname.startsWith('/api/')){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Offline browser fixture'}));return}
+ const path=resolve(root,'.'+(url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname)));if(!path.startsWith(root+sep)){res.writeHead(403);res.end();return}
+ const bytes=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'});res.end(bytes);
+ }catch{res.writeHead(404);res.end()}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+const routes=[['reading','#readingPage'],['books','#booksPage'],['standalone','#standalonePage'],['authors','#sl59Authors'],['collections','#slStoryloomCollections'],['nextReads','#discoverPage'],['series','#seriesPage'],['complete','#completePage'],['missing','#missingPage'],['pdfReader','#pdfReaderPage'],['insights','#insightsPage'],...['shelf','favorites','tiers','personalQueue','planner','dna','calendar','wrapped','compare','awards','graph','settings','themeStudio','undo','help'].map(r=>[r,'#sw7Extra'])];
+const sizes=[{width:1440,height:1000},{width:1024,height:768},{width:390,height:844},{width:320,height:740}];
+const report=[];let browser;
+try{
+ browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ for(const size of sizes){
+ const context=await browser.newContext({viewport:size,serviceWorkers:'block',reducedMotion:'reduce'});
+ // Prevent fixture browsing from sending personal or catalogue requests outside this test server.
+ await context.route('**/*',route=>{const url=new URL(route.request().url());return url.origin===base?route.continue():route.abort()});
+ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof window.sw878Navigate==='function'&&document.getElementById('ll-new')?.dataset.llMounted==='true',{},{timeout:30000});
+ for(const [route,selector] of routes){
+ const entry={width:size.width,route,errors:[]};try{
+ await page.evaluate(r=>window.sw878Navigate(r),route);
+ await page.locator(selector).first().waitFor({state:'visible',timeout:7000});
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ const result=await page.evaluate(sel=>{const n=document.querySelector(sel),doc=document.documentElement;return {pageOverflow:Math.max(0,doc.scrollWidth-doc.clientWidth),width:n.getBoundingClientRect().width,headings:[...n.querySelectorAll('h1,h2')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,8)}},selector);
+ Object.assign(entry,result);if(result.pageOverflow>3)entry.errors.push('Document horizontal overflow '+result.pageOverflow+'px');
+ await page.screenshot({path:output+'/'+size.width+'-'+route+'.png',fullPage:false,animations:'disabled'});
+ }catch(e){entry.errors.push(e.message)}report.push(entry);
+ }
+ const details={width:size.width,route:'book-details',errors:[]};try{
+ await page.evaluate(()=>window.sw878Navigate('reading'));
+ await page.locator('#ll-new .ll-public-volume').first().click({timeout:5000});
+ const modal=page.locator('#bookDetailsBackdrop>.book-details-modal');await modal.waitFor({state:'visible',timeout:7000});
+ const result=await modal.evaluate(n=>{const fact=n.querySelector('.book-details-fact'),about=n.querySelector('#bookDetailsDescription');return {aboutHeading:n.querySelectorAll('#sl40AboutHeading').length,factBorder:fact?getComputedStyle(fact).borderTopWidth:null,aboutBorder:getComputedStyle(about).borderTopWidth,overflow:Math.max(0,n.scrollWidth-n.clientWidth),primary:n.querySelectorAll('.sl40-book-primary').length}});
+ Object.assign(details,result);if(result.aboutHeading!==1||result.aboutBorder!=='0px'||(result.factBorder&&result.factBorder!=='0px')||result.overflow>3||result.primary!==1)details.errors.push('Book dossier layout acceptance failed');
+ await page.screenshot({path:output+'/'+size.width+'-book-details.png',animations:'disabled'});
+ }catch(e){details.errors.push(e.message)}report.push(details);
+ report.push({width:size.width,route:'runtime',errors:[...new Set(errors)]});await context.close();
+ }
+}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await writeFile(output+'/report.json',JSON.stringify(report,null,2))}
+const failed=report.filter(r=>r.errors.length);console.log(JSON.stringify({checks:report.length,failed:failed.length,failures:failed},null,2));assert.equal(failed.length,0,'Browser release checks failed; inspect screenshots and report');
