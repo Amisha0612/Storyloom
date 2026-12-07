@@ -86,14 +86,14 @@ try{
     if(!allRoutes||width===1280||width===390||entry.errors.length)await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-populated-'+route+'.png',animations:'disabled'});
    }catch(e){entry.errors.push(e.message)}report.push(entry)}
    if(allRoutes){
-    for(const kind of ['quick-find','author-bibliography','add-book']){const entry={width,route:kind,theme,mode,populated:true,errors:[]};try{
+    for(const kind of ['quick-find','author-bibliography','add-book','tandem-session']){const entry={width,route:kind,theme,mode,populated:true,errors:[]};try{
      await page.evaluate(()=>window.sw878Navigate('books'));
-     if(kind==='add-book')await page.evaluate(()=>openAddBook());else if(kind==='author-bibliography')await page.evaluate(()=>window.sl59OpenBibliography('Fixture Author'));else await page.keyboard.press('Control+k');
-     const modal=page.locator(kind==='add-book'?'#addBookBackdrop .tracker-modal':'#sw878Dialog');await modal.waitFor({state:'visible',timeout:7000});
+     if(kind==='add-book')await page.evaluate(()=>openAddBook());else if(kind==='tandem-session')await page.evaluate(()=>{openSession();document.getElementById('sl40Tandem').open=true});else if(kind==='author-bibliography')await page.evaluate(()=>window.sl59OpenBibliography('Fixture Author'));else await page.keyboard.press('Control+k');
+     const modal=page.locator(kind==='add-book'?'#addBookBackdrop .tracker-modal':kind==='tandem-session'?'#sessionBackdrop .tracker-modal':'#sw878Dialog');await modal.waitFor({state:'visible',timeout:7000});
      const g=await modal.evaluate(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:document.documentElement.clientWidth,height:innerHeight,overflow:Math.max(0,n.scrollWidth-n.clientWidth)}});
-     Object.assign(entry,g);if(g.left< -2||g.right>g.width+2||g.top< -2||g.bottom>g.height+2||g.overflow>3)entry.errors.push('Dialog layout exceeds viewport');
+     Object.assign(entry,g);if(g.left< -2||g.right>g.width+2||g.top< -2||g.bottom>g.height+2||g.overflow>3)entry.errors.push('Dialog layout exceeds viewport');if(kind==='tandem-session'){const outcome=await page.evaluate(()=>{const by=id=>document.getElementById(id),before=trackerData.sessions.length,position=getTrack(sw833VisibleBooks().find(b=>bookKey(b)==='visual-a')).page;by('sessionBook').value='visual-a';by('sessionMinutes').value='11';by('sessionPages').value='6';by('sl40TandemBook').value='visual-c';by('sl40TandemMinutes').value='9';by('sl40TandemPages').value='4';by('sl40SessionProgress').checked=false;saveSession();return {added:trackerData.sessions.length-before,pages:trackerData.sessions.slice(0,2).reduce((n,x)=>n+x.pages,0),minutes:trackerData.sessions.slice(0,2).reduce((n,x)=>n+x.minutes,0),positionUnchanged:getTrack(sw833VisibleBooks().find(b=>bookKey(b)==='visual-a')).page===position,closed:by('sessionBackdrop').style.display==='none'}});entry.session=outcome;if(outcome.added!==2||outcome.pages!==10||outcome.minutes!==20||!outcome.positionUnchanged||!outcome.closed)entry.errors.push('Tandem activity-only session failed to save atomically');}
      if(width===1280||width===390||entry.errors.length)await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-'+kind+'.png',animations:'disabled'});
-    }catch(e){entry.errors.push(e.message)}finally{await page.evaluate(()=>{document.getElementById('sw878Dialog')?.close();closeAddBook()});}report.push(entry)}
+    }catch(e){entry.errors.push(e.message)}finally{await page.evaluate(()=>{document.getElementById('sw878Dialog')?.close();closeAddBook();closeSession()});}report.push(entry)}
    }
   }catch(e){errors.push(e.message)}finally{report.push({width,route:'theme-runtime',theme,mode,errors:[...new Set(errors)]});await context.close()}
  }
