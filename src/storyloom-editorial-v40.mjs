@@ -215,7 +215,7 @@ export function applyEditorial(html,css){
  row.append(copy,B('View reading order',()=>openSeries(safeEncode(x.s.id))));results.append(row)}
  if(selected.length>100)results.append(E('p','muted','Showing first 100 results.'));
  }
- const toggle=B('Series Concierge',()=>{area.hidden=!area.hidden;toggle.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)paint()});toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',area.id);
+ const toggle=B('Series Concierge',()=>{area.hidden=!area.hidden;toggle.setAttribute('aria-expanded',String(!area.hidden));const radar=D.getElementById('seriesRadar')?.closest('.radar-panel');if(radar)radar.hidden=!area.hidden;if(!area.hidden)paint()});toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',area.id);
  area.append(E('h3','','Series Concierge'),E('p','muted','Your reading paths and saved publication announcements, together.'),B('Refresh',paint),tabs,status,results);header.append(toggle);grid.before(area);
  }
  }
@@ -248,7 +248,7 @@ export function applyEditorial(html,css){
  const details=D.createElement('details');details.className='sl40-library-tools';const summary=D.createElement('summary');summary.textContent='Manage library';details.append(summary);
  const intro=D.createElement('p');intro.className='muted';intro.textContent='Organize your books and personal shelves.';details.append(intro);
  for(const panel of new Set([bulkPanel,shelfPanel].filter(Boolean)))details.append(panel);if(auditPanel){const advanced=D.createElement('details'),label=D.createElement('summary');label.textContent='Advanced library repair';advanced.append(label,auditPanel);details.append(advanced)}
- header.after(details);
+ header.after(details);const health=D.getElementById('sl40LibraryHealth');const healthToggle=header.querySelector('[aria-controls="sl40LibraryHealth"]');if(health&&healthToggle){const repair=details.querySelector('details')||details;repair.append(healthToggle,health)}
  details.addEventListener('toggle',()=>{if(!details.open)return;renderBulkBooks();renderCustomShelves()});
  }
  }
