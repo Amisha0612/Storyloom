@@ -182,8 +182,8 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
 | R12 | Reader-controlled discovery | P1 | Author exclusions implemented; QA pending | Exclusions, saved preferences, recommendation reasons, verified warnings |
 | R13 | Analytics and monthly wrap | P1 | Monthly summary implemented; QA pending | Drilldown to contributing books; accurate period counts |
-| R14 | Journal and flexible goals | P1 | Planned | Searchable notes and page/minute/genre goals |
-| R15 | Ownership and borrowing | P2 | Planned | Separate ownership from shelf; optional due reminders |
+| R14 | Journal and flexible goals | P1 | Journal implemented; flexible goals pending | Searchable notes and page/minute/genre goals |
+| R15 | Ownership and borrowing | P2 | Ownership editor implemented; loan views pending | Separate ownership from shelf; optional due reminders |
 | R16 | Spoiler controls and barcode | P2 | Planned | Explicit reveal and ISBN validation |
 | R17 | Selective sharing/buddy reads | P3 | Deferred | Private by default; moderation and permission review |
 ### First reader-driven implementation
@@ -227,3 +227,11 @@ Maintain this single cumulative tracker for every user-requested current change,
 | Combine two substantial batches when compatible; also complete pending work | Standing delivery preference; maintain separate acceptance evidence and open issues |
 | Update existing tracker with all current requests, future ideas and edits | Standing requirement; this register is the source of truth alongside the roadmap |
 - Remaining from prior batches: Smart Shelves, edition switching, tandem reading, live release monitoring, following/notifications, pause/reread, visual acceptance, catalogue maintenance. Next combined batch 09 + 10: Reading Journal and Personal Library.
+
+### Combined batches 09 + 10 — Reading Journal and Personal Library
+- 4a17b45: optional My copy section in existing book editor; ownership independent of reading shelf; optional return date for borrowed books.
+- 3d071f4: searchable private journal within Reading Journey, reusing book notes, session thoughts and highlights; spoiler text hidden from search until revealed; native note editing.
+- a4c2b4f: responsive editorial notebook styling and compact ownership controls.
+- Standing user requirement: no duplicate sections, components or functions; each page must have a distinct personality and purpose. Reuse shared data and native actions; secondary surfaces link to the primary owner. Audit existing overlap, including Home notes, Discover collections, Series Radar vs Concierge, Insights vs Journey; do not mark this audit complete until rendered verification. Preserve PDF in-context note editing where needed.
+- Primary page identities: Home reading desk; Library organization; Series reading order; Discover personalized discovery; Collections editorial exhibitions; Authors literary directory; Journey memories/journal; Insights analytics; Book Details book profile; PDF Reader distraction-free reading.
+- Remaining: loan overview and reminders, ownership filters, smart shelf rules, preferred edition switching, tandem reading, live release monitoring, following, flexible goals, pause/reread, full duplicate cleanup and acceptance. Community reviews deferred. No production deployment or personal data writes.
