@@ -507,7 +507,27 @@ export function applyEditorial(html,css){
  const universe=mk('section','sl-universe');universe.setAttribute('aria-label','Living universe map');grid.before(universe);
  let grouping='stage',cluster='',pageNo=0,selected='',focus=false,zoom=1,panX=0,panY=0,drag=null,previousKey='',previousPublic=null;
  const pubNames={verified_complete:'Publication complete',core_complete:'Main story complete',catalogue_complete:'Catalogue listed',ongoing:'Ongoing / announced',unknown:'Unconfirmed'};
+ const enhanceBrowse=()=>{
+ const entries=seriesPage.slUniverseRows||[],isPublic=seriesPage.dataset.atlasPublic==='true',byKey=new Map(entries.map(e=>[safeEncode(e.s.id),e]));
+ for(const tile of grid.querySelectorAll(':scope > .sw868-series')){
+ const row=tile.querySelector('.sl-atlas-row'),key=row?.querySelector('[data-atlas-series]')?.dataset.atlasSeries,entry=byKey.get(key);if(!row||!entry)continue;
+ const {s,p}=entry;const title=row.querySelector('.sl-atlas-series-name>div');
+ if(title&&!title.querySelector('.sl-index-meta')){const info=mk('small','sl-index-meta',isPublic?(p.total?p.total+' listed main books':'Order unconfirmed'):(p.owned+' in library · '+p.missing+' missing'));title.append(info)}
+ const progress=row.querySelector('.sl-atlas-progress');if(progress&&!isPublic&&!progress.querySelector('.sl-index-segments')){const meter=progress.querySelector('progress');if(meter)meter.hidden=true;const segments=mk('div','sl-index-segments');segments.setAttribute('role','img');segments.setAttribute('aria-label',p.finished+' of '+p.total+' main books finished');for(const b of p.main)segments.append(mk('span',b.finished?'is-finished':b.owned?'is-owned':'is-missing'));if(p.total)progress.append(segments)}
+ if(isPublic&&progress){progress.textContent=p.total?p.total+' listed main books':'Order unconfirmed';const next=row.querySelector('.sl-atlas-next small');if(next)next.textContent='Listed order'}
+ if(tile.querySelector('.sl-world-gallery-card'))continue;
+ const gallery=mk('button','sl-world-gallery-card');gallery.type='button';gallery.dataset.atlasSeries=key;gallery.setAttribute('aria-label','Enter '+s.name);
+ const coverRail=mk('div','sl-world-gallery-art'),known=orderedKnown(s).filter(x=>x.kind!=='upcoming'),jacketRows=(p.main.length?p.main:known).slice(0,3);
+ if(jacketRows.length)for(const [i,x] of jacketRows.entries()){const c=mk('span','sl-universe-cover');c.dataset.jacketIndex=String(i);c.innerHTML=slAtlasCover(s,x,'M');coverRail.append(c)}else{const c=mk('span','sl-universe-cover');c.innerHTML=slAtlasCover(s,null,'M');coverRail.append(c)}
+ const info=mk('div','sl-world-gallery-info'),top=mk('div','sl-world-gallery-meta');top.append(mk('small','',slAtlasStatus(p)),mk('span','','↗'));info.append(top,mk('h3','',s.name),mk('p','muted',s.author||'Author not listed'));
+ if(!isPublic){const label=mk('div','sl-world-gallery-progress');label.append(mk('span','',p.total?p.finished+' of '+p.total+' main books read':'Order unconfirmed'),mk('small','',p.missing?p.missing+' missing':''));info.append(label);if(p.total){const segments=mk('div','sl-index-segments');segments.setAttribute('role','img');segments.setAttribute('aria-label',p.finished+' of '+p.total+' main books finished');for(const b of p.main)segments.append(mk('span',b.finished?'is-finished':b.owned?'is-owned':'is-missing'));info.append(segments)}}else info.append(mk('small','muted',p.total?p.total+' listed main books':'Reading order unconfirmed'));
+ if(p.next){const next=mk('div','sl-world-gallery-next');next.append(mk('small','',!isPublic&&['ready','reading','missing'].includes(p.state)?'NEXT IN ORDER':'LISTED TITLE'),mk('span','',p.next.title));info.append(next)}
+ gallery.append(coverRail,info);tile.append(gallery);
+ }
+ if(seriesPage.dataset.atlasView==='gallery')hydrateCovers(grid);
+ };
  const draw=()=>{
+ enhanceBrowse();
  if(seriesPage.hidden||seriesPage.dataset.atlasView!=='map'){universe.hidden=true;focus=false;universe.classList.remove('sl-universe-focus');return}universe.hidden=false;
  const entries=seriesPage.slUniverseRows||[],isPublic=seriesPage.dataset.atlasPublic==='true',rows=entries.map(({s,p})=>({id:String(s.id),title:s.name,author:s.author||'',publication:p.publication,state:p.state}));
  if(previousPublic!==isPublic){previousPublic=isPublic;grouping=isPublic?'publication':'stage';cluster='';pageNo=0;focus=false}const signature=JSON.stringify([isPublic,rows.map(r=>r.id)]);if(signature!==previousKey){previousKey=signature;cluster='';pageNo=0;selected=rows[0]?.id||'';zoom=1;panX=panY=0}
