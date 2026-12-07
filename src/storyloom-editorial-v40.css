@@ -1058,3 +1058,62 @@ html:not([data-sl-motion="minimal"]) body #sw7Extra .sw37-queue-row:not(.sl978-d
 }
 html body #sw7Extra [data-sw38-view="personalQueue"]>.sl979-extrahead{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:start!important;gap:6px!important}
 html body #sw7Extra [data-sw38-view="personalQueue"]>.sl979-extrahead p{width:100%!important;max-width:100%!important;text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important}
+
+/* Series Atlas: scoped editorial index and detail. Theme tokens remain native. */
+html body #seriesPage .sl-atlas-heading,html body #backdrop .sl-atlas-detail .sl-atlas-heading{position:relative;isolation:isolate;min-height:104px;padding:18px 0!important;overflow:hidden}
+html body :is(#seriesPage,#backdrop .sl-atlas-detail) .sl-atlas-heading::after{content:"";position:absolute;inset:0 0 0 auto;width:min(48%,380px);z-index:-1;pointer-events:none;opacity:.33;background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140'%3E%3Cg fill='none' stroke='%235a86b7' stroke-width='1.1'%3E%3Cpath d='M0 110Q55 88 103 107T205 110T310 98T400 99 M0 116Q55 94 103 113T205 116T310 104T400 105 M0 122Q55 100 103 119T205 122T310 110T400 111 M5 128Q55 106 103 125T205 128T310 116T400 117 M121 96L159 70 182 82 221 44 249 59 273 46 312 87 352 92 387 106 M138 99L162 79 185 90 223 54 250 68 274 57 307 94 352 101 M184 101L222 67 252 80 275 69 303 100 M234 56V20L245 11 256 20V60 M232 20H258 M239 20V35H251V20 M230 36H260 M244 11V4 M241 42H249V54H241Z M211 69V58L220 50 229 58V65 M334 14V78 M302 46H366 M311 23L357 69 M311 69L357 23'/%3E%3Ccircle cx='334' cy='46' r='27'/%3E%3Ccircle cx='334' cy='46' r='19'/%3E%3Cpath d='M334 13L339 41 367 46 339 51 334 79 329 51 301 46 329 41Z'/%3E%3C/g%3E%3C/svg%3E") right center / contain no-repeat}
+html body #seriesPage .sl-atlas-heading h2,html body #backdrop .sl-atlas-detail #mTitle{font-family:Georgia,'Times New Roman',serif!important;font-weight:600!important;letter-spacing:-.035em;font-size:clamp(28px,4vw,48px)!important;line-height:1.12!important;overflow-wrap:anywhere}
+html body #seriesPage .sl-atlas-explore{display:none!important}
+html body #seriesPage[data-atlas-guest="true"] .sl-atlas-explore{display:inline-flex!important;justify-self:start}
+html body #seriesPage .sl-atlas-view{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+html body #seriesPage .sl-atlas-view button{min-height:40px;border-radius:10px!important}
+html body #seriesPage .sl-atlas-view button[aria-pressed="true"]{background:var(--accent,#527ca9)!important;color:var(--accent-ink,#fff)!important}
+html body #seriesPage .sl-atlas-columns{display:none}
+html body #seriesPage[data-atlas-view="index"] .sl-atlas-columns,html body #seriesPage[data-atlas-view="index"] .sl-atlas-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1.2fr) 34px;gap:12px;align-items:center;min-width:0}
+html body #seriesPage[data-atlas-view="index"] .sl-atlas-columns{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding:12px}
+html body main.sl40-editorial #seriesPage[data-atlas-view="index"] #seriesGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+html body main.sl40-editorial #seriesPage[data-atlas-view="index"] #seriesGrid>.sw868-series{display:block!important;padding:12px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;min-width:0}
+html body #seriesPage[data-atlas-view="index"] #seriesGrid>.sw868-series>:not(.sl-atlas-row){display:none!important}
+html body #seriesPage[data-atlas-view="gallery"] .sl-atlas-row{display:none!important}
+html body #seriesPage .sl-atlas-series-name{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;min-width:0}
+html body #seriesPage .sl-atlas-cover,html body #backdrop .sl-atlas-cover{display:block;aspect-ratio:2/3;overflow:hidden;border-radius:5px;background:var(--soft);min-width:0}
+html body :is(#seriesPage,#backdrop) .sl-atlas-cover :is(img,.cover-placeholder,.cover-img){width:100%!important;height:100%!important;object-fit:contain!important}
+html body #seriesPage .sl-atlas-title{background:none!important;color:var(--ink)!important;padding:0!important;min-height:0!important;border:0!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;font:600 18px/1.3 Georgia,serif!important}
+html body #seriesPage .sl-atlas-row small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+html body #seriesPage .sl-atlas-row>div{min-width:0;overflow-wrap:anywhere}
+html body :is(#seriesPage,#backdrop) .sl-atlas-status{display:inline-block;max-width:100%;border-radius:6px;padding:4px 7px;font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;background:#f2dfac;color:#563d0e}
+html body :is(#seriesPage,#backdrop) .sl-atlas-status[data-status="complete"]{background:#d0ebd6;color:#174c2d}
+html body :is(#seriesPage,#backdrop) .sl-atlas-status[data-status="ongoing"]{background:#d1e5fa;color:#173c73}
+html body #seriesPage .sl-atlas-progress progress{display:block;width:100%;max-width:110px;height:6px;margin-top:7px;accent-color:var(--accent,#527ca9)}
+html body #seriesPage .sl-atlas-open{min-height:40px;padding:4px!important;font-size:22px!important}
+html body #backdrop .sl-atlas-detail{width:min(1000px,96vw)!important;max-height:94vh!important;overflow:auto!important}
+html body #backdrop .sl-atlas-detail .modalhead{align-items:flex-start!important}
+html body #backdrop .sl-atlas-detail .sw921-gallery-button{display:none!important}
+html body #backdrop .sl-atlas-detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;margin:0 0 16px}
+html body #backdrop .sl-atlas-next-card{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:10px;margin:12px 0 20px;background:var(--paper)}
+html body #backdrop .sl-atlas-next-card h3{font:600 23px/1.2 Georgia,serif;margin:5px 0;overflow-wrap:anywhere}
+html body #backdrop .sl-atlas-next-card button{min-height:44px;border-radius:10px!important}
+html body #backdrop #slAtlasFilters{margin:8px 0 12px;font-size:13px;color:var(--muted)}
+html body #backdrop #slAtlasFilters summary{cursor:pointer;min-height:36px;align-content:center}
+html body #backdrop #mBookGrid>.bookmini[data-atlas-ready="1"]{display:grid!important;grid-template-columns:32px 64px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;padding:12px 4px!important;border-radius:0!important}
+html body #backdrop #mBookGrid>.bookmini[data-atlas-ready="1"] .miniimg{width:64px!important;height:96px!important}
+html body #backdrop .sl-atlas-step{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:28px;height:28px;font-size:12px;position:relative;align-self:center}
+html body #backdrop .sl-atlas-step[data-next="true"]{background:var(--accent,#527ca9);color:var(--accent-ink,#fff)}
+html body #backdrop .sl-atlas-membership{color:var(--muted);font-size:12px;line-height:1.4}
+html body #backdrop .sl-atlas-detail .bookmini .minibody p{font-size:12px;line-height:1.4}
+html body :is(#seriesPage,#backdrop .sl-atlas-detail) :is(button,a,summary):focus-visible{outline:2px solid var(--accent,#527ca9)!important;outline-offset:3px}
+@media(max-width:760px){
+ html body #seriesPage[data-atlas-view="index"] .sl-atlas-columns{display:none}
+ html body #seriesPage[data-atlas-view="index"] .sl-atlas-row{grid-template-columns:minmax(0,1fr) 30px;gap:7px 10px}
+ html body #seriesPage .sl-atlas-series-name{grid-column:1;grid-row:1}
+ html body #seriesPage .sl-atlas-row>div:not(:first-child){grid-column:1;padding-left:54px}
+ html body #seriesPage .sl-atlas-open{grid-column:2;grid-row:1/5;align-self:center}
+ html body #seriesPage .sl-atlas-progress progress{display:inline-block;margin-inline-start:8px;max-width:60px}
+ html body #seriesPage .sl-atlas-heading::after,html body #backdrop .sl-atlas-detail .sl-atlas-heading::after{opacity:.18;width:50%}
+ html body #backdrop .sl-atlas-detail{width:100%!important;max-height:100dvh!important}
+ html body #backdrop .sl-atlas-next-card{grid-template-columns:54px minmax(0,1fr);gap:10px}
+ html body #backdrop .sl-atlas-next-card button{grid-column:1/-1;width:100%}
+ html body #backdrop #mBookGrid>.bookmini[data-atlas-ready="1"]{grid-template-columns:26px 48px minmax(0,1fr)!important;gap:8px!important}
+ html body #backdrop #mBookGrid>.bookmini[data-atlas-ready="1"] .miniimg{width:48px!important;height:72px!important}
+ html body #backdrop .sl-atlas-step{width:24px;height:24px}
+}
