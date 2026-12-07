@@ -1451,3 +1451,40 @@ html body #seriesPage .sl-atlas-scope button{font-size:12px!important;min-height
 html body #seriesPage #seriesCount{display:none!important}
 html body #seriesPage .sl-atlas-public-note{font-size:12px}
 @media(max-width:650px){html body #seriesPage .sl-universe-headstat{margin:0 0 0 auto}.sl-universe-headstat strong{font-size:30px}.sl-universe-headstat span{font-size:10px}html body #seriesPage .sl-universe-stages{width:100%;gap:2px}html body #seriesPage .sl-universe-stages button,html body #seriesPage .sl-atlas-view button{padding:6px 8px!important;font-size:11px!important}html body #seriesPage .sl40-series-toolbar{margin:0 0 10px!important}}
+
+/* Index: a scan-friendly editorial ledger; Gallery: a cover-first collection. */
+html body #seriesPage .sl-world-gallery-card{display:none!important}
+html body #seriesPage[data-atlas-view="gallery"] #seriesGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px 22px!important}
+html body #seriesPage[data-atlas-view="gallery"] #seriesGrid>.sw868-series{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-width:0}
+html body #seriesPage[data-atlas-view="gallery"] #seriesGrid>.sw868-series>:not(.sl-world-gallery-card){display:none!important}
+html body #seriesPage[data-atlas-view="gallery"] .sl-world-gallery-card{display:flex!important;flex-direction:column;align-items:stretch;width:100%;height:100%;gap:0;padding:0!important;min-width:0;text-align:left;white-space:normal;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:var(--ink)!important}
+.sl-world-gallery-art{display:flex;justify-content:center;align-items:center;gap:5px;min-height:177px;padding:16px 14px 19px;background:radial-gradient(ellipse at 50% 64%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 75%),color-mix(in srgb,var(--bg) 65%,var(--paper));border-radius:8px;overflow:hidden}
+.sl-world-gallery-art>.sl-universe-cover{width:29%;max-width:91px;box-shadow:3px 6px 13px #0003;transition:transform .2s ease;border-radius:3px}
+.sl-world-gallery-art>.sl-universe-cover:only-child{width:48%;max-width:104px}
+.sl-world-gallery-art>.sl-universe-cover:nth-child(2){transform:translateY(-6px);z-index:1}
+.sl-world-gallery-card:hover .sl-world-gallery-art>.sl-universe-cover:nth-child(2){transform:translateY(-10px)}
+.sl-world-gallery-info{display:flex;flex-direction:column;gap:7px;flex:1;padding:11px 0 13px;border-bottom:1px solid var(--line);min-width:0}
+.sl-world-gallery-meta,.sl-world-gallery-progress{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.sl-world-gallery-meta>span{font-size:16px;color:var(--accent)}
+.sl-world-gallery-meta>small{font-size:10px;letter-spacing:.04em}
+.sl-world-gallery-info h3{font:500 22px/1.15 Georgia,serif;margin:0!important;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--ink)}
+.sl-world-gallery-info p{margin:0!important;font-size:12px}
+.sl-world-gallery-next{display:flex;flex-direction:column;gap:3px;margin-top:auto;padding-top:7px;font-size:12px}
+.sl-world-gallery-next small{font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.sl-world-gallery-next span{font:500 16px/1.2 Georgia,serif;overflow-wrap:anywhere}
+.sl-index-segments{display:flex;gap:3px;min-height:5px;height:5px;margin-top:5px;overflow:hidden}
+.sl-index-segments>span{flex:1;min-width:0;border-radius:2px;background:var(--line)}
+.sl-index-segments>.is-finished{background:var(--accent)}
+.sl-index-segments>.is-missing{background:transparent;border:1px dashed var(--muted)}
+html body #seriesPage .sl-atlas-progress progress[hidden]{display:none!important}
+html body #seriesPage[data-atlas-view="index"] .sl-atlas-row{grid-template-columns:minmax(0,1.65fr) minmax(0,.95fr) minmax(0,.9fr) minmax(0,1.2fr) 30px;gap:14px!important;align-items:center}
+html body #seriesPage[data-atlas-view="index"] .sl-atlas-title{font:500 18px/1.18 Georgia,serif!important;text-align:left}
+html body #seriesPage .sl-index-meta{font-size:10px!important;color:var(--muted)!important}
+html body #seriesPage[data-atlas-view="index"] #seriesGrid>.sw868-series:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)!important}
+html body #seriesPage[data-atlas-view="index"] .sl-atlas-columns{grid-template-columns:minmax(0,1.65fr) minmax(0,.95fr) minmax(0,.9fr) minmax(0,1.2fr) 30px;gap:14px!important}
+@media(max-width:1000px){html body #seriesPage[data-atlas-view="gallery"] #seriesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 16px!important}}
+@media(max-width:760px){html body #seriesPage[data-atlas-view="index"] .sl-atlas-row{grid-template-columns:46px minmax(0,1fr) 30px!important;gap:6px 9px!important}html body #seriesPage[data-atlas-view="index"] .sl-atlas-series-name{grid-column:1/3;grid-row:1}html body #seriesPage[data-atlas-view="index"] .sl-atlas-row>div:not(:first-child){grid-column:2;padding-left:0!important}html body #seriesPage[data-atlas-view="index"] .sl-atlas-open{grid-column:3;grid-row:1}html body #seriesPage[data-atlas-view="index"] .sl-atlas-title{font-size:17px!important}.sl-world-gallery-art{min-height:130px;padding:12px 8px}.sl-world-gallery-art>.sl-universe-cover{width:29%}.sl-world-gallery-info h3{font-size:17px}.sl-world-gallery-info p{font-size:11px}.sl-world-gallery-next span{font-size:14px}.sl-world-gallery-progress{font-size:10px;flex-wrap:wrap}.sl-world-gallery-info{gap:5px}.sl-world-gallery-meta>small{font-size:9px}}
+@media(max-width:360px){html body #seriesPage[data-atlas-view="gallery"] #seriesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 10px!important}.sl-world-gallery-art{min-height:105px;padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){.sl-world-gallery-art>.sl-universe-cover{transition:none!important}}
+/* Keep the main page scrollable even where older modal styling was sticky. */
+html body #backdrop.sl-world-page .modalhead{position:static!important}
