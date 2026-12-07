@@ -410,3 +410,10 @@ Each page must receive its own inspection and be marked verified only after rend
 ## Historical session safety follow-up
 - e9be0de: selecting a past session date defaults to activity-only; users may explicitly enable progress updates. Added generated-source regression for past/today date transitions. Test execution and browser verification pending.
 - Continue on cloud-living-library only; do not merge the stale cumulative-reader-experience-v39 branch. Existing release gates and pending items remain open. No production promotion.
+
+## Reading journal and analytics follow-up
+- bf25c835: progressive thought pagination, reset on search/filter changes.
+- 5e4efd0: accessible journal result count; defensive reading challenge aggregation and reading pace outlier rejection (over 20 pages/minute excluded from estimates only; stored logs unchanged).
+- 02d8edb: regression coverage for malformed activity, pace outliers and absent session data.
+- Earlier tandem audit 47827909976: 660 browser checks, 325 upstream tests, 74 cumulative tests passed. Later runs must be independently verified. No production promotion.
+- Major pending gates remain: explicit guest migration, real cross-device sync, active edition switching, linked tandem plans, advanced session correction, EPUB, catalogue and human visual review.
