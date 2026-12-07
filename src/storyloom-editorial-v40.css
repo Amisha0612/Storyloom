@@ -780,3 +780,8 @@ html body #readingPage #ll-new #slQuickActivityToggle:not(:disabled){background:
 #ll-new .ll-volume .ll-next-reason{display:block;font-size:11px;font-weight:500;line-height:1.4;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding-top:5px;margin-top:1px}
 @media(max-width:1000px){#ll-new .ll-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){html body #readingPage #ll-new #slQuickActivity{padding:12px!important}html body #readingPage #ll-new #slQuickActivity .sl-quick-activity-actions button{flex:1 1 95px}#ll-new .ll-timer-slot{margin-block-start:0}}
+
+/* Home has one manual entry action; keep it in the reader desk or guest introduction. */
+html body #readingPage #ll-new .ll-timer-slot #slQuickActivityAdd{display:none!important}
+html body #readingPage #ll-new.ll-first-time>.ll-timer-slot{margin-block:0}
+html body #readingPage #ll-new.ll-first-time>.ll-timer-slot #slQuickActivity{background:transparent!important;box-shadow:none!important}
