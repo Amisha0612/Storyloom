@@ -60,6 +60,23 @@ export function applyEditorial(html,css){
  html=html.replace("Only confirmed standalones or the next unread book in verified completed series, with no minimum community rating. Highest known averages first by default; Surprise Me favours 4.0–5.0 books. Personal ratings remain separate.","Find your next standalone or next book in a completed series.");
  html=html.replace("No books match these filters. Widen your choices. Missing ratings do not exclude an otherwise eligible book.","No matches yet. Try changing your filters.");
  }
+
+ // Ownership is separate from reading status, using the existing book editor.
+ if(html.includes('function trackerFormState(){')){
+ const note='<label>Genres (comma-separated)</label>';
+ assert.equal(html.split(note).length,2,'Ownership editor anchor');
+ html=html.replace(note,'<details class="sl40-ownership-editor"><summary>My copy</summary><label for="sl40Ownership">Ownership</label><select id="sl40Ownership"><option value="">Not specified</option><option value="owned">Owned</option><option value="borrowed">Borrowed</option><option value="wishlist">Wishlist</option></select><label for="sl40Due">Return date (optional)</label><input type="date" id="sl40Due"/></details>'+note);
+ html=html.replace("'trackerShelf','trackerRating','trackerPage'","'sl40Ownership','sl40Due','trackerShelf','trackerRating','trackerPage'");
+ const open="document.getElementById('trackerNote').value=t.note||'';";
+ assert.equal(html.split(open).length,2,'Ownership load anchor');
+ html=html.replace(open,open+"document.getElementById('sl40Ownership').value=['owned','borrowed','wishlist'].includes(t.ownership)?t.ownership:'';document.getElementById('sl40Due').value=t.ownership==='borrowed'&&validTrackerDate(t.returnDue)?t.returnDue||'':'';");
+ const save="function saveTracker(){if(!sl63kCheck())return;";
+ assert.equal(html.split(save).length,2,'Ownership save anchor');
+ html=html.replace(save,save+"const ownership=document.getElementById('sl40Ownership').value,returnDue=ownership==='borrowed'?document.getElementById('sl40Due').value:'';if(!['','owned','borrowed','wishlist'].includes(ownership)||!validTrackerDate(returnDue)){alert('Choose a valid ownership option and return date.');return;}");
+ const record="finished,note:document.getElementById('trackerNote').value";
+ assert.equal(html.split(record).length,2,'Ownership record anchor');
+ html=html.replace(record,"finished,ownership,returnDue,note:document.getElementById('trackerNote').value");
+ }
  // A manual session may be recorded without a catalogue title. Keep the existing
  // timer and PDF callers: they explicitly fill duration/pages after opening.
  if(html.includes('function openSession(){')){
