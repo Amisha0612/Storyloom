@@ -417,3 +417,7 @@ Each page must receive its own inspection and be marked verified only after rend
 - 02d8edb: regression coverage for malformed activity, pace outliers and absent session data.
 - Earlier tandem audit 47827909976: 660 browser checks, 325 upstream tests, 74 cumulative tests passed. Later runs must be independently verified. No production promotion.
 - Major pending gates remain: explicit guest migration, real cross-device sync, active edition switching, linked tandem plans, advanced session correction, EPUB, catalogue and human visual review.
+
+## Reading activity correction workflow
+- 5c3cf29: in-place thought editing with account guard and rollback.
+- 9628dfb: integrated searchable reading activity history, pagination and single-session corrections for date/minutes/pages. Current book positions and completion records unchanged; tandem entries intentionally read-only. Embedded script syntax and three helper smoke cases checked; cumulative regression and browser audit pending. Full linked tandem correction remains open.
