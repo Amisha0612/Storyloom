@@ -1561,3 +1561,26 @@ html body #backdrop.sl-world-page .sl-world-volume-item[aria-pressed=true]{backg
 .sl-world-volume-item .sl-universe-cover{width:42px}.sl-world-volume-item strong{font:500 15px/1.2 Georgia,serif;display:block;overflow-wrap:anywhere}.sl-world-volume-item small{display:block;font-size:10px;margin-top:4px}.sl-world-volume-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 @media(max-width:1050px){.sl-world-volume-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.sl-world-volumes-head h3{font-size:23px}.sl-world-volume-item strong{font-size:13px}.sl-world-volume-item .sl-universe-cover{width:36px}html body #backdrop.sl-world-page .sl-world-volume-buttons button{min-width:36px;min-height:36px}html body #backdrop.sl-world-page .sl-sequence-footer>span:last-child{margin-left:0}}
+
+/* Approved consolidated navigation: one layout switch, one quiet destination menu. */
+html body .sw7-sub[data-series-compact=true]{display:flex!important;justify-content:flex-end!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;overflow:visible!important}
+html body .sl-series-destinations,html body .sl-series-scope-menu{position:relative;flex:none;min-width:0;color:var(--muted)}
+html body :is(.sl-series-destinations,.sl-series-scope-menu)>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:8px 10px;white-space:nowrap;border:0!important;background:none!important;box-shadow:none!important}
+html body :is(.sl-series-destinations,.sl-series-scope-menu)>summary::-webkit-details-marker{display:none}
+html body :is(.sl-series-destinations,.sl-series-scope-menu)>summary::after{content:'⌄';font-size:13px}
+html body :is(.sl-series-destinations,.sl-series-scope-menu)[open]>summary::after{content:'⌃'}
+html body .sl-series-destination-list,html body #seriesPage .sl-series-scope-menu>.sl-atlas-scope{position:absolute;right:0;top:100%;z-index:35;display:grid!important;min-width:175px;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:7px;box-shadow:0 8px 24px #0002}
+html body .sl-series-destinations:not([open])>.sl-series-destination-list,html body #seriesPage .sl-series-scope-menu:not([open])>.sl-atlas-scope,html body #seriesPage .sl-series-scope-menu[hidden],html body :is(.sl-series-destination-list,.sl-atlas-scope)>button[hidden]{display:none!important}
+html body :is(.sl-series-destination-list,.sl-atlas-scope)>button:not([hidden]){display:block!important;width:100%;text-align:left!important;white-space:nowrap!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:4px!important;padding:9px 10px!important;color:var(--ink)!important;min-height:36px}
+html body :is(.sl-series-destination-list,.sl-atlas-scope)>button:hover{background:var(--soft)!important}
+html body[data-sw844-page=series] main>.tools #search{display:none!important}
+html body #seriesPage .sl40-series-toolbar{display:flex!important;justify-content:flex-start!important;gap:8px!important;flex-wrap:wrap;overflow:visible!important}
+html body #seriesPage .sl-universe-stages{flex:1;min-width:0}
+html body #seriesPage .sl40-series-toolbar>.sl-atlas-search{width:175px!important;max-width:100%;min-width:0;margin:0!important;padding:9px!important;font-size:12px!important;border-radius:5px!important;min-height:36px}
+html body #seriesPage .sl40-series-toolbar>.sl-atlas-view{flex:none;margin:0!important}
+html body #seriesPage .sl-atlas-heading::after{display:none!important}
+html body #seriesPage .sl-atlas-heading>div:first-child{flex:1;min-width:0}
+html body #seriesPage .sl-universe-footer:has(button[hidden]){justify-content:flex-start}
+html body #seriesPage .sl-universe-footer:has(button[hidden])>span{margin-left:auto}
+html body #backdrop.sl-world-page #slAtlasFilters{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+@media(max-width:650px){html body #seriesPage .sl-universe-stages{flex-basis:100%}html body #seriesPage .sl40-series-toolbar>.sl-atlas-search{flex:1;width:auto!important}html body #seriesPage .sl-series-scope-menu>summary{padding:6px!important}html body .sl-series-destinations>summary{padding:6px 8px!important}}
