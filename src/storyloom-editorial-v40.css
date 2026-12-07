@@ -1687,3 +1687,12 @@ html body #backdrop.sl-world-page>.modal.sl-atlas-detail .sl-atlas-heading #mTit
 html body #backdrop.sl-world-page>.modal.sl-atlas-detail .sl-atlas-heading #close{align-self:flex-end;min-height:40px!important;padding:9px 14px!important;border:1px solid var(--line)!important;box-shadow:none!important}
 html body #backdrop.sl-world-page .sl-world-order-list{scroll-behavior:auto!important}
 @media(max-width:650px){html body #seriesPage .sl-atlas-heading{padding:14px 0!important;gap:8px!important}html body #seriesPage .sl-atlas-advanced-body{right:0}html body #backdrop.sl-world-page>.modal.sl-atlas-detail .sl-atlas-heading{padding:14px 0!important;gap:8px!important}html body #backdrop.sl-world-page>.modal.sl-atlas-detail .sl-atlas-heading #mTitle{font-size:36px!important}html body #backdrop.sl-world-page>.modal.sl-atlas-detail .sl-atlas-heading #close{min-height:36px!important;padding:7px 10px!important}}
+
+/* Reference surfaces: visible controls with no redundant outer frame. */
+html body #seriesPage .sl-atlas-advanced>summary:focus-visible,html body #backdrop.sl-world-page .sl-world-order-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body #backdrop.sl-world-page .sl-sequence-node:focus-visible,html body #seriesPage .sl-universe-node:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html body #backdrop.sl-world-page .sl-sequence-inspector{min-width:0;align-self:start}
+html body #backdrop.sl-world-page .sl-sequence-profile>div{min-width:0;overflow-wrap:anywhere}
+html body #backdrop.sl-world-page .sl-sequence-profile h3{max-width:100%;overflow-wrap:anywhere}
+html body #seriesPage .sl-atlas-advanced-body button{min-height:36px}
+@media(max-width:650px){html body #seriesPage .sl40-series-toolbar{row-gap:7px!important}html body #backdrop.sl-world-page .sl-sequence-inspector{width:100%;max-width:100%;box-sizing:border-box}html body #backdrop.sl-world-page .sl-sequence-toolbar{flex-wrap:wrap}html body #backdrop.sl-world-page .sl-sequence-profile{align-items:flex-start!important}}
