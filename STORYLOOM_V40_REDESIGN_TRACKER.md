@@ -163,3 +163,30 @@ Current pass: tracker retrieved and updated; no new UI implementation or test ex
 - Actual CI run 47796668553 (1a57013): 44 tests, 34 pass, 10 fail; browser stage skipped. Logs identified missing DOM fixture childElementCount/lastElementChild after header stability changes. a7b13be adds DOM getters including firstChild and a pages-only/non-finite regression. No assertions removed; rerun required.
 - 0fcbdf1: consolidated source styling pass across Library/Standalone cover shelves, Discover hierarchy, Collections cover plates, Series reading-order and progress controls, Authors portrait directory, PDF setup controls, Insights/Journey, Queue and Settings; shared responsive page headers and control sizing. Existing data, actions and PDF canvas/session logic retained. This is source-level refinement, not rendered acceptance.
 - d0cf77e: trigger browser workflow on all src/qa changes. Latest cumulative execution and visual screenshots remain pending; no production promotion. Track each surface separately until accepted; no personal data writes.
+
+## Reader-driven product roadmap · 2026-12-07
+Retain V40 cumulative release and earlier page acceptance records. Each development batch must contain a coherent functional improvement, regression coverage and a tracker update. Do not mark a feature shipped without build and acceptance evidence. Free resources only; preserve personal libraries, user choices and historical sessions.
+Research basis: qualitative Reddit discussions, competitor reviews and feature requests (https://roadmap.hardcover.app/, https://roadmap.thestorygraph.com/, https://www.reddit.com/r/Fantasy/, https://www.reddit.com/r/TheStoryGraph/, https://www.reddit.com/r/RomanceBooks/, https://apps.apple.com/in/app/bookmory-book-tracker-tbr/id1515533482). Demand signals are not representative survey results.
+| ID | Initiative | Priority | State | Acceptance |
+|---|---|---|---|---|
+| R01 | V40 release gates | P0 | In progress | Build, browser screenshots, themes, fresh/populated accounts, sync |
+| R02 | Library Health Centre | P0 | Planned | Read-only anomaly detection first; explicit reviewed repair, undo |
+| R03 | Migration assistant | P0 | Planned | Preview mapping/conflicts; preserve dates, rereads, IDs and backup |
+| R04 | Edition manager | P0 | Planned | Change edition without duplicating works or losing history |
+| R05 | Catalogue/search reliability | P0 | Ongoing | Accurate identities, fast results, verified sources |
+| R06 | Series Concierge | P1 | Planned | Separate publication and reading status, correct next unread, abandoned/followed |
+| R07 | Release Radar | P1 | Planned | Verified dates, postponements, optional reminders; no guessed release dates |
+| R08 | Advanced Reading Desk | P1 | Started | Personal pace/remaining time, progress, pause/reread, timer/PDF integration |
+| R09 | Bulk library operations | P1 | Planned | Multi-select, preview, atomic changes, rollback |
+| R10 | Smart Shelves | P1 | Planned | Saved rule filters and deterministic membership |
+| R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
+| R12 | Reader-controlled discovery | P1 | Planned | Exclusions, saved preferences, recommendation reasons, verified warnings |
+| R13 | Analytics and monthly wrap | P1 | Planned | Drilldown to contributing books; accurate period counts |
+| R14 | Journal and flexible goals | P1 | Planned | Searchable notes and page/minute/genre goals |
+| R15 | Ownership and borrowing | P2 | Planned | Separate ownership from shelf; optional due reminders |
+| R16 | Spoiler controls and barcode | P2 | Planned | Explicit reveal and ISBN validation |
+| R17 | Selective sharing/buddy reads | P3 | Deferred | Private by default; moderation and permission review |
+### First reader-driven implementation
+- 919e682 / 049e497: Reading Desk estimated remaining reading time, using native session id (with legacy aliases) and positive paired time/page samples for the selected book only. No fabricated fallback speed; no estimate if insufficient data. Existing session logging unchanged. Render signature includes session values so corrections update estimate.
+- a8387c3: two additional regression cases for book-specific pace and absent paired samples.
+- Prior CI run 47797124578 reported in progress at inspection; new changes require separate verification. No production deployment or personal data writes.
