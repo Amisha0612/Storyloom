@@ -98,19 +98,6 @@ export function applyEditorial(html,css){
  }
 
 
- // Reuse the existing tools rather than introduce a second bulk editor.
- const libraryToolsPage=D.getElementById('booksPage');
- if(libraryToolsPage){
- const header=libraryToolsPage.querySelector('.sectionhead'),bulk=D.getElementById('bulkBookList'),audit=D.getElementById('libraryIntegrityAudit'),shelves=D.getElementById('customShelfList');
- const bulkPanel=bulk?.closest('.panel'),auditPanel=audit?.parentElement,shelfPanel=shelves?.closest('.panel');
- if(header&&(bulkPanel||auditPanel||shelfPanel)){
- const details=D.createElement('details');details.className='sl40-library-tools';const summary=D.createElement('summary');summary.textContent='Manage library';details.append(summary);
- const intro=D.createElement('p');intro.className='muted';intro.textContent='Organize several books, create shelves or review editions.';details.append(intro);
- for(const panel of new Set([bulkPanel,auditPanel,shelfPanel].filter(Boolean)))details.append(panel);
- header.after(details);
- details.addEventListener('toggle',()=>{if(!details.open)return;renderBulkBooks();renderCustomShelves()});
- }
- }
  const seriesPage=D.getElementById('seriesPage');
  if(seriesPage){
  const grid=D.getElementById('seriesGrid'),header=seriesPage.querySelector('.sectionhead');
@@ -143,6 +130,20 @@ export function applyEditorial(html,css){
  }
  }
  const roots=['bookGrid','standaloneGrid'];
+ // Reuse the existing tools rather than introduce a second bulk editor.
+ const libraryToolsPage=D.getElementById('booksPage');
+ if(libraryToolsPage){
+ const header=libraryToolsPage.querySelector('.sectionhead'),bulk=D.getElementById('bulkBookList'),audit=D.getElementById('libraryIntegrityAudit'),shelves=D.getElementById('customShelfList');
+ const bulkPanel=bulk?.closest('.panel'),auditPanel=audit?.parentElement,shelfPanel=shelves?.closest('.panel');
+ if(header&&(bulkPanel||auditPanel||shelfPanel)){
+ const details=D.createElement('details');details.className='sl40-library-tools';const summary=D.createElement('summary');summary.textContent='Manage library';details.append(summary);
+ const intro=D.createElement('p');intro.className='muted';intro.textContent='Organize several books, create shelves or review editions.';details.append(intro);
+ for(const panel of new Set([bulkPanel,auditPanel,shelfPanel].filter(Boolean)))details.append(panel);
+ header.after(details);
+ details.addEventListener('toggle',()=>{if(!details.open)return;renderBulkBooks();renderCustomShelves()});
+ }
+ }
+
  const update=()=>{for(const id of roots){const grid=D.getElementById(id);if(!grid||!grid.getClientRects().length)continue;for(const tile of grid.querySelectorAll(':scope > .tile')){const cover=tile.querySelector('.bookcover'),action=tile.querySelector('.tilefoot button');if(!cover||!action||cover.dataset.sl40Action)continue;cover.dataset.sl40Action='true';const button=D.createElement('button');button.type='button';button.className='sl40-cover-action';button.setAttribute('aria-label','View '+(tile.querySelector('h3')?.textContent||'book'));while(cover.firstChild)button.append(cover.firstChild);cover.append(button);button.onclick=()=>action.click()}}};
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
  for(const id of roots){const grid=D.getElementById(id);if(grid)new MutationObserver(schedule).observe(grid,{childList:true})}
