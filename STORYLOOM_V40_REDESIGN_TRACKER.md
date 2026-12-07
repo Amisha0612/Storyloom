@@ -170,13 +170,13 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | ID | Initiative | Priority | State | Acceptance |
 |---|---|---|---|---|
 | R01 | V40 release gates | P0 | In progress | Build, browser screenshots, themes, fresh/populated accounts, sync |
-| R02 | Library Health Centre | P0 | Planned | Read-only anomaly detection first; explicit reviewed repair, undo |
+| R02 | Library Health Centre | P0 | Source implemented; QA pending | Read-only anomaly detection first; explicit reviewed repair, undo |
 | R03 | Migration assistant | P0 | Planned | Preview mapping/conflicts; preserve dates, rereads, IDs and backup |
 | R04 | Edition manager | P0 | Planned | Change edition without duplicating works or losing history |
 | R05 | Catalogue/search reliability | P0 | Ongoing | Accurate identities, fast results, verified sources |
 | R06 | Series Concierge | P1 | Planned | Separate publication and reading status, correct next unread, abandoned/followed |
 | R07 | Release Radar | P1 | Planned | Verified dates, postponements, optional reminders; no guessed release dates |
-| R08 | Advanced Reading Desk | P1 | Started | Personal pace/remaining time, progress, pause/reread, timer/PDF integration |
+| R08 | Advanced Reading Desk | P1 | Core metrics/history implemented; QA pending | Personal pace/remaining time, progress, pause/reread, timer/PDF integration |
 | R09 | Bulk library operations | P1 | Planned | Multi-select, preview, atomic changes, rollback |
 | R10 | Smart Shelves | P1 | Planned | Saved rule filters and deterministic membership |
 | R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
@@ -190,3 +190,10 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 - 919e682 / 049e497: Reading Desk estimated remaining reading time, using native session id (with legacy aliases) and positive paired time/page samples for the selected book only. No fabricated fallback speed; no estimate if insufficient data. Existing session logging unchanged. Render signature includes session values so corrections update estimate.
 - a8387c3: two additional regression cases for book-specific pace and absent paired samples.
 - Prior CI run 47797124578 reported in progress at inspection; new changes require separate verification. No production deployment or personal data writes.
+
+### Combined batches 01 + 02 — Reader toolkit
+- d1e4f91: read-only Library Health within existing Library; categorizes possible duplicate editions, missing cover URLs/authors, excess page progress, and missing recorded finish dates. Counts are findings, not confirmed errors. Native detail navigation, category filter, refresh and close. Visible rows only; no automatic merges, deletion or persistence.
+- 58df916: book-specific measured pages/hour, paired sample count, remaining-time estimate and latest three dated sessions. Render signature includes session dates.
+- 1c13250: responsive diagnostics and recent-session styling.
+- 6a0c5f4: regression cases for measured pace, recent history, findings and unchanged input rows. Tests not yet verified by CI.
+- Remaining: browser acceptance, missing synopsis/series evidence checks, reviewed repair/undo workflow, pause/reread and edition-aware speed improvements. Next combined batch: Series Concierge + Release Radar, using verified publication evidence only.
