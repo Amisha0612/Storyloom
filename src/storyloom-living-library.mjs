@@ -11,8 +11,8 @@ const runtime=function(publicBooks){
  const timerSlot=E('div','ll-timer-slot');let timerHome=null,timerAnchor=null;
  function placeTimer(){const timer=document.getElementById('slQuickActivity');if(!timer||typeof timerSlot.contains!=='function')return;
  if(!timerHome){timerHome=timer.parentElement;timerAnchor=timer.nextSibling}
- const use=!root.classList.contains('sw37-hidden')&&!root.classList.contains('ll-first-time');
- if(use){if(!timerSlot.contains(timer)){timerSlot.append(timer);timer.open=true}timerSlot.hidden=false}
+ const use=!root.classList.contains('sw37-hidden'),first=root.classList.contains('ll-first-time');
+ if(use){const parent=first?root:desk;if(timerSlot.parentElement!==parent){if(first)welcome.after(timerSlot);else desk.append(timerSlot)}if(!timerSlot.contains(timer)){timerSlot.append(timer);if(!first)timer.open=true}if(!first&&!timerSlot.dataset.returning){timerSlot.dataset.returning='1';timer.open=true}timerSlot.hidden=false}
  else{if(timerSlot.contains(timer)&&timerHome?.isConnected){timerHome.insertBefore(timer,timerAnchor?.parentElement===timerHome?timerAnchor:null)}timerSlot.hidden=true}}
  const openTimer=()=>{const timer=document.getElementById('slQuickActivity');if(timer){timer.open=true;timer.scrollIntoView({block:'center',behavior:'auto'});timer.querySelector('button,summary')?.focus({preventScroll:true})}else nav('pdfReader')};
  const book=(r,cls)=>{const b=B('',()=>openBookDetails(safeEncode(bookKey(r.b))),cls);b.setAttribute('aria-label','Open '+r.b.title);const cover=E('span','ll-cover');cover.innerHTML=coverPlaceholder(r.b,'M');b.append(cover,E('strong','',r.b.title),E('small','',r.b.author||''));return b};
