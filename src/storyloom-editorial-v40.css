@@ -1498,3 +1498,21 @@ html body #backdrop.sl-world-page .sl-sequence-node:hover .sl-sequence-jacket,ht
 @media(prefers-reduced-motion:reduce){
  html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-cover,.sl-atlas-cover){animation:none!important;transition:none!important}
 }
+
+/* One literary identity across the preserved Series destinations. */
+html body main.sl40-editorial .sl-universe-secondary>.sectionhead h2,html body main.sl40-editorial .sl-universe-explorer .sl979-extrahead h2{font:500 clamp(35px,4.2vw,60px)/1.1 Georgia,serif!important;letter-spacing:-.045em!important;margin:6px 0 10px!important}
+html body main.sl40-editorial .sl-universe-secondary>.sectionhead,html body main.sl40-editorial .sl-universe-explorer .sl979-extrahead{border:0!important;padding:18px 0 20px!important;margin:0 0 10px!important}
+html body #completePage #completeGrid>.sw868-series,html body #missingPage #seriesProgressOverview>.series-progress-card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;padding:12px!important}
+html body #missingPage #slSeriesPassport{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px 0!important}
+html body #missingPage .sl-passport-grid{border-block:1px solid var(--line);gap:0!important;padding:14px 0}
+html body #missingPage .sl-passport-stat{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px!important}
+html body #missingPage .sl-passport-stat strong{font:500 34px Georgia,serif}
+html body #missingPage .sl-passport-stat b{font-size:12px}
+html body #missingPage #missingGrid>.sl115-missing{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+html body #missingPage .sl983-series-jump{border-block:1px solid var(--line);padding:9px 0}
+html body #sw7Extra .sl-universe-explorer{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #sw7Extra .sl-universe-explorer .sl40-explorer-controls{border-block:1px solid var(--line);padding:10px 0;margin:8px 0}
+html body #sw7Extra .sl-universe-explorer .sw37-series-flow{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0!important}
+html body #sw7Extra .sl-universe-explorer .sw37-series-node{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:10px 0!important;min-width:0}
+html body #sw7Extra .sl-universe-explorer .sw37-step{background:color-mix(in srgb,var(--accent) 12%,var(--paper))!important;color:var(--ink)!important}
+@media(max-width:650px){html body main.sl40-editorial .sl-universe-secondary>.sectionhead h2,html body main.sl40-editorial .sl-universe-explorer .sl979-extrahead h2{font-size:35px!important}html body #missingPage .sl-passport-stat strong{font-size:27px}html body #sw7Extra .sl-universe-explorer .sl40-explorer-controls>*{min-width:0;max-width:100%}}
