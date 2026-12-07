@@ -126,6 +126,15 @@ export function applyAccountPrivacy(html){
  patch("if(!bound&&!swProfile.demo)return false;","if(slPrivacyLeaving)throw Error('Sign-in was cancelled.');");
  patch("if(slAccountFirstSelect(v.accountId))return;","if(await (navigator.locks?.request?navigator.locks.request('storyloom-account-profile-'+v.accountId,()=>slAccountFirstSelect(v.accountId)):slAccountFirstSelect(v.accountId)))return;");
  patch("if(!sw957SwitchProfile(match.id))throw Error('Could not open your saved library. Your data remains unchanged.');","if(slPrivacyBound(match,swNative)!==accountId||!sl63kCheck()||slPrivacyLeaving)throw Error('Could not open your saved library.');sw890Flush();swNative.setItem('sw8.active',match.id);slPrivacyGate(true);location.reload();");
+ // Keep popup failures distinct from deliberate cancellation; offer an explicit retry.
+ const googleStart=html.indexOf(" $('sl42Google').onclick=");
+ const googleEnd=html.indexOf(" $('sl42EmailForm').onsubmit",googleStart);
+ assert(googleStart>=0&&googleEnd>googleStart,'Google sign-in handler boundary');
+ const originalGoogle=html.slice(googleStart,googleEnd);
+ assert(originalGoogle.includes('signInWithPopup'),'Expected Firebase popup flow');
+ const googleReplacement=originalGoogle.replace('const r=await auth.signInWithPopup(client,provider);',`let r;try{r=await auth.signInWithPopup(client,provider)}catch(error){if(!same()||slPrivacyLeaving)throw error;const code=error?.code||'';if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request'||code==='auth/popup-blocked'){status(code==='auth/popup-blocked'?'Your browser blocked the Google sign-in window. Allow pop-ups for Storyloom, then select Continue with Google again.':'The Google sign-in window closed before authentication completed. Select Continue with Google to retry, or use your linked email sign-in method.');return}throw error}`);
+ assert.notEqual(originalGoogle,googleReplacement,'Google popup recovery hook');
+ html=html.slice(0,googleStart)+googleReplacement+html.slice(googleEnd);
  const switchStart=html.indexOf('function sl43SwitchAccount(){'),switchEnd=html.indexOf('function sl43OrganizeAccount(',switchStart);assert(switchStart>=0&&switchEnd>switchStart,'Account switch boundary');html=html.slice(0,switchStart)+"function sl43SwitchAccount(){return sl42SignOut();}\n"+html.slice(switchEnd);
  const logoutStart=html.indexOf('async function sl42SignOut(){'),logoutEnd=html.indexOf('function sl42Mount(){',logoutStart);assert(logoutStart>=0&&logoutEnd>logoutStart,'Sign-out boundary');html=html.slice(0,logoutStart)+"async function sl42SignOut(){return slPrivacyLeave(true)}\n"+html.slice(logoutEnd);
  }else patch("for(const p of swProfiles){let b=document.createElement('button');b.textContent=p.name+(p.id===swProfile.id?' (active)':'');","for(const p of slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative)){let b=document.createElement('button');b.textContent=slPrivacyBound(swProfile,swNative)?'My library':p.name+(p.id===swProfile.id?' (active)':'');");
