@@ -75,6 +75,36 @@ export function applyEditorial(html,css){
  const controls=E('div','sl40-health-controls');controls.append(B('Refresh scan',scan),B('Close',()=>{area.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus()}));area.append(heading,description,controls,status,summary,issues);header.append(toggle);grid.before(area);
  }
  }
+
+ const seriesPage=D.getElementById('seriesPage');
+ if(seriesPage){
+ const grid=D.getElementById('seriesGrid'),header=seriesPage.querySelector('.sectionhead');
+ if(grid&&header){
+ const E=(tag,cls,txt)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ const B=(txt,fn)=>{const b=E('button','secondary',txt);b.type='button';b.onclick=fn;return b};
+ const area=E('section','sl40-concierge');area.id='sl40Concierge';area.hidden=true;
+ const tabs=E('div','sl40-concierge-tabs'),results=E('div','sl40-concierge-results'),status=E('p','muted');status.setAttribute('role','status');
+ let mode='continue';
+ const categories=[['continue','Continue reading'],['binge','Ready to binge'],['missing','Missing next book'],['caught','Caught up'],['release','Release radar'],['review','Needs verification'],['held','Paused / abandoned']];
+ function classify(p){if(['abandoned','excluded','held'].includes(p.state))return 'held';if(p.state==='missing')return 'missing';if(p.state==='ready')return p.readingState==='not_started'?'binge':'continue';if(p.state==='reading')return 'continue';if(p.state==='waiting'&&p.readingState==='caught_up'&&p.total>0)return 'caught';if(['review','order'].includes(p.state))return 'review';return ''}
+ function safeSource(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+ function paint(){
+ let rows;try{bookCatalog();rows=BASE.series.filter(s=>sw833SeriesBooks(s).length).map(s=>({s,m:meta(s),p:sl62dPath(s)}))}catch{status.textContent='Could not load series. Try again.';return}
+ const groups=Object.fromEntries(categories.map(([k])=>[k,[]]));
+ for(const x of rows){const k=classify(x.p);if(k)groups[k].push(x);if(!['abandoned','excluded'].includes(x.p.state)){for(const title of sl62Planned(x.m)){if(!sw833SeriesExcluded(x.s,title.title))groups.release.push({...x,release:title})}}}
+ tabs.replaceChildren();for(const [key,label] of categories){const b=B(label+' · '+groups[key].length,()=>{mode=key;paint();tabs.querySelector('[aria-pressed="true"]')?.focus()});b.setAttribute('aria-pressed',String(mode===key));tabs.append(b)}
+ results.replaceChildren();const selected=groups[mode].sort((a,b)=>a.s.name.localeCompare(b.s.name));status.textContent=mode==='release'?'Saved announcements only. Dates are not inferred; check the source for updates.': 'Based on your library and recorded publication evidence. Discover eligibility is unchanged.';
+ if(!selected.length){results.append(E('p','muted','Nothing in this category yet. Explore your series below.'));return}
+ for(const x of selected.slice(0,100)){const row=E('article','sl40-concierge-row'),copy=E('div','sl40-concierge-copy');copy.append(E('h4','',x.release?x.release.title:x.s.name),E('p','muted',x.release?x.s.name+' · '+(x.s.author||''):(x.s.author||'')+' · '+x.p.finished+'/'+x.p.total+' known main books read'));
+ if(x.release){copy.append(E('p','muted',x.release.note+' · '+(x.release.optional?'Optional / companion':'Announced title')+' · date not verified'));const url=safeSource(x.m.sourceUrl);if(url){const a=E('a','','Check saved source');a.href=url;a.target='_blank';a.rel='noopener noreferrer';copy.append(a)}}
+ else if(x.p.next&&['ready','reading','missing'].includes(x.p.state))copy.append(E('p','','Next: '+x.p.next.title));
+ row.append(copy,B('View reading order',()=>openSeries(safeEncode(x.s.id))));results.append(row)}
+ if(selected.length>100)results.append(E('p','muted','Showing first 100 results.'));
+ }
+ const toggle=B('Series Concierge',()=>{area.hidden=!area.hidden;toggle.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)paint()});toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',area.id);
+ area.append(E('h3','','Series Concierge'),E('p','muted','Your reading paths and saved publication announcements, together.'),B('Refresh',paint),tabs,status,results);header.append(toggle);grid.before(area);
+ }
+ }
  const roots=['bookGrid','standaloneGrid'];
  const update=()=>{for(const id of roots){const grid=D.getElementById(id);if(!grid||!grid.getClientRects().length)continue;for(const tile of grid.querySelectorAll(':scope > .tile')){const cover=tile.querySelector('.bookcover'),action=tile.querySelector('.tilefoot button');if(!cover||!action||cover.dataset.sl40Action)continue;cover.dataset.sl40Action='true';const button=D.createElement('button');button.type='button';button.className='sl40-cover-action';button.setAttribute('aria-label','View '+(tile.querySelector('h3')?.textContent||'book'));while(cover.firstChild)button.append(cover.firstChild);cover.append(button);button.onclick=()=>action.click()}}};
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
