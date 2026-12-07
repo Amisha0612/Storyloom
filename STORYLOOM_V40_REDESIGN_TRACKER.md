@@ -429,3 +429,8 @@ Each page must receive its own inspection and be marked verified only after rend
 - d5d9a6f: responsive spacing, covers, history rows, controls and narrow-screen refinements. Audit: [{"id":47853863266,"status":"in_progress","conclusion":null}].
 - b3edb0c: removes conflicting late Home layout overrides, simplifies timer framing, improves surrounding quote/history alignment, shared page heading and toolbar wrapping, Discover and Collections spacing, PDF controls and book-detail touch targets. Audit: [{"id":47854407982,"status":"pending","conclusion":null}].
 - Remaining release gates: current cumulative audit, human visual review, real Google sign-in and cross-device sync, other open reader/catalogue work. No further production promotion or private data mutation.
+
+## Verified cumulative editorial release
+- 66d86c6: page-specific spacing, directory rows, report metrics, cover alignment and reader controls.
+- 4bf1432: updated acceptance criteria for the intentionally unframed reading desk; added checks for section bounds, gaps, cover proportions, touch targets and timer nesting. Workflow 47856785462 completed successfully: 672 browser checks, 325 upstream tests and 77 cumulative tests, zero failures. Earlier 34 failures were obsolete framed-desk expectations, not confirmed functional failures.
+- Production remains on the previously deployed commit. Real Firebase authentication, cross-device restoration, physical-device visual review and other outstanding reader/catalogue tasks remain release gates. Do not describe the offline fixture audit as verification of real account login.
