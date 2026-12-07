@@ -174,3 +174,17 @@ test('session save keeps historical reading positions and rolls back both tandem
 });
 
  test('backdated session defaults to activity-only while permitting an explicit progress update',()=>{const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');const hook="dateInput.onchange=()=>{progress.checked=dateInput.value===localDateString()}";assert(h.includes(hook));const progress={checked:true},dateInput={value:'2026-12-06'};new Script(hook).runInNewContext({progress,dateInput,localDateString:()=> '2026-12-07'});dateInput.onchange();assert.equal(progress.checked,false);dateInput.value='2026-12-07';dateInput.onchange();assert.equal(progress.checked,true);});
+
+test('reading analytics reject malformed activity and extreme pace outliers',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const a=h.indexOf('function sl40ReadingPace(sessions){'),b=h.indexOf('function sw952DiscoveryCandidates(',a);
+ const pace=new Script(h.slice(a,b)+';sl40ReadingPace').runInNewContext({});
+ const result=pace([{pages:20,minutes:20},{pages:30,minutes:30},{pages:1000000,minutes:1},{pages:4.5,minutes:10}]);
+ assert.equal(result.pagesPerHour,60);assert.equal(result.samples,2);
+ const source=readFileSync(new URL('../storyloom-editorial-v40.mjs',import.meta.url),'utf8'),i=source.indexOf('function sl40GoalCount(goal,done,counts,today,sessions){'),j=source.indexOf('\n }\n',i);
+ const count=new Script(source.slice(i,j+3)+';sl40GoalCount').runInNewContext({validTrackerDate:()=>true});
+ const logs=[{date:'2026-12-07',minutes:1441,pages:1000001},{date:'2026-12-07',minutes:20,pages:15},{date:'2026-12-06',minutes:2.5,pages:3.5}];
+ assert.equal(count({type:'minutes'},[],{},'2026-12-07',logs),20);
+ assert.equal(count({type:'logged-pages'},[],{},'2026-12-07',logs),15);
+ assert.equal(count({type:'days'},[],{},'2026-12-07',null),0);
+});
