@@ -71,3 +71,25 @@ Concept 03 latest build succeeded and desktop detail render inspected; some real
 - Applied the same editorial typography, subdued separators and theme styling to Publication complete, My series progress (including the existing Passport and missing-book actions), and Explorer. Kept native data and functions intact; this is a visual harmonization, not yet a complete feature-parity audit.
 - Added desktop and phone offline browser fixtures with 500 independently generated series, cluster drilldown, search for the last series, and reset. Separate CI gate and report for scale; these fixtures are QA only, not production data.
 - Commits de88d28, 11a93c1, 624dde5, e5c7e1b. Direct model tests rerun successfully: 28 collection scenarios and 691 sequence selections; runtime syntax parsed. Earlier run 47905669479 was cancelled by newer commits, so no usable screenshot or visual pass is claimed. Latest full cumulative CI evidence and visual comparison remain pending. No production promotion.
+
+## User-request acceptance tracker · 8 December 2026
+Reference: https://designs.magicpath.ai/v1/crisply-star-1503 (Concept 03, revision 480769297086554112). This is the visual source of truth; no new redesign concept.
+| User requirement | Current status | Acceptance condition |
+| --- | --- | --- |
+| “be very exact with 3rd design” / “its still not like the design” | Partial | Actual preview screenshots compared side by side to reference overview and detail, both desktop and phone. |
+| “there are extra divider lines” | Code corrected; render pending | No stacked decorative rules at map heading, next-book block or optional tools; retain only meaningful reference boundaries. |
+| “Reading paths & releases, whats this for, doesnt work” | Code corrected; browser pending | One disclosure opens useful native reading-path and release controls; no competing toolbar button; hidden in public mode. |
+| “maintain a tracker with what i tell u mentioned there too” | Implemented in this file | Exact feedback and explicit acceptance checks retained across batches, not just implementation claims. |
+| “Enter this world” opens in the same tab as a new page | Implemented; browser regression | Full-page world with working back navigation, scroll and focus restoration. |
+| “Universe Index Gallery” | Implemented; visual review pending | Three distinct working layouts, shared filters and actual data. |
+| “All worlds In progress Completed Not started” and books completed | Implemented; visual review pending | Same header and filter hierarchy as reference, counts from recorded reading only. |
+| “index and gallery can be improved, enhanced” | Partial | Editorial index, cover-first gallery, no extra repeated separators. |
+| “just the covers on hover tilt left right” | Implemented; browser verification pending | Existing individual cover animation; surrounding tiles do not move. |
+| “retain the old features from my site but design them” | Partial | Publication, progress, missing books, evidence, order, follow, planner, all existing actions preserved. |
+| “have some books or series there so i can actually see” | Implemented for public examples; private view unverified | Public real bibliography and cover fallbacks; no private data leak or synthetic saved records. |
+| “actual changes in each turn ... test and verify” | Ongoing | Each commit includes changes and evidence; never label uninspected rendered UI verified. |
+| Major pending features: Gap Rescue, Reading Horizon, Release Radar, Connected Worlds | Pending / partial | Keep behind existing native logic and only proceed after reference fidelity correction. |
+
+### Batch 05 · Reference-first corrective pass
+- Read exact Concept 03 source. Restored reference six-world positions, curved sequence positions, colored orbital rings and compact segmented inspector metrics. Removed redundant map and tool divider lines; consolidated reading paths/release disclosure while retaining native functions. These are code changes, not yet a screenshot match.
+- Previous CI run 47906383614 completed with all three browser gates failing: back focus restoration and 500-series cluster drilldown among reported issues. Model and release build passed. New run required; do not promote production.

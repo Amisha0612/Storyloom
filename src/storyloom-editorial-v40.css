@@ -1516,3 +1516,25 @@ html body #sw7Extra .sl-universe-explorer .sw37-series-flow{background:transpare
 html body #sw7Extra .sl-universe-explorer .sw37-series-node{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:10px 0!important;min-width:0}
 html body #sw7Extra .sl-universe-explorer .sw37-step{background:color-mix(in srgb,var(--accent) 12%,var(--paper))!important;color:var(--ink)!important}
 @media(max-width:650px){html body main.sl40-editorial .sl-universe-secondary>.sectionhead h2,html body main.sl40-editorial .sl-universe-explorer .sl979-extrahead h2{font-size:35px!important}html body #missingPage .sl-passport-stat strong{font-size:27px}html body #sw7Extra .sl-universe-explorer .sl40-explorer-controls>*{min-width:0;max-width:100%}}
+
+/* Concept 03 reference correction: retain meaningful panel boundaries, remove stacked decorative rules. */
+html body #seriesPage .sl-universe-top,html body #seriesPage .sl-universe-state,html body #seriesPage .sl-universe-next,html body #seriesPage .sl-atlas-browse-tools,html body #backdrop.sl-world-page #slAtlasRelationship,html body #backdrop.sl-world-page .sl-sequence-toolbar{border-block:0!important;box-shadow:none!important}
+html body #seriesPage .sl-universe-inspector{border-top:1px solid var(--line)!important;padding:18px!important;gap:14px}
+html body #seriesPage .sl-universe-map,html body #seriesPage .sl-universe-inspector,html body #backdrop.sl-world-page .sl-sequence-map,html body #backdrop.sl-world-page .sl-sequence-inspector{background:var(--paper)!important;border-radius:9px!important}
+html body #seriesPage .sl-universe-breadcrumb{min-height:0;padding:4px 18px 8px}
+html body #seriesPage .sl-universe-state,html body #seriesPage .sl-universe-next{padding-top:0}
+html body #seriesPage .sl-universe-inspector .sl-sequence-ministats{border-block:1px solid var(--line);padding:12px 0;margin:0}
+html body #seriesPage .sl-universe-enter{background:var(--accent)!important;color:var(--accent-contrast,var(--accent-ink,#fff))!important;border-color:var(--accent)!important}
+html body #seriesPage .sl-universe{grid-template-columns:minmax(0,1fr) 300px;margin-top:8px}
+.sl-world-orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html body #seriesPage .sl-universe-orbit{border-color:color-mix(in srgb,var(--world-hue) 70%,transparent);background:color-mix(in srgb,var(--world-hue) 9%,var(--paper));box-shadow:0 0 20px color-mix(in srgb,var(--world-hue) 15%,transparent)}
+html body #seriesPage .sl-universe-orbit::before{display:none}
+html body #seriesPage .sl-universe-footer button[hidden]{display:none!important}
+html body #seriesPage .sl-universe-footer:has(button[hidden]){justify-content:flex-end}
+html body #seriesPage .sl-atlas-browse-tools[hidden]{display:none!important}
+html body #seriesPage .sl-atlas-browse-tools{margin:8px 0 0;padding:12px 0}
+html body #seriesPage .sl-atlas-browse-tools>summary{cursor:pointer;color:var(--muted);font-weight:650}
+html body #seriesPage .sl-world-gallery-info{border-bottom:0;padding-bottom:4px}
+html body #missingPage .sl983-series-jump,html body #sw7Extra .sl-universe-explorer .sl40-explorer-controls{border-block:0!important}
+@media(max-width:1050px){html body #seriesPage .sl-universe{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){html body #seriesPage .sl-universe-inspector{padding:13px!important;gap:10px}html body #seriesPage .sl-universe-field{min-height:350px!important}html body #seriesPage .sl-universe-field:has(.sl-universe-node:nth-of-type(9)){min-height:520px!important}}
