@@ -1437,3 +1437,17 @@ html body #seriesPage[data-atlas-view="map"] > .sw-section-label{display:none!im
 html body #seriesPage .sl-universe-focus .sl-universe-quick{display:none!important}
 @media(max-width:1050px){html body #backdrop.sl-world-page .sl-sequence-layout{grid-template-columns:minmax(0,1fr)}html body #backdrop.sl-world-page .sl-sequence-field{height:350px}.sl-universe-quickstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){html body #backdrop.sl-world-page .sl-atlas-heading,html body #seriesPage .sl-atlas-heading{align-items:start!important;gap:10px!important;padding:14px 0!important;flex-wrap:wrap!important}html body #backdrop.sl-world-page .sl-atlas-heading #mTitle,html body main.sl40-editorial #seriesPage .sl-atlas-heading h2{font-size:36px!important}html body #backdrop.sl-world-page .sl-atlas-heading #close{min-height:36px!important}html body #backdrop.sl-world-page .sl-sequence-field{min-width:550px;height:310px}html body #backdrop.sl-world-page .sl-sequence-jacket .sl-universe-cover{width:48px}html body #backdrop.sl-world-page .sl-sequence-node>strong{font-size:12px!important}html body #backdrop.sl-world-page .sl-sequence-node{width:84px!important;max-width:84px!important}html body #backdrop.sl-world-page .sl-sequence-head h3,.sl-universe-top h3{font-size:21px!important}.sl-universe-quickstrip{gap:8px}.sl-universe-quickitem strong{font-size:13px}.sl-world-description{font-size:12px}}
+
+/* Original concept 03: editorial header, single completed-books count, compact filters. */
+html body #seriesPage .sl-universe-headstat{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:end;gap:2px;white-space:nowrap}
+html body #seriesPage .sl-universe-headstat[hidden],html body #seriesPage .sl-universe-stages[hidden]{display:none!important}
+.sl-universe-headstat strong{font:500 43px/1 Georgia,serif;color:var(--ink)}
+.sl-universe-headstat span{font-size:12px;color:var(--muted)}
+html body #seriesPage .sl-universe-stages{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+html body #seriesPage .sl-universe-stages button,html body #seriesPage .sl-atlas-view button{background:none!important;border:1px solid transparent!important;box-shadow:none!important;padding:7px 10px!important;font-size:12px!important;min-height:36px!important;color:var(--muted)!important;border-radius:5px!important}
+html body #seriesPage .sl-universe-stages button[aria-pressed=true],html body #seriesPage .sl-atlas-view button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 15%,var(--paper))!important;color:var(--ink)!important;font-weight:650!important;border-color:color-mix(in srgb,var(--accent) 25%,var(--line))!important}
+html body #seriesPage .sl40-series-toolbar{border-block:1px solid var(--line);padding:10px 0;margin:0 0 16px!important;gap:8px!important;align-items:center}
+html body #seriesPage .sl-atlas-scope button{font-size:12px!important;min-height:36px!important}
+html body #seriesPage #seriesCount{display:none!important}
+html body #seriesPage .sl-atlas-public-note{font-size:12px}
+@media(max-width:650px){html body #seriesPage .sl-universe-headstat{margin:0 0 0 auto}.sl-universe-headstat strong{font-size:30px}.sl-universe-headstat span{font-size:10px}html body #seriesPage .sl-universe-stages{width:100%;gap:2px}html body #seriesPage .sl-universe-stages button,html body #seriesPage .sl-atlas-view button{padding:6px 8px!important;font-size:11px!important}html body #seriesPage .sl40-series-toolbar{margin:0 0 10px!important}}
