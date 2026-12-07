@@ -458,3 +458,27 @@ html body main.sl40-editorial .sl40-library-tools{margin:0 0 24px;padding:0 0 14
 .sl40-library-tools #libraryIntegrityAudit{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
 .sl40-library-tools .sw88-dupe{padding:16px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;background:transparent!important;overflow-wrap:anywhere}
 @media(max-width:480px){.sl40-library-tools .reading-tools>input{width:100%}.sl40-library-tools .reading-tools>select{flex:1 1 160px}.sl40-library-tools .sw88-dupe-actions button{flex:1 1 130px}}
+
+/* Book details and reader preferences: disclosure rather than extra cards. */
+#bookDetailsBackdrop #sl40EditionInfo{margin-block:14px;padding-block:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+#sl40EditionInfo[hidden]{display:none!important}
+#sl40EditionInfo summary,.sl40-discover-preferences summary{cursor:pointer;font-weight:600;min-height:44px;padding-block:10px;box-sizing:border-box}
+#sl40EditionInfo dl{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:8px 16px;margin:8px 0;color:var(--ink)}
+#sl40EditionInfo dt{color:var(--muted)}
+#sl40EditionInfo dd{margin:0;overflow-wrap:anywhere}
+.sl40-discover-preferences{margin:10px 0 16px;max-width:100%;min-width:0}
+.sl40-discover-preferences[open]{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sl40-discover-preferences[open]>label{display:block;margin:8px 0}
+.sl40-discover-preferences>input{display:block;width:min(100%,480px);box-sizing:border-box;min-height:44px;margin-bottom:8px}
+.sl40-discover-preferences button{min-height:44px}
+#sl40PreferenceStatus{display:inline-block;margin-inline:10px;color:var(--muted)}
+.sl40-monthly{padding:clamp(16px,3vw,28px) 0;border-block:1px solid var(--line);margin-block:20px;min-width:0}
+.sl40-monthly-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sl40-monthly-head h3{font:400 clamp(23px,3vw,30px)/1.2 Georgia,serif;margin:0;color:var(--ink)}
+.sl40-monthly-head input{min-height:44px;max-width:100%}
+.sl40-monthly-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:20px 0}
+.sl40-monthly-metric{display:grid;gap:4px;min-width:0}
+.sl40-monthly-metric strong{font:400 clamp(25px,4vw,36px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+.sl40-monthly-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sl40-monthly-actions button{min-height:44px}
+@media(max-width:720px){.sl40-monthly-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sl40-monthly-head{align-items:flex-start}}
