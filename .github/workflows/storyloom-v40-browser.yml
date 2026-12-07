@@ -7,6 +7,7 @@ on:
       - '.github/workflows/storyloom-v40-browser.yml'
       - 'src/storyloom-editorial-v40.css'
       - 'src/storyloom-editorial-v40.mjs'
+      - 'src/storyloom-account-privacy.mjs'
       - 'src/index.html'
       - 'src/storyloom-living-library.mjs'
       - 'src/qa/**'
