@@ -60,6 +60,21 @@ export function applyEditorial(html,css){
  }
 
 
+
+ // A reader can export a saved, dated release to their own calendar.
+ // No live publication claim, automatic notification, or third-party write.
+ if(html.includes('function renderWatchlist(){')){
+ const helper=function sl40ReleaseCalendar(item,now=new Date()){
+  const date=String(item?.date||''),title=String(item?.title||'').trim(),series=String(item?.series||'').trim();
+  if(!title||title.length>500||series.length>500||!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
+  const day=new Date(date+'T00:00:00Z');if(!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==date||!Number.isFinite(now.getTime()))return null;
+  const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),start=date.replace(/-/g,''),escape=v=>v.replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+  const uid=encodeURIComponent(JSON.stringify([title,series,date])).replace(/'/g,'%27')+'@storyloom.local';
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Storyloom//Reading releases//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+start,'SUMMARY:'+escape(title),'DESCRIPTION:'+escape((series?series+'. ':'')+'Saved release date; verify before buying.'),'END:VEVENT','END:VCALENDAR'];
+  const encoder=new TextEncoder();return lines.map(line=>{let out='',part='';for(const ch of line){if(encoder.encode(part+ch).length>75){out+=part+'\r\n';part=' '+ch}else part+=ch}return out+part}).join('\r\n')+'\r\n';
+ };
+ const anchor='function renderWatchlist(){';assert.equal(html.split(anchor).length,2,'Release calendar anchor');html=html.replace(anchor,helper.toString()+'\n'+anchor);
+ }
  // Author following uses the existing favourite-author record, never a second list.
  if(html.includes('function sl60ToggleAuthor(name){')){
  const a=html.indexOf('function sl60ToggleAuthor(name){'),b=html.indexOf('\nfunction sl59AuthorDirectory(',a);assert.ok(b>a,'Author follow boundary');
@@ -313,7 +328,7 @@ export function applyEditorial(html,css){
  results.replaceChildren();const selected=groups[mode].sort((a,b)=>mode==='release'?String(a.date||'9999').localeCompare(String(b.date||'9999'))||a.s.name.localeCompare(b.s.name):a.s.name.localeCompare(b.s.name));status.textContent=mode==='release'?'Upcoming titles and your watchlist. Check release dates before buying.':mode==='author-release'?'Known series announcements from authors you follow. These are saved announcements, not live release alerts.':mode==='following'?'Series you follow. Release information is based on saved sources, not live alerts.':'Based on your library and recorded publication evidence.';
  if(!selected.length){results.append(E('p','muted',mode==='following'?'Follow a series from its reading-order details to keep it here.':mode==='author-release'?'No saved announcements from authors you follow yet. Follow authors in the author directory.':'Nothing in this category yet. Explore your series below.'));return}
  for(const x of selected.slice(0,100)){const row=E('article','sl40-concierge-row'),copy=E('div','sl40-concierge-copy');copy.append(E('h4','',x.release?x.release.title:x.s.name),E('p','muted',x.release?x.s.name+' · '+(x.s.author||''):(x.s.author||'')+' · '+x.p.finished+'/'+x.p.total+' known main books read'));
- if(x.manual){copy.append(E('p','muted',x.date?x.date+' · '+sw859DateStatus(x.date,localDateString()):'Date TBA'),E('p','muted','Your watchlist'));row.append(copy);results.append(row);continue}
+ if(x.manual){copy.append(E('p','muted',x.date?x.date+' · '+sw859DateStatus(x.date,localDateString()):'Date TBA'),E('p','muted','Your watchlist'));row.append(copy);if(x.date&&x.date>=localDateString()&&typeof sl40ReleaseCalendar==='function'){const calendar=B('Add to calendar',()=>{try{const data=sl40ReleaseCalendar({title:x.release.title,series:x.s.name,date:x.date});if(!data)throw Error('Invalid date');const url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'})),link=D.createElement('a');link.href=url;link.download='storyloom-release.ics';D.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent='Calendar file created. Open it in your calendar to set a reminder.'}catch{status.textContent='Calendar file could not be created. Check your saved release date.'}});row.append(calendar)}results.append(row);continue}
  if(x.release){copy.append(E('p','muted',x.release.note+' · '+(x.release.optional?'Optional / companion':'Announced title')+' · Date TBA'));const url=safeSource(x.m.sourceUrl);if(url){const a=E('a','','Check saved source');a.href=url;a.target='_blank';a.rel='noopener noreferrer';copy.append(a)}}
  else if(x.p.next&&['ready','reading','missing'].includes(x.p.state))copy.append(E('p','','Next: '+x.p.next.title));
  const actions=E('div','sl40-concierge-actions');actions.append(B('View reading order',()=>openSeries(safeEncode(x.s.id))));if(typeof sl40ToggleSeries==='function'){const followed=follows(x.s.id),follow=B(followed?'Following':'Follow',()=>{if(sl40ToggleSeries(x.s.id)){paint()}else status.textContent='Could not change following. Finish your session or reload.'});follow.setAttribute('aria-label',(followed?'Unfollow ':'Follow ')+x.s.name);follow.setAttribute('aria-pressed',String(followed));actions.append(follow)}row.append(copy,actions);results.append(row)}
