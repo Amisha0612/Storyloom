@@ -18,24 +18,6 @@ export function applyEditorial(html,css){
  new Script(replacement);html=html.slice(0,a)+replacement+html.slice(b);
  }
 
- // PDF session controls reuse the existing automatic ledger; pause excludes both time
- // and page events, ending does not mark the book finished or close the document.
- if(html.includes('function sw890Active(){')){
- const edit=(a,b)=>{assert.equal(html.split(a).length,2,'PDF session anchor: '+a.slice(0,90));html=html.replace(a,()=>b)};
- edit('function sw890Active(){return !sw954Restoring&&!!pdfDoc&&!!pdfSession&&','function sw890Active(){return !sw954Restoring&&!!pdfDoc&&!!pdfSession&&!pdfSession.paused&&');
- edit('if(log&&target===session.lastPage+1)session.pages++;','if(log&&!session.paused&&target===session.lastPage+1)session.pages++;');
- edit("function sw890Flush(){sw890Tick();if(sw954Restoring)return;if(pdfSession){const b=sw833VisibleBooks().find(x=>bookKey(x)===pdfSession.id);if(sw890Record(b))persistTracker()}}",`function sw890Flush(){sw890Tick();if(sw954Restoring)return false;if(!pdfSession)return true;const b=sw833VisibleBooks().find(x=>bookKey(x)===pdfSession.id);if(!b||!sl63kCheck())return false;const owner=trackerData,previous=(owner.sessions||[]).map(x=>({...x}));if(!sw890Record(b))return true;try{if(persistTracker())return true}catch{}if(trackerData===owner)owner.sessions=previous;return false}
- function sl40PdfSessionAction(action){if(!pdfDoc||!pdfActiveBookKey||!sl63kCheck()||sw954Restoring||sw956ImportBusy)return false;const book=sw833VisibleBooks().find(b=>bookKey(b)===pdfActiveBookKey);if(!book||pdfSession&&pdfSession.id!==pdfActiveBookKey)return false;if(action==='start'){if(pdfSession)return false;pdfSession={id:pdfActiveBookKey,lastPage:pdfCurrent,lastAt:Date.now(),startedAt:Math.max(Date.now(),(sl40PdfLastSessionStart||0)+1),pages:0,minutes:0,activeMs:0};sl40PdfLastSessionStart=pdfSession.startedAt;sw890Input=performance.now();sw890Tick();return true}if(!pdfSession)return false;if(action==='pause'&&!pdfSession.paused){if(!sw890Flush())return false;pdfSession.paused=true;sw890Tick();return true}if(action==='resume'&&pdfSession.paused){pdfSession.lastPage=pdfCurrent;pdfSession.paused=false;sw890Input=performance.now();sw890Tick();return true}if(action==='end'){if(!sw890Flush())return false;sl40PdfLastSessionStart=Math.max(sl40PdfLastSessionStart,pdfSession.startedAt);pdfSession=null;sw890Tick();return true}return false}
- let sl40PdfLastSessionStart=0;
- function sl40PdfSessionPaint(){const panel=document.getElementById('sl40PdfSession');if(!panel)return;const ready=!!pdfDoc&&!!pdfActiveBookKey&&selectedPdfBook()&&bookKey(selectedPdfBook())===pdfActiveBookKey;panel.hidden=!ready;if(!ready)return;const state=panel.querySelector('[data-session-state]'),toggle=panel.querySelector('[data-session-toggle]'),end=panel.querySelector('[data-session-end]');const text=pdfSession?(pdfSession.paused?'Paused':'Logging automatically'):'Session ended';if(state.textContent!==text)state.textContent=text;toggle.textContent=pdfSession?(pdfSession.paused?'Resume session':'Pause session'):'Start session';end.hidden=!pdfSession}
- function sl40MountPdfSession(){const host=document.getElementById('pdfFinishBtn');if(!host||document.getElementById('sl40PdfSession'))return;const panel=document.createElement('section');panel.id='sl40PdfSession';panel.hidden=true;const state=document.createElement('strong');state.dataset.sessionState='';const toggle=document.createElement('button');toggle.type='button';toggle.className='secondary';toggle.dataset.sessionToggle='';const end=document.createElement('button');end.type='button';end.className='secondary';end.dataset.sessionEnd='';end.textContent='End session';const message=document.createElement('small');message.setAttribute('role','status');function run(action){if(!sl40PdfSessionAction(action)){message.textContent='Could not save your session. Your reading position is unchanged.';return}message.textContent=action==='end'?'Session saved. Keep reading whenever you like.':'';updatePdfBookMeta();sl40PdfSessionPaint()}toggle.onclick=()=>run(pdfSession?(pdfSession.paused?'resume':'pause'):'start');end.onclick=()=>run('end');panel.append(state,toggle,end,message);host.parentElement.after(panel);sl40PdfSessionPaint()}
- `);
- edit("finish.disabled=!active||!pdfSession;finish.textContent=active&&sl988HasFinished(b,t)?'Record reread finish':'Mark finished'}","finish.disabled=!active;finish.textContent=active&&sl988HasFinished(b,t)?'Record reread finish':'Mark finished';if(typeof sl40PdfSessionPaint==='function')sl40PdfSessionPaint()}");
- edit("if(!b||!pdfDoc||!pdfSession||pdfSession.id!==bookKey(b)||sw954Restoring)return;","if(!b||!pdfDoc||(pdfSession&&pdfSession.id!==bookKey(b))||sw954Restoring)return;");
- edit("sw890Flush();if(!owner()||pdfSession!==session)return;","if(!sw890Flush()||!owner()||pdfSession!==session)return;");
- const end=' const runtime=function(){';assert.equal(html.split('</body>').length,2,'PDF session mount body');
- html=html.replace('</body>','<script>sl40MountPdfSession();</script></body>');
- }
  // Keep native bulk and edition tools; strengthen their existing write boundaries.
  if(html.includes('function sw914Bulk(){')){
  const start=html.indexOf('function sw914Bulk(){'),end=html.indexOf('\n(()=>{',start);assert(end>start,'Bulk tool boundaries');
@@ -301,7 +283,7 @@ export function applyEditorial(html,css){
  if(selected.length>100)results.append(E('p','muted','Showing first 100 results.'));
  }
  const toggle=B('Series Concierge',()=>{area.hidden=!area.hidden;toggle.setAttribute('aria-expanded',String(!area.hidden));const radar=D.getElementById('seriesRadar')?.closest('.radar-panel');if(radar)radar.hidden=!area.hidden;if(!area.hidden)paint()});toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',area.id);
- area.append(E('h3','','Series Concierge'),E('p','muted','Your reading paths and saved publication announcements, together.'),B('Refresh',paint),tabs,status,results);header.append(toggle);grid.before(area);if(typeof window.addEventListener==='function')window.addEventListener('storyloom:series-follow',()=>{if(!area.hidden)paint()});
+ area.append(E('h3','','Series Concierge'),E('p','muted','Your reading paths and saved publication announcements, together.'),B('Refresh',paint),tabs,status,results);header.append(toggle);grid.before(area);if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('storyloom:series-follow',()=>{if(!area.hidden)paint()});
  }
  }
 
