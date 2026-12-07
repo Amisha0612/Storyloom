@@ -132,9 +132,52 @@ export function applyAccountPrivacy(html){
  assert(googleStart>=0&&googleEnd>googleStart,'Google sign-in handler boundary');
  const originalGoogle=html.slice(googleStart,googleEnd);
  assert(originalGoogle.includes('signInWithPopup'),'Expected Firebase popup flow');
- const googleReplacement=originalGoogle.replace('const r=await auth.signInWithPopup(client,provider);',`let r;try{r=await auth.signInWithPopup(client,provider)}catch(error){if(!same()||slPrivacyLeaving)throw error;const code=error?.code||'';if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request'||code==='auth/popup-blocked'){status(code==='auth/popup-blocked'?'Your browser blocked the Google sign-in window. Allow pop-ups for Storyloom, then select Continue with Google again.':'The Google sign-in window closed before authentication completed. Select Continue with Google to retry, or use your linked email sign-in method.');return}throw error}`);
+ // Explicit full-page alternative, only for ordinary sign-in. Linking requires the existing authenticated flow.
+ const googleReplacement=originalGoogle.replace('const r=await auth.signInWithPopup(client,provider);',`let r;try{r=await auth.signInWithPopup(client,provider)}catch(error){if(!same()||slPrivacyLeaving)throw error;const code=error?.code||'';if(['auth/popup-closed-by-user','auth/cancelled-popup-request','auth/popup-blocked'].includes(code)){status(code==='auth/popup-blocked'?'Your browser blocked Google sign-in.':'The Google sign-in window closed before authentication completed.');if(!link){const alternative=document.getElementById('sl40GoogleRedirect');if(alternative)alternative.hidden=false}return}throw error}`);
  assert.notEqual(originalGoogle,googleReplacement,'Google popup recovery hook');
  html=html.slice(0,googleStart)+googleReplacement+html.slice(googleEnd);
+ const redirectRuntime=function(){
+  const key='storyloom.googleRedirect.v40';
+  function mount(){
+   const google=document.getElementById('sl42Google'),panel=document.getElementById('sl997CloudPanel');
+   if(!google||!panel||document.getElementById('sl40GoogleRedirect'))return;
+   const alternative=document.createElement('button');alternative.id='sl40GoogleRedirect';alternative.type='button';alternative.className='secondary';alternative.hidden=true;alternative.textContent='Continue with Google in this tab';google.after(alternative);
+   alternative.onclick=async()=>{
+    if(sl42Pending||sl997Cloud.busy||slPrivacyLeaving||panel.dataset.sl42Link==='1'||panel.dataset.sl42Enabled!=='1')return;
+    sl42Pending=true;alternative.disabled=true;google.disabled=true;
+    try{
+     const {auth,client}=await sl42Sdk();
+     const remember=!!document.getElementById('sl42Remember')?.checked;
+     await auth.setPersistence(client,remember?auth.browserLocalPersistence:auth.browserSessionPersistence);
+     const provider=new auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+     sessionStorage.setItem(key,JSON.stringify({profile:swProfile.id,epoch:slPrivacyEpoch(swProfile.id),at:Date.now(),remember}));
+     await auth.signInWithRedirect(client,provider);
+    }catch(error){sessionStorage.removeItem(key);sl997CloudStatus(sl42Error(error));}
+    finally{sl42Pending=false;alternative.disabled=false;google.disabled=panel.dataset.sl42Enabled!=='1'}
+   };
+   let marker;try{marker=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
+   if(!marker)return;
+   sessionStorage.removeItem(key);
+   if(marker.profile!==swProfile.id||marker.epoch!==slPrivacyEpoch(swProfile.id)||!Number.isFinite(marker.at)||Date.now()-marker.at>900000||marker.at>Date.now()||slPrivacyLeaving)return;
+   const resume=async()=>{
+    if(sl42Pending||sl997Cloud.busy||slPrivacyLeaving){sl997CloudStatus('Sign-in is already in progress. Try again when it finishes.');return}
+    sl42Pending=true;alternative.disabled=true;google.disabled=true;
+    try{
+     const {auth,client}=await sl42Sdk(),result=await auth.getRedirectResult(client);
+     if(!result?.user){sl997CloudStatus('Google sign-in did not return a session. Try again.');alternative.hidden=false;return}
+     if(slPrivacyLeaving||swProfile.id!==marker.profile||slPrivacyEpoch(swProfile.id)!==marker.epoch){await auth.signOut(client);return}
+     const remember=document.getElementById('sl42Remember');if(remember)remember.checked=marker.remember===true;
+     await sl42Finish(result.user,false);
+    }catch(error){sl997CloudStatus(sl42Error(error));alternative.hidden=false}
+    finally{sl42Pending=false;alternative.disabled=false;google.disabled=panel.dataset.sl42Enabled!=='1'}
+   };
+   void resume();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+  new MutationObserver(mount).observe(document.body,{childList:true,subtree:true});
+ };
+ const redirectScript='('+redirectRuntime.toString()+')();';new Script(redirectScript);html=html.replace('</body>','<style>#sl40GoogleRedirect[hidden]{display:none!important}#sl40GoogleRedirect{min-height:44px;width:100%}</style><script>'+redirectScript+'</script></body>');
+
  const switchStart=html.indexOf('function sl43SwitchAccount(){'),switchEnd=html.indexOf('function sl43OrganizeAccount(',switchStart);assert(switchStart>=0&&switchEnd>switchStart,'Account switch boundary');html=html.slice(0,switchStart)+"function sl43SwitchAccount(){return sl42SignOut();}\n"+html.slice(switchEnd);
  const logoutStart=html.indexOf('async function sl42SignOut(){'),logoutEnd=html.indexOf('function sl42Mount(){',logoutStart);assert(logoutStart>=0&&logoutEnd>logoutStart,'Sign-out boundary');html=html.slice(0,logoutStart)+"async function sl42SignOut(){return slPrivacyLeave(true)}\n"+html.slice(logoutEnd);
  }else patch("for(const p of swProfiles){let b=document.createElement('button');b.textContent=p.name+(p.id===swProfile.id?' (active)':'');","for(const p of slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative)){let b=document.createElement('button');b.textContent=slPrivacyBound(swProfile,swNative)?'My library':p.name+(p.id===swProfile.id?' (active)':'');");
