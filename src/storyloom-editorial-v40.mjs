@@ -483,7 +483,7 @@ export function applyEditorial(html,css){
  const view=D.createElement('div');view.className='sl-atlas-view';view.setAttribute('role','group');view.setAttribute('aria-label','Series layout');
  let preferred='map';try{preferred=swStorage.getItem('storyloom.series.universeView')||'map';if(!['map','index','gallery'].includes(preferred))preferred='map'}catch{}
  const buttons=[];function choose(v){seriesPage.dataset.atlasView=v;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===v));try{swStorage.setItem('storyloom.series.universeView',v)}catch{}seriesPage.dispatchEvent(new Event('sl-universe-view'))}
- for(const [v,label] of [['map','Map'],['index','Index'],['gallery','Gallery']]){const b=D.createElement('button');b.type='button';b.className='secondary';b.dataset.view=v;b.textContent=label;b.onclick=()=>choose(v);view.append(b);buttons.push(b)}
+ for(const [v,label] of [['map','Universe'],['index','Index'],['gallery','Gallery']]){const b=D.createElement('button');b.type='button';b.className='secondary';b.dataset.view=v;b.textContent=label;b.onclick=()=>choose(v);view.append(b);buttons.push(b)}
  (toolbar||head).append(view);choose(preferred);
  // Keep the overview header and browse index prominent, with advanced tools secondary.
  const radar=seriesPage.querySelector('.radar-panel'),concierge=D.getElementById('sl40Concierge');const browseTools=D.createElement('details');browseTools.className='sl-atlas-browse-tools';const browseSummary=D.createElement('summary');browseSummary.textContent='Reading paths & publication filters';browseTools.append(browseSummary);if(radar)browseTools.append(radar);if(concierge)browseTools.append(concierge);if(browseTools.children.length>1)grid.after(browseTools);
