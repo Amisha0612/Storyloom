@@ -446,6 +446,10 @@ export function applyEditorial(html,css){
  const head=seriesPage.querySelector(':scope > .sectionhead'),grid=D.getElementById('seriesGrid'),toolbar=seriesPage.querySelector('.sl40-series-toolbar');
  if(head&&grid){
  head.classList.add('sl-atlas-heading');const title=head.querySelector('h2');if(title)title.textContent='The Series Atlas';
+ const syncPalette=()=>{const sample=getComputedStyle(seriesPage).getPropertyValue('--paper').trim(),probe=D.createElement('span');probe.style.color=sample;probe.hidden=true;D.body.append(probe);const rgb=getComputedStyle(probe).color.match(/[\\d.]+/g)?.map(Number)||[];probe.remove();const dark=rgb.length>=3&&(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])<125;seriesPage.dataset.atlasTone=dark?'dark':'light';const dialog=D.querySelector('#backdrop .modal');if(dialog)dialog.dataset.atlasTone=dark?'dark':'light'};
+ const paletteWatch=new MutationObserver(syncPalette);paletteWatch.observe(D.documentElement,{attributes:true});paletteWatch.observe(D.body,{attributes:true});syncPalette();
+ const atlasSearch=D.createElement('input');atlasSearch.type='search';atlasSearch.className='sl-atlas-search';atlasSearch.placeholder='Search series, authors or books…';atlasSearch.setAttribute('aria-label','Search series, authors or books');atlasSearch.value=D.getElementById('search').value;atlasSearch.addEventListener('input',()=>{const input=D.getElementById('search');input.value=atlasSearch.value;input.dispatchEvent(new Event('input',{bubbles:true}))});D.getElementById('search').addEventListener('input',()=>{atlasSearch.value=D.getElementById('search').value});grid.before(atlasSearch);
+
  const view=D.createElement('div');view.className='sl-atlas-view';view.setAttribute('role','group');view.setAttribute('aria-label','Series layout');
  let preferred='index';try{preferred=swStorage.getItem('storyloom.series.atlasView')==='gallery'?'gallery':'index'}catch{}
  const buttons=[];function choose(v){seriesPage.dataset.atlasView=v;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===v));try{swStorage.setItem('storyloom.series.atlasView',v)}catch{}}
@@ -459,7 +463,7 @@ export function applyEditorial(html,css){
  const scope=D.createElement('div');scope.className='sl-atlas-scope';scope.setAttribute('role','group');scope.setAttribute('aria-label','Series collection');
  for(const [value,label] of [['library','My series'],['public','Explore series']]){const b=D.createElement('button');b.type='button';b.className='secondary';b.dataset.atlasScope=value;b.textContent=label;scope.append(b)}
  (toolbar||head).prepend(scope);
- const selectScope=value=>{seriesPage.dataset.atlasScope=value;D.getElementById('search').value='';D.getElementById('shelfFilter').value='all';sl62dSeriesFilter='all';shelfwisePages.series=1;render()};
+ const selectScope=value=>{seriesPage.dataset.atlasScope=value;D.getElementById('search').value='';atlasSearch.value='';D.getElementById('shelfFilter').value='all';sl62dSeriesFilter='all';shelfwisePages.series=1;render()};
  const syncScope=()=>{const active=seriesPage.dataset.atlasPublic==='true'?'public':'library';for(const b of scope.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.atlasScope===active))};
  new MutationObserver(syncScope).observe(seriesPage,{attributes:true,attributeFilter:['data-atlas-public']});syncScope();
  guest.onclick=()=>selectScope('public');
