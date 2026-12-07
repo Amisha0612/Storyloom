@@ -238,3 +238,77 @@ html body main.sl40-editorial #discoverPage .discover-jumps{background:transpare
 html body main.sl40-editorial #discoverPage .discover-jumps>a{background:transparent!important;border:0!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:1050px){html body .sw7-nav{padding:22px 14px!important;gap:4px!important}html body .sw7-nav>button{min-height:44px!important;padding:9px 12px!important}html body main.sl40-editorial{padding-inline:clamp(24px,3vw,52px)!important}}
 @media(max-width:760px){html body main.sl40-editorial #booksPage>.sectionhead>div:nth-child(2){justify-content:flex-start}html body .sw7-sub{gap:5px!important}html body .sw7-sub>button{min-height:40px!important;padding:7px 10px!important}}
+
+/* V40 responsive repair: size against the available content column, not the device's outer width. */
+html body main#sl49-main{box-sizing:border-box;min-width:0!important;max-width:100%!important}
+html body main#sl49-main #readingPage:not([hidden]){width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
+html body #readingPage#readingPage>#ll-new{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;grid-template-columns:minmax(0,1fr)!important}
+#ll-new>:not([hidden]),#ll-new .ll-first-copy,#ll-new .ll-first-covers,#ll-new .ll-current-book,#ll-new .ll-current-copy,#ll-new .ll-welcome-copy,#ll-new .ll-feature-copy,#ll-new .ll-actions,#ll-new .ll-reading-actions,#ll-new .ll-week-chart,#ll-new .ll-rhythm-summary{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+#ll-new :is(button,select,a){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere}
+#ll-new :is(h1,h2,h3,p,strong,small){overflow-wrap:anywhere;min-width:0}
+#ll-new .ll-cover,#ll-new .ll-volume,#ll-new .ll-public-volume{min-width:0!important;max-width:100%!important;width:100%!important}
+#ll-new .ll-cover>*{min-width:0!important;max-width:100%!important}
+#ll-new .ll-first-covers{container-type:inline-size}
+#ll-new .ll-shelf-head{flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+#ll-new .ll-week-chart{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+html body #readingPage #recentFinished.sw964-recent-list:has(>.readingrow){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important}
+html body #readingPage #recentFinished.sw964-recent-list>.readingrow{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;align-items:start!important;gap:12px!important}
+html body #readingPage #recentFinished.sw964-recent-list>.readingrow .book-actions{grid-column:2;min-width:0;flex-wrap:wrap}
+html body #bookDetailsBackdrop#bookDetailsBackdrop,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop{box-sizing:border-box!important;max-width:100%!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop>.book-details-modal,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop>.book-details-modal{min-height:0!important;height:auto!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .modalhead>div{min-width:0!important;flex:1 1 0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .modalclose{flex:0 0 44px!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top>div:last-child{min-width:0!important;max-width:100%!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>:is(button,a){min-width:0!important;max-width:100%!important;overflow-wrap:anywhere}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-rail{max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important}
+@media(min-width:761px) and (max-width:1199px){
+ html body main#sl49-main{padding-inline:clamp(18px,2.5vw,30px)!important}
+ #ll-new .ll-first-impression{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+ #ll-new .ll-first-copy h2{font-size:clamp(34px,4vw,48px)}
+ #ll-new .ll-desk{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:20px}
+ #ll-new .ll-current{padding:16px}
+ #ll-new .ll-current-book{grid-template-columns:78px minmax(0,1fr);gap:12px}
+}
+@media(max-width:760px){
+ html body{padding-left:0!important;padding-right:0!important;min-width:0!important}
+ html body main#sl49-main{width:100%!important;max-width:100%!important;margin-inline:0!important;padding-inline:clamp(12px,4vw,20px)!important}
+ html body #readingPage#readingPage:not([hidden]){grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ html body #readingPage#readingPage>:not([hidden]){min-width:0!important;max-width:100%!important}
+ #ll-new:not(.sw37-hidden){gap:26px!important}
+ #ll-new .ll-first-impression,#ll-new .ll-desk,#ll-new .ll-rhythm-body,#ll-new .ll-feature-grid{grid-template-columns:minmax(0,1fr)!important}
+ #ll-new .ll-first-impression{padding:8px 0 0!important;gap:18px!important}
+ #ll-new .ll-first-copy h2{font-size:clamp(32px,9vw,46px);max-width:100%;line-height:1.08}
+ #ll-new .ll-first-copy .ll-muted{font-size:14px}
+ #ll-new .ll-first-copy .ll-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #ll-new .ll-first-copy .ll-actions>button{width:100%;min-height:48px}
+ #ll-new .ll-first-covers{width:100%;max-width:350px!important;gap:8px;justify-self:center}
+ #ll-new .ll-public-volume:nth-child(2n){transform:none}
+ #ll-new .ll-current{padding:15px!important;gap:10px}
+ #ll-new .ll-stats{padding:0!important}
+ #ll-new .ll-current-book{grid-template-columns:72px minmax(0,1fr);gap:12px}
+ #ll-new .ll-current-copy h2{font-size:21px}
+ #ll-new .ll-reading-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:4px}
+ #ll-new .ll-reading-actions .ll-button{width:100%;text-align:center}
+ #ll-new .ll-metrics{gap:8px}
+ #ll-new .ll-metric span{font-size:11px;line-height:1.35}
+ #ll-new .ll-rhythm-body{padding:15px;gap:12px}
+ #ll-new :is(.ll-rail,.ll-public-rail){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
+ #ll-new .ll-feature{grid-template-columns:30px minmax(0,1fr);gap:12px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop{inset:0!important;width:100%!important;height:100dvh!important;padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:var(--paper)!important;overflow:hidden!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop>.book-details-modal,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop>.book-details-modal{width:100%!important;max-width:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0!important;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;border-radius:0!important;box-shadow:none!important;scrollbar-gutter:auto!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop .modalhead{position:relative!important;top:auto!important;gap:10px!important;margin-bottom:18px!important;flex-wrap:nowrap!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsTitle{font-size:clamp(23px,6.5vw,32px)!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{grid-template-columns:88px minmax(0,1fr)!important;gap:12px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts .book-details-fact{gap:2px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions{gap:4px 10px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>.sl40-book-primary{width:100%!important;min-height:44px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop :is(.sw879-actions,.sw928-actions)>button{min-height:44px!important}
+}
+@media(max-width:380px){
+ #ll-new .ll-first-copy .ll-actions{grid-template-columns:minmax(0,1fr)}
+ #ll-new :is(.ll-rail,.ll-public-rail){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{grid-template-columns:minmax(0,1fr)!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsCover{width:112px!important;justify-self:start}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
