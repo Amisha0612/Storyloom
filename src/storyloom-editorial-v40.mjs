@@ -418,6 +418,11 @@ export function applyEditorial(html,css){
  const clear=header.querySelector('.sl990-reset');if(clear)filters.append(clear);
  if(intro){const p=intro.querySelector('p');if(p&&p.textContent.trim()==='All your books, in one place.')p.remove()}
  header.prepend(top);header.append(filters);if(intro&&!intro.children.length)intro.remove();
+ // Preserve explanatory copy in reading order instead of leaving it below the filters.
+ if(intro&&intro!==header&&intro.querySelector('p')){intro.classList.add('sl40-library-description');top.after(intro)}
+ // Avoid a second competing Add button in the first-use guide while retaining Import.
+ const dedupeGuide=()=>{const guide=page.querySelector(':scope > .sl-page-guide');if(!guide||!top.querySelector('.sl981-add'))return;for(const b of guide.querySelectorAll('button'))if(b.textContent.trim()==='Add a book')b.remove()};
+ new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.sl-page-guide')||n.querySelector?.('.sl-page-guide')))))dedupeGuide()}).observe(page,{childList:true,subtree:true});dedupeGuide();
  for(const child of [...header.children])if(child!==top&&child!==filters&&!child.children.length&&!child.textContent.trim())child.remove();
  if(tools){if(personalize)tools.append(personalize);grid.after(tools)}
  const refresh=()=>{for(const node of header.querySelectorAll(':scope > div:not(.sl40-library-title):not(.sl40-library-filters)')){if(!node.children.length&&!node.textContent.trim())node.remove()}};
