@@ -172,7 +172,7 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R01 | V40 release gates | P0 | In progress | Build, browser screenshots, themes, fresh/populated accounts, sync |
 | R02 | Library Health Centre | P0 | Source implemented; QA pending | Read-only anomaly detection first; explicit reviewed repair, undo |
 | R03 | Migration assistant | P0 | Planned | Preview mapping/conflicts; preserve dates, rereads, IDs and backup |
-| R04 | Edition manager | P0 | Grouping safeguards enhanced; switching pending | Change edition without duplicating works or losing history |
+| R04 | Edition manager | P0 | Browsing and preferred edition selection implemented; active edition switching pending | Change edition without duplicating works or losing history |
 | R05 | Catalogue/search reliability | P0 | Ongoing | Accurate identities, fast results, verified sources |
 | R06 | Series Concierge | P1 | Core implemented; QA pending | Separate publication and reading status, correct next unread, abandoned/followed |
 | R07 | Release Radar | P1 | Saved evidence and watchlist integrated; QA pending | Verified dates, postponements, optional reminders; no guessed release dates |
@@ -182,7 +182,7 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
 | R12 | Reader-controlled discovery | P1 | Author exclusions implemented; QA pending | Exclusions, saved preferences, recommendation reasons, verified warnings |
 | R13 | Analytics and monthly wrap | P1 | Monthly summary implemented; QA pending | Drilldown to contributing books; accurate period counts |
-| R14 | Journal and flexible goals | P1 | Journal implemented; flexible goals pending | Searchable notes and page/minute/genre goals |
+| R14 | Journal and flexible goals | P1 | Journal and period goals source implemented; route/QA pending | Searchable notes and page/minute/genre goals |
 | R15 | Ownership and borrowing | P2 | Ownership editor and loan filters implemented; reminders pending | Separate ownership from shelf; optional due reminders |
 | R16 | Spoiler controls and barcode | P2 | Planned | Explicit reveal and ISBN validation |
 | R17 | Selective sharing/buddy reads | P3 | Deferred | Private by default; moderation and permission review |
@@ -250,3 +250,9 @@ Maintain this single cumulative tracker for every user-requested current change,
 - b4b07cb: compact responsive shelf controls and edition rows; no decorative card proliferation.
 - Senior frontend source review: one primary location per feature, concise labels, progressive disclosure, preserve distinct page identities. Rendered acceptance remains open.
 - Pending: preferred edition switching with page/PDF safety, tandem reading, flexible goals, live release monitoring, loan reminders, catalogue repair, full duplication audit and new build/browser checks. Community reviews deferred. No production promotion or personal data mutation.
+
+### Major completion batch — browser evidence, edition preference, flexible goals
+- Workflow 47801591000: cumulative build passed; browser audit 160/168 passed. Six Standalone checks targeted retired standalonePage while navigation intentionally uses Library; two real narrow-screen overflows (Library 9px and Missing Books 11px at 320px). Screenshots/report artifact 16052030900 retained. effae28 now verifies canonical Library and confirmed standalone filter; 98c46b5 preserves confirmed option with zero matches, includes smart shelf in filter reset and moves technical maintenance controls to advanced repair; 2c9669f addresses measured overflow at controls. Rerun required, no visual inspection claimed.
+- f1f3634/b800791 superseded by 272f932 source repair, cfbee22 refinements: native challenge options for logged pages, minutes and active days, monthly/yearly/all-time periods, existing lifetime goals preserved, series goals remain lifetime. Preferred edition selection for known grouped editions only, preserves stable work key, progress, tracking timestamps and PDF bookmarks; preference does not switch the active reading edition or remap page counts. f9c4e18 adds activity-period regression.
+- fe48e84: active browser audit no longer canceled by new commits; include editorial runtime and index in triggers.
+- Open: latest cumulative CI and rendered acceptance, actual active-edition switching and tandem formats, Journal route reachability (legacy journey redirects to insights), catalogue repairs/data enrichment, live release monitoring, following and reminders, advanced session pause/rereads, compound shelf rules and sync, full duplicate audit, community reviews deferred. No production deployment or personal data writes. Senior frontend source review: reuse Library filters and native goal controls; keep repair work separate from normal reader actions; retain unique page identities, short copy and native keyboard controls.
