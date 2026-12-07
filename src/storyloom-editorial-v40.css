@@ -526,3 +526,23 @@ html body main.sl40-editorial .sl40-library-tools{margin:0 0 24px;padding:0 0 14
 .sl-review-journal .highlight-form :is(input,select,textarea,button){min-width:0;max-width:100%;box-sizing:border-box;min-height:44px}
 .sl-review-journal .highlight-form textarea{flex:1 1 100%}
 @media(max-width:480px){.sl-review-journal .highlight-form :is(select,input:not([type=checkbox]),textarea){width:100%;max-width:100%!important}}
+
+/* Journal: keep the moved native editor in the normal document flow. */
+html body #sw7Extra .sl-review-journal,html body #sw7Extra .sl-review-journal :is(.sl-review-head,.sl-review-controls,.sl-review-list,.sl-review-card,.sl-review-copy,.sl40-journal-thoughts,.sl40-journal-highlights,.highlight-form,#highlightList){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin-inline:0!important}
+html body #sw7Extra .sl-review-journal .highlight-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+html body #sw7Extra .sl-review-journal .highlight-form>:is(input,select,textarea,button,label){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin-inline:0!important;white-space:normal!important}
+html body #sw7Extra .sl-review-journal .highlight-form input[type=checkbox]{width:auto!important;min-width:18px!important}
+html body #sw7Extra .sl-review-journal :is(.feature-row,.sl-review-empty,.sl40-journal-entry){min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere}
+html body #sw7Extra .sl-review-journal .sl-review-controls{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))!important}
+html body #sw7Extra .sl-review-journal .sl-review-controls>*{min-width:0!important;max-width:100%!important;margin:0!important}
+@media(max-width:760px){html body #sw7Extra .sl-review-journal .sl-review-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:400px){html body #sw7Extra .sl-review-journal .sl-review-controls{grid-template-columns:minmax(0,1fr)!important}}
+.sl40-shelf-picker{box-sizing:border-box;width:min(560px,calc(100% - 32px));max-height:85dvh;padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+.sl40-shelf-picker::backdrop{background:rgba(0,0,0,.42)}
+.sl40-shelf-picker h3{font:400 clamp(22px,3vw,28px)/1.25 Georgia,serif;margin:0 0 16px;overflow-wrap:anywhere}
+.sl40-shelf-picker>input{box-sizing:border-box;width:100%;min-height:44px}
+.sl40-shelf-picker-list{max-height:42dvh;overflow:auto;overscroll-behavior:contain;margin-block:12px}
+.sl40-shelf-picker-list label{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-height:44px;box-sizing:border-box}
+.sl40-shelf-picker-list input{flex:0 0 18px;width:18px;height:18px;min-height:0;margin:0;accent-color:var(--accent)}
+.sl40-shelf-picker-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.sl40-shelf-picker-actions button{min-height:44px;max-width:100%;white-space:normal}
