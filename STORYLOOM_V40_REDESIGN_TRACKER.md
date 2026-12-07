@@ -178,12 +178,12 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R07 | Release Radar | P1 | Saved evidence and watchlist integrated; QA pending | Verified dates, postponements, optional reminders; no guessed release dates |
 | R08 | Advanced Reading Desk | P1 | Core metrics/history implemented; QA pending | Personal pace/remaining time, progress, pause/reread, timer/PDF integration |
 | R09 | Bulk library operations | P1 | Native tools enhanced; QA pending | Multi-select, preview, atomic changes, rollback |
-| R10 | Smart Shelves | P1 | Planned | Saved rule filters and deterministic membership |
+| R10 | Smart Shelves | P1 | Preset automatic shelves implemented; custom rules pending | Saved rule filters and deterministic membership |
 | R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
 | R12 | Reader-controlled discovery | P1 | Author exclusions implemented; QA pending | Exclusions, saved preferences, recommendation reasons, verified warnings |
 | R13 | Analytics and monthly wrap | P1 | Monthly summary implemented; QA pending | Drilldown to contributing books; accurate period counts |
 | R14 | Journal and flexible goals | P1 | Journal implemented; flexible goals pending | Searchable notes and page/minute/genre goals |
-| R15 | Ownership and borrowing | P2 | Ownership editor implemented; loan views pending | Separate ownership from shelf; optional due reminders |
+| R15 | Ownership and borrowing | P2 | Ownership editor and loan filters implemented; reminders pending | Separate ownership from shelf; optional due reminders |
 | R16 | Spoiler controls and barcode | P2 | Planned | Explicit reveal and ISBN validation |
 | R17 | Selective sharing/buddy reads | P3 | Deferred | Private by default; moderation and permission review |
 ### First reader-driven implementation
@@ -235,3 +235,10 @@ Maintain this single cumulative tracker for every user-requested current change,
 - Standing user requirement: no duplicate sections, components or functions; each page must have a distinct personality and purpose. Reuse shared data and native actions; secondary surfaces link to the primary owner. Audit existing overlap, including Home notes, Discover collections, Series Radar vs Concierge, Insights vs Journey; do not mark this audit complete until rendered verification. Preserve PDF in-context note editing where needed.
 - Primary page identities: Home reading desk; Library organization; Series reading order; Discover personalized discovery; Collections editorial exhibitions; Authors literary directory; Journey memories/journal; Insights analytics; Book Details book profile; PDF Reader distraction-free reading.
 - Remaining: loan overview and reminders, ownership filters, smart shelf rules, preferred edition switching, tandem reading, live release monitoring, following, flexible goals, pause/reread, full duplicate cleanup and acceptance. Community reviews deferred. No production deployment or personal data writes.
+
+### Consolidation batch — automatic shelves and duplicate surfaces
+- Previous workflow 47800535072: 50/51 tests passed; one fixture crossed into unrelated preference initialization. b0c8bbd isolates the Series fixture; 3a6f563 adds preset shelf regression and corrects fixture lookup.
+- b4a0515: Library grid now supports owned, borrowed, wishlist, due within seven days, overdue, short unread, finished unrated presets, independently of reading shelf. Custom named rule persistence remains pending.
+- e989fe2: move Library Health into advanced management; prevent simultaneous display of Series Concierge and completion radar. Full site-wide duplication audit remains open.
+- c20c884: compact responsive filter and disclosure styling. Senior frontend source review favors existing grid/filter flow over another shelf page, short labels, keyboard-native select and no duplicate results.
+- Pending: new build and browser evidence, custom rules, edition switching, tandem reading, return reminders, live release monitoring, flexible goals, pause/reread, catalogue repairs, community reviews deferred. No production promotion or personal library mutation.
