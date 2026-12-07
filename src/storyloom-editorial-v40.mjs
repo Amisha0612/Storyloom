@@ -421,12 +421,12 @@ export function applyEditorial(html,css){
  new MutationObserver(()=>{if(seriesDialog.style.display==='none')extra.open=false}).observe(seriesDialog,{attributes:true,attributeFilter:['style']});
  }
  }
- // Series pointer lighting follows the cursor without moving the cards.
- if(seriesPage){
- seriesPage.addEventListener('pointermove',event=>{
- if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.slMotion==='minimal')return;
- const card=event.target.closest?.('#seriesGrid > .sw868-series');if(!card)return;const box=card.getBoundingClientRect();
- card.style.setProperty('--sl-series-x',(event.clientX-box.left)+'px');card.style.setProperty('--sl-series-y',(event.clientY-box.top)+'px');
+ // Shared pointer lighting for Series and Queue, including dynamically rendered rows.
+ const lightingRoot=D.querySelector('main');if(lightingRoot){
+ lightingRoot.addEventListener('pointermove',event=>{
+ if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches||D.documentElement.dataset.slMotion==='minimal')return;
+ const card=event.target.closest?.('#seriesGrid > .sw868-series,#sw7Extra .sw37-queue-row');if(!card||card.classList.contains('sl978-dragging'))return;
+ const box=card.getBoundingClientRect();card.style.setProperty('--sl-series-x',(event.clientX-box.left)+'px');card.style.setProperty('--sl-series-y',(event.clientY-box.top)+'px');
  },{passive:true});
  }
  // Series browsing: show the collection first and keep advanced reading paths accessible.
