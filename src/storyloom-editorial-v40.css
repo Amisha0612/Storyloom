@@ -981,3 +981,20 @@ html body main.sl40-editorial #booksPage .sl40-library-filter select{height:44px
  html body main.sl40-editorial #booksPage .sl40-library-filter:has(#sl40SmartShelf){grid-column:1/-1!important;width:100%!important}
  html body main.sl40-editorial #booksPage #bookGrid .bookcover{max-width:100%!important;width:100%!important;margin-inline:0!important}
 }
+
+/* Desktop header alignment: override legacy flex/grid and centered paragraph rules
+   at the actual direct page-header boundary, not globally inside dialogs. */
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage,#sl59Authors,#sw7Extra) > :is(.sectionhead,.sl979-pagehead,.sl979-extrahead){
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:stretch!important;justify-content:stretch!important;align-items:start!important;text-align:left!important;gap:12px!important;
+}
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage,#sl59Authors,#sw7Extra) > :is(.sectionhead,.sl979-pagehead,.sl979-extrahead) > div:has(> :is(h1,h2,p)):not(.sl40-library-title):not(.sl40-library-filters){
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;justify-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;padding-inline:0!important;margin-inline:0!important;gap:6px!important;text-align:left!important;
+}
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage,#sl59Authors,#sw7Extra) > :is(.sectionhead,.sl979-pagehead,.sl979-extrahead) :is(h1,h2,p){
+ text-align:left!important;align-self:start!important;justify-self:start!important;margin-inline:0!important;padding-inline:0!important;
+}
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage,#sl59Authors,#sw7Extra) > :is(.sectionhead,.sl979-pagehead,.sl979-extrahead) :is(div > p, :scope > p){
+ width:100%!important;max-width:76ch!important;line-height:1.6!important;white-space:normal!important;margin-block:0!important;
+}
+html body main.sl40-editorial #booksPage > .sectionhead > .sl40-library-description{align-items:flex-start!important}
+html body main.sl40-editorial #booksPage > .sectionhead > .sl40-library-title{align-items:center!important}
