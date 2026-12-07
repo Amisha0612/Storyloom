@@ -347,3 +347,69 @@ html body #bookDetailsBackdrop#bookDetailsBackdrop #sw895Related{padding-block-s
 html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-book:focus-visible{outline-offset:2px}
 @media(min-width:761px){html body #bookDetailsBackdrop#bookDetailsBackdrop>.book-details-modal,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop>.book-details-modal{width:min(960px,100%)!important}html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{grid-template-columns:clamp(138px,17vw,186px) minmax(0,1fr)!important}}
 @media(max-width:760px){html body #bookDetailsBackdrop#bookDetailsBackdrop .modalhead{position:sticky!important;top:0!important;z-index:2;padding-block:8px!important;background:var(--paper)!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions{flex-wrap:wrap!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>.sl40-book-primary{flex-basis:100%!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsDescription:not([hidden]){line-height:1.75!important}}
+
+/* V40 editorial finishing system: distinct page rhythms, shared responsive controls.
+   Keep native actions and state intact; avoid hiding overflow at the document level. */
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead){display:grid;gap:8px;margin-block:8px clamp(20px,3vw,36px)!important}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead) :is(h2,p){margin:0!important}
+html body main.sl40-editorial :is(.reading-tools,.sw7-controls,.sl995-controls)>:is(input,select,button){min-height:44px;max-width:100%;box-sizing:border-box}
+html body main.sl40-editorial :is(.reading-tools,.sw7-controls,.sl995-controls)>:is(input,select){background:var(--paper);color:var(--ink)}
+/* Library: cover-led shelves, readable titles, controls that wrap. */
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid)>.tile{gap:10px;align-self:start}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .bookcover{border-radius:4px 8px 8px 4px!important}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .tilefoot button{min-height:44px;max-width:100%}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .tilebody{overflow-wrap:anywhere}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .empty-state{grid-column:1/-1}
+@media(min-width:1100px){html body main.sl40-editorial :is(#bookGrid,#standaloneGrid){grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr))!important}}
+/* Discovery: open content hierarchy rather than repeated promotional boxes. */
+html body main.sl40-editorial #discoverPage :is(.sw870-hero,.sl982-discovery-heading){margin-block-end:clamp(20px,3vw,36px)!important}
+html body main.sl40-editorial #discoverPage :is(.sw870-discovery,.sl982-mood-results){min-width:0;max-width:100%}
+html body main.sl40-editorial #discoverPage .discover-jumps{gap:10px 18px;flex-wrap:wrap}
+html body main.sl40-editorial #discoverPage .discover-jumps>a{min-height:44px;display:inline-flex;align-items:center}
+/* Collections: magazine-like cover plates with consistent proportions. */
+html body .sl-editorial-grid{gap:clamp(24px,3vw,40px)!important}
+html body .sl-editorial-grid .sl-editorial-cover-strip{aspect-ratio:1.65;box-sizing:border-box;overflow:hidden}
+html body .sl-editorial-grid .sl-editorial-copy{gap:8px!important;padding-block:14px!important}
+html body .sl-editorial-grid .sl-editorial-copy :is(p,small){line-height:1.55}
+html body .sl-editorial-grid .sl-editorial-card:focus-visible{outline:2px solid var(--accent)!important;outline-offset:5px}
+html body .sl-v2-collection-dialog .sl-editorial-collection-hero{padding:clamp(16px,3vw,32px)!important}
+html body .sl-v2-collection-dialog .sl-v2-collection-book{min-width:0;overflow-wrap:anywhere}
+/* Series: keep the reading-order identity, avoid cramped long series names. */
+html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{gap:clamp(12px,2vw,22px)!important;align-items:center;overflow-wrap:anywhere}
+html body main.sl40-editorial :is(#seriesGrid,#completeGrid) .tilebody{display:grid;gap:8px}
+html body main.sl40-editorial :is(#seriesGrid,#completeGrid) .tilebody :is(button,a){max-width:100%;white-space:normal}
+html body main.sl40-editorial #seriesRadar{flex-wrap:wrap}
+html body main.sl40-editorial #seriesRadar button{min-height:44px;max-width:100%}
+html body #backdrop #mBookGrid>.bookmini{border-radius:8px!important}
+html body #backdrop #mBookGrid .minibody :is(button,a){min-height:44px}
+/* Authors: portrait directory, typographic names and lighter row separation. */
+html body main.sl40-editorial #sl59Authors .sl59-card{padding:14px 0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;border-radius:0!important}
+html body #sl59Authors .sl59-name-action{min-height:44px;text-align:start}
+html body #sl59Authors .sl-editorial-author-letters{flex-wrap:wrap}
+html body #sl59Authors .sl-editorial-author-letters button{min-width:32px;min-height:40px}
+html body main.sl40-editorial #sl59Authors .sl-editorial-author-spotlight{padding:clamp(18px,3vw,32px)!important}
+/* Reader: keep controls reachable; don't change PDF canvas dimensions or session logic. */
+html body main.sl40-editorial #pdfReaderPage .pdf-layout{min-width:0;max-width:100%;align-items:start}
+html body #pdfReaderPage .pdf-side{min-width:0;max-width:100%;box-sizing:border-box}
+html body #pdfReaderPage .pdf-side :is(button,input,select){max-width:100%;min-height:44px;white-space:normal}
+/* Insights and journey: analytical rhythm, not card decoration. */
+html body main.sl40-editorial #insightStats .hubcard{padding:clamp(12px,2vw,20px)!important;overflow-wrap:anywhere}
+html body main.sl40-editorial #insightsPage .insightgrid>.panel{padding-block:16px!important;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important}
+html body #sw7Extra .sl106-scrap-metrics{min-width:0;max-width:100%}
+html body #sw7Extra .sl106-sticker{min-width:0;overflow-wrap:anywhere}
+html body #sw7Extra .sw37-queue-row:not(.sl978-dragging){border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important}
+html body #sw7Extra .sl104-setting-card{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;padding-block:16px!important}
+html body #sw7Extra .sl104-setting-card :is(input,select,button){max-width:100%;min-height:44px}
+@media(max-width:760px){
+ html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead) h2{font-size:clamp(26px,7vw,34px)!important}
+ html body main.sl40-editorial :is(.reading-tools,.sw7-controls,.sl995-controls){gap:8px!important}
+ html body main.sl40-editorial :is(.reading-tools,.sw7-controls,.sl995-controls)>:is(input,select){flex:1 1 140px;min-width:0}
+ html body .sl-editorial-grid .sl-editorial-cover-strip{aspect-ratio:1.9}
+ html body main.sl40-editorial #sl59Authors .sl59-card{grid-template-columns:48px minmax(0,1fr) auto!important;gap:10px!important}
+ html body main.sl40-editorial #insightStats{gap:10px!important}
+ html body #sw7Extra .sl104-setting-card{gap:10px!important}
+}
+@media(max-width:350px){
+ html body main.sl40-editorial #sl59Authors .sl59-card{grid-template-columns:44px minmax(0,1fr)!important}
+ html body main.sl40-editorial #sl59Authors .sl59-card>button:last-child{grid-column:2}
+}
