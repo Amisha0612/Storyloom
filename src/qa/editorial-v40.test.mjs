@@ -6,7 +6,7 @@ import {applyEditorial,surfaces} from '../storyloom-editorial-v40.mjs';
 const source=readFileSync(new URL('../storyloom-living-library.mjs',import.meta.url),'utf8');
 const runtime=source.slice(source.indexOf('const runtime=')+'const runtime='.length,source.indexOf('\nconst css=')).trim().replace(/;$/,'');
 function fixture(rows=[],sessions=[],publicBooks=[{title:'Editorial title',author:'Author',bookId:'editorial:1'}]){
- const node=(tag)=>({tag,children:[],dataset:{},style:{},hidden:false,textContent:'',className:'',append(...ns){this.children.push(...ns)},replaceChildren(...ns){this.children=ns},setAttribute(k,v){this[k]=v},classList:{contains:()=>false,toggle(){}},querySelector:()=>null});
+ const node=(tag)=>({tag,children:[],get childElementCount(){return this.children.length},get lastElementChild(){return this.children.at(-1)||null},get firstChild(){return this.children[0]||null},dataset:{},style:{},hidden:false,textContent:'',className:'',append(...ns){this.children.push(...ns)},replaceChildren(...ns){this.children=ns},setAttribute(k,v){this[k]=v},classList:{contains:()=>false,toggle(){}},querySelector:()=>null});
  const root=node('div'),home=node('section'),select={value:''};let nav=[],selected=0,hydrated=0;
  const document={getElementById:id=>({readingPage:home,'ll-new':root,sessionBook:select}[id]||null),createElement:node};
  const window={sw878Navigate:k=>nav.push(k)};
@@ -66,3 +66,5 @@ test('book dossier retains a unique semantic About heading and native book contr
  assert.match(css,/#bookDetailsDescription::before\{content:none!important/);
  assert.match(css,/\.sl40-book-primary\{[^}]*background:var\(--ink\)/);
 });
+
+test('pages-only activity displays pages and rejects non-finite values',()=>{const f=fixture([],[{date:'2026-12-07',minutes:Infinity,pages:12},{date:'2026-12-07',minutes:-2,pages:Infinity}]);assert.equal(f.find('ll-today').textContent,'Today · 0 min · 12 pages');assert.equal(f.find('ll-rhythm-summary').children[0].textContent,'12 pages');assert.equal(f.find('ll-week-chart')['aria-label'],'Pages read over the last seven days')});
