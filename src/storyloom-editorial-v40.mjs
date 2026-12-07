@@ -162,7 +162,7 @@ export function applyEditorial(html,css){
 
  // Enhance the final native collection editor, which supersedes the earlier
  // addToCustomShelf declaration. Keep its rename, remove, reorder and focus return.
- {
+ if(html.includes('function addToCustomShelf(i){')||html.includes('addToCustomShelf=editor;')){
  const start=html.indexOf('function editor(i){const owner=trackerData,shelf=owner.customShelves?.[i],profile=swPrefix;'),end=html.indexOf('addToCustomShelf=editor;',start);
  assert(start>=0&&end>start,'Native collection editor boundary');
  let editor=html.slice(start,end);
