@@ -180,8 +180,8 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R09 | Bulk library operations | P1 | Native tools enhanced; QA pending | Multi-select, preview, atomic changes, rollback |
 | R10 | Smart Shelves | P1 | Planned | Saved rule filters and deterministic membership |
 | R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
-| R12 | Reader-controlled discovery | P1 | Planned | Exclusions, saved preferences, recommendation reasons, verified warnings |
-| R13 | Analytics and monthly wrap | P1 | Planned | Drilldown to contributing books; accurate period counts |
+| R12 | Reader-controlled discovery | P1 | Author exclusions implemented; QA pending | Exclusions, saved preferences, recommendation reasons, verified warnings |
+| R13 | Analytics and monthly wrap | P1 | Monthly summary implemented; QA pending | Drilldown to contributing books; accurate period counts |
 | R14 | Journal and flexible goals | P1 | Planned | Searchable notes and page/minute/genre goals |
 | R15 | Ownership and borrowing | P2 | Planned | Separate ownership from shelf; optional due reminders |
 | R16 | Spoiler controls and barcode | P2 | Planned | Explicit reveal and ISBN validation |
@@ -209,3 +209,21 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 - 37363a6 / 3afdceb: consolidate existing bulk, custom shelf and edition tools under Manage library, add missing-description diagnostics, simplify Library Health and release wording.
 - d806abe: regression coverage for guarded operations and isolated fixtures. 5a98955: responsive management layout, selection states, touch targets and lighter rows.
 - Prior workflow 47798798499 passed cumulative build and browser dependency setup; browser audit was in progress. New batch not yet verified. Smart shelf rules, preferred-edition switching, tandem reading, live release monitoring and earlier visual acceptance remain open. No production promotion or personal library mutation.
+
+### Combined batches 07 + 08 — Discovery and Reading Analytics
+- 3337293: optional edition details in Book Details (format, language, publisher, ISBN when available); catalogue repair demoted to advanced controls. No edition switching yet.
+- 3337a71: shared author exclusions for Next Reads and Surprise Me, device-local saved author preferences, monthly reading summary with unique titles versus recorded finishes, logged pages/minutes/active days and book drilldown.
+- 399d544: responsive styling for edition disclosure, discovery preferences and monthly metrics. New work requires build and browser verification.
+## Standing user requirements and change register · 2026-12-07
+Maintain this single cumulative tracker for every user-requested current change, future idea, correction, and design preference. Record status (requested / planned / implemented / verified / deferred), dependencies, evidence and remaining scope; do not drop unresolved items when advancing batches. Preserve prior entries and explicitly record superseded decisions. Each substantial batch should update the tracker and distinguish code commits from verified deployment.
+| Request | Status / decision |
+|---|---|
+| Routine catalogue deduplication and edition reconciliation are Storyloom's responsibility, not the reader's | Requested; backend maintenance and reviewed high-confidence repair pending |
+| Reader-facing edition information in Book Details, similar in purpose to Goodreads and Hardcover | Initial display committed; edition browsing and safe switching pending |
+| Future community reviews | Deferred deliberately; design for work-level reviews, distinct personal/external/community ratings, moderation and spoiler controls; no empty placeholder in current UI |
+| Book Details will evolve to accommodate reviews | Planned; preserve responsive layout and readable synopsis, progressively disclose details |
+| Avoid unnecessary technical language in UI | Standing acceptance criterion; use reader-facing copy, keep technical diagnostics in advanced tools |
+| Senior frontend review of each batch | Standing acceptance criterion; inspect hierarchy, spacing, keyboard access, responsive widths, theme contrast, duplicate content, and fresh/populated states |
+| Combine two substantial batches when compatible; also complete pending work | Standing delivery preference; maintain separate acceptance evidence and open issues |
+| Update existing tracker with all current requests, future ideas and edits | Standing requirement; this register is the source of truth alongside the roadmap |
+- Remaining from prior batches: Smart Shelves, edition switching, tandem reading, live release monitoring, following/notifications, pause/reread, visual acceptance, catalogue maintenance. Next combined batch 09 + 10: Reading Journal and Personal Library.
