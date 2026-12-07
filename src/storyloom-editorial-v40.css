@@ -324,3 +324,15 @@ html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-rail{max-width:100%;mi
 @media(max-width:1000px){#ll-new .ll-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#ll-new .ll-feature-grid{grid-template-columns:minmax(0,1fr);gap:20px}#ll-new .ll-first-copy h1{font-size:clamp(32px,9vw,46px)}#ll-new .ll-first-copy .ll-text-button{min-height:44px}#ll-new .ll-public-shelf,#ll-new .ll-product-tour{padding-block-start:20px}}
 @media(prefers-reduced-motion:reduce){#ll-new .ll-public-volume,#ll-new .ll-volume{transition:none!important;animation:none!important}}
+
+/* Returning-reader Home: hierarchy and flexible controls in narrow content columns. */
+#ll-new .ll-welcome-copy h1{margin:0;font:400 clamp(28px,3.5vw,44px)/1.12 Georgia,serif;letter-spacing:-.035em;color:var(--ink)}
+#ll-new .ll-welcome{gap:16px 24px;flex-wrap:wrap;align-items:center}
+#ll-new .ll-welcome .ll-actions{display:flex;flex-wrap:wrap;gap:8px}
+#ll-new .ll-current-copy h2{margin:0;line-height:1.2}
+#ll-new .ll-current .ll-text-button,#ll-new .ll-welcome button{min-height:44px}
+#ll-new .ll-current-copy .ll-muted{margin:0;line-height:1.5}
+#ll-new .ll-metric strong{overflow-wrap:anywhere;font-size:clamp(22px,2.8vw,36px)}
+#ll-new .ll-today{line-height:1.55;margin:0}
+@media(max-width:760px){#ll-new .ll-welcome .ll-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#ll-new .ll-welcome-copy h1{font-size:clamp(27px,7vw,36px)}#ll-new .ll-current-copy h2{font-size:21px}#ll-new .ll-metric strong{font-size:clamp(22px,6vw,30px)}}
+@media(max-width:350px){#ll-new .ll-welcome .ll-actions{grid-template-columns:minmax(0,1fr)}}
