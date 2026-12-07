@@ -51,7 +51,8 @@ function paint(){
  if(route==='standalone'&&rows.length){const empty=page?.querySelector('#standaloneGrid > .empty');needs=Boolean(empty);}
 
  if(route==='collections')needs=false; // Public catalogue has its own loading and recovery states.
- if(route==='favorites'&&rows.length&&page?.textContent.includes('No favourites yet.')){const search=page.querySelector('input[type=search]');needs=!search?.value?.trim();}
+ if(route==='favorites'&&page?.querySelector('.sl40-fav-empty'))needs=false;
+ else if(route==='favorites'&&rows.length&&page?.textContent.includes('No favourites yet.')){const search=page.querySelector('input[type=search]');needs=!search?.value?.trim();}
  if(route==='authors'){const grid=page?.querySelector('.sl59-grid');if(grid?.children.length)needs=false;else if(grid){const search=page.querySelector('input[type=search]');needs=!search?.value?.trim();}}
  const filtered=route==='books'&&rows.length&&page?.querySelector('#bookGrid > .empty');
  if(filtered){needs=true;custom=['No matching books','Your library is safe. Clear your search and shelf filters to see your books again.','Clear filters','reset']}
