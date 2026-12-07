@@ -878,3 +878,40 @@ html body main.sl40-editorial #sl59Authors .sl59-card{grid-template-columns:44px
 html body main.sl40-editorial #sl59Authors .sl59-card>:nth-child(3){grid-column:2;justify-self:start}
 html body main.sl40-editorial :is(#bookGrid,#standaloneGrid){gap:12px!important}
 }
+
+/* Home acceptance: modestly rounded surfaces, aligned shelves and one inset system.
+   Scoped here intentionally: other destinations get separate acceptance passes. */
+html body #readingPage{--home-radius:10px;--home-pad:clamp(14px,2vw,24px);--home-gap:clamp(16px,2.4vw,28px)}
+html body #readingPage>#ll-new:not(.sw37-hidden){gap:var(--home-gap)!important;padding:0!important}
+html body #readingPage #ll-new :is(.ll-current,.ll-stats,.ll-first-impression,.ll-rhythm-body){box-sizing:border-box;border-radius:var(--home-radius)!important;padding:var(--home-pad)!important;border:1px solid var(--line)!important;background:var(--paper)!important;box-shadow:none!important}
+html body #readingPage #ll-new .ll-desk{gap:var(--home-gap)!important;align-items:start}
+html body #readingPage #ll-new .ll-welcome{padding:0 0 12px!important;gap:12px;align-items:center}
+html body #readingPage #ll-new .ll-welcome .ll-actions{display:flex!important;width:auto;flex-wrap:wrap}
+html body #readingPage #ll-new .ll-stats .ll-metrics{padding:0!important;gap:12px}
+html body #readingPage #ll-new .ll-metric{min-width:0}
+html body #readingPage #ll-new .ll-timer-slot{padding-top:14px!important;margin:0!important}
+html body #readingPage #ll-new #slQuickActivity{border:0!important;border-radius:var(--home-radius)!important;padding:0!important}
+html body #readingPage #ll-new :is(.ll-shelf,.ll-public-shelf,.ll-rhythm,.ll-product-tour){padding-block-start:0!important;border:0!important}
+html body #readingPage #ll-new .ll-shelf-head{margin:0 0 14px!important;align-items:center;gap:8px 12px}
+html body #readingPage #ll-new :is(.ll-rail,.ll-public-rail){align-items:stretch!important;gap:clamp(12px,1.8vw,22px)!important}
+html body #readingPage #ll-new :is(.ll-rail,.ll-public-rail) .ll-volume{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;height:100%!important;min-width:0;padding:0!important;border-radius:var(--home-radius)!important}
+html body #readingPage #ll-new .ll-volume strong{line-height:1.4;min-height:2.8em;max-height:2.8em;overflow:hidden}
+html body #readingPage #ll-new .ll-volume small{line-height:1.4}
+html body #readingPage #ll-new .ll-cover{display:block!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important;border-radius:var(--home-radius)!important;overflow:hidden!important;flex:none!important;box-sizing:border-box}
+html body #readingPage #ll-new .ll-cover>*{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:inherit!important}
+html body #readingPage #ll-new .ll-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:inherit!important}
+html body #readingPage #ll-new :is(.ll-button,.ll-current-picker){border-radius:var(--home-radius)!important}
+html body #readingPage>.sl-signature-quote:not(.sw37-hidden),html body #readingPage>.panel:not(.sw37-hidden):not(#ll-new):has(#recentFinished){border:1px solid var(--line)!important;border-radius:var(--home-radius)!important;padding:var(--home-pad)!important;background:var(--paper)!important;box-shadow:none!important}
+html body #readingPage #recentFinished .readingrow{border-radius:var(--home-radius)!important;padding:12px!important}
+html body #readingPage #recentFinished .readingrow:last-child{border-bottom:0!important}
+@media(max-width:760px){
+ html body #readingPage{--home-pad:14px;--home-gap:18px}
+ html body #readingPage #ll-new .ll-desk{grid-template-columns:minmax(0,1fr)!important}
+ html body #readingPage #ll-new .ll-welcome .ll-actions{width:auto!important}
+ html body #readingPage #ll-new .ll-current-book{grid-template-columns:76px minmax(0,1fr)!important;gap:12px}
+ html body #readingPage #ll-new :is(.ll-rail,.ll-public-rail){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+ html body #readingPage #ll-new :is(.ll-rail,.ll-public-rail){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body #readingPage #ll-new .ll-current-book{grid-template-columns:64px minmax(0,1fr)!important}
+}
