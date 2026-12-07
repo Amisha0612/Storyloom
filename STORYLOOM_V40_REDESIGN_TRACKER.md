@@ -1,0 +1,60 @@
+# Storyloom V40 · Editorial Edition
+Status: cumulative development branch; production held until release gates pass.
+
+## Design acceptance
+Reference direction approved in conversation: editorial reading dashboard, bookshop-style Library, magazine-style Collections, portrait-led Authors, analytical Reading Journey, visual reading-order Series. Exact rendered reference images are not available to the current source review; screenshot comparison remains required. No claim of pixel-level matching.
+Visual system: restrained surfaces, deliberate spacing, selective borders, book artwork, compact type hierarchy, responsive layouts, preserved themes. No fake reader data.
+
+| Surface | Design / new reader acceptance | Source status | Rendered review |
+|---|---|---|---|
+| Home | Compact welcome, reading desk, real stats only, cover-first shelf, useful import/discovery | Rebuilt | Pending |
+| Library | Bookshop cover grid, accessible cover opening, search/add/import/clear | V40 presentation implemented | Pending |
+| Standalone | Shared cover shelf; explicit type and filters | V40 presentation implemented | Pending |
+| Bookshelf | Organized personal shelves, clear empty instructions | Shared page system only; dedicated review pending | Pending |
+| Favourites | Heart controls; no-result vs empty handling | Guidance and shared system; dedicated review pending | Pending |
+| Book tiers | Finished titles, no artificial rankings | Shared system; dedicated review pending | Pending |
+| Series | Horizontal cover/progress cards, completion radar | V40 presentation implemented | Pending |
+| Completed series | Same visual language, distinct publication status | V40 presentation implemented | Pending |
+| Missing books | Reading progress and missing titles clearly separate | Shared system; dedicated layout review pending | Pending |
+| Series explorer / map | Readable connected titles and useful empty guidance | Shared system; dedicated review pending | Pending |
+| Discover / Next Reads | Verified eligible choices only, clear path to catalogue | V40 presentation implemented | Pending |
+| Collections | Editorial cover gallery, readable filters and recovery | V40 detail presentation implemented; hub review pending | Pending |
+| Authors | Portrait spotlight, clear directory, no hidden onboarding | V40 presentation implemented | Pending |
+| Author bibliography | Keep native dialog and search/retry | Prior implementation; dedicated review pending | Pending |
+| Queue | Distinct order controls and eligible suggestions | Shared system; dedicated review pending | Pending |
+| Planner | Useful dated plans, empty guidance | Shared system; dedicated review pending | Pending |
+| Reading Journey | Compact stats, chart layout, native data | V40 presentation implemented | Pending |
+| Reading DNA | Honest partial data and meaningful categories | Shared system; dedicated review pending | Pending |
+| Calendar | Dated history, readable mobile cells | Shared system; dedicated review pending | Pending |
+| Year in Books | Year-specific real data, no fake statistics | Shared system; dedicated review pending | Pending |
+| Year comparison | Correct finish history | Shared system; dedicated review pending | Pending |
+| Awards | Meaningful milestones, no fabricated progress | Shared system; dedicated review pending | Pending |
+| Reviews / notes | Clear editor and empty state | Shared system; dedicated review pending | Pending |
+| PDF Reader | Comfortable reading setup and canvas, session controls | V40 setup presentation implemented | Pending |
+| Book details | Cover-led desktop dialog and mobile flow | V40 presentation implemented | Pending |
+| Series details | Reading order, useful progress and sources | Prior implementation; dedicated review pending | Pending |
+| Quick find | Search, retry, preserved results, keyboard focus | Reliability stage integrated; review pending | Pending |
+| Add/import | Manual fallback, explicit first-book action | Reliability stage integrated; review pending | Pending |
+| Settings | Safe account/library management and sync status | Dedicated review pending | Pending |
+| Appearance | All themes and motion settings | Theme tokens inherited; dedicated review pending | Pending |
+| Undo | Profile isolation and safe restoration | Dedicated review pending | Pending |
+| Help | Clear first-time path | Dedicated review pending | Pending |
+| Navigation | Desktop sidebar/mobile tabs; consistent back | Dedicated review pending | Pending |
+
+## Component gates
+- [ ] Header and page width: no clipping, no double headings, appropriate max content width
+- [ ] Cover tiles: correct aspect ratio, keyboard opening, no cropped text
+- [ ] Buttons, filters, focus: coherent sizing and accessible state
+- [ ] Dialogs: close/back, focus return, independent scroll, no horizontal overflow
+- [ ] Data tables, charts, calendar: meaningful values, readable labels and overflow handling
+- [ ] Reading timer and PDF: session lifecycle and existing saved positions
+- [ ] Loading, empty, filtered, offline and error states: useful next action without invented content
+- [ ] Theme and motion: light/dark plus existing themes; reduced-motion support
+- [ ] Account/sync: fresh account, populated account, reload, sign-in across devices, no unwanted writes
+
+## Dual-review gate (each page)
+Senior frontend: verify typography, hierarchy, contrast, alignment, spacing, widths, interactions, responsive overflow, native semantics, unnecessary renders and conflicts with prior styles.
+First-time reader: identify page purpose, primary action, useful catalogue content without importing, recover from empty or failed search, navigate back.
+Established reader: preserve history and access to all actions, efficient repeated flows.
+Required screenshots: 1440px desktop, 1024px tablet/laptop, 390px phone, 320px narrow phone; light and dark; empty and populated. Compare against the approved editorial direction; exact comparison requires the actual reference images.
+Release only after the cumulative build, automated tests, rendered review and account/sync regression are verified.
