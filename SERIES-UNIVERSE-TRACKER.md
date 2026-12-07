@@ -1,22 +1,46 @@
-# Storyloom · Series Universe
-Design studio: MagicPath project 480758041378172928, concept 05, component 480766106232033280, revision 480767486598459392.
-Scope: Series overview, individual series, book-to-series navigation. Keep Home, Discover, authentication, library ownership and production untouched.
-
-| Phase | Status | Acceptance gate |
+# Storyloom · The Living Universe
+## Approved direction
+Concept 03 is the visual foundation. Concept 05 contributes selected functions, not its dashboard layout. MagicPath project 480758041378172928; concept 03 component 480762719151202304, revision 480769297086554112. Keep the original organic constellation and reading-sequence/selected-volume inspector. 
+Scope: Series overview, Publication complete, My series progress, Series explorer, internal series detail and book-to-series navigation. Preserve legacy routes series/complete/missing/graph and return state. Home, Discover, auth and production out of scope. 
+## Production baseline audit
+Source: actual served HTML from https://storyloom-cloud.vercel.app/ inspected in this chat, plus previous prototype source. No private account session accessed. This is a code inventory, not authenticated end-to-end verification.
+| Existing feature | Destination | Status |
 | --- | --- | --- |
-| 1. Design exploration | Complete | Four independent concepts retained; Living Universe selected, combined with Observatory, Story Worlds and Archive. |
-| 2. Combined interactive prototype | Built; desktop render inspected | Three overview modes, searchable map, grouping, zoom/pan/focus, selected-world inspector, individual book marking, reading path, shelf, timeline, missing titles, related series, pace estimates, guest switch and theme switch. Two renders inspected; crowded layout corrected. Actual covers observed for several series; sample jackets remain. |
-| 3. Visual and interaction refinement | Partial | Inspect phone and detail renders; verify light/dark, controls, touch/keyboard, selection on filtering, map density and focus. Replace generic icon/glyph fallbacks and ensure accurate series data. |
-| 4. Real Storyloom integration | Pending | Reuse existing series and book IDs, progress, evidence, library privacy and navigation. Use verified publication data, current theme tokens and actual catalogue covers. No sample data in production. |
-| 5. Large-library and accessibility QA | Pending | Test hundreds of series, grouped map pagination/virtualization, empty guest, populated account, logout isolation, mobile widths, reduced motion, keyboard and contrast. |
-| 6. Preview acceptance | Pending | Render desktop and phone screenshots, compare with approved prototype, share preview and test results. Production on hold until approval. |
-
-## Design rules
-- Universe is the signature; Archive serves efficient browsing; Observatory serves actionable reading insights. Avoid duplicating sections between views.
-- Detail pages prioritize the cover-led world header and interactive reading order. Publication evidence and relationship data must not be inferred.
-- Guest browsing never reveals private reading history or membership. One private library per account.
-- Aesthetic acceptance requires actual rendered comparison, not only a passing build or screenshots of mockups.
-- Sample reading data and estimated page counts in MagicPath are for design evaluation only. Individual book state must remain independent; no inferred completion or ownership of preceding books.
-
-## Current evidence
-Two completed MagicPath builds of concept 05. Latest desktop render inspected: populated universe, theme styling and real cover images visible; rows no longer overlap in inspected top portion. Full-screen, mobile, detail interaction and live catalogue integration not verified.
+| All series: search series/author/title/aliases, shelf filtering, count, pagination | Universe / Index | Partial prototype; preserve native semantics |
+| All series sorts: alphabetical, progress, linked-first, ready-first, fewest main left, most missing main | Index and filter controls | Pending parity |
+| Radar: all, ready, reading, missing next, main finished, waiting, needs verification, paused/excluded | Universe filter/cluster, not duplicate cards | Pending parity |
+| Shelf counts Read/TBR/DNF, main read/owned meters, missing count, author and Goodreads links | Selected-world panel and Index | Partial |
+| Publication complete: verified_complete only, count, search/shelf/sort, pagination, reading order | Publication complete view | Pending; never equate personally finished with publication complete |
+| My progress: Series Passport (verified finished vs caught up known, started, missing, unverified) | My progress view | Pending |
+| My progress: published-main-only denominator, excludes abandoned; A–Z, highest/lowest progress, most missing/owned; progress pagination | My progress | Pending |
+| Missing books across all eligible series: cover, detail, add to library, view series order, Goodreads link; pagination | My progress / Missing books subview | Pending |
+| Explorer: search author/series, select, numbered orderedKnown list including unlinked titles, exclude abandoned/excluded, full detail, empty states | Explorer: quick-find and original sequence/inspector | Partial prototype |
+| Series detail: main, extras/novella/companion/collection, upcoming, uncertain/unclassified, decimal/unknown numbers, deduped work identity, prior finishes despite current TBR | Native reading order model with path and accessible list | Pending |
+| Detail filters: all, in library, not in library, main, extras, unread in library, upcoming, unconfirmed; counts and keyboard focus | Reading sequence filters | Pending |
+| Publication and reading-order notes, primary/additional sources, Goodreads/search links, verification/ambiguous roles | Evidence drawer | Pending |
+| Series follow, author link, cover gallery, full book details, tracker/edit, add prefilled missing book, bulk select published candidates into TBR | Selected-volume panel, action menu, review dialog | Pending |
+| Existing binge planner: verified order guard, logged pace, current page, known/unknown page counts, daily target 1–2000, per-volume estimates and actions | Optional planner in My progress/detail | Pending |
+| Relationship map, release-watch integration and direct book-to-series/back navigation | Connections/evidence and existing routes; preserve actual semantics | Pending runtime audit |
+| Existing covers: library-scoped cached URLs/IndexedDB bytes and lazy hydration | All views | Pending |
+## Non-negotiable invariants
+- Use sl62dPath/orderedKnown and actual IDs; never create a competing eligibility engine from sample statuses or array positions. Preserve sl62CompletionGuard: verified_complete with no required planned or uncertain titles, verified order, no excluded/abandoned books; distinguish ready/reading/missing/waiting/review/order/held/excluded/abandoned. No automatic recommendation for incomplete/uncertain series. Preserve prior finishes, reread history, book ownership independent of completion, shelf changes and account isolation.
+- No forced completion of earlier volumes; no fake private records, no synthetic catalogue data in production, no invented relationships, release dates or page counts. Public guest and personal library separate; logout hides private data.
+- Keep old routes and navigation until parity tests pass. Keep focus/back restoration and shared theme tokens. No duplicate sections or search fields. 
+## Phases
+| Phase | Status | Gate |
+| --- | --- | --- |
+| 1. Creative exploration and foundation | Complete | Concept 03 selected and desktop detail render inspected |
+| 2. Feature inventory | Audited production source | Above checklist; authenticated behavior and relationship/release runtime still to verify |
+| 3. Faithful prototype refinement | Partial | Preserve original map/inspector; four views, meaningful grouping, accurate state, guest and mobile; actual desktop/mobile renders |
+| 4. Scale architecture | Pending | Test 0/10/50/100/250/500 series; adaptive cluster pagination/drilldown, searchable all records, lazy covers, no clipped nodes, keyboard and touch, stable layout |
+| 5. Implement parity in preview | Pending | Reuse native data model, actions, routes and caches. No removed feature until parity pass |
+| 6. Innovations | Pending | Reading compass, catch-up radar, gap rescue, series passport, optional forecast, followed-series updates; all grounded in existing evidence/history |
+| 7. QA | Pending | Cross-view parity fixtures, private/guest logout, large-library stress, widths 320/390/430/desktop, themes, contrast/reduced motion, navigation, interaction tests and actual screenshots |
+| 8. Approval | Pending | Review preview with user; production on hold |
+## Innovation backlog
+P0: Next safe chapter (existing eligibility engine, explicit reason if blocked); cluster expansion with breadcrumbs/search/jump; gap rescue (missing predecessor, review before add); resume last explored world per profile.
+P1: Reading horizon (existing binge planner, known vs unknown pages and pace); almost-finished verified journeys; completed-series discovery with user preferences and actual library status; personal series passport with historical milestones only when evidence exists; optional release watch for followed series based on confirmed sources; accessible focus mode and reduced motion.
+P2: verified cross-series links, optional comparison of two eligible series based on remaining pages and reading preferences, reversible personal map layout. No inferred fictional relationships, false streaks, or arbitrary engagement gamification.
+## Baseline evidence
+Live source identifiers: filtered, seriesSort, renderSeriesRadar, render, seriesTile, slRenderSeriesPassport, slPassportSummary, graph, orderedKnown, sl62dPathModel, sl62dPath, sl62CompletionGuard, sw897Controls, sw897Match, sl62SeriesSummary, sw858Render, sl45SeriesTools, sl45ReviewMissing, sl115Add, sl40SeriesFollowControl, openSeries. 
+Concept 03 latest build succeeded and desktop detail render inspected; some real covers, some fallbacks. Prototype sample records are not real account data. 500-series capacity not yet tested. No live application functionality modified by this tracker update.
