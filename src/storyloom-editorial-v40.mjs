@@ -494,17 +494,17 @@ export function applyEditorial(html,css){
  guest.onclick=()=>selectScope('public');
  const mk=(tag,cls,txt)=>{const e=D.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  const universe=mk('section','sl-universe');universe.setAttribute('aria-label','Living universe map');grid.before(universe);
- let grouping='stage',cluster='',pageNo=0,selected='',focus=false,zoom=1,panX=0,panY=0,drag=null,previousKey='';
+ let grouping='stage',cluster='',pageNo=0,selected='',focus=false,zoom=1,panX=0,panY=0,drag=null,previousKey='',previousPublic=null;
  const pubNames={verified_complete:'Publication complete',core_complete:'Main story complete',catalogue_complete:'Catalogue listed',ongoing:'Ongoing / announced',unknown:'Unconfirmed'};
  const draw=()=>{
- if(seriesPage.hidden||seriesPage.dataset.atlasView!=='map'){universe.hidden=true;return}universe.hidden=false;
+ if(seriesPage.hidden||seriesPage.dataset.atlasView!=='map'){universe.hidden=true;focus=false;universe.classList.remove('sl-universe-focus');return}universe.hidden=false;
  const entries=seriesPage.slUniverseRows||[],isPublic=seriesPage.dataset.atlasPublic==='true',rows=entries.map(({s,p})=>({id:String(s.id),title:s.name,author:s.author||'',publication:p.publication,state:p.state}));
- const signature=JSON.stringify([isPublic,rows.map(r=>r.id)]);if(signature!==previousKey){previousKey=signature;cluster='';pageNo=0;selected=rows[0]?.id||'';zoom=1;panX=panY=0}
+ if(previousPublic!==isPublic){previousPublic=isPublic;grouping=isPublic?'publication':'stage';cluster='';pageNo=0;focus=false}const signature=JSON.stringify([isPublic,rows.map(r=>r.id)]);if(signature!==previousKey){previousKey=signature;cluster='';pageNo=0;selected=rows[0]?.id||'';zoom=1;panX=panY=0}
  if(!rows.some(r=>r.id===selected))selected=rows[0]?.id||'';
- const layout=slUniverseLayout(rows,grouping,cluster,pageNo,rows.length<=8?8:12);cluster=layout.cluster;pageNo=layout.page;
+ const layout=slUniverseLayout(rows,grouping,cluster,pageNo,rows.length<=8?8:12);cluster=layout.cluster;pageNo=layout.page;if(!layout.grouped&&layout.items.length&&!layout.items.some(x=>x.id===selected))selected=layout.items[0].id;
  universe.replaceChildren();universe.classList.toggle('sl-universe-focus',focus);
  const map=mk('section','sl-universe-map'),top=mk('div','sl-universe-top'),heading=mk('div');heading.append(mk('small','','SERIES CONSTELLATION'),mk('h3','','Worlds in your collection'));top.append(heading);
- const controls=mk('div','sl-universe-controls'),group=mk('select');group.setAttribute('aria-label','Group worlds');for(const [v,t] of [['stage','Reading stage'],['publication','Publication'],['author','Author'],['all','All worlds']])group.add(new Option(t,v));group.value=grouping;group.onchange=()=>{grouping=group.value;cluster='';pageNo=0;zoom=1;panX=panY=0;draw();universe.querySelector('select')?.focus()};
+ const controls=mk('div','sl-universe-controls'),group=mk('select');group.setAttribute('aria-label','Group worlds');for(const [v,t] of [...(isPublic?[]:[['stage','Reading stage']]),['publication','Publication'],['author','Author'],['all','All worlds']])group.add(new Option(t,v));group.value=grouping;group.onchange=()=>{grouping=group.value;cluster='';pageNo=0;zoom=1;panX=panY=0;draw();universe.querySelector('select')?.focus()};
  const btn=(label,fn,aria)=>{const b=mk('button','secondary',label);b.type='button';if(aria)b.setAttribute('aria-label',aria);b.onclick=fn;return b};
  controls.append(group,btn('−',()=>{zoom=Math.max(.8,zoom-.2);transform()},'Zoom out'),btn(Math.round(zoom*100)+'%',()=>{zoom=1;panX=panY=0;transform()},'Reset map zoom'),btn('+',()=>{zoom=Math.min(1.8,zoom+.2);transform()},'Zoom in'),btn(focus?'↙':'⛶',()=>{focus=!focus;draw()},focus?'Exit map focus':'Focus map'));top.append(controls);map.append(top);
  const bread=mk('div','sl-universe-breadcrumb');if(cluster)bread.append(btn('← All clusters',()=>{cluster='';pageNo=0;draw()}),mk('span','',pubNames[cluster]||cluster));else bread.append(mk('span','',layout.grouped?'Select a cluster to explore its worlds':rows.length+' worlds · select a series'));map.append(bread);
@@ -519,7 +519,7 @@ export function applyEditorial(html,css){
  if(entry){const {s,p}=entry,first=p.main[0]||orderedKnown(s)[0],head=mk('div','sl-universe-preview'),cover=mk('span','sl-universe-cover');cover.innerHTML=slAtlasCover(s,first,'M');const copy=mk('div');copy.append(mk('small','',slAtlasStatus(p)),mk('h3','',s.name),mk('p','muted',s.author||'Author not listed'));head.append(cover,copy);inspector.append(mk('small','sl-universe-kicker','SELECTED WORLD'),head);
  if(!isPublic){inspector.append(mk('p','',p.total?p.finished+' / '+p.total+' main books read':'Reading order unconfirmed'));if(p.total){const progress=mk('progress');progress.max=p.total;progress.value=p.finished;progress.setAttribute('aria-label','Main reading progress');inspector.append(progress)}inspector.append(mk('p','muted',p.owned+' in library · '+p.missing+' missing main titles'),mk('p','sl-universe-state',sl62dLabels[p.state]||'Review reading order'))}
  const next=p.next;if(next){const row=mk('div','sl-universe-next'),jacket=mk('span','sl-universe-cover');jacket.innerHTML=slAtlasCover(s,next,'S');const t=mk('div');t.append(mk('small','',isPublic?'FIRST LISTED UNREAD':p.state==='ready'||p.state==='reading'?'NEXT IN ORDER':'NEXT LISTED TITLE'),mk('strong','',next.title));row.append(jacket,t);inspector.append(row)}
- const open=btn('Enter this world ↗',()=>{focus=false;universe.classList.remove('sl-universe-focus');openSeries(safeEncode(s.id))});open.className='sl-universe-enter';inspector.append(open);
+ const open=btn('Enter this world ↗',()=>{focus=false;universe.classList.remove('sl-universe-focus');open.focus({preventScroll:true});openSeries(safeEncode(s.id))});open.className='sl-universe-enter';open.dataset.atlasSeries=safeEncode(s.id);open.onclick=e=>{e.stopPropagation();focus=false;universe.classList.remove('sl-universe-focus');open.focus({preventScroll:true});openSeries(safeEncode(s.id))};inspector.append(open);
  }else inspector.append(mk('p','muted','Select a world to see its reading order.'));
  universe.append(map,inspector);hydrateCovers(universe);
  };
