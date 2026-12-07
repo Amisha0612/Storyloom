@@ -842,3 +842,39 @@ html body main.sl40-editorial #discoverPage #recommendations .discovery-book{pad
 html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#discoverPage,#sl59Authors) :is(.tools,.sl59-controls,.sl-collections-toolbar){gap:8px}
 html body main.sl40-editorial #pdfReaderPage .pdf-controls :is(button,select,input){min-height:44px}
 }
+
+/* V40 surface rhythm: maintain each destination's own visual language. */
+html body main.sl40-editorial{--sl40-inline:clamp(12px,1.8vw,24px);--sl40-row:clamp(12px,1.5vw,20px)}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead) :is(h2,p){margin-block:0}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead) p{margin-top:8px}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid)>.tile{gap:10px}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .tilebody{display:grid;align-content:start;gap:6px;overflow-wrap:anywhere}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .tilefoot{gap:8px}
+html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{align-items:start;padding:var(--sl40-inline)!important;gap:var(--sl40-row)}
+html body main.sl40-editorial :is(#seriesGrid,#completeGrid) .tilebody{overflow-wrap:anywhere}
+html body main.sl40-editorial #sl59Authors .sl59-grid{gap:0 var(--sl40-gap)!important}
+html body main.sl40-editorial #sl59Authors .sl59-card{border:0!important;border-bottom:1px solid var(--sl40-page-rule)!important;border-radius:0!important;background:transparent!important;padding:var(--sl40-row) 0!important;min-width:0;overflow-wrap:anywhere}
+html body main.sl40-editorial #sl59Authors .sl59-card>*{min-width:0;max-width:100%}
+html body main.sl40-editorial #insightStats .hubcard{background:transparent!important;border-radius:0!important;overflow-wrap:anywhere}
+html body main.sl40-editorial #insightsPage .insightgrid>.panel{padding-inline:0!important}
+html body main.sl40-editorial .sl-editorial-grid .sl-editorial-copy{padding:var(--sl40-row) 0 0!important}
+html body main.sl40-editorial .sl-editorial-grid .sl-editorial-card{padding-block:0 var(--sl40-row)!important}
+html body main.sl40-editorial .sl-editorial-grid .sl-editorial-cover-strip{min-width:0;box-sizing:border-box}
+html body #bookDetailsBackdrop .book-details-top>*{min-width:0;max-width:100%}
+html body #bookDetailsBackdrop #bookDetailsDescription{line-height:1.65;overflow-wrap:anywhere}
+html body #bookDetailsBackdrop #bookDetailsActions{row-gap:8px!important;column-gap:12px!important}
+html body .sl-v2-collection-dialog .sl-v2-collection-book{min-width:0;overflow-wrap:anywhere}
+html body main.sl40-editorial #pdfReaderPage .pdf-side{padding:var(--sl40-inline)!important;min-width:0}
+html body main.sl40-editorial #pdfReaderPage .pdf-layout>*{min-width:0}
+@media(max-width:760px){
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead){margin-block:4px 20px!important;padding-block-end:14px!important}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .tilefoot button{min-height:44px;max-width:100%}
+html body main.sl40-editorial #sl59Authors .sl59-card{grid-template-columns:52px minmax(0,1fr) auto!important;gap:10px!important}
+html body main.sl40-editorial #insightStats .hubcard{padding:12px 10px!important}
+html body main.sl40-editorial #pdfReaderPage .pdf-side{padding:12px!important}
+}
+@media(max-width:360px){
+html body main.sl40-editorial #sl59Authors .sl59-card{grid-template-columns:44px minmax(0,1fr)!important}
+html body main.sl40-editorial #sl59Authors .sl59-card>:nth-child(3){grid-column:2;justify-self:start}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid){gap:12px!important}
+}
