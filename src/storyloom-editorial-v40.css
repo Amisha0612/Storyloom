@@ -143,3 +143,12 @@ html body #sw7Extra #sw7UndoList .sw7-row{display:flex;justify-content:space-bet
 html body #sw7Extra .sw37-series-node .sw37-card{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--paper) 96%,var(--accent))!important}
 html body #sw7Extra .sl-page-guide{border-radius:12px!important;background:color-mix(in srgb,var(--paper) 94%,var(--accent))!important}
 @media(max-width:760px){html body #sw7Extra .sw975-dna-layout,html body #sw7Extra .sl104-settings{grid-template-columns:1fr!important}html body #sw7Extra .sw37-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
+
+html body #sw7Extra .sl40-fav-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+html body #sw7Extra .sl40-fav-tools input{flex:1 1 240px;min-width:0;max-width:100%;min-height:44px}
+html body #sw7Extra .sl40-fav-tools button{min-height:44px}
+html body #sw7Extra .sl40-fav-tools button[hidden]{display:none!important}
+html body #sw7Extra .sl40-fav-status{margin:10px 0 20px}
+html body #sw7Extra .sl40-fav-empty{display:grid;justify-items:start;gap:10px;padding:clamp(18px,3vw,36px);background:color-mix(in srgb,var(--paper) 94%,var(--accent));border-radius:12px;max-width:680px}
+html body #sw7Extra .sl40-fav-empty h3{font:400 clamp(23px,3vw,32px)/1.2 Georgia,serif;margin:0}
+html body #sw7Extra .sl40-fav-empty p{margin:0;line-height:1.55}
