@@ -18,7 +18,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const routes=[['reading','#readingPage'],['books','#booksPage'],['standalone','#booksPage'],['authors','#sl59Authors'],['collections','#slStoryloomCollections'],['nextReads','#discoverPage'],['series','#seriesPage'],['complete','#completePage'],['missing','#missingPage'],['pdfReader','#pdfReaderPage'],['insights','#insightsPage'],...['shelf','favorites','tiers','personalQueue','planner','reviews','dna','calendar','wrapped','compare','awards','graph','settings','themeStudio','undo','help'].map(r=>[r,'#sw7Extra'])];
-const sizes=[{width:1440,height:1000},{width:1280,height:800},{width:1024,height:768},{width:390,height:844},{width:360,height:800},{width:320,height:740}];
+const sizes=[{width:1440,height:1024},{width:1280,height:800},{width:1024,height:768},{width:430,height:932},{width:390,height:844},{width:360,height:800},{width:320,height:740}];
 const report=[];let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -91,11 +91,15 @@ try{
     });entry.headerAlignment=intro;
     if(intro&&(intro.offset>3||intro.verticalGap<0||intro.rightOverflow>3||!['left','start'].includes(intro.align)))entry.errors.push('Page heading/description alignment: '+JSON.stringify(intro));
     if(route==='series'){
-     const layout=await page.locator('#seriesGrid').evaluate(n=>({columns:getComputedStyle(n).gridTemplateColumns.split(' ').filter(Boolean).length,cards:[...n.querySelectorAll(':scope > .sw868-series')].map(c=>({radius:parseFloat(getComputedStyle(c).borderTopLeftRadius),width:c.getBoundingClientRect().width}))}));entry.seriesLayout=layout;
-     if(layout.cards.length<3)entry.errors.push('Expected at least three populated series');
-     if(layout.columns!==(width>=1051?3:width>760?2:1)||layout.cards.some(c=>Math.abs(c.radius-10)>.5))entry.errors.push('Series responsive grid or card corners');
-     const id=await page.evaluate(()=>BASE.series.find(s=>s.books?.some(b=>String(b.bookId).startsWith('visual-')))?.id);
-     if(id){await page.evaluate(id=>openSeries(encodeURIComponent(id)),id);const modal=page.locator('#backdrop');await modal.waitFor({state:'visible'});const detail=await modal.evaluate(n=>({rows:n.querySelectorAll('#mBookGrid .bookmini').length,extra:!!n.querySelector('.sl40-series-extra'),expanded:n.querySelector('.sl40-series-extra')?.open,overflow:n.querySelector('.modal').scrollWidth-n.querySelector('.modal').clientWidth}));entry.seriesDetail=detail;if(!detail.rows||!detail.extra||detail.expanded||detail.overflow>3)entry.errors.push('Reading order must be populated, compact and have collapsed secondary details');await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-series-reading-order.png',fullPage:true});await modal.locator('#close').click()}
+     const layout=await page.locator('#seriesGrid').evaluate(n=>({columns:getComputedStyle(n).gridTemplateColumns.split(' ').filter(Boolean).length,cards:n.querySelectorAll(':scope > .sw868-series').length,rows:[...n.querySelectorAll('.sl-atlas-row')].filter(x=>x.getClientRects().length).length}));entry.seriesLayout=layout;
+     if(layout.cards<3||layout.rows!==layout.cards||layout.columns!==1)entry.errors.push('Atlas must show three or more populated series in an editorial index');
+     const gallery=page.locator('#seriesPage .sl-atlas-view [data-view="gallery"]');await gallery.click();const galleryColumns=await page.locator('#seriesGrid').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').filter(Boolean).length);if(galleryColumns!==(width>=1051?3:width>760?2:1))entry.errors.push('Gallery responsive columns incorrect');await page.locator('#seriesPage .sl-atlas-view [data-view="index"]').click();
+     const opener=page.locator('#seriesGrid .sl-atlas-title').first();await opener.focus();await page.keyboard.press('Enter');const modal=page.locator('#backdrop');await modal.waitFor({state:'visible'});await modal.locator('#slAtlasDetailHero').waitFor({state:'visible'});
+     const detail=await modal.evaluate(n=>({rows:n.querySelectorAll('#mBookGrid .bookmini').length,steps:n.querySelectorAll('#mBookGrid .sl-atlas-step').length,extra:!!n.querySelector('.sl40-series-extra'),expanded:n.querySelector('.sl40-series-extra')?.open,overflow:n.querySelector('.modal').scrollWidth-n.querySelector('.modal').clientWidth}));entry.seriesDetail=detail;
+     if(!detail.rows||detail.steps!==detail.rows||!detail.extra||detail.expanded||detail.overflow>3)entry.errors.push('Reading order must have one numbered list and collapsed secondary details');
+     await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-series-reading-order.png',fullPage:true});
+     const book=modal.locator('.sl-atlas-next-card button').first();if(await book.count()){await book.click();await page.locator('#bookDetailsBackdrop').waitFor({state:'visible'});const back=page.locator('#bookDetailsBackdrop .sl-series-return');if(await back.count())await back.click();else entry.errors.push('Missing return to reading order');await modal.waitFor({state:'visible'})}
+     await modal.locator('#close').click();if(!await opener.evaluate(n=>document.activeElement===n))entry.errors.push('Series Back did not restore opener focus');
     }
     if(route==='books'){
      const layout=await surface.evaluate(n=>{
