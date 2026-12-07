@@ -39,6 +39,7 @@ const stages = [
   'storyloom-home-polish.mjs',
   'storyloom-refinements-v38.mjs',
   'storyloom-living-library.mjs','storyloom-page-guidance.mjs',
+  'storyloom-reliability-v40.mjs','storyloom-editorial-v40.mjs',
 ];
 
 const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
