@@ -1289,3 +1289,49 @@ html body #seriesPage .sl-atlas-heading::after{width:min(52%,530px)!important}
  html body #backdrop .modal.sl-atlas-detail .sl-atlas-next-card{padding:8px!important;gap:8px!important}
  html body #backdrop .modal.sl-atlas-detail .sl-atlas-heading::after{width:44%!important;opacity:.55!important}
 }
+
+/* Living Universe · Concept 03. Theme-native constellation, not a new theme. */
+html body #seriesPage[data-atlas-view="map"] :is(#seriesGrid,.sl-atlas-columns){display:none!important}
+html body #seriesPage[data-atlas-view="map"] #seriesGrid+.paging-host{display:none!important}
+html body #seriesPage[data-atlas-view="map"] .sl-atlas-heading::after{display:none!important}
+html body #seriesPage .sl-universe[hidden]{display:none!important}
+html body #seriesPage .sl-universe{display:grid;grid-template-columns:minmax(0,1fr) minmax(238px,290px);gap:16px;align-items:stretch;margin:12px 0 22px;min-width:0;color:var(--ink)}
+.sl-universe-map,.sl-universe-inspector{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.sl-universe-map{display:flex;flex-direction:column}
+.sl-universe-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.sl-universe-top small,.sl-universe-kicker{font-size:10px;letter-spacing:.13em;color:var(--muted);font-weight:700}
+.sl-universe-top h3,.sl-universe-preview h3{font:500 23px/1.18 Georgia,serif;margin:5px 0}
+.sl-universe-controls{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.sl-universe-controls :is(button,select),.sl-universe-footer button,.sl-universe-breadcrumb button{min-height:32px;padding:5px 8px!important;font-size:11px!important}
+.sl-universe-breadcrumb{min-height:34px;display:flex;align-items:center;gap:10px;padding:6px 16px;font-size:11px;color:var(--muted)}
+.sl-universe-viewport{overflow:auto;position:relative;min-width:0;cursor:grab;flex:1;background:radial-gradient(ellipse at 24% 28%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 54%),radial-gradient(ellipse at 78% 74%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 55%),radial-gradient(circle,color-mix(in srgb,var(--muted) 25%,transparent) .8px,transparent 1px);background-size:auto,auto,21px 21px}
+.sl-universe-field{position:relative;min-width:540px;width:100%;transform-origin:center;transition:transform .16s ease;min-height:245px}
+html body #seriesPage .sl-universe-node{position:absolute;transform:translate(-50%,-50%);width:120px;max-width:120px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;white-space:normal;text-align:center;line-height:1.1;cursor:pointer}
+.sl-universe-node>strong{font:500 14px/1.13 Georgia,serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.sl-universe-node>small{font-size:9px;color:var(--muted);max-width:118px;white-space:normal}
+.sl-universe-orbit{position:relative;display:grid;place-items:center;width:76px;height:76px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:50%;background:color-mix(in srgb,var(--accent) 8%,var(--paper));box-shadow:0 0 18px color-mix(in srgb,var(--accent) 10%,transparent);transition:box-shadow .18s,transform .18s}
+.sl-universe-orbit::before{content:'';position:absolute;inset:-6px;border:1px dashed color-mix(in srgb,var(--accent) 44%,transparent);border-radius:50%;pointer-events:none}
+.sl-universe-node:hover .sl-universe-orbit,.sl-universe-node.is-selected .sl-universe-orbit{outline:2px solid var(--accent);outline-offset:4px;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)}
+.sl-universe-cover{display:block;width:42px;aspect-ratio:2/3;border-radius:4px;overflow:hidden;flex:none}
+.sl-universe-cover :is(img,.cover-placeholder){display:block!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;border-radius:4px!important;font-size:7px!important;padding:3px!important;overflow:hidden}
+.sl-universe-count{position:absolute;top:-3px;right:-7px;background:var(--paper);border:1px solid var(--line);padding:3px 5px;border-radius:12px;color:var(--ink);font-size:9px}
+.sl-universe-cluster .sl-universe-orbit{width:88px;height:88px;align-content:center;gap:2px}
+.sl-universe-cluster .sl-universe-orbit strong{font:500 27px Georgia,serif}
+.sl-universe-cluster .sl-universe-orbit small{font-size:10px;color:var(--muted)}
+.sl-universe-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 13px;color:var(--muted);font-size:10px}
+.sl-universe-inspector{padding:17px;display:flex;flex-direction:column;gap:13px;border-top:2px solid var(--accent)}
+.sl-universe-preview,.sl-universe-next{display:flex;align-items:center;gap:12px;min-width:0}
+.sl-universe-preview .sl-universe-cover{width:76px}
+.sl-universe-preview h3{font-size:22px;overflow-wrap:anywhere}
+.sl-universe-preview small,.sl-universe-next small{display:block;font-size:10px;color:var(--muted)}
+.sl-universe-inspector p{margin:0;font-size:12px}
+.sl-universe-inspector progress{width:100%;height:6px;accent-color:var(--accent)}
+.sl-universe-state,.sl-universe-next{border-top:1px solid var(--line);padding-top:12px}
+.sl-universe-next strong{display:block;font:500 16px Georgia,serif;margin-top:4px}
+html body #seriesPage .sl-universe-enter{margin-top:auto;background:var(--ink)!important;color:var(--paper)!important;min-height:42px;border:1px solid var(--ink);border-radius:6px;font-weight:650}
+.sl-universe-empty{padding:25px;color:var(--muted)}
+html body #seriesPage .sl-universe-focus{position:fixed;inset:18px;z-index:90;background:var(--bg);padding:12px;overflow:auto;margin:0;box-shadow:0 0 0 40px #0008}
+.sl-universe-focus .sl-universe-field{min-height:calc(100vh - 190px)!important}
+@media(max-width:1050px){html body #seriesPage .sl-universe{grid-template-columns:minmax(0,1fr)}.sl-universe-inspector{gap:10px}.sl-universe-preview .sl-universe-cover{width:65px}}
+@media(max-width:650px){html body #seriesPage .sl-universe{gap:10px;margin:8px 0 15px}.sl-universe-top{padding:12px;gap:8px}.sl-universe-top h3{font-size:19px}.sl-universe-field{min-width:520px}.sl-universe-footer{padding:8px;gap:4px}.sl-universe-footer button{font-size:10px!important}.sl-universe-inspector{padding:13px}.sl-universe-preview h3{font-size:21px}.sl-universe-focus{inset:7px!important}}
+@media(prefers-reduced-motion:reduce){.sl-universe-field,.sl-universe-orbit{transition:none!important}}
