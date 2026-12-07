@@ -340,3 +340,5 @@ Each page must receive its own inspection and be marked verified only after rend
 | Navigation / Quick Find / add-import | Existing shared flows | Dedicated interaction and visual review pending |
 
 - Remaining: verify all seven previously observed failures on newest cumulative head, guest transfer, real account and multi-device sync, local-at-rest privacy, edition switching, tandem reading, advanced sessions, catalogue repairs and full visual/duplication review. No production promotion or personal data mutation.
+
+- Intermediate workflow 47818757937 passed 325 upstream tests and 60/61 release tests; the minimal layout fixture lacks the real backup validator. 7e42bb1 and f91c2a5 retain mandatory anchors for the real app while allowing the intentionally minimal layout fixture. These corrections require their own CI run. Earlier browser failures remain open until a new completed successful run; no rendered visual sign-off yet.
