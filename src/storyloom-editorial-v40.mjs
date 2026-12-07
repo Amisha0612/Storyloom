@@ -362,6 +362,18 @@ export function applyEditorial(html,css){
  }
  }
 
+ // Series browsing: show the collection first and keep advanced reading paths accessible.
+ if(seriesPage){
+ const header=seriesPage.querySelector(':scope > .sectionhead'),grid=D.getElementById('seriesGrid'),radar=D.getElementById('seriesRadar')?.closest('.radar-panel');
+ if(header&&grid){
+ const intro=header.querySelector('p');if(intro)intro.textContent='Follow your series, find the next book and see your reading progress.';
+ const label=seriesPage.querySelector(':scope > .sw-section-label');if(label&&label.textContent.trim()==='Browse your series collection')label.remove();
+ const tools=D.createElement('div');tools.className='sl40-series-toolbar';
+ const count=D.getElementById('seriesCount'),toggle=header.querySelector('[aria-controls="sl40Concierge"]');if(count)tools.append(count);if(toggle){toggle.textContent='Reading paths & releases';tools.append(toggle)}
+ if(tools.children.length)header.after(tools);
+ if(radar){const heading=radar.querySelector('h2');if(heading)heading.textContent='Filter by reading path';const copy=radar.querySelector('.sectionhead p');if(copy)copy.textContent='Choose a reading status to filter your series.'}
+ }
+ }
  const authorPreference=D.getElementById('sl40AvoidAuthors');
  if(authorPreference){
  const preferenceKey='storyloom.ui.discovery.avoidAuthors',save=D.getElementById('sl40SavePreferences'),status=D.getElementById('sl40PreferenceStatus');
