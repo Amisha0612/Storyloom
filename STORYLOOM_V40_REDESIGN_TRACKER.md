@@ -172,12 +172,12 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R01 | V40 release gates | P0 | In progress | Build, browser screenshots, themes, fresh/populated accounts, sync |
 | R02 | Library Health Centre | P0 | Source implemented; QA pending | Read-only anomaly detection first; explicit reviewed repair, undo |
 | R03 | Migration assistant | P0 | Planned | Preview mapping/conflicts; preserve dates, rereads, IDs and backup |
-| R04 | Edition manager | P0 | Planned | Change edition without duplicating works or losing history |
+| R04 | Edition manager | P0 | Grouping safeguards enhanced; switching pending | Change edition without duplicating works or losing history |
 | R05 | Catalogue/search reliability | P0 | Ongoing | Accurate identities, fast results, verified sources |
 | R06 | Series Concierge | P1 | Core implemented; QA pending | Separate publication and reading status, correct next unread, abandoned/followed |
 | R07 | Release Radar | P1 | Saved evidence and watchlist integrated; QA pending | Verified dates, postponements, optional reminders; no guessed release dates |
 | R08 | Advanced Reading Desk | P1 | Core metrics/history implemented; QA pending | Personal pace/remaining time, progress, pause/reread, timer/PDF integration |
-| R09 | Bulk library operations | P1 | Planned | Multi-select, preview, atomic changes, rollback |
+| R09 | Bulk library operations | P1 | Native tools enhanced; QA pending | Multi-select, preview, atomic changes, rollback |
 | R10 | Smart Shelves | P1 | Planned | Saved rule filters and deterministic membership |
 | R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
 | R12 | Reader-controlled discovery | P1 | Planned | Exclusions, saved preferences, recommendation reasons, verified warnings |
@@ -203,3 +203,9 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 - 95a4c3b: responsive theme-aware controls and rows.
 - a8d865f: regression fixture for classification, abandoned exclusion, date ordering and unchanged tracker data; execution pending.
 - Previous workflow 47798299254 passed cumulative build; browser stage remained pending at inspection. Next: Library Power Tools + Edition Manager with preview/rollback. Production held.
+
+### Combined batches 05 + 06 — Library Power Tools and Edition Manager
+- 92fc093: guarded bulk shelf updates, preserve historical finish counts, rollback on failed save, scope bulk and edition undo to current library; remove internal book IDs from edition review.
+- 37363a6 / 3afdceb: consolidate existing bulk, custom shelf and edition tools under Manage library, add missing-description diagnostics, simplify Library Health and release wording.
+- d806abe: regression coverage for guarded operations and isolated fixtures. 5a98955: responsive management layout, selection states, touch targets and lighter rows.
+- Prior workflow 47798798499 passed cumulative build and browser dependency setup; browser audit was in progress. New batch not yet verified. Smart shelf rules, preferred-edition switching, tandem reading, live release monitoring and earlier visual acceptance remain open. No production promotion or personal library mutation.
