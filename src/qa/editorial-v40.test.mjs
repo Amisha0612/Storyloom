@@ -48,3 +48,11 @@ test('manual reading dialog offers an unlinked session and leaves duration and p
  new Script(h.slice(a,b)+';openSession();').runInNewContext(context);
  assert.match(nodes.sessionBook.innerHTML,/No specific book/);assert.equal(nodes.sessionMinutes.value,'');assert.equal(nodes.sessionPages.value,'');assert.equal(nodes.sessionBackdrop.style.display,'flex');
 });
+
+test('Undo rejects cross-library, stale-owner and active-session restoration',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40UndoScope(){'),b=h.indexOf('persistTracker=function(){',a);assert.ok(a>=0&&b>a);
+ const owner={},profile={id:'one'},nodes={sessionBackdrop:{style:{display:'none'}},sw852Reset:{disabled:true}},state={active:'one'};
+ const context={swNative:{getItem:()=>state.active},swProfile:profile,swPrefix:'sw8.one.',trackerData:owner,sw954Restoring:false,sw956ImportBusy:false,pdfSession:null,$:id=>nodes[id],document:{querySelector:()=>null}};
+ const checks=new Script(h.slice(a,b)+';({scope:sl40UndoScope,available:sl40UndoAvailable,busy:sl40UndoBusy})').runInNewContext(context);
+ const entry={scope:'sw8.one.',owner};assert.equal(checks.available(entry),true);assert.equal(checks.available({scope:'sw8.two.',owner}),false);assert.equal(checks.available({scope:'sw8.one.',owner:{}}),false);state.active='two';assert.equal(checks.available(entry),false);state.active='one';assert.equal(checks.busy(),false);nodes.sw852Reset.disabled=false;assert.equal(checks.busy(),true);nodes.sw852Reset.disabled=true;nodes.sessionBackdrop.style.display='flex';assert.equal(checks.busy(),true);nodes.sessionBackdrop.style.display='none';context.pdfSession={};assert.equal(checks.busy(),true);context.pdfSession=null;context.sw956ImportBusy=true;assert.equal(checks.busy(),true);
+});
