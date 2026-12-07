@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {slPrivacyBound,slPrivacyValidSession,slPrivacyGuest,slPrivacyVisible} from '../storyloom-account-privacy.mjs';
+const account='a'.repeat(32), token='b'.repeat(64), other='c'.repeat(32);
+const profiles=[{id:'a',name:'Private account A'},{id:'b',name:'Private account B'},{id:'guest',name:'Guest library'},{id:'demo',name:'Demo',demo:true}];
+const storage=entries=>({getItem:k=>entries[k]??null});
+const store=storage({'sw8.a.storyloom.cloud.boundAccount':account,'sw8.b.storyloom.firebase.connected':other});
+test('signed-out account libraries are not selectable, including legacy account markers',()=>{assert.deepEqual(slPrivacyVisible(profiles,profiles[2],false,store).map(p=>p.id),['guest','demo']);assert.deepEqual(slPrivacyVisible(profiles,profiles[0],false,store),[]);assert.deepEqual(slPrivacyVisible(profiles,profiles[0],true,store),[profiles[0]]);assert.equal(slPrivacyBound(profiles[1],store),other)});
+test('guest selection never falls back to a private account',()=>{assert.equal(slPrivacyGuest(profiles,'a','guest',store).id,'guest');const g=slPrivacyGuest(profiles.slice(0,2),'a','a',store);assert.equal(g.id,'guest');assert.equal(slPrivacyGuest([{id:'local1'},{id:'local2'}],'local2','local1',store).id,'local2')});
+test('session is bound to account, library, expiry and sign-out epoch',()=>{const now=1000,s={profile:'a',account,token,epoch:'one',until:2000};assert.equal(slPrivacyValidSession(s,'a',account,'one',now),true);for(const [p,a,e,t] of [['b',account,'one',now],['a',other,'one',now],['a',account,'two',now],['a',account,'one',2000]])assert.equal(slPrivacyValidSession(s,p,a,e,t),false);assert.equal(slPrivacyValidSession({...s,token:''},'a',account,'one',now),false)});
+test('storage failures and conflicting account markers fail closed',()=>{const blocked={getItem(){throw Error('Storage blocked')}};assert.deepEqual(slPrivacyVisible(profiles,profiles[2],false,blocked),[]);assert.notEqual(slPrivacyGuest(profiles,'a','b',blocked).id,'a');assert.equal(slPrivacyBound(profiles[0],storage({'sw8.a.storyloom.cloud.boundAccount':account,'sw8.a.storyloom.firebase.connected':other})),null)});
+test('release HTML has account gate and protected routing',()=>{const h=readFileSync('index.html','utf8');assert.match(h,/storyloom-account-privacy-v40/);assert.match(h,/if\(await slPrivacyRouteAccount\(account,remote,remember\)\)return/);assert.match(h,/function sl63kCheck\(\)\{if\(slPrivacyLeaving\)return false/);assert.match(h,/slPrivacyVisible\(swProfiles,swProfile,slPrivacyAuthorized,swNative\)/)});
