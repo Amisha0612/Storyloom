@@ -155,6 +155,13 @@ export function applyEditorial(html,css){
  // Series completion goals remain lifetime because completion dates are not recorded separately.
  html=html.replace("type,period:document.getElementById('sl40GoalPeriod').value","type,period:type==='series'?'all':document.getElementById('sl40GoalPeriod').value");
  }
+
+ // Standalones intentionally share Library; preserve the filter even for empty accounts.
+ html=html.replace(".filter(([v])=>v!=='confirmed'||groups.confirmed.length).map", ".map");
+ html=html.replace("[['search',''],['shelfFilter','all'],['sw934Type','all'],['booksSort','title']]","[['search',''],['shelfFilter','all'],['sw934Type','all'],['booksSort','title'],['sl40SmartShelf','all']]");
+ html=html.replace("Your complete library, including series titles and standalone reads. Duplicate editions are grouped automatically.","All your books, in one place.");
+ html=html.replace("Track your recorded finishes and missing published titles, regardless of whether a series is still publishing. Finishing all known titles is not proof that publication is complete.","See how far you have read and what comes next.");
+ html=html.replace("Progress counts published main books. Extras and unconfirmed releases are excluded. Sorting does not change your recorded finishes.","Progress includes published main books.");
  // A manual session may be recorded without a catalogue title. Keep the existing
  // timer and PDF callers: they explicitly fill duration/pages after opening.
  if(html.includes('function openSession(){')){
@@ -283,7 +290,7 @@ export function applyEditorial(html,css){
  const details=D.createElement('details');details.className='sl40-library-tools';const summary=D.createElement('summary');summary.textContent='Manage library';details.append(summary);
  const intro=D.createElement('p');intro.className='muted';intro.textContent='Organize your books and personal shelves.';details.append(intro);
  for(const panel of new Set([bulkPanel,shelfPanel].filter(Boolean)))details.append(panel);if(auditPanel){const advanced=D.createElement('details'),label=D.createElement('summary');label.textContent='Advanced library repair';advanced.append(label,auditPanel);details.append(advanced)}
- header.after(details);const health=D.getElementById('sl40LibraryHealth');const healthToggle=header.querySelector('[aria-controls="sl40LibraryHealth"]');if(health&&healthToggle){const repair=details.querySelector('details')||details;repair.append(healthToggle,health)}
+ header.after(details);const repairs=details.querySelector('details')||details;for(const node of [D.getElementById('enrichAllBooks'),header.querySelector('button[onclick="retryMissingCovers()"]'),D.getElementById('bookDetailsEnrichStatus')].filter(Boolean))repairs.append(node);const health=D.getElementById('sl40LibraryHealth');const healthToggle=header.querySelector('[aria-controls="sl40LibraryHealth"]');if(health&&healthToggle){const repair=details.querySelector('details')||details;repair.append(healthToggle,health)}
  details.addEventListener('toggle',()=>{if(!details.open)return;renderBulkBooks();renderCustomShelves()});
  }
  }
