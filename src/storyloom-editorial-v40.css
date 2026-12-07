@@ -641,3 +641,14 @@ html body #sw7Extra #sw7UndoList .sw7-row{border-bottom:1px solid var(--line)!im
 @media(max-width:760px){#ll-new .ll-current{padding:16px!important}html body #sw7Extra .sl-review-journal .sl40-journal-highlights{margin-block-start:20px!important}html body #sw7Extra .sl995-tier-row{padding:8px!important}html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{padding-block:14px!important}html body #insightStats .hubcard{padding:12px!important}}
 @media(max-width:380px){html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{grid-template-columns:minmax(0,1fr)!important}}
 @media(prefers-reduced-motion:reduce){#ll-new .ll-current,html body .sl-editorial-grid .sl-editorial-card{animation:none!important;transition:none!important}}
+
+/* The legacy global header:after adds an absolutely positioned ornament at right:-90px.
+   A journal heading is not the marketing masthead. Remove that ornament at its source. */
+html body #sw7Extra .sl-review-journal header.sl-review-head::after{content:none!important;display:none!important;box-shadow:none!important}
+html body #sw7Extra .sl-review-journal header.sl-review-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 16px!important;color:var(--ink)!important}
+html body #sw7Extra .sl-review-journal header.sl-review-head p{max-width:65ch;color:var(--muted)!important}
+dialog[data-sl40-shelf-editor="true"]{box-sizing:border-box;width:min(640px,calc(100% - 28px));max-height:88dvh;overflow:auto;padding:clamp(16px,3vw,28px);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+dialog[data-sl40-shelf-editor="true"] h2{font:400 clamp(24px,3vw,32px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+dialog[data-sl40-shelf-editor="true"] .sl40-shelf-picker-list input[type=checkbox]{flex:0 0 18px;width:18px;min-height:0;height:18px;margin:0}
+dialog[data-sl40-shelf-editor="true"] .sw907-row{border-bottom:1px solid var(--line);padding-block:10px}
+dialog[data-sl40-shelf-editor="true"] .sw907-row span{min-width:0;overflow-wrap:anywhere}
