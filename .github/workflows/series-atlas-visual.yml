@@ -28,6 +28,11 @@ jobs:
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
           npx playwright install --with-deps chromium
       - run: node qa/series-atlas-visual.mjs
+      - name: Verify real external book covers on desktop and mobile
+        if: always()
+        env:
+          ATLAS_LIVE_COVERS: '1'
+        run: node qa/series-atlas-visual.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
