@@ -17,7 +17,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
-const routes=[['reading','#readingPage'],['books','#booksPage'],['standalone','#booksPage'],['authors','#sl59Authors'],['collections','#slStoryloomCollections'],['nextReads','#discoverPage'],['series','#seriesPage'],['complete','#completePage'],['missing','#missingPage'],['pdfReader','#pdfReaderPage'],['insights','#insightsPage'],...['shelf','favorites','tiers','personalQueue','planner','dna','calendar','wrapped','compare','awards','graph','settings','themeStudio','undo','help'].map(r=>[r,'#sw7Extra'])];
+const routes=[['reading','#readingPage'],['books','#booksPage'],['standalone','#booksPage'],['authors','#sl59Authors'],['collections','#slStoryloomCollections'],['nextReads','#discoverPage'],['series','#seriesPage'],['complete','#completePage'],['missing','#missingPage'],['pdfReader','#pdfReaderPage'],['insights','#insightsPage'],...['shelf','favorites','tiers','personalQueue','planner','reviews','dna','calendar','wrapped','compare','awards','graph','settings','themeStudio','undo','help'].map(r=>[r,'#sw7Extra'])];
 const sizes=[{width:1440,height:1000},{width:1280,height:800},{width:1024,height:768},{width:390,height:844},{width:360,height:800},{width:320,height:740}];
 const report=[];let browser;
 try{
@@ -33,6 +33,7 @@ try{
  await page.evaluate(r=>window.sw878Navigate(r),route);
  await page.locator(selector).first().waitFor({state:'visible',timeout:7000});
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ if(route==='reviews'){const journal=await page.locator('.sl-review-journal').count(),thoughts=await page.locator('.sl40-journal-thoughts').count(),highlights=await page.locator('#highlightList').count();if(journal!==1||thoughts!==1||highlights!==1)entry.errors.push('Reading journal must have one canonical review, thoughts and highlights surface');}
  if(route==='standalone'){const type=await page.locator('#sw934Type').inputValue();if(type!=='confirmed')entry.errors.push('Standalone navigation must select confirmed standalones in Library');}
  const result=await page.evaluate(sel=>{const n=document.querySelector(sel),doc=document.documentElement;return {pageOverflow:Math.max(0,doc.scrollWidth-doc.clientWidth),viewport:doc.clientWidth,scale:window.visualViewport?.scale??1,surfaceWidth:n.getBoundingClientRect().width,overflowing:[...n.querySelectorAll('*')].filter(x=>x.getClientRects().length&&x.getBoundingClientRect().right>doc.clientWidth+3&&!x.closest('.sw895-rail,.sw7-scroll,.activity-scroll')).slice(0,8).map(x=>({tag:x.tagName,id:x.id,cls:String(x.className).slice(0,100),right:Math.round(x.getBoundingClientRect().right)})),headings:[...n.querySelectorAll('h1,h2')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,8)}},selector);
  Object.assign(entry,result);if(result.pageOverflow>3)entry.errors.push('Document horizontal overflow '+result.pageOverflow+'px');if(size.width<=760&&(result.viewport!==size.width||Math.abs(result.scale-1)>.02))entry.errors.push('Mobile viewport not at native scale: '+result.viewport+' / '+result.scale);
