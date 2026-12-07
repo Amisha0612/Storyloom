@@ -111,3 +111,32 @@ Release only after the cumulative build, automated tests, rendered review and ac
 - Home: constrain the actual dashboard root and every flexible section to the available content width; remove inherited header styling and widget frame; mobile single-column layout, wrapping actions, appropriately sized covers, seven-day chart, and vertical recently-finished rows; compact laptop reading desk and page gutters.
 - Book Details: separate centered desktop dialog and full-screen mobile view; resolve contradictory legacy minimum/maximum heights; safe-area padding, independent vertical scrolling, accessible close button, wrapping action controls, narrow-screen cover and fact layouts. Related-book rails scroll locally. No global overflow hiding or restriction of user zoom.
 - Browser test now emulates touch/mobile viewport and checks native scale, document overflow, modal rectangle and scroll to bottom at 320/360/390/1024/1280/1440px. Runner pinned to Ubuntu 24.04 to resolve Chromium setup incompatibility. Latest audit and preview verification pending; manual visual and authenticated checks remain open.
+
+## Page-by-page release execution · 2026-12-07
+Active page: Home only. Preserve earlier implementation history above; source implementation is not visual acceptance. Do not start another version or promote production until cumulative gates pass.
+
+| Sequence | Surface | Gate |
+|---|---|---|
+| 01 | Home | Active; rendered verification pending |
+| 02 | Book details | Queued |
+| 03 | Library, Standalone, Bookshelf, Favourites, Tiers | Queued; review each independently |
+| 04 | Discover / Next Reads | Queued |
+| 05 | Collections and collection details | Queued |
+| 06 | Series, Passport, Missing books, map and details | Queued; review each independently |
+| 07 | Authors and bibliography | Queued |
+| 08 | Reading Desk, PDF, Queue, Planner | Queued |
+| 09 | Reading Journey, Calendar, Year in Books, comparison, DNA, awards, notes | Queued; review each independently |
+| 10 | Settings, appearance, Undo, Help, navigation, Quick Find and add/import | Queued |
+| 11 | Account, sync, catalogue and backend | Release gate pending |
+| 12 | Cumulative regression, preview, production | Release gate pending |
+
+### Home acceptance checklist
+- [x] Source-recorded compact defaults, deduplicated introduction, real public catalogue, multi-book reading desk, session logging, vertical recently finished and viewport repair (not independently rendered in this pass).
+- [ ] Verify fresh, session-only and populated readers; no fabricated personal data, no duplicate widgets, no unintended default activation or saved-layout changes.
+- [ ] Verify drag/drop reorder and checkbox persistence across reload; keyboard alternative and focus.
+- [ ] Verify 320/360/390/1024/1280/1440px: natural zoom, no horizontal page overflow, local rails only, consistent section widths, heading spacing, no clipped actions.
+- [ ] Verify every supported theme and motion option, contrast, reduced motion and meaningful selected states.
+- [ ] Verify reading desk selection, manual/PDF session flows, active/paused states, navigation and return; use isolated fixtures before authenticated checks.
+- [ ] Record screenshots and workflow/build evidence, fix failures, then mark Home accepted before moving to Book Details.
+
+Current pass: tracker retrieved and updated; no new UI implementation or test execution claimed. Latest source commit before tracker update: be11fbdb3e90c6ad314efa32f88fdb86e6a9698c. Prior recorded preview 478f627 passed 44 tests; subsequent mobile repairs remain unverified.
