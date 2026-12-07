@@ -1,0 +1,38 @@
+name: Storyloom V40 browser release audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloud-living-library]
+    paths:
+      - '.github/workflows/storyloom-v40-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install release dependencies
+        run: npm install --ignore-scripts --omit=dev --no-audit --no-fund
+      - name: Build cumulative release
+        run: node release-production.mjs
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run browser audit
+        run: node qa/browser-v40.mjs
+      - name: Retain screenshots and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v40-browser-audit
+          path: src/qa-artifacts/v40/
+          retention-days: 3
