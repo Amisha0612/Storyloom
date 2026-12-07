@@ -944,3 +944,26 @@ html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-filters{grid
 html body main.sl40-editorial #booksPage #bookGrid>.tile{padding:9px!important;gap:8px!important}
 }
 @media(max-width:360px){html body main.sl40-editorial #booksPage #bookGrid>.tile{padding:8px!important}html body main.sl40-editorial #booksPage .sl40-library-title .sl981-add{margin-inline-start:0}}
+
+/* Page introductions: readable supporting copy, aligned with its own heading.
+   Keep controls in their own row; do not force explanatory copy into a narrow column. */
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead){align-items:flex-start!important;row-gap:14px!important}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>div:first-child{min-width:0;max-width:100%;flex:1 1 100%;align-self:stretch}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead) :is(h1,h2){margin:0!important;text-align:start;line-height:1.15}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>div:first-child>p,
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>p{
+ display:block;width:100%;max-width:76ch!important;min-width:0;
+ margin:8px 0 0!important;padding:0!important;
+ font-size:clamp(13px,1.05vw,15px)!important;line-height:1.65!important;
+ font-weight:400;text-align:start;color:var(--muted)!important;
+ white-space:normal;overflow-wrap:break-word;box-sizing:border-box;
+}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>div:nth-child(2){justify-content:flex-start;max-width:100%;min-width:0;gap:8px 12px}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-title{flex:initial;align-items:center!important}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-filters{flex:initial}
+html body main.sl40-editorial #booksPage>.sectionhead>div:not(.sl40-library-title):not(.sl40-library-filters):has(>p){grid-column:1/-1;width:100%;margin:0}
+html body main.sl40-editorial #booksPage>.sectionhead>div:not(.sl40-library-title):not(.sl40-library-filters)>p{margin:0!important;max-width:76ch!important}
+@media(max-width:760px){
+ html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead){row-gap:12px!important}
+ html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>div:first-child>p,html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>p{font-size:13px!important;line-height:1.6!important;max-width:100%!important;margin-top:6px!important}
+}
