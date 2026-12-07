@@ -84,3 +84,10 @@ Release only after the cumulative build, automated tests, rendered review and ac
 - Discover: remove legacy Collections jump and embedded hub from the Discover page; retain dedicated Collections tab/route and contextual empty-state links.
 - Theme and surface source review: Home widgets, Series radar and cards, Authors directory, Collections covers and labels, Reading Journey, year comparison, tiers, planner, queue, awards, Help, PDF setup, dashboard studio and shared book/collection dialogs now use theme tokens and fewer decorative borders. Selected states, control outlines and drag feedback remain.
 - Added three regression tests for dashboard defaults and duplicate discovery content. Browser-based visual checks of every route and theme remain open; source review does not constitute visual sign-off.
+
+## Further secondary-page refinement
+- Prior preview f788cee verified READY, 34 regression tests passed, PDF smoke and offline checks passed. Hosted HTML returned HTTP 200; inspected compiled dashboard defaults and native book detail handoff. Browser screenshots not yet available.
+- Standalone page now receives an actionable empty state; Insights no longer tells session-only readers to start tracking; filtered authors and favourites do not get misleading new-reader messages.
+- Favourites rebuilt with actual counts, search reset, appropriate empty and filtered states, and direct library access. Historical finishes are included in personal awards selection.
+- Updated cover-first favourites, Year in Books, DNA, settings, Undo presentation, and series explorer surfaces. Data restoration logic is unchanged; authenticated and visual review remain open.
+- Four targeted additional tests cover guidance and native favourites interaction. Cumulative build requested after these commits.
