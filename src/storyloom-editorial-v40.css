@@ -1018,3 +1018,12 @@ html body #backdrop .sl40-series-extra>summary{cursor:pointer;min-height:40px;al
 html body #backdrop #mBookGrid>.bookmini{border-radius:10px!important;padding:12px!important}
 html body #backdrop #mBookGrid .miniimg{border-radius:8px!important;overflow:hidden}
 @media(max-width:760px){html body main.sl40-editorial #seriesPage #seriesGrid>.sw868-series{grid-template-columns:minmax(0,1fr)!important;padding:12px!important}}
+
+/* Use all available header width before naturally wrapping; no character-width cap. */
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage,#sl59Authors,#sw7Extra) > :is(.sectionhead,.sl979-pagehead,.sl979-extrahead) :is(div > p,p){
+ width:100%!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;text-wrap:wrap!important;box-sizing:border-box;
+}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-description>p{max-width:100%!important}
+html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>div:has(>p):not(.sl40-library-title):not(.sl40-library-filters){width:100%!important;max-width:100%!important;justify-self:stretch!important}
+html body main.sl40-editorial #booksPage .sl40-library-filter:has(#sl40SmartShelf){min-width:0}
+html body main.sl40-editorial #booksPage .sl40-library-filter :is(select,button){max-width:100%!important}
