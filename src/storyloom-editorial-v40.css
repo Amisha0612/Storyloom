@@ -1035,3 +1035,17 @@ html body #readingPage:has(> #ll-new:not(.sw37-hidden)) > .sw871-chapters{displa
 html body #readingPage #ll-new .ll-welcome-copy{align-items:start;justify-items:start}
 html body #readingPage #ll-new .ll-welcome .ll-actions{margin:0!important;padding:0!important}
 html body #readingPage #ll-new .ll-welcome .ll-actions button{border-radius:10px!important}
+
+/* Keep browse actions alongside the Library title, not in an extra narrow strip. */
+html body #booksPage #sl61pLibraryActions[hidden]{display:none!important}
+html body #booksPage .sl40-library-view-switch{display:none!important}
+html body #booksPage .sl40-library-filter-help{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+html body #booksPage .sl40-library-filter-help>summary{cursor:pointer;width:fit-content;padding:4px 0;min-height:32px;align-content:center}
+html body #booksPage .sl40-library-filter-help[open] #sl990TypeHint{display:block!important;margin:4px 0 0!important}
+@media(max-width:760px){
+ html body #booksPage .sl40-library-view-switch{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important;border-radius:10px!important;padding:10px!important;margin:0!important}
+ html body #booksPage .sl40-library-view-switch svg{width:20px!important;height:20px!important;flex:none}
+ html body #booksPage .sl40-library-title #bookCount{order:3;flex-basis:100%}
+ html body #booksPage .sl40-library-title .sl981-add{margin-inline-start:auto!important}
+ html body #booksPage>.sectionhead>.sl40-library-filters :is(#sw934Type,#booksSort,label[for=sw934Type],label[for=booksSort],.sl990-reset){display:block!important}
+}
