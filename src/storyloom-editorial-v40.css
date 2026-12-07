@@ -721,54 +721,18 @@ html body #backdrop #sl40FollowSeriesStatus:empty{display:none}
 }
 
 
-/* Home: an editorial reading desk with a small number of intentional rules.
-   Separate meaningful sections; do not frame every metric, cover or action. */
-html body main.sl40-editorial #readingPage:has(>#ll-new){--sl40-home-rule:color-mix(in srgb,var(--ink) 19%,var(--paper));--sl40-home-soft:color-mix(in srgb,var(--paper) 96%,var(--accent));row-gap:clamp(24px,3vw,36px)!important}
-html body #readingPage#readingPage>#ll-new:not(.sw37-hidden){gap:clamp(22px,2.8vw,34px)!important}
-#ll-new .ll-welcome{padding:4px 0 clamp(12px,1.5vw,20px)!important;border-bottom:1px solid var(--sl40-home-rule);align-items:center}
-#ll-new .ll-welcome-copy{gap:6px}
-#ll-new .ll-welcome-copy h1{font-size:clamp(30px,3.5vw,46px);line-height:1.13}
-#ll-new .ll-desk{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.6vw,30px);align-items:stretch}
-#ll-new .ll-current{border:1px solid var(--sl40-home-rule)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 92%,var(--accent)),var(--paper) 84%)!important;border-radius:14px!important;box-shadow:0 3px 14px color-mix(in srgb,var(--ink) 5%,transparent)!important;padding:clamp(16px,2.2vw,26px)!important}
-#ll-new .ll-current-book{grid-template-columns:clamp(76px,9vw,112px) minmax(0,1fr);gap:clamp(12px,1.7vw,20px)}
-#ll-new .ll-current-copy{gap:8px}
-#ll-new .ll-stats{background:transparent!important;border:0!important;border-radius:0!important;padding:clamp(14px,2vw,24px) 0 clamp(12px,1.6vw,20px) clamp(14px,2vw,24px)!important;border-inline-start:1px solid var(--sl40-home-rule)!important;align-content:start;gap:12px}
-#ll-new .ll-metrics{padding:12px 0 16px!important;border-bottom:1px solid var(--sl40-home-rule)}
-#ll-new .ll-metric{padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
-#ll-new .ll-metric+.ll-metric{border-inline-start:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important;padding-inline-start:clamp(7px,1vw,12px)!important}
-#ll-new .ll-rhythm,#ll-new .ll-shelf,#ll-new .ll-public-shelf,#ll-new .ll-product-tour{border-top:1px solid var(--sl40-home-rule)!important;padding-block-start:clamp(18px,2.2vw,26px)!important}
-#ll-new .ll-rhythm-body{background:var(--sl40-home-soft)!important;border:1px solid color-mix(in srgb,var(--ink) 9%,var(--paper))!important;border-radius:12px!important;box-shadow:none!important;padding:clamp(14px,2vw,22px)!important}
-#ll-new .ll-shelf-head{margin-bottom:14px;align-items:center}
-#ll-new .ll-shelf-head h2,#ll-new .ll-product-tour h2{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.025em}
-#ll-new :is(.ll-rail,.ll-public-rail) .ll-volume{border:0!important;box-shadow:none!important;background:transparent!important}
-#ll-new :is(.ll-rail,.ll-public-rail) .ll-cover{border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);border-radius:5px 8px 8px 5px}
-#ll-new .ll-first-impression{padding:clamp(12px,3vw,32px)!important;background:var(--sl40-home-soft);border:1px solid var(--sl40-home-rule);border-radius:16px;gap:clamp(18px,3vw,42px)}
-#ll-new .ll-feature-grid{gap:clamp(16px,2.5vw,30px)}
-#ll-new .ll-feature{padding-block:8px!important}
-html body main.sl40-editorial #readingPage>.sl-signature-quote:not(.sw37-hidden){border:0!important;border-block:1px solid var(--sl40-home-rule)!important;border-radius:0!important;background:transparent!important;padding:clamp(18px,2.5vw,30px) clamp(6px,1vw,14px)!important}
-html body main.sl40-editorial #readingPage>.sl-signature-quote blockquote{font-family:Georgia,serif;font-size:clamp(17px,2vw,24px);line-height:1.55;max-width:64ch}
-html body main.sl40-editorial #readingPage>.panel:not(.sw37-hidden):not(#ll-new):has(#recentFinished){border-top:1px solid var(--sl40-home-rule)!important;padding-block-start:22px!important}
+/* Home: the living-library renderer owns layout and spacing. This layer styles
+   surrounding dashboard sections, rather than overriding the reading desk. */
+html body main.sl40-editorial #readingPage:has(>#ll-new){--sl40-home-rule:color-mix(in srgb,var(--ink) 19%,var(--paper));--sl40-home-soft:color-mix(in srgb,var(--paper) 96%,var(--accent));row-gap:clamp(24px,3vw,40px)!important}
+html body main.sl40-editorial #readingPage>.sl-signature-quote:not(.sw37-hidden){border:0!important;border-block:1px solid var(--sl40-home-rule)!important;border-radius:0!important;background:transparent!important;padding:clamp(18px,2.5vw,30px) 0!important}
+html body main.sl40-editorial #readingPage>.sl-signature-quote blockquote{font-family:Georgia,serif;font-size:clamp(17px,2vw,24px);line-height:1.55;max-width:64ch;margin-inline:0;overflow-wrap:anywhere}
+html body main.sl40-editorial #readingPage>.panel:not(.sw37-hidden):not(#ll-new):has(#recentFinished){border-top:1px solid var(--sl40-home-rule)!important;padding:22px 0 0!important}
 html body #readingPage #recentFinished .readingrow:last-child{border-bottom:0!important}
-@media(max-width:1000px){#ll-new .ll-desk{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
-@media(max-width:760px){
- html body #readingPage#readingPage>#ll-new:not(.sw37-hidden){gap:22px!important}
- #ll-new .ll-welcome{padding-block:4px 14px!important;gap:12px}
- #ll-new .ll-welcome .ll-actions{display:flex!important;width:auto!important}
- #ll-new .ll-welcome .ll-actions>button{min-width:108px!important}
- #ll-new .ll-desk{grid-template-columns:minmax(0,1fr)!important;gap:16px}
- #ll-new .ll-stats{padding:8px 2px 2px!important;border-inline-start:0!important}
- #ll-new .ll-metrics{padding-block:6px 12px!important}
- #ll-new .ll-current{padding:15px!important}
- #ll-new .ll-current-book{grid-template-columns:76px minmax(0,1fr);gap:12px}
- #ll-new .ll-first-impression{padding:16px!important}
- #ll-new .ll-rhythm,#ll-new .ll-shelf,#ll-new .ll-public-shelf,#ll-new .ll-product-tour{padding-block-start:18px!important}
-}
-@media(max-width:350px){#ll-new .ll-current-book{grid-template-columns:66px minmax(0,1fr)}#ll-new .ll-first-impression{padding:12px!important}}
 
 /* Reading-first Home: the existing timer is moved, never cloned. */
 html body #readingPage #ll-new .ll-timer-slot{grid-column:1/-1;min-width:0;max-width:100%}
 html body #readingPage #ll-new .ll-timer-slot[hidden]{display:none!important}
-html body #readingPage #ll-new #slQuickActivity{border:1px solid var(--sl40-home-rule)!important;background:var(--sl40-home-soft)!important;border-radius:12px!important;padding:12px 16px!important;margin:0!important;box-shadow:none!important}
+html body #readingPage #ll-new #slQuickActivity{border:0!important;background:transparent!important;border-radius:0!important;padding:4px 0!important;margin:0!important;box-shadow:none!important}
 html body #readingPage #ll-new #slQuickActivity summary{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;min-height:32px}
 html body #readingPage #ll-new #slQuickActivityClock{font-family:Georgia,serif;font-size:clamp(21px,3vw,30px);color:var(--ink);letter-spacing:.025em}
 html body #readingPage #ll-new #slQuickActivity .sl-quick-activity-body{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding-top:12px}
@@ -779,7 +743,7 @@ html body #readingPage #ll-new #slQuickActivityToggle:not(:disabled){background:
 #ll-new .ll-rail{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 #ll-new .ll-volume .ll-next-reason{display:block;font-size:11px;font-weight:500;line-height:1.4;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding-top:5px;margin-top:1px}
 @media(max-width:1000px){#ll-new .ll-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){html body #readingPage #ll-new #slQuickActivity{padding:12px!important}html body #readingPage #ll-new #slQuickActivity .sl-quick-activity-actions button{flex:1 1 95px}#ll-new .ll-timer-slot{margin-block-start:0}}
+@media(max-width:760px){html body #readingPage #ll-new #slQuickActivity{padding:4px 0!important}html body #readingPage #ll-new #slQuickActivity .sl-quick-activity-actions button{flex:1 1 95px}#ll-new .ll-timer-slot{margin-block-start:0}}
 
 /* Home has one manual entry action; keep it in the reader desk or guest introduction. */
 html body #readingPage #ll-new .ll-timer-slot #slQuickActivityAdd{display:none!important}
@@ -861,4 +825,20 @@ html body :is(main.sl40-editorial,#bookDetailsBackdrop,#backdrop,#sessionBackdro
  html body #sw7Extra .sl40-journal-entry{padding-block:14px!important}
  html body #bookDetailsBackdrop #bookDetailsActions>*{min-height:44px}
  html body main.sl40-editorial :is(#booksPage,#seriesPage,#discoverPage,#sl59Authors) :is(.tools,.sl59-controls,.sl-collections-toolbar) > :is(input,select){min-width:0;max-width:100%}
+}
+
+/* Responsive shared alignment without imposing a single card design. */
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage,#sl59Authors,#sw7Extra) :is(.sectionhead,.sl979-pagehead,.sl979-extrahead){align-items:baseline;flex-wrap:wrap;overflow-wrap:anywhere}
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#discoverPage,#sl59Authors) :is(.tools,.sl59-controls,.sl-collections-toolbar) > *{min-width:0;max-width:100%;box-sizing:border-box}
+html body main.sl40-editorial #discoverPage #recommendations .discovery-book .minibody{display:grid;align-content:start;gap:6px}
+html body main.sl40-editorial #discoverPage #recommendations .discovery-book .minibody :is(h4,p){margin-block:0}
+html body main.sl40-editorial .sl-editorial-grid .sl-editorial-card{min-width:0;overflow-wrap:anywhere;padding-block:clamp(14px,2vw,24px)!important}
+html body main.sl40-editorial #pdfReaderPage .pdf-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+html body main.sl40-editorial #pdfReaderPage .pdf-controls>*{min-width:0;max-width:100%}
+html body #bookDetailsBackdrop #bookDetailsActions{padding-block:8px}
+html body #bookDetailsBackdrop #bookDetailsActions :is(button,a){min-height:44px;box-sizing:border-box}
+@media(max-width:760px){
+html body main.sl40-editorial #discoverPage #recommendations .discovery-book{padding-block:16px!important}
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#discoverPage,#sl59Authors) :is(.tools,.sl59-controls,.sl-collections-toolbar){gap:8px}
+html body main.sl40-editorial #pdfReaderPage .pdf-controls :is(button,select,input){min-height:44px}
 }
