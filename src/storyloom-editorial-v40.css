@@ -217,3 +217,24 @@ html body #relationshipGraphBackdrop .relationship-summary>div{border:0!importan
  html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-book{flex-basis:92px!important}
 }
 @media(max-width:350px){html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{grid-template-columns:1fr!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsCover{width:100px!important}}
+
+/* App chrome and shared page composition: open navigation, restrained accent, no duplicated frames. */
+html body .sw7-nav{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--paper) 96%,var(--accent))!important}
+html body .sw7-nav>button{border:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;border-radius:8px!important}
+html body .sw7-nav>button[aria-current=true]{background:color-mix(in srgb,var(--paper) 83%,var(--accent))!important;color:var(--ink)!important;font-weight:650!important}
+html body .sw7-nav>button:focus-visible,html body .sw7-sub button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+html body .sw7-sub{padding:0!important;gap:8px 14px!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body .sw7-sub>button{background:transparent!important;color:var(--muted)!important;border:0!important;box-shadow:none!important;border-radius:6px!important;min-height:40px}
+html body .sw7-sub>button[aria-current=true]{background:color-mix(in srgb,var(--paper) 86%,var(--accent))!important;color:var(--ink)!important;font-weight:650!important}
+html body main.sl40-editorial>.tools{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;gap:10px!important}
+html body main.sl40-editorial #booksPage>.sectionhead{display:flex!important;align-items:end!important;justify-content:space-between!important;gap:12px 24px!important;flex-wrap:wrap!important}
+html body main.sl40-editorial #booksPage>.sectionhead>div:first-child{flex:1 1 240px;min-width:0}
+html body main.sl40-editorial #booksPage>.sectionhead>div:nth-child(2){flex:1 1 320px;justify-content:flex-end}
+html body main.sl40-editorial #discoverPage .sw870-hero{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 22px!important}
+html body main.sl40-editorial #discoverPage .sw870-hero h2{font:400 clamp(26px,3vw,38px)/1.15 Georgia,serif!important;letter-spacing:-.025em}
+html body main.sl40-editorial #discoverPage .sl982-mood-results{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+html body main.sl40-editorial #discoverPage .sl982-discovery-heading{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+html body main.sl40-editorial #discoverPage .discover-jumps{background:transparent!important;border:0!important;box-shadow:none!important}
+html body main.sl40-editorial #discoverPage .discover-jumps>a{background:transparent!important;border:0!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1050px){html body .sw7-nav{padding:22px 14px!important;gap:4px!important}html body .sw7-nav>button{min-height:44px!important;padding:9px 12px!important}html body main.sl40-editorial{padding-inline:clamp(24px,3vw,52px)!important}}
+@media(max-width:760px){html body main.sl40-editorial #booksPage>.sectionhead>div:nth-child(2){justify-content:flex-start}html body .sw7-sub{gap:5px!important}html body .sw7-sub>button{min-height:40px!important;padding:7px 10px!important}}
