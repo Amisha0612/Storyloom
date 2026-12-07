@@ -5,6 +5,13 @@ on:
     branches: [cloud-living-library]
     paths:
       - '.github/workflows/storyloom-v40-browser.yml'
+      - 'src/storyloom-editorial-v40.css'
+      - 'src/storyloom-living-library.mjs'
+      - 'src/qa/browser-v40.mjs'
+      - 'src/release-production.mjs'
+concurrency:
+  group: v40-browser-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
