@@ -86,6 +86,25 @@ try{
     if(!allRoutes||width===1280||width===390||entry.errors.length)await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-populated-'+route+'.png',animations:'disabled'});
    }catch(e){entry.errors.push(e.message)}report.push(entry)}
    if(allRoutes){
+    const correction={width,route:'reading-activity-correction',theme,mode,populated:true,errors:[]};try{
+     await page.evaluate(()=>window.sw878Navigate('reviews'));
+     const journal=page.locator('.sl-review-journal');await journal.waitFor({state:'visible'});
+     assert.equal(await journal.locator('.sl40-journal-thoughts').count(),1);
+     assert.equal(await journal.locator('.sl40-journal-activity').count(),1);
+     const filter=journal.locator('select').filter({has:page.locator('option[value="activity"]')});await filter.selectOption('activity');
+     const activity=journal.locator('.sl40-journal-activity');await activity.waitFor({state:'visible'});
+     const before=await page.evaluate(()=>({books:JSON.stringify(trackerData.books),session:JSON.stringify(trackerData.sessions[0])}));
+     await activity.getByRole('button',{name:'Correct activity',exact:true}).first().click();
+     const fields=activity.locator('.formgrid');await fields.locator('input[type=number]').nth(0).fill('42');await fields.locator('input[type=number]').nth(1).fill('24');
+     const geometry=await fields.evaluate(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,viewport:document.documentElement.clientWidth,overflow:n.scrollWidth-n.clientWidth,children:[...n.querySelectorAll('input')].map(x=>{const a=x.getBoundingClientRect();return {left:a.left,right:a.right,height:a.height}})}});
+     correction.geometry=geometry;assert.ok(geometry.left>=-2&&geometry.right<=geometry.viewport+2&&geometry.overflow<=3);assert.ok(geometry.children.every(x=>x.left>=-2&&x.right<=geometry.viewport+2&&x.height>=40));
+     await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-activity-editor.png',animations:'disabled'});
+     await activity.getByRole('button',{name:'Save correction',exact:true}).click();
+     const after=await page.evaluate(()=>({books:JSON.stringify(trackerData.books),session:trackerData.sessions[0]}));
+     assert.equal(after.books,before.books);assert.equal(after.session.minutes,42);assert.equal(after.session.pages,24);assert.equal(after.session.thought,JSON.parse(before.session).thought);
+     await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof window.sw878Navigate==='function',{},{timeout:30000});
+     assert.equal(await page.evaluate(()=>trackerData.sessions[0].minutes),42);
+    }catch(e){correction.errors.push(e.message)}report.push(correction);
     for(const kind of ['quick-find','author-bibliography','add-book','tandem-session']){const entry={width,route:kind,theme,mode,populated:true,errors:[]};try{
      await page.evaluate(()=>window.sw878Navigate('books'));
      if(kind==='add-book')await page.evaluate(()=>openAddBook());else if(kind==='tandem-session')await page.evaluate(()=>{openSession();document.getElementById('sl40Tandem').open=true});else if(kind==='author-bibliography')await page.evaluate(()=>window.sl59OpenBibliography('Fixture Author'));else await page.keyboard.press('Control+k');
