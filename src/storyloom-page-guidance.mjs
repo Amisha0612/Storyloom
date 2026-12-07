@@ -16,9 +16,9 @@ insights:['Watch your reading life unfold','Log a reading session or mark a book
 dna:['Discover your reading personality','Finish and rate books to reveal your favourite genres, moods and reading patterns.','Open library','books'],
 personalQueue:['Plan your next chapter','Add books to your want-to-read shelf before organizing your queue.','Browse collections','collections'],
 planner:['Make time for reading','Add a book, then choose a date to plan your next reading session.','Add a book','add'],
-pdfReader:['Bring your own reading material','Add a book to your library, then select it and open a PDF you have permission to use.','Add a book','add'],
+pdfReader:['Bring your own reading material','Open a PDF you have permission to use. You can enter a title without adding it to your library first.','Choose a PDF','pdf'],
 reviews:['Remember what a story meant to you','Open a book and record your thoughts or review.','Open library','books'],
-calendar:['Build your reading calendar','Log sessions and finish books to populate your calendar.','Add a book','add'],
+calendar:['Build your reading calendar','Record dated book finishes to populate your reading calendar.','Open library','books'],
 wrapped:['Your year in stories','Record finish dates to build a personal year-in-books summary.','Open library','books'],
 graph:['See how your stories connect','Add series books to explore relationships between titles.','Open library','books'],
 awards:['Celebrate your reading milestones','Track books and sessions to unlock meaningful milestones.','Add a book','add'],
@@ -49,7 +49,7 @@ function paint(){
  }
  if(route==='collections')needs=false; // Public catalogue has its own loading and recovery states.
  if(route==='favorites'&&rows.length&&page?.textContent.includes('No favourites yet.'))needs=true;
- if(route==='authors'&&rows.length&&page?.querySelector('.sl59-grid')?.children.length===0)needs=true;
+ if(route==='authors'){const grid=page?.querySelector('.sl59-grid');if(grid?.children.length)needs=false;else if(grid)needs=true;}
  const filtered=route==='books'&&rows.length&&page?.querySelector('#bookGrid > .empty');
  if(filtered){needs=true;custom=['No matching books','Your library is safe. Clear your search and shelf filters to see your books again.','Clear filters','reset']}
  for(const n of document.querySelectorAll('.sl-page-guide'))if(n.parentElement!==page||!custom||!needs||n.dataset.guide!==custom[0])n.remove();
@@ -57,7 +57,7 @@ function paint(){
  const guide=el('aside','sl-page-guide');guide.dataset.guide=custom[0];guide.setAttribute('aria-label','Getting started');
  const copy=el('div','');copy.append(el('small','',rows.length?'YOUR NEXT STEP':'YOUR FIRST CHAPTER'),el('h3','',custom[0]),el('p','',custom[1]));
  const actions=el('div','sl-guide-actions');
- const addAction=(label,target)=>{const action=el('button','secondary',label);action.type='button';action.onclick=()=>{if(target==='add')openAddBook();else if(target==='session')openSession();else if(target==='reset')sl990ResetLibrary();else window.sw878Navigate?.(target)};actions.append(action)};
+ const addAction=(label,target)=>{const action=el('button','secondary',label);action.type='button';action.onclick=()=>{if(target==='add')openAddBook();else if(target==='session')openSession();else if(target==='pdf')document.getElementById('pdfFileInput')?.click();else if(target==='reset')sl990ResetLibrary();else window.sw878Navigate?.(target)};actions.append(action)};
  addAction(custom[2],custom[3]);if(!rows.length&&route==='books')addAction('Import library','settings');
  guide.append(copy,actions);const head=page.querySelector(':scope > .sectionhead');if(head)head.after(guide);else page.prepend(guide)
 }
