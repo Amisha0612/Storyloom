@@ -71,6 +71,19 @@ try{
  await first.reload({waitUntil:'domcontentloaded'});await first.waitForFunction(()=>typeof window.sw878Navigate==='function',{},{timeout:30000});
  assert.equal(await first.evaluate(()=>swProfile.id),'guest');assert.deepEqual(await first.evaluate(()=>slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative).map(p=>p.id)),['guest']);assert.equal(await first.evaluate(()=>{const original=window.alert;try{window.alert=()=>{};return sw957SwitchProfile('private-a')}finally{window.alert=original}}),false);
  assert.equal(await first.evaluate(()=>!!localStorage.getItem('sw8.private-a.shelfwise.tracker.v1')),true);
+
+ // Populated guest fixture: exercise the existing shelf editor rather than only empty pages.
+ const shelfCheck={width:390,route:'populated-library-tools',errors:[]};
+ try{
+ await first.evaluate(()=>{window.sw878Navigate('books');trackerData.customShelves=[{name:'Weekend shelf',bookKeys:[]}];persistTracker();addToCustomShelf(0)});
+ const picker=first.locator('#sl40ShelfPicker');await picker.waitFor({state:'visible',timeout:5000});await picker.locator('input[type=search]').fill('guest-marker');await picker.locator('input[type=checkbox]').first().check();await picker.getByRole('button',{name:'Add selected books'}).click();
+ assert.equal(await first.evaluate(()=>trackerData.customShelves[0].bookKeys.includes('guest-marker')),true);
+ await first.evaluate(()=>{const b=bookCatalog().find(x=>bookKey(x)==='guest-marker');trackerData.books['guest-marker']={...getTrack(b),ownership:'owned',shelf:'to-read',total:100};persistTracker();render()});
+ const rules=first.locator('.sl40-smart-rules');await rules.locator('summary').click();await rules.getByRole('textbox',{name:'Shelf name'}).fill('Owned short reads');await rules.getByLabel('Shelf rule',{exact:true}).selectOption('owned');await rules.getByLabel('Optional second shelf rule').selectOption('short');await rules.getByRole('button',{name:'Save shelf',exact:true}).click();
+ assert.equal(await first.locator('#sl40SmartShelf').inputValue(),'saved:owned+short:Owned short reads');
+ assert.equal(await first.evaluate(()=>sl40SmartMatches({ownership:'owned',shelf:'to-read',total:100},document.getElementById('sl40SmartShelf').value,localDateString())),true);
+ await first.reload({waitUntil:'domcontentloaded'});await first.waitForFunction(()=>typeof window.sw878Navigate==='function'&&document.getElementById('sl40SmartShelf'),{},{timeout:30000});assert.equal(await first.locator('#sl40SmartShelf').inputValue(),'saved:owned+short:Owned short reads');
+ }catch(e){shelfCheck.errors.push(e.message)}report.push(shelfCheck);
  }catch(e){privacy.errors.push(e.message)}finally{if(pc)await pc.close();report.push(privacy)}
 
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await writeFile(output+'/report.json',JSON.stringify(report,null,2))}
