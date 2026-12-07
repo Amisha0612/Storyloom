@@ -76,18 +76,18 @@ export function applyEditorial(html,css){
  const area=E('section','sl40-health');area.hidden=true;area.id='sl40LibraryHealth';area.setAttribute('aria-label','Library health');
  const heading=E('h3','','Library health'),description=E('p','muted','Review potential issues in your visible library. Nothing is changed automatically.'),summary=E('div','sl40-health-summary'),issues=E('div','sl40-health-results'),status=E('p','muted');status.setAttribute('role','status');
  let active='all',records=[];
- const definitions=[['duplicate','Possible duplicate editions'],['cover','Missing cover URL'],['author','Missing author'],['progress','Progress exceeds page count'],['finish','Finished without recorded date']];
+ const definitions=[['duplicate','Possible duplicate editions'],['cover','Missing cover URL'],['synopsis','Missing description'],['author','Missing author'],['progress','Progress exceeds page count'],['finish','Finished without recorded date']];
  const norm=v=>String(v??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
  const missing=v=>!String(v??'').trim()||/^(unknown|unknown author|not supplied|n\/a)$/i.test(String(v).trim());
  function scan(){
  let rows;try{rows=sw833VisibleRows()}catch{status.textContent='Library could not be scanned. Try again.';return}
  records=[];const groups=new Map();const add=(kind,r)=>records.push({kind,r});
  for(const r of rows){const b=r.b,t=r.t||{};if(!b)continue;const title=norm(b.title),author=norm(b.author);if(title&&!missing(author)){const k=JSON.stringify([title,author]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
- if(missing(b.author))add('author',r);if(!String(b.coverUrl||'').trim())add('cover',r);
+ if(missing(b.author))add('author',r);if(!String(b.coverUrl||'').trim())add('cover',r);const local=typeof trackerData!=='undefined'?trackerData.localBookMetadata?.[bookKey(b)]:null;const cached=typeof bookDetailCache!=='undefined'&&typeof detailLookupKey==='function'?bookDetailCache[detailLookupKey(b)]?.info:null;if(!String(local?.description||cached?.description||b.description||'').trim())add('synopsis',r);
  const total=Number(t.total||b.pages),page=Number(t.page);if(Number.isFinite(total)&&total>0&&Number.isFinite(page)&&page>total)add('progress',r);
  if(t.shelf==='read'&&!t.finished&&!b.dateRead)add('finish',r)}
  for(const group of groups.values())if(new Set(group.map(r=>bookKey(r.b))).size>1)for(const r of group)add('duplicate',r);
- status.textContent=rows.length+' library titles scanned · '+new Set(records.map(x=>bookKey(x.r.b))).size+' titles to review. Cover URLs and recorded dates are indicative, not verified errors.';paint();
+ status.textContent=rows.length+' library titles scanned · '+new Set(records.map(x=>bookKey(x.r.b))).size+' titles to review. Missing details may still be available from other sources.';paint();
  }
  function paint(){summary.replaceChildren();for(const [key,label] of [['all','All findings'],...definitions]){const n=key==='all'?records.length:records.filter(x=>x.kind===key).length;const b=B(label+' · '+n,()=>{active=key;paint();summary.querySelector('[aria-pressed="true"]')?.focus()});b.setAttribute('aria-pressed',String(active===key));summary.append(b)}
  issues.replaceChildren();const selected=records.filter(x=>active==='all'||x.kind===active);if(!selected.length){issues.append(E('p','muted','No findings in this category.'));return}
@@ -97,6 +97,20 @@ export function applyEditorial(html,css){
  }
  }
 
+
+ // Reuse the existing tools rather than introduce a second bulk editor.
+ const libraryToolsPage=D.getElementById('booksPage');
+ if(libraryToolsPage){
+ const header=libraryToolsPage.querySelector('.sectionhead'),bulk=D.getElementById('bulkBookList'),audit=D.getElementById('libraryIntegrityAudit'),shelves=D.getElementById('customShelfList');
+ const bulkPanel=bulk?.closest('.panel'),auditPanel=audit?.parentElement,shelfPanel=shelves?.closest('.panel');
+ if(header&&(bulkPanel||auditPanel||shelfPanel)){
+ const details=D.createElement('details');details.className='sl40-library-tools';const summary=D.createElement('summary');summary.textContent='Manage library';details.append(summary);
+ const intro=D.createElement('p');intro.className='muted';intro.textContent='Organize several books, create shelves or review editions.';details.append(intro);
+ for(const panel of new Set([bulkPanel,auditPanel,shelfPanel].filter(Boolean)))details.append(panel);
+ header.after(details);
+ details.addEventListener('toggle',()=>{if(!details.open)return;renderBulkBooks();renderCustomShelves()});
+ }
+ }
  const seriesPage=D.getElementById('seriesPage');
  if(seriesPage){
  const grid=D.getElementById('seriesGrid'),header=seriesPage.querySelector('.sectionhead');
@@ -115,11 +129,11 @@ export function applyEditorial(html,css){
  for(const x of rows){const k=classify(x.p);if(k)groups[k].push(x);if(!['abandoned','excluded'].includes(x.p.state)){for(const title of sl62Planned(x.m)){if(!sw833SeriesExcluded(x.s,title.title))groups.release.push({...x,release:title})}}}
  for(const item of (Array.isArray(trackerData.watchlist)?trackerData.watchlist:[])){if(!item||!String(item.title||'').trim())continue;const date=typeof item.date==='string'&&item.date&&validTrackerDate(item.date)?item.date:'';groups.release.push({manual:true,s:{name:String(item.series||'Personal watchlist')},release:{title:String(item.title)},date})}
  tabs.replaceChildren();for(const [key,label] of categories){const b=B(label+' · '+groups[key].length,()=>{mode=key;paint();tabs.querySelector('[aria-pressed="true"]')?.focus()});b.setAttribute('aria-pressed',String(mode===key));tabs.append(b)}
- results.replaceChildren();const selected=groups[mode].sort((a,b)=>mode==='release'?String(a.date||'9999').localeCompare(String(b.date||'9999'))||a.s.name.localeCompare(b.s.name):a.s.name.localeCompare(b.s.name));status.textContent=mode==='release'?'Saved announcements and personal watchlist entries. Recorded dates are not live confirmation.': 'Based on your library and recorded publication evidence. Discover eligibility is unchanged.';
+ results.replaceChildren();const selected=groups[mode].sort((a,b)=>mode==='release'?String(a.date||'9999').localeCompare(String(b.date||'9999'))||a.s.name.localeCompare(b.s.name):a.s.name.localeCompare(b.s.name));status.textContent=mode==='release'?'Upcoming titles and your watchlist. Check release dates before buying.': 'Based on your library and recorded publication evidence. Discover eligibility is unchanged.';
  if(!selected.length){results.append(E('p','muted','Nothing in this category yet. Explore your series below.'));return}
  for(const x of selected.slice(0,100)){const row=E('article','sl40-concierge-row'),copy=E('div','sl40-concierge-copy');copy.append(E('h4','',x.release?x.release.title:x.s.name),E('p','muted',x.release?x.s.name+' · '+(x.s.author||''):(x.s.author||'')+' · '+x.p.finished+'/'+x.p.total+' known main books read'));
- if(x.manual){copy.append(E('p','muted',x.date?x.date+' · '+sw859DateStatus(x.date,localDateString()):'Date TBA'),E('p','muted','Personal watchlist · not independently verified'));row.append(copy);results.append(row);continue}
- if(x.release){copy.append(E('p','muted',x.release.note+' · '+(x.release.optional?'Optional / companion':'Announced title')+' · date not verified'));const url=safeSource(x.m.sourceUrl);if(url){const a=E('a','','Check saved source');a.href=url;a.target='_blank';a.rel='noopener noreferrer';copy.append(a)}}
+ if(x.manual){copy.append(E('p','muted',x.date?x.date+' · '+sw859DateStatus(x.date,localDateString()):'Date TBA'),E('p','muted','Your watchlist'));row.append(copy);results.append(row);continue}
+ if(x.release){copy.append(E('p','muted',x.release.note+' · '+(x.release.optional?'Optional / companion':'Announced title')+' · Date TBA'));const url=safeSource(x.m.sourceUrl);if(url){const a=E('a','','Check saved source');a.href=url;a.target='_blank';a.rel='noopener noreferrer';copy.append(a)}}
  else if(x.p.next&&['ready','reading','missing'].includes(x.p.state))copy.append(E('p','','Next: '+x.p.next.title));
  row.append(copy,B('View reading order',()=>openSeries(safeEncode(x.s.id))));results.append(row)}
  if(selected.length>100)results.append(E('p','muted','Showing first 100 results.'));
