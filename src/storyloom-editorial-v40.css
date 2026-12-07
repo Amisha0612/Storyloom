@@ -546,3 +546,29 @@ html body #sw7Extra .sl-review-journal .sl-review-controls>*{min-width:0!importa
 .sl40-shelf-picker-list input{flex:0 0 18px;width:18px;height:18px;min-height:0;margin:0;accent-color:var(--accent)}
 .sl40-shelf-picker-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .sl40-shelf-picker-actions button{min-height:44px;max-width:100%;white-space:normal}
+
+/* Journal content is a normal-flow reading surface, not an inherited dashboard grid. */
+html body main.sl40-editorial #sw7Extra:has(.sl-review-journal){
+ min-inline-size:0!important;max-inline-size:100%!important;box-sizing:border-box!important;
+}
+html body #sw7Extra .sl-review-journal{
+ display:block!important;inline-size:100%!important;max-inline-size:100%!important;
+ min-inline-size:0!important;box-sizing:border-box!important;padding-inline:0!important;
+ contain:inline-size;
+}
+html body #sw7Extra .sl-review-journal :is(section,article,div,form,header,footer,label,details){
+ min-inline-size:0!important;max-inline-size:100%!important;box-sizing:border-box!important;
+}
+html body #sw7Extra .sl-review-journal :is(input,select,textarea,button){
+ min-inline-size:0!important;max-inline-size:100%!important;box-sizing:border-box!important;
+}
+html body #sw7Extra .sl-review-journal :is(.feature-row,.sl-review-head,.sl-review-controls,.sl-collection-pager){
+ flex-wrap:wrap!important;overflow-wrap:anywhere;
+}
+html body #sw7Extra .sl-review-journal .sl40-journal-highlights{
+ display:block;inline-size:100%!important;max-inline-size:100%!important;
+ padding-inline:0!important;position:relative;inset-inline:auto!important;
+}
+html body #sw7Extra .sl-review-journal .highlight-form label{white-space:normal!important;overflow-wrap:anywhere}
+html body #sw7Extra .sl-review-journal :is(img,svg,canvas){max-inline-size:100%}
+html body #sw7Extra .sl-review-journal .feature-row button{white-space:normal!important;min-height:40px}
