@@ -178,7 +178,7 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R07 | Release Radar | P1 | Saved evidence and watchlist integrated; QA pending | Verified dates, postponements, optional reminders; no guessed release dates |
 | R08 | Advanced Reading Desk | P1 | Core metrics/history implemented; QA pending | Personal pace/remaining time, progress, pause/reread, timer/PDF integration |
 | R09 | Bulk library operations | P1 | Native tools enhanced; QA pending | Multi-select, preview, atomic changes, rollback |
-| R10 | Smart Shelves | P1 | Preset automatic shelves implemented; custom rules pending | Saved rule filters and deterministic membership |
+| R10 | Smart Shelves | P1 | Named single-rule shelves implemented; compound rules pending | Saved rule filters and deterministic membership |
 | R11 | Reading history timeline and tandem | P1 | Planned | Distinct reading attempts, linked formats without double counting |
 | R12 | Reader-controlled discovery | P1 | Author exclusions implemented; QA pending | Exclusions, saved preferences, recommendation reasons, verified warnings |
 | R13 | Analytics and monthly wrap | P1 | Monthly summary implemented; QA pending | Drilldown to contributing books; accurate period counts |
@@ -242,3 +242,11 @@ Maintain this single cumulative tracker for every user-requested current change,
 - e989fe2: move Library Health into advanced management; prevent simultaneous display of Series Concierge and completion radar. Full site-wide duplication audit remains open.
 - c20c884: compact responsive filter and disclosure styling. Senior frontend source review favors existing grid/filter flow over another shelf page, short labels, keyboard-native select and no duplicate results.
 - Pending: new build and browser evidence, custom rules, edition switching, tandem reading, return reminders, live release monitoring, flexible goals, pause/reread, catalogue repairs, community reviews deferred. No production promotion or personal library mutation.
+
+### Completion batch — named Smart Shelves and edition browsing
+- Prior workflow 47801127345 passed cumulative build and browser dependency setup; browser audit was in progress at inspection.
+- 78353ab: remembered smart shelf selection, improved length/rating checks, grouped edition browsing in existing Book Details disclosure; no identity changes.
+- 1118f12: named single-rule automatic shelves, save/remove actions with device/profile storage and failed-save handling; no duplicate grid. Compound rules and cloud sync remain pending.
+- b4b07cb: compact responsive shelf controls and edition rows; no decorative card proliferation.
+- Senior frontend source review: one primary location per feature, concise labels, progressive disclosure, preserve distinct page identities. Rendered acceptance remains open.
+- Pending: preferred edition switching with page/PDF safety, tandem reading, flexible goals, live release monitoring, loan reminders, catalogue repair, full duplication audit and new build/browser checks. Community reviews deferred. No production promotion or personal data mutation.
