@@ -826,3 +826,12 @@ html body main.sl40-editorial #pdfReaderPage .pdf-controls{border-bottom:1px sol
 html body #sw7Extra .sl-review-journal header.sl-review-head{border-bottom:1px solid var(--sl40-page-rule)!important;margin-bottom:18px!important}
 @media(max-width:1050px){html body main.sl40-editorial #discoverPage #recommendations:not(.sw870-surprise){grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:760px){html body main.sl40-editorial #discoverPage #recommendations .discovery-book{grid-template-columns:80px minmax(0,1fr)!important;gap:12px!important}html body main.sl40-editorial #insightStats .hubcard{padding:12px!important}html body main.sl40-editorial #insightStats .hubcard:nth-child(odd){border-inline-start:0!important}}
+
+/* Session dialog: optional tandem fields are one disclosure, not nested cards. */
+html body #sessionBackdrop .sl40-session-progress{display:flex!important;align-items:center;gap:9px;line-height:1.5;margin-block:12px 4px}
+html body #sessionBackdrop .sl40-session-progress input{width:18px!important;min-width:18px!important;height:18px!important;min-height:18px!important;margin:0!important}
+html body #sessionBackdrop #sl40Tandem{border:0!important;border-block:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:12px 0!important;margin-block:14px;box-shadow:none!important}
+html body #sessionBackdrop #sl40Tandem summary{cursor:pointer;min-height:40px;font-weight:600;align-content:center;overflow-wrap:anywhere}
+html body #sessionBackdrop #sl40Tandem p{line-height:1.5}
+html body #sessionBackdrop #sl40Tandem :is(select,input){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:760px){html body #sessionBackdrop{box-sizing:border-box!important;align-items:flex-end!important;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}html body #sessionBackdrop>.tracker-modal{height:auto!important;min-height:0!important;max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain}}
