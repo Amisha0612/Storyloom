@@ -705,18 +705,13 @@ html body #sl105StudioRoot .sl105-controls :is(select,input,button){max-width:10
 }
 @media(max-width:350px){html body #sl105StudioRoot .sl105-gallery{grid-template-columns:minmax(0,1fr)!important}}
 
-/* Reading controls and followed series use existing surfaces, not extra pages. */
+/* Followed series uses existing surfaces, not extra pages. */
 html body #backdrop .sl40-follow-series{min-height:44px;max-width:100%;white-space:normal;margin-block:8px}
 html body #backdrop #sl40FollowSeriesStatus{display:block;color:var(--muted);overflow-wrap:anywhere}
 html body #backdrop #sl40FollowSeriesStatus:empty{display:none}
 .sl40-concierge-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;min-width:0}
 .sl40-concierge-actions button[aria-pressed=true],#sl40FollowSeries[aria-pressed=true]{background:color-mix(in srgb,var(--paper) 82%,var(--accent))!important;color:var(--ink)!important;border-color:var(--line)!important}
-html body #sl40PdfSession{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:100%;min-width:0;padding:14px 0;border-block-start:1px solid var(--line);margin-top:12px}
-html body #sl40PdfSession[hidden],html body #sl40PdfSession button[hidden]{display:none!important}
-html body #sl40PdfSession strong,html body #sl40PdfSession small{flex-basis:100%;overflow-wrap:anywhere}
-html body #sl40PdfSession small:empty{display:none}
-html body #sl40PdfSession button{min-height:44px;white-space:normal;max-width:100%}
-@media(max-width:480px){.sl40-concierge-actions{justify-content:start}.sl40-concierge-actions button{flex:1 1 auto}html body #sl40PdfSession button{flex:1 1 110px}}
+@media(max-width:480px){.sl40-concierge-actions{justify-content:start}.sl40-concierge-actions button{flex:1 1 auto}}
 
 /* Mobile Add Book: reserve the backdrop's 8px outer padding on both edges.
    The previous max-height was 100dvh, which pushed the top above the viewport. */
