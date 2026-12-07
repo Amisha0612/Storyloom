@@ -140,3 +140,10 @@ Active page: Home only. Preserve earlier implementation history above; source im
 - [ ] Record screenshots and workflow/build evidence, fix failures, then mark Home accepted before moving to Book Details.
 
 Current pass: tracker retrieved and updated; no new UI implementation or test execution claimed. Latest source commit before tracker update: be11fbdb3e90c6ad314efa32f88fdb86e6a9698c. Prior recorded preview 478f627 passed 44 tests; subsequent mobile repairs remain unverified.
+
+### Home refinement pass · 2026-12-07
+- Comparative documented UX review: Hardcover dashboard prioritizes current books, progress and customization (https://www.emgoto.com/hardcover-dashboard/); Tome derives meaningful stats from reading history (https://tome.bndct.sh/docs/stats/); StoryGraph offers deeper reading analytics. Storyloom retains its own editorial visual language and PDF/session/series focus. No live visual parity claimed.
+- e81b38d: one visible primary heading in first-reader Home, removed repeated Collections links and duplicated discovery tour destination, three distinct feature chapters, pages-only week displays actual pages rather than zero-minute chart.
+- 9cdfd31: Home-scoped typography, section separators instead of boxes, responsive feature grid, 44px touch targets for selected actions and reduced-motion treatment.
+- 2ea6d3b: browser acceptance checks for one visible Home h1, three first-reader feature chapters, five hero covers and one Collections action; full-page Home screenshots at six widths.
+- Source changes committed; build, browser execution, theme, populated/empty account and manual visual sign-off remain pending. Home remains active; no production promotion or data writes.
