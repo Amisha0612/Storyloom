@@ -6,12 +6,14 @@ on:
     paths:
       - '.github/workflows/storyloom-v40-browser.yml'
       - 'src/storyloom-editorial-v40.css'
+      - 'src/storyloom-editorial-v40.mjs'
+      - 'src/index.html'
       - 'src/storyloom-living-library.mjs'
       - 'src/qa/**'
       - 'src/release-production.mjs'
 concurrency:
   group: v40-browser-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
