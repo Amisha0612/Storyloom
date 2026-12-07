@@ -1049,3 +1049,12 @@ html body #booksPage .sl40-library-filter-help[open] #sl990TypeHint{display:bloc
  html body #booksPage .sl40-library-title .sl981-add{margin-inline-start:auto!important}
  html body #booksPage>.sectionhead>.sl40-library-filters :is(#sw934Type,#booksSort,label[for=sw934Type],label[for=booksSort],.sl990-reset){display:block!important}
 }
+
+/* Queue: restrained cursor-following light, no translation or interference with reorder. */
+html body #sw7Extra .sw37-queue-row:not(.sl978-dragging){position:relative;isolation:isolate;border-radius:10px!important;padding-inline:12px!important;min-width:0}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html:not([data-sl-motion="minimal"]) body #sw7Extra .sw37-queue-row:not(.sl978-dragging)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(220px circle at var(--sl-series-x,50%) var(--sl-series-y,50%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 75%);opacity:0;transition:opacity .2s ease}
+html:not([data-sl-motion="minimal"]) body #sw7Extra .sw37-queue-row:not(.sl978-dragging):hover::before{opacity:1}
+}
+html body #sw7Extra [data-sw38-view="personalQueue"]>.sl979-extrahead{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:start!important;gap:6px!important}
+html body #sw7Extra [data-sw38-view="personalQueue"]>.sl979-extrahead p{width:100%!important;max-width:100%!important;text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important}
