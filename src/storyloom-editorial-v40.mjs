@@ -77,6 +77,30 @@ export function applyEditorial(html,css){
  assert.equal(html.split(record).length,2,'Ownership record anchor');
  html=html.replace(record,"finished,ownership,returnDue,note:document.getElementById('trackerNote').value");
  }
+
+ if(html.includes('function journey(root){')){
+ const marker="root.append(chart,results);function paint(y)";
+ assert.equal(html.split(marker).length,2,'Journal integration');
+ html=html.replace(marker,"root.append(chart,results);sl40Journal(root);function paint(y)");
+ const at=html.indexOf('function journey(root){');
+ const helper=String.raw`function sl40Journal(root){
+ const section=document.createElement('section');section.className='sl40-journal';const e=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
+ const search=e('input');search.type='search';search.placeholder='Search your journal';search.setAttribute('aria-label','Search journal');
+ const kind=e('select');kind.setAttribute('aria-label','Journal entry type');for(const [v,label] of [['all','All entries'],['note','Book notes'],['session','Reading thoughts'],['highlight','Highlights']]){const o=e('option',label);o.value=v;kind.append(o)}
+ const controls=e('div');controls.className='sl40-journal-controls';controls.append(search,kind);const list=e('div');list.className='sl40-journal-list';const status=e('p');status.setAttribute('role','status');section.append(e('h3','Reading journal'),e('p','Your private notes and reading memories.'),controls,status,list);root.append(section);
+ function paint(){const rows=sw833VisibleRows(),entries=[];
+ for(const {b,t} of rows)if(String(t.note||'').trim())entries.push({kind:'note',title:b.title,author:b.author,text:t.note,key:bookKey(b)});
+ for(const x of (trackerData.sessions||[]))if(x&&String(x.thought||'').trim())entries.push({kind:'session',title:x.title||'Reading session',author:x.author,text:x.thought,date:x.date});
+ for(const x of (trackerData.highlights||[]))if(x&&String(x.text||'').trim())entries.push({kind:'highlight',title:x.book||'Highlight',text:x.text,note:x.note,spoiler:x.spoiler});
+ const q=search.value.trim().toLowerCase(),matches=entries.filter(x=>(kind.value==='all'||x.kind===kind.value)&&(!q||[x.title,x.author,...(x.spoiler?[]:[x.text,x.note])].join(' ').toLowerCase().includes(q)));
+ list.replaceChildren();status.textContent=matches.length+' entries';if(!matches.length){list.append(e('p',entries.length?'No matching entries.':'Add a note to a book or a thought when logging a reading session.'));return}
+ for(const x of matches.slice(0,100)){const item=e('article');item.className='sl40-journal-entry';item.append(e('h4',x.title),e('small',[x.author,x.date,({note:'Book note',session:'Reading thought',highlight:'Highlight'})[x.kind]].filter(Boolean).join(' · ')));if(x.spoiler){const detail=e('details');detail.append(e('summary','Reveal spoiler'),e('p',x.text));if(x.note)detail.append(e('p',x.note));item.append(detail)}else{item.append(e('p',x.text));if(x.note)item.append(e('p',x.note))}if(x.key){const b=e('button','Edit note');b.type='button';b.className='secondary';b.onclick=()=>openTracker(safeEncode(x.key));item.append(b)}list.append(item)}if(matches.length>100)list.append(e('p','Showing the first 100 entries. Search to narrow your results.'));
+ }
+ search.oninput=paint;kind.onchange=paint;paint();
+ }
+`;
+ html=html.slice(0,at)+helper+html.slice(at);
+ }
  // A manual session may be recorded without a catalogue title. Keep the existing
  // timer and PDF callers: they explicitly fill duration/pages after opening.
  if(html.includes('function openSession(){')){
