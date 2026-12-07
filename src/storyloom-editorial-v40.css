@@ -115,3 +115,31 @@ html body .sl989-studio .sw37-widget-row{background:transparent!important;box-sh
 html body .sl989-studio input[type=checkbox]{accent-color:var(--accent)}
 html body .sl989-studio :is(select,input:not([type=checkbox])){background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html body main.sl40-editorial :is(.sw37-month,.sl995-day,.sw7-day):is([aria-pressed=true],[aria-selected=true]){outline:2px solid var(--accent);outline-offset:-2px}
+
+/* Secondary pages: distinct, usable layouts rather than a repeated boxed dashboard. */
+html body #sw7Extra .sw37-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr))!important;align-items:start!important;gap:clamp(16px,2.4vw,28px)!important}
+html body #sw7Extra .sw37-grid>.sw37-card{display:grid!important;align-content:start!important;justify-items:stretch!important;gap:8px!important;height:auto!important;min-width:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important}
+html body #sw7Extra .sw37-grid>.sw37-card .sw37-cover{width:100%!important;max-width:100%;height:auto!important;aspect-ratio:2/3;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:hidden;border-radius:6px!important}
+html body #sw7Extra .sw37-grid>.sw37-card .sw37-cover :is(img,.cover-placeholder){width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important}
+html body #sw7Extra .sw37-grid>.sw37-card>strong{font:400 17px/1.3 Georgia,serif!important;overflow-wrap:anywhere}
+html body #sw7Extra .sw37-grid>.sw37-card .sw37-actions{justify-content:start!important;gap:8px!important;flex-wrap:wrap}
+html body #sw7Extra .sw37-grid>.sw37-card .sw37-actions button{min-height:40px;white-space:normal}
+html body #sw7Extra .sw37-grid>.empty-state{grid-column:1/-1}
+html body #sw7Extra .sl106-scrapbook{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;overflow:visible}
+html body #sw7Extra .sl106-scrap-top{border:0!important;padding:0!important}
+html body #sw7Extra .sl106-scrap-metrics{gap:14px!important}
+html body #sw7Extra .sl106-sticker{background:color-mix(in srgb,var(--paper) 93%,var(--accent))!important;border:0!important;box-shadow:none!important;padding:16px!important}
+html body #sw7Extra .sl106-polaroid{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;padding:0!important}
+html body #sw7Extra .sl106-polaroid-cover{height:auto!important;aspect-ratio:2/3;overflow:hidden;border-radius:5px}
+html body #sw7Extra .sl106-polaroid-cover img{height:100%;width:100%;object-fit:contain}
+html body #sw7Extra .sw975-dna-layout{gap:clamp(18px,3vw,42px)!important;align-items:start!important}
+html body #sw7Extra .sw975-dna-story{padding:clamp(16px,2.5vw,26px)!important;border:0!important;background:color-mix(in srgb,var(--paper) 95%,var(--accent))!important;box-shadow:none!important;border-radius:12px!important}
+html body #sw7Extra .sw975-dna-tools{gap:12px!important;flex-wrap:wrap;min-width:0}
+html body #sw7Extra .sl104-settings{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(20px,3vw,36px)!important}
+html body #sw7Extra .sl104-setting-card{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;gap:12px!important}
+html body #sw7Extra .sl104-setting-card h3{font:400 23px/1.2 Georgia,serif!important}
+html body #sw7Extra .sl104-advanced{background:color-mix(in srgb,var(--paper) 96%,var(--accent))!important;border:0!important;box-shadow:none!important;padding:16px!important}
+html body #sw7Extra #sw7UndoList .sw7-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border:0!important;box-shadow:none!important}
+html body #sw7Extra .sw37-series-node .sw37-card{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--paper) 96%,var(--accent))!important}
+html body #sw7Extra .sl-page-guide{border-radius:12px!important;background:color-mix(in srgb,var(--paper) 94%,var(--accent))!important}
+@media(max-width:760px){html body #sw7Extra .sw975-dna-layout,html body #sw7Extra .sl104-settings{grid-template-columns:1fr!important}html body #sw7Extra .sw37-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
