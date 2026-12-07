@@ -125,3 +125,16 @@ test('series following validates portable stable ids and rolls back failed persi
 test('Home manual entry requires real values instead of prefilled fictional reading activity',()=>{const f=fixture([{b:{bookId:'a',title:'Book',pages:100},t:{shelf:'currently-reading'}}]);f.find('ll-reading-actions').children[0].onclick();assert.equal(f.select.value,'a');assert.equal(f.minutes.value,'');assert.equal(f.pages.value,'');assert.equal(f.selected(),1)});
 test('Home returns to the most recently logged active book and routes to the PDF reader',()=>{const f=fixture([{b:{bookId:'a',title:'First',pages:100},t:{shelf:'currently-reading',page:10}},{b:{bookId:'b',title:'Second',pages:200},t:{shelf:'currently-reading',page:40}}],[{id:'b',date:'2026-12-07',minutes:10,pages:4},{id:'a',date:'2026-12-06',minutes:20,pages:5}]);assert.equal(f.find('ll-current-picker').value,'b');assert.equal(f.find('ll-progress').value,40);f.find('ll-reading-actions').children[1].onclick();assert.deepEqual(f.nav,['pdfReader'])});
 test('Home next reads remain finite and respect existing eligibility',()=>{const rows=Array.from({length:12},(_,i)=>({b:{bookId:String(i),title:'Book '+i},t:{shelf:'to-read'},eligible:i!==0}));const f=fixture(rows);const cards=f.find('ll-rail').children;assert.equal(cards.length,6);assert.ok(cards.every(n=>n['aria-label']!=='Open Book 0'));});
+
+test('reading horizons use measured paired sessions and keep unknown lengths out of time filters',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40ReadingPace(sessions){'),b=h.indexOf('function sw952DiscoveryCandidates(',a);assert.ok(a>=0&&b>a);
+ const api=new Script(h.slice(a,b)+';({pace:sl40ReadingPace,horizon:sl40ReadingHorizon,match:sl40LengthMatches})').runInNewContext({});
+ assert.equal(api.pace([{pages:10,minutes:20}]),null);
+ assert.equal(api.pace([{pages:2,minutes:2},{pages:2,minutes:2}]),null);
+ const pace=api.pace([{pages:30,minutes:30},{pages:15,minutes:15},{pages:500,minutes:0},{pages:Infinity,minutes:10}]);
+ assert.equal(pace.pagesPerHour,60);assert.equal(pace.samples,2);
+ assert.equal(api.horizon(180,pace),180);assert.equal(api.match('time-3',180,pace),true);assert.equal(api.match('time-3',181,pace),false);
+ assert.equal(api.match('time-6',0,pace),false);assert.equal(api.match('time-6',200,null),false);assert.equal(api.match('',0,null),true);
+ assert.equal(api.match('short',299,null),true);assert.equal(api.match('medium',300,null),true);assert.equal(api.match('long',501,null),true);
+ assert.match(h,/sl40LengthMatches\(len,pages,pace\)/);
+});
