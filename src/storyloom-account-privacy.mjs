@@ -21,7 +21,7 @@ function slPrivacyBoot(){
  if(profile&&profile.demo&&slPrivacyBound(profile,swNative)==='')return {profile,session:null};
  const local=slPrivacyGuest(swProfiles,active,guest,swNative);
  if(!swProfiles.some(p=>p.id===local.id))swProfiles.push(local);
- try{sessionStorage.removeItem('storyloom.accountSession.v40');swNative.setItem('sw8.profiles',JSON.stringify(swProfiles));swNative.setItem('storyloom.guestProfile',local.id);if(!(blocked&&account))swNative.setItem('sw8.active',local.id)}catch{}
+ try{sessionStorage.removeItem('storyloom.accountSession.v40');swNative.setItem('sw8.profiles',JSON.stringify(swProfiles));swNative.setItem('storyloom.guestProfile',local.id);if(!account)swNative.setItem('sw8.active',local.id)}catch{}
  return {profile:local,session:null};
 }
 
@@ -58,7 +58,7 @@ async function slPrivacyRouteAccount(account,remote,remember){
   if(slPrivacyLeaving||!sl63kCheck()||swNative.getItem('sw8.active')!==oldActive||swNative.getItem('sw8.profiles')!==oldProfiles)throw Error('Your library changed. Please sign in again.');
   if(!match){
    const empty={books:{},sessions:[],rereadDates:{},libraryBase:{books:[],series:[],version:8},goal:12};
-   const plan=data?slRC3RestorePlan(data,incoming,empty,empty.libraryBase,{}):{nextTracker:empty,nextOverrides:{}};
+   const copyGuest=!data&&document.getElementById('sl40GuestTransfer')?.checked===true;const guest=copyGuest?shelfwiseBackupPayload():null;const plan=data?slRC3RestorePlan(data,incoming,empty,empty.libraryBase,{}):guest?slRC3RestorePlan(guest,validateShelfwiseBackup(guest),empty,empty.libraryBase,{}):{nextTracker:empty,nextOverrides:{}};
    for(const [k,v] of [['shelfwise.tracker.v1',JSON.stringify(plan.nextTracker)],['seriesShelf.v5.overrides',JSON.stringify(plan.nextOverrides)],['storyloom.cloud.boundAccount',accountId]]){if(swNative.getItem(prefix+k)!==null)throw Error('Account library already exists.');swNative.setItem(prefix+k,v);written.push(prefix+k)}
    swNative.setItem('sw8.profiles',JSON.stringify([...swProfiles,target]));
   }
@@ -121,6 +121,7 @@ export function applyAccountPrivacy(html){
  patch("for(const p of swProfiles){let b=document.createElement('button');b.textContent=p.name+(p.id===swProfile.id?' (active)':'');","for(const p of slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative)){let b=document.createElement('button');b.textContent=slPrivacyBound(swProfile,swNative)?'My library':p.name+(p.id===swProfile.id?' (active)':'');");
  patch("function sw957SwitchProfile(id){if(id===swProfile.id)return false;","function sw957SwitchProfile(id){if(id===swProfile.id)return false;const p=swProfiles.find(x=>x.id===id);if(!p||slPrivacyBound(p,swNative)!==''||slPrivacyBound(swProfile,swNative)!==''){alert('Sign in or sign out to change account libraries.');return false;}");
  patch("function sw8Create(name,demo=false){","function sw8Create(name,demo=false){if(slPrivacyBound(swProfile,swNative)!==''){alert('Your account has one library. Sign out to use guest mode.');return;}");
+ patch('<button id="sl997Connect">Sign in &amp; unlock</button>','<label class="sw7-controls"><input id="sl40GuestTransfer" type="checkbox"> Copy my guest books and reading history if this account has no library yet</label><p class="muted">Your guest library stays on this browser. Local PDF files are not copied.</p><button id="sl997Connect">Sign in &amp; unlock</button>');
  patch("function sw8Start(){","function sw8Start(){if(slPrivacyBound(swProfile,swNative)!==''){alert('Your account has one library.');return;}");
  patch("JSON.stringify([{id:'fresh',name}])","JSON.stringify(swProfiles.map(p=>p.id==='fresh'?{...p,name}:p))");
  patch("function sl63kWrite(k,v,remove=false){","function sl63kWrite(k,v,remove=false){if(slPrivacyLeaving)throw Error('Library is closed.');");
