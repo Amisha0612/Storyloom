@@ -82,6 +82,8 @@ export function applyEditorial(html,css){
  new Script(replacement);html=html.slice(0,a)+replacement+html.slice(b);
  const names=[["'Favourite authors'","'Following authors'"],["'Favourites first'","'Following first'"],["'Remove favourite author '","'Unfollow author '"],["'Favourite author '","'Follow author '"]];
  for(const [a,b] of names)html=html.replace(a,b);
+ html=html.replaceAll("'♥ Favourite author'","'Following author'").replaceAll("'♡ Favourite author'","'Follow author'").replace("+' favourites';grid.replaceChildren()","+' followed';grid.replaceChildren()");
+
  }
  // Reader-controlled discovery: one exclusion rule shared by recommendations and Surprise Me.
  if(html.includes('function sw952DiscoveryCandidates(')){
