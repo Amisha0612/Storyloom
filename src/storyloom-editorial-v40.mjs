@@ -101,6 +101,25 @@ export function applyEditorial(html,css){
 `;
  html=html.slice(0,at)+helper+html.slice(at);
  }
+
+ if(html.includes('function render(){')){
+ const marker='bs=bookSort(bs);document.getElementById';
+ assert.equal(html.split(marker).length,2,'Smart shelves filter anchor');
+ html=html.replace(marker,"bs=bs.filter(b=>sl40SmartMatches(b,document.getElementById('sl40SmartShelf')?.value||'all',localDateString()));"+marker);
+ const at=html.indexOf('function render(){');
+ const helper=String.raw`function sl40SmartMatches(b,mode,today){
+ if(mode==='all')return true;
+ if(['owned','borrowed','wishlist'].includes(mode))return b.ownership===mode;
+ if(mode==='short')return b.shelf==='to-read'&&Number(b.pages)>0&&Number(b.pages)<300;
+ if(mode==='unrated')return b.shelf==='read'&&!(Number(b.rating)>0);
+ if(!['due','overdue'].includes(mode)||b.ownership!=='borrowed'||!b.returnDue||!validTrackerDate(b.returnDue))return false;
+ if(mode==='overdue')return b.returnDue<today;
+ const days=(Date.parse(b.returnDue+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000;
+ return days>=0&&days<=7;
+ }
+`;
+ html=html.slice(0,at)+helper+html.slice(at);
+ }
  // A manual session may be recorded without a catalogue title. Keep the existing
  // timer and PDF callers: they explicitly fill duration/pages after opening.
  if(html.includes('function openSession(){')){
@@ -234,6 +253,17 @@ export function applyEditorial(html,css){
  }
  }
 
+
+ // One library filter, with useful automatic shelves and loan status.
+ if(libraryToolsPage){
+ const header=libraryToolsPage.querySelector('.sectionhead'),grid=D.getElementById('bookGrid');
+ if(header&&grid){
+ const label=D.createElement('label');label.className='sl40-smart-shelf';label.textContent='My shelves ';
+ const select=D.createElement('select');select.id='sl40SmartShelf';select.setAttribute('aria-label','My shelves');
+ for(const [v,n] of [['all','All books'],['owned','Owned'],['borrowed','Borrowed'],['wishlist','Wishlist'],['due','Returns due within 7 days'],['overdue','Overdue returns'],['short','Short unread books'],['unrated','Finished, not rated']]){const o=D.createElement('option');o.value=v;o.textContent=n;select.append(o)}
+ label.append(select);header.append(label);select.onchange=()=>{shelfwisePages.books=1;render()};
+ }
+ }
  const update=()=>{for(const id of roots){const grid=D.getElementById(id);if(!grid||!grid.getClientRects().length)continue;for(const tile of grid.querySelectorAll(':scope > .tile')){const cover=tile.querySelector('.bookcover'),action=tile.querySelector('.tilefoot button');if(!cover||!action||cover.dataset.sl40Action)continue;cover.dataset.sl40Action='true';const button=D.createElement('button');button.type='button';button.className='sl40-cover-action';button.setAttribute('aria-label','View '+(tile.querySelector('h3')?.textContent||'book'));while(cover.firstChild)button.append(cover.firstChild);cover.append(button);button.onclick=()=>action.click()}}};
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
  for(const id of roots){const grid=D.getElementById(id);if(grid)new MutationObserver(schedule).observe(grid,{childList:true})}
