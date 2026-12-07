@@ -282,3 +282,61 @@ Maintain this single cumulative tracker for every user-requested current change,
 - 6979822: Journal-scoped normal-flow sizing, inline-size containment, control wrapping, constrained moved highlight editor; no document-level clipping or disabled zoom. Candidate repair, not yet verified.
 - 0f99ae9: browser fixture closes the second guest tab before writes and explicitly checks save, shared guard, storage and active-session state; adds internal Journal geometry diagnostics. Existing failure assertions retained.
 - All prior pending items retained, including explicit guest migration, real two-device/account sync, Smart Shelf sync, local-at-rest privacy, active edition switching, tandem reading, advanced sessions, release following/monitoring, catalogue maintenance, full theme and duplicate review. Community reviews and Why Storyloom deferred. EPUB native reader is a future major batch, after existing regressions are cleared. No production promotion or private data mutation.
+
+
+## Recommended release sequence
+Keep a single cumulative development branch and promote only the newest fully verified release. Do not create separate user-facing pages for overlapping features.
+
+| Order | Release | Scope and exit gate |
+|---|---|---|
+| 1 | Core completion | Existing regressions, privacy, explicit guest migration, account restore, Smart Shelf sync, page-by-page responsive and visual review, unfinished functionality. All release gates pass before promotion. |
+| 2 | Reading Edition | Native EPUB and unified PDF/EPUB Reader, format/edition-specific positions, active edition switching, tandem reading, session pause/resume and notes. Preserve existing PDFs and history. |
+| 3 | Independent catalogue | Reviewed deduplication, author bibliographies, metadata coverage, series accuracy and rights/attribution. Separate data maintenance from UI deployment. |
+| 4 | Public launch experience | Original public Why Storyloom page, feature comparisons, marketing landing page and new-reader onboarding; only verified feature claims. |
+| 5 | Community Edition | Community reviews, author/series following and notifications, moderation and privacy. Verified release monitoring and reminders may be implemented earlier where needed for personal reading. |
+
+## Major page-by-page aesthetic and core completion batch
+- Workflow [47810221092](https://github.com/Amisha0612/Storyloom/actions/runs/47810221092) failed the cumulative build at 58/59 release tests (Undo fixture lacked browser window). ee9216b supplied the window fixture and asserted the shared guard identity.
+- Workflow [47818171401](https://github.com/Amisha0612/Storyloom/actions/runs/47818171401) passed cumulative build but remained 169/176 browser checks. Internal geometry identified an exact 90px excess in the Journal header at every width. The legacy global header:after decorative circle has right:-90px. The native shelf editor assignment also overrides the early addToCustomShelf replacement; the previous picker never became active.
+- f4fe681 consolidates searchable multi-book selection into the final native collection editor (same add/view dialog, retain rename, removal, drag and arrow reordering, stale-owner/save guards and focus return). d45dd12 removes the inherited Journal header ornament at its source and styles the actual shelf editor. e13d9ee updates the browser check to exercise that editor and verify the portable Smart Shelf backup. The former detached picker is superseded. Rerun required.
+- 873d19a / 113bfd6: named Smart Shelf definitions now stored in validated tracker data included in the existing library backup, with legacy device-local read fallback, explicit save migration, failed-save rollback and stale-edit detection. Selected shelf remains device-local. a17e143 adds validation and persistence regression coverage. Real two-device cloud transfer and conflict handling require acceptance testing; do not label sync verified.
+
+### Individual page aesthetic register
+Each page must receive its own inspection and be marked verified only after rendered light/dark and supported-theme checks with empty and populated data at 320, 360, 390, 1024, 1280, 1440px. Review alignment, gaps, content width, readable typography, touch/keyboard interaction, scroll boundaries, duplication, primary actions and meaningful empty states. No global overflow masking or disabling zoom. Source polish in 7b47e3b / d45dd12 is not visual sign-off.
+
+| Page / surface | Identity and changes in this batch | Acceptance |
+|---|---|---|
+| Home | Reading desk: one featured gradient surface, quiet statistics, unboxed vertical recent finishes | Source refined; rendered pending |
+| Library | Cover-led bookshop, cover rhythm, restrained actions, automatic shelves | Source refined; populated interaction pending |
+| Standalone | Same canonical Library filter, no duplicate grid | Shared source refinement; independent route QA pending |
+| Bookshelf | Personal shelves and one native multi-book editor | Editor upgraded; rendered pending |
+| Favourites | Personal cover gallery | Existing layout retained; dedicated review pending |
+| Book tiers | Compact ranked shelves | Source refined; rendered pending |
+| Discover | Editorial recommendations, readable introduction, quieter preferences | Source refined; rendered pending |
+| Collections | Exhibition plates with varied theme tints, restrained copy | Source refined; rendered pending |
+| Collection details | Cover exhibition, native actions | Source refined; rendered pending |
+| Series | Chronological rows, cover plates and progress rather than Library-like boxed cards | Source refined; rendered pending |
+| Completed series | Same series visual language, distinct status | Source refined; rendered pending |
+| Missing books | Spaced progress toolbar and reading gaps | Source refined; rendered pending |
+| Series map/explorer | Existing relationship map | Dedicated review pending |
+| Series details | Unboxed reading-order rows | Source refined; rendered pending |
+| Authors | Portrait-led directory and spotlight | Source refined; rendered pending |
+| Author bibliography | Native dialog | Dedicated review pending |
+| Book details | Open facts, readable synopsis, edition disclosure | Source refined; rendered pending |
+| PDF Reader | Calmer setup, no canvas changes | Source refined; rendered pending |
+| Queue | Unboxed ordered rows | Source refined; rendered pending |
+| Planner | Compact planning controls | Source refined; rendered pending |
+| Reading Journal | Literary notebook, remove inherited masthead decoration | Root-cause repair committed; rerun pending |
+| Reading Journey | Quiet metric hierarchy | Source refined; rendered pending |
+| Insights | Analytical typography and open metrics | Source refined; rendered pending |
+| Reading DNA | Reading profile with restrained narrative surface | Source refined; rendered pending |
+| Calendar | Legible date cells | Source refined; rendered pending |
+| Year in Books / comparison | Real yearly records, open year surfaces | Source refined; each rendered review pending |
+| Awards | Distinct milestone surfaces | Source refined; rendered pending |
+| Settings | Simple grouped preferences | Source refined; rendered pending |
+| Appearance | Theme consistency | Dedicated theme-by-theme review pending |
+| Undo | Plain chronological restore rows | Source refined; fixture corrected; rendered pending |
+| Help | Concise guide sections and primary actions | Source refined; rendered pending |
+| Navigation / Quick Find / add-import | Existing shared flows | Dedicated interaction and visual review pending |
+
+- Remaining: verify all seven previously observed failures on newest cumulative head, guest transfer, real account and multi-device sync, local-at-rest privacy, edition switching, tandem reading, advanced sessions, catalogue repairs and full visual/duplication review. No production promotion or personal data mutation.
