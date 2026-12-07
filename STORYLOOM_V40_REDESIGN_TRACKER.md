@@ -174,8 +174,8 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 | R03 | Migration assistant | P0 | Planned | Preview mapping/conflicts; preserve dates, rereads, IDs and backup |
 | R04 | Edition manager | P0 | Planned | Change edition without duplicating works or losing history |
 | R05 | Catalogue/search reliability | P0 | Ongoing | Accurate identities, fast results, verified sources |
-| R06 | Series Concierge | P1 | Planned | Separate publication and reading status, correct next unread, abandoned/followed |
-| R07 | Release Radar | P1 | Planned | Verified dates, postponements, optional reminders; no guessed release dates |
+| R06 | Series Concierge | P1 | Core implemented; QA pending | Separate publication and reading status, correct next unread, abandoned/followed |
+| R07 | Release Radar | P1 | Saved evidence and watchlist integrated; QA pending | Verified dates, postponements, optional reminders; no guessed release dates |
 | R08 | Advanced Reading Desk | P1 | Core metrics/history implemented; QA pending | Personal pace/remaining time, progress, pause/reread, timer/PDF integration |
 | R09 | Bulk library operations | P1 | Planned | Multi-select, preview, atomic changes, rollback |
 | R10 | Smart Shelves | P1 | Planned | Saved rule filters and deterministic membership |
@@ -197,3 +197,9 @@ Research basis: qualitative Reddit discussions, competitor reviews and feature r
 - 1c13250: responsive diagnostics and recent-session styling.
 - 6a0c5f4: regression cases for measured pace, recent history, findings and unchanged input rows. Tests not yet verified by CI.
 - Remaining: browser acceptance, missing synopsis/series evidence checks, reviewed repair/undo workflow, pause/reread and edition-aware speed improvements. Next combined batch: Series Concierge + Release Radar, using verified publication evidence only.
+
+### Combined batches 03 + 04 — Series Concierge and Release Radar
+- 92c7623 / 8e6e136: native Series page optional Concierge, reading-path categories, next title, series detail navigation, saved announcements with HTTPS source links, chronological personal watchlist with date validation. No change to automatic recommendations or personal data. No inferred dates, live monitoring or follow notifications.
+- 95a4c3b: responsive theme-aware controls and rows.
+- a8d865f: regression fixture for classification, abandoned exclusion, date ordering and unchanged tracker data; execution pending.
+- Previous workflow 47798299254 passed cumulative build; browser stage remained pending at inspection. Next: Library Power Tools + Edition Manager with preview/rollback. Production held.
