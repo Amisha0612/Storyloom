@@ -572,3 +572,72 @@ html body #sw7Extra .sl-review-journal .sl40-journal-highlights{
 html body #sw7Extra .sl-review-journal .highlight-form label{white-space:normal!important;overflow-wrap:anywhere}
 html body #sw7Extra .sl-review-journal :is(img,svg,canvas){max-inline-size:100%}
 html body #sw7Extra .sl-review-journal .feature-row button{white-space:normal!important;min-height:40px}
+
+
+/* V40 page-by-page art direction: native content, distinct compositions. */
+/* Home — a reading desk, with one featured surface and quieter supporting content. */
+#ll-new .ll-desk{align-items:start}
+#ll-new .ll-current{background:linear-gradient(135deg,color-mix(in srgb,var(--paper) 89%,var(--accent)),var(--paper))!important;border:0!important;box-shadow:none!important;border-radius:18px!important;padding:clamp(18px,3vw,30px)!important}
+#ll-new .ll-current-copy{align-content:start}
+#ll-new .ll-stats{align-content:start}
+#ll-new .ll-metric{border:0!important;box-shadow:none!important;background:transparent!important}
+#ll-new .ll-public-volume,#ll-new .ll-volume{border-radius:5px 9px 9px 5px}
+html body #readingPage #recentFinished .readingrow{border:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding-block:12px!important}
+/* Library & Standalone — a bookstore shelf, with a deliberate title/cover rhythm. */
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .bookcover{box-shadow:0 5px 12px color-mix(in srgb,var(--ink) 10%,transparent)!important}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .booktitle{font-size:clamp(15px,1.5vw,18px)!important;line-height:1.3!important}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .tilefoot button.secondary{border-color:transparent!important;box-shadow:none!important;background:transparent!important;padding-inline:0!important;text-decoration:underline;text-underline-offset:3px}
+html body main.sl40-editorial #booksPage>.sectionhead{padding-block-end:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.sl40-smart-rules[open]{padding:16px!important;border:0!important;background:color-mix(in srgb,var(--paper) 95%,var(--accent));border-radius:12px}
+/* Discover — an editorial recommendation surface, not another bookshelf toolbar. */
+html body #discoverPage .sw870-hero{max-width:75ch}
+html body #discoverPage .sw870-hero p{line-height:1.65;max-width:62ch}
+html body #discoverPage .sl982-mood-results{padding-block:20px!important;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important}
+html body #discoverPage .sl40-discover-preferences{margin-block:12px 22px}
+/* Collections — exhibition plates, using alternating subtle theme tints rather than card frames. */
+html body .sl-editorial-grid .sl-editorial-card:nth-child(3n+2) .sl-editorial-cover-strip{background:color-mix(in srgb,var(--paper) 94%,var(--ink))!important}
+html body .sl-editorial-grid .sl-editorial-card:nth-child(3n+3) .sl-editorial-cover-strip{background:color-mix(in srgb,var(--paper) 96%,var(--accent))!important}
+html body .sl-editorial-grid .sl-editorial-copy{padding:14px 0 8px!important}
+html body .sl-v2-collection-dialog .sl-editorial-collection-hero{border-radius:12px!important}
+html body .sl-v2-collection-dialog .sl-v2-collection-book{align-self:start}
+/* Series & completed series — chronological, horizontal rows, not a duplicate Library grid. */
+html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{background:transparent!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,transparent)!important;border-radius:0!important;padding:18px 0!important;box-shadow:none!important}
+html body main.sl40-editorial :is(#seriesGrid,#completeGrid) .coverwall{background:color-mix(in srgb,var(--paper) 94%,var(--accent))!important;border-radius:10px!important}
+html body main.sl40-editorial #missingPage .sl983-progress-head{margin-block:8px 20px;gap:12px}
+html body #backdrop #mBookGrid>.bookmini{border-radius:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 11%,transparent)!important;background:transparent!important}
+ /* Authors — portrait-led literary directory. */
+html body #sl59Authors .sl-editorial-author-spotlight{background:linear-gradient(120deg,color-mix(in srgb,var(--paper) 90%,var(--accent)),var(--paper))!important;border-radius:16px!important}
+html body #sl59Authors .sl59-avatar{border-radius:50%!important;overflow:hidden}
+html body #sl59Authors .sl59-card .sl59-name-action{letter-spacing:-.015em}
+/* Reader & dossier — calm text surfaces; never restyle the actual PDF canvas. */
+html body #pdfReaderPage .pdf-side{border-radius:12px!important;padding:clamp(14px,2vw,22px)!important}
+html body #pdfReaderPage .pdf-side :is(h2,h3){font-family:Georgia,serif;font-weight:400}
+html body #bookDetailsBackdrop #bookDetailsDescription:not([hidden]){max-width:72ch;line-height:1.75}
+html body #bookDetailsBackdrop #bookDetailsFacts .book-details-fact{background:transparent!important;box-shadow:none!important}
+html body #bookDetailsBackdrop #sl40EditionInfo{padding-block:14px}
+/* Journal — personal notebook: narrow prose, one editor, no dashboard tiles. */
+html body #sw7Extra .sl-review-journal :is(.sl-review-card,.sl40-journal-entry,.sl40-journal-thoughts){line-height:1.65}
+html body #sw7Extra .sl-review-journal :is(.sl-review-card,.sl40-journal-entry) :is(p,small){max-width:72ch}
+html body #sw7Extra .sl-review-journal .highlight-form textarea{min-height:108px;resize:vertical}
+html body #sw7Extra .sl-review-journal .sl40-journal-highlights{margin-block-start:28px!important}
+/* Insights & Journey — data hierarchy, not decorative frames. */
+html body #insightStats .hubcard{background:transparent!important;border:0!important;border-inline-start:2px solid color-mix(in srgb,var(--accent) 55%,var(--paper))!important;border-radius:0!important;box-shadow:none!important}
+html body #sw7Extra .sl106-sticker{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+html body #sw7Extra .sw975-dna-story{border-radius:12px!important;line-height:1.65}
+html body #sw7Extra .sl40-monthly-metric strong{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+/* Secondary surfaces retain different purposes: queue, calendar, tiers, awards, settings. */
+html body #sw7Extra .sw37-queue-row:not(.sl978-dragging){border-radius:0!important;padding-block:16px!important}
+html body #sw7Extra .sl995-tier-row{border-radius:8px!important;padding:12px!important}
+html body #sw7Extra .sl995-plan-form{border-radius:12px!important;padding:clamp(14px,2.4vw,24px)!important}
+html body #sw7Extra .sw7-day{border-radius:6px!important;font-variant-numeric:tabular-nums}
+html body #sw7Extra .sl983-yearcard{background:transparent!important;border:0!important;border-block-start:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+html body #sw7Extra .sw37-awards .sw37-card{background:color-mix(in srgb,var(--paper) 95%,var(--accent))!important;border-radius:12px!important}
+html body #sw7Extra .sl104-setting-card{border-radius:0!important}
+html body #sw7Extra .sl104-setting-card p{max-width:60ch;line-height:1.55}
+html body #sw7Extra .sl987-help-hero{padding:clamp(16px,3vw,30px)!important}
+html body #sw7Extra .sl983-guide section{padding-block:14px!important;border-bottom:1px solid var(--line)!important}
+html body #sw7Extra #sw7UndoList .sw7-row{border-bottom:1px solid var(--line)!important;border-radius:0!important}
+@media(min-width:1051px){html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{grid-template-columns:minmax(100px,.72fr) minmax(0,1.28fr)!important}}
+@media(max-width:760px){#ll-new .ll-current{padding:16px!important}html body #sw7Extra .sl-review-journal .sl40-journal-highlights{margin-block-start:20px!important}html body #sw7Extra .sl995-tier-row{padding:8px!important}html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{padding-block:14px!important}html body #insightStats .hubcard{padding:12px!important}}
+@media(max-width:380px){html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){#ll-new .ll-current,html body .sl-editorial-grid .sl-editorial-card{animation:none!important;transition:none!important}}
