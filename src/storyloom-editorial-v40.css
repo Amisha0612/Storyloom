@@ -717,3 +717,10 @@ html body #sl40PdfSession strong,html body #sl40PdfSession small{flex-basis:100%
 html body #sl40PdfSession small:empty{display:none}
 html body #sl40PdfSession button{min-height:44px;white-space:normal;max-width:100%}
 @media(max-width:480px){.sl40-concierge-actions{justify-content:start}.sl40-concierge-actions button{flex:1 1 auto}html body #sl40PdfSession button{flex:1 1 110px}}
+
+/* Mobile Add Book: reserve the backdrop's 8px outer padding on both edges.
+   The previous max-height was 100dvh, which pushed the top above the viewport. */
+@media(max-width:760px){
+ html body #addBookBackdrop{box-sizing:border-box!important;align-items:flex-end!important;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}
+ html body #addBookBackdrop>.tracker-modal{height:auto!important;min-height:0!important;max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain}
+}
