@@ -967,3 +967,17 @@ html body main.sl40-editorial #booksPage>.sectionhead>div:not(.sl40-library-titl
  html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead){row-gap:12px!important}
  html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>div:first-child>p,html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>p{font-size:13px!important;line-height:1.6!important;max-width:100%!important;margin-top:6px!important}
 }
+
+/* Library screenshot review: remove sideways intro offset, align controls and compact mobile. */
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-description{display:block!important;grid-column:1/-1!important;justify-self:stretch!important;text-align:left!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-description>p{margin:0!important;text-align:left!important;max-width:76ch!important}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-title .sl981-add{border-radius:10px!important}
+html body main.sl40-editorial #booksPage .sl40-library-filter .sl40-smart-shelf select{width:100%!important;margin:0!important;font-weight:400!important}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-filters{row-gap:8px!important}
+html body main.sl40-editorial #booksPage .sl40-library-filter select{height:44px!important}
+@media(max-width:760px){
+ html body main.sl40-editorial #booksPage>.sectionhead{gap:10px!important;margin-bottom:12px!important;padding-bottom:12px!important}
+ html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body main.sl40-editorial #booksPage .sl40-library-filter:has(#sl40SmartShelf){grid-column:1/-1!important;width:100%!important}
+ html body main.sl40-editorial #booksPage #bookGrid .bookcover{max-width:100%!important;width:100%!important;margin-inline:0!important}
+}
