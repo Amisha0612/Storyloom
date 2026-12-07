@@ -456,7 +456,15 @@ export function applyEditorial(html,css){
  const caption=D.createElement('p');caption.className='sl-atlas-public-note';caption.textContent='Explore these series without adding them to your library.';head.append(caption);
  const cols=D.createElement('div');cols.className='sl-atlas-columns';for(const label of ['Series','Publication status','Your progress','Next book','']){const span=D.createElement('span');span.textContent=label;cols.append(span)}grid.before(cols);
  const guest=D.createElement('button');guest.type='button';guest.className='sl-atlas-explore';guest.textContent='Explore a series';guest.onclick=()=>{const search=D.getElementById('search');if(search)search.focus();grid.scrollIntoView({block:'start'})};head.append(guest);
- seriesPage.addEventListener('click',e=>{const b=e.target.closest?.('[data-atlas-series]');if(b)openSeries(b.dataset.atlasSeries)});
+ const scope=D.createElement('div');scope.className='sl-atlas-scope';scope.setAttribute('role','group');scope.setAttribute('aria-label','Series collection');
+ for(const [value,label] of [['library','My series'],['public','Explore series']]){const b=D.createElement('button');b.type='button';b.className='secondary';b.dataset.atlasScope=value;b.textContent=label;scope.append(b)}
+ (toolbar||head).prepend(scope);
+ const selectScope=value=>{seriesPage.dataset.atlasScope=value;D.getElementById('search').value='';D.getElementById('shelfFilter').value='all';sl62dSeriesFilter='all';shelfwisePages.series=1;render()};
+ const syncScope=()=>{const active=seriesPage.dataset.atlasPublic==='true'?'public':'library';for(const b of scope.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.atlasScope===active))};
+ new MutationObserver(syncScope).observe(seriesPage,{attributes:true,attributeFilter:['data-atlas-public']});syncScope();
+ guest.onclick=()=>selectScope('public');
+ seriesPage.addEventListener('click',e=>{const b=e.target.closest?.('[data-atlas-series]'),scopeBtn=e.target.closest?.('[data-atlas-scope]');if(b)openSeries(b.dataset.atlasSeries);else if(scopeBtn?.tagName==='BUTTON')selectScope(scopeBtn.dataset.atlasScope);else if(e.target.closest?.('[data-atlas-reset]')){D.getElementById('search').value='';D.getElementById('shelfFilter').value='all';sl62dSeriesFilter='all';shelfwisePages.series=1;render()}});
+
  }
  }
  if(seriesDialog){
