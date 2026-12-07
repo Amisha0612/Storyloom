@@ -513,3 +513,16 @@ html body main.sl40-editorial .sl40-library-tools{margin:0 0 24px;padding:0 0 14
 /* Repair measured 320px overflow at the controls, not by clipping the document. */
 @media(max-width:480px){html body main.sl40-editorial #booksPage>.sectionhead>div,html body main.sl40-editorial #booksPage .sl40-smart-shelf,html body main.sl40-editorial #booksPage .sl40-smart-rules{min-width:0!important;max-width:100%!important;box-sizing:border-box}html body main.sl40-editorial #booksPage>.sectionhead :is(select,input,button){min-width:0!important;max-width:100%!important;box-sizing:border-box;white-space:normal}html body main.sl40-editorial #missingPage .sl983-progress-head{display:flex!important;flex-wrap:wrap!important;gap:8px;min-width:0!important}html body main.sl40-editorial #missingPage .sl983-progress-head label{display:flex;flex-wrap:wrap;gap:8px;max-width:100%;min-width:0}html body main.sl40-editorial #sl983ProgressSort{min-width:0!important;max-width:100%!important;box-sizing:border-box}html body main.sl40-editorial #booksPage :is(.sl40-library-tools,.sl40-library-tools .panel){min-width:0!important;max-width:100%!important;box-sizing:border-box}}
 .sl40-edition-list button{min-height:44px;justify-self:start;max-width:100%;white-space:normal}
+
+/* One journal: personal writing, not a second analytics dashboard. */
+.sl40-journal-retired,.sl-review-journal [hidden]{display:none!important}
+.sl-review-journal .sl-review-stats,.sl-review-journal .sl-review-distribution{display:none!important}
+.sl-review-journal .sl-review-card{border:0!important;border-bottom:1px solid var(--line)!important;background:transparent!important;border-radius:0!important;padding:18px 0!important;box-shadow:none!important}
+.sl-review-journal .sl-review-list{gap:0!important}
+.sl40-journal-thoughts,.sl-review-journal>.sl40-journal-highlights{margin:26px 0 0!important;padding:20px 0!important;border:0!important;border-top:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;min-width:0}
+.sl40-journal-thoughts h3{font:400 clamp(23px,3vw,29px)/1.25 Georgia,serif;margin:0 0 12px}
+.sl40-journal-link{min-height:44px}
+.sl-review-journal .highlight-form{display:flex;flex-wrap:wrap;gap:8px}
+.sl-review-journal .highlight-form :is(input,select,textarea,button){min-width:0;max-width:100%;box-sizing:border-box;min-height:44px}
+.sl-review-journal .highlight-form textarea{flex:1 1 100%}
+@media(max-width:480px){.sl-review-journal .highlight-form :is(select,input:not([type=checkbox]),textarea){width:100%;max-width:100%!important}}
