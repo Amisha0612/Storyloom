@@ -54,3 +54,36 @@ html body #bookDetailsBackdrop .book-details-cover{background:transparent!import
 @media(max-width:760px){html body main.sl40-editorial :is(#bookGrid,#standaloneGrid){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}html body main.sl40-editorial :is(#seriesGrid,#completeGrid){grid-template-columns:1fr!important}html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{grid-template-columns:minmax(85px,.7fr) minmax(0,1.3fr)}html body main.sl40-editorial #pdfReaderPage .pdf-layout{grid-template-columns:1fr}html body main.sl40-editorial #sl59Authors .sl59-grid{grid-template-columns:1fr!important}html body #bookDetailsBackdrop .book-details-modal{width:100%!important;border-radius:14px 14px 0 0!important}}
 @media(max-width:420px){html body main.sl40-editorial :is(#bookGrid,#standaloneGrid){grid-template-columns:repeat(2,minmax(0,1fr))!important}html body main.sl40-editorial :is(#seriesGrid,#completeGrid)>.sw868-series{grid-template-columns:1fr}html body main.sl40-editorial #insightStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){main.sl40-editorial .sl40-cover-action{transition:none!important;animation:none!important}}
+
+/* Reference-led page identities: editorial collections, chronological series and practical secondary views. */
+html body .sl-editorial-hub{max-width:100%;min-width:0;box-sizing:border-box;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body .sl-editorial-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(18px,2.6vw,32px)!important;align-items:start}
+html body .sl-editorial-grid .sl-editorial-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;min-height:0!important;padding:0!important;gap:0!important;overflow:hidden;border:0!important;box-shadow:none!important;border-radius:14px!important;background:color-mix(in srgb,var(--paper) 96%,var(--ink))!important;color:var(--ink)!important}
+html body .sl-editorial-grid .sl-editorial-cover-strip{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:clamp(14px,2vw,24px)!important;min-height:0!important;background:color-mix(in srgb,var(--paper) 89%,var(--accent))!important}
+html body .sl-editorial-grid .sl-editorial-cover-strip .sl-editorial-cover{flex:1 1 0;max-width:102px;min-width:0;width:auto!important;height:auto!important;aspect-ratio:2/3;border-radius:4px!important;overflow:hidden}
+html body .sl-editorial-grid .sl-editorial-copy{padding:18px!important;min-width:0;gap:7px;overflow-wrap:anywhere}
+html body .sl-editorial-grid .sl-editorial-copy :is(h3,strong){font:400 clamp(18px,2vw,23px)/1.25 Georgia,serif!important;color:var(--ink)!important;white-space:normal}
+html body #sl59Authors .sl59-card{grid-template-columns:64px minmax(0,1fr) auto!important;align-items:start!important;gap:12px!important;padding:16px!important;background:color-mix(in srgb,var(--paper) 97%,var(--ink))!important}
+html body #sl59Authors .sl59-name-action{font:400 19px/1.25 Georgia,serif!important;white-space:normal;overflow-wrap:anywhere}
+html body #sl59Authors .sl-editorial-author-letters{gap:5px!important}
+html body #sl59Authors .sl-editorial-author-letters button:not([aria-pressed=true]){background:transparent!important;border:0!important;box-shadow:none!important}
+html body #backdrop #mBookGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;position:relative;padding-inline:0!important;align-items:start}
+html body #backdrop #mBookGrid>.bookmini{display:grid!important;grid-template-columns:90px minmax(0,1fr)!important;gap:18px!important;align-items:start!important;min-width:0;min-height:0!important;padding:16px!important;border:0!important;border-radius:12px!important;background:color-mix(in srgb,var(--paper) 95%,var(--ink))!important;box-shadow:none!important}
+html body #backdrop #mBookGrid .miniimg{width:90px!important;height:135px!important;aspect-ratio:2/3;min-height:0!important;align-self:start;padding:0!important;background:transparent!important}
+html body #backdrop #mBookGrid .minibody{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px!important;padding:0!important}
+html body #backdrop #mBookGrid .minibody h4{flex-basis:100%;font:400 21px/1.2 Georgia,serif!important;margin:0;overflow-wrap:anywhere}
+html body #backdrop #mBookGrid .minibody p{flex-basis:100%;margin:0;line-height:1.5}
+html body #backdrop #mBookGrid .minibody :is(button,a){white-space:normal;overflow-wrap:anywhere}
+html body #sw7Extra :is(.sl995-board,.sl995-unranked,.sl995-plan-form,.sl995-plans){min-width:0;max-width:100%}
+html body #sw7Extra :is(.sl995-controls,.sw7-controls){display:flex;flex-wrap:wrap;align-items:center;gap:10px!important;margin-block:12px 20px}
+html body #sw7Extra :is(.sl995-controls,.sw7-controls) :is(input,select){max-width:100%;min-width:0}
+html body #sw7Extra :is(.sw7-calendar,.sl995-calendar){grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;min-width:0}
+html body #sw7Extra .sw7-day{min-width:0;min-height:42px;border:0!important;box-shadow:none!important;white-space:normal;padding:6px!important}
+html body #sw7Extra .sw7-day.has{background:color-mix(in srgb,var(--paper) 75%,var(--accent))!important;color:var(--ink)!important}
+html body #sw7Extra #sw7History{margin-top:20px}
+html body #sw7Extra .sw7-row{min-width:0;overflow-wrap:anywhere}
+html body #sw7Extra .sw7-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr))!important;gap:16px!important}
+html body #sw7Extra .sw7-book{border:0!important;box-shadow:none!important;background:transparent!important}
+html body #sw7Extra .sl987-help-hero{background:color-mix(in srgb,var(--paper) 94%,var(--ink))!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+@media(max-width:1050px){html body .sl-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){html body .sl-editorial-grid{grid-template-columns:1fr!important;gap:20px!important}html body .sl-editorial-grid .sl-editorial-cover-strip{padding:16px!important}html body #sl59Authors .sl59-card{grid-template-columns:52px minmax(0,1fr) auto!important;padding:12px!important}html body #backdrop #mBookGrid>.bookmini{grid-template-columns:64px minmax(0,1fr)!important;gap:12px!important;padding:12px!important}html body #backdrop #mBookGrid .miniimg{width:64px!important;height:96px!important}html body #backdrop #mBookGrid .minibody h4{font-size:18px!important}html body #sw7Extra :is(.sw7-calendar,.sl995-calendar){gap:3px!important}html body #sw7Extra .sw7-day{font-size:11px;padding:3px!important}}
