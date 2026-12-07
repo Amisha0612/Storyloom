@@ -1117,3 +1117,34 @@ html body :is(#seriesPage,#backdrop .sl-atlas-detail) :is(button,a,summary):focu
  html body #backdrop #mBookGrid>.bookmini[data-atlas-ready="1"] .miniimg{width:48px!important;height:72px!important}
  html body #backdrop .sl-atlas-step{width:24px;height:24px}
 }
+
+/* Atlas review revision: paper-like editorial rhythm, no competing onboarding panels. */
+html body #seriesPage .sl-atlas-public-note{display:none!important}
+html body #seriesPage[data-atlas-guest="true"] .sl-atlas-public-note{display:block!important;font-size:13px;color:var(--muted);margin:4px 0!important}
+html body #seriesPage[data-atlas-guest="true"] > :is(.sl-page-guide,.sw-section-label){display:none!important}
+html body #seriesPage .sl-atlas-heading{min-height:160px;padding:26px 0 20px!important;align-content:start!important;gap:10px!important;border-bottom:1px solid var(--line)!important}
+html body #seriesPage .sl-atlas-heading::after{width:min(52%,500px);opacity:.66}
+html body #seriesPage .sl-atlas-heading h2{font-size:clamp(34px,4vw,56px)!important}
+html body #seriesPage .sl-atlas-heading>div{position:relative;z-index:1}
+html body #seriesPage .sl40-series-toolbar{margin:14px 0 8px!important}
+html body #seriesPage .sl-atlas-browse-tools,html body #backdrop #slAtlasRelationship{padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0}
+html body #seriesPage .sl-atlas-browse-tools>summary,html body #backdrop #slAtlasRelationship>summary{font:600 18px/1.35 Georgia,serif;cursor:pointer;min-height:36px;align-content:center}
+html body #seriesPage[data-atlas-view="index"] #seriesGrid>.sw868-series{padding:15px 8px!important;border-bottom:1px solid var(--line)!important}
+html body #seriesPage .sl-atlas-columns{padding:12px 8px!important;letter-spacing:.025em}
+html body #seriesPage .sl-atlas-series-name{grid-template-columns:48px minmax(0,1fr)}
+html body #seriesPage .sl-atlas-cover .cover-placeholder,html body #backdrop .sl-atlas-cover .cover-placeholder{background:linear-gradient(150deg,#244c63,#172c43)!important;color:#f2e9cb!important;border:1px solid #b6aa85!important;font:600 10px/1.3 Georgia,serif!important;text-align:center;overflow-wrap:anywhere}
+html body #seriesPage .sl-atlas-cover .cover-placeholder:not(:has(img))::before,html body #backdrop .sl-atlas-cover .cover-placeholder:not(:has(img))::before{content:"✦";display:block;font-size:15px;color:#d4c19b;margin-bottom:5px}
+html body #backdrop .sl-atlas-detail #mBookGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+html body #backdrop .sl-atlas-detail #mBookGrid>.bookmini{border:0!important;border-bottom:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important}
+html body #backdrop .sl-atlas-detail #mBookGrid>.bookmini:not(:last-child) .sl-atlas-step::after{content:"";position:absolute;left:50%;top:100%;height:82px;border-left:1px dashed color-mix(in srgb,var(--accent) 75%,transparent);pointer-events:none;z-index:-1}
+html body #backdrop .sl-atlas-detail .minibody{min-width:0;display:flex!important;flex-wrap:wrap!important;align-items:center;gap:6px 12px!important}
+html body #backdrop .sl-atlas-detail .minibody h4{flex-basis:100%;margin:0!important;font:600 clamp(17px,2vw,21px)/1.3 Georgia,serif;overflow-wrap:anywhere}
+html body #backdrop .sl-atlas-detail .minibody p{display:none!important}
+html body #backdrop .sl-atlas-detail .minibody .booklink{font-size:12px}
+@media(max-width:760px){
+ html body #seriesPage .sl-atlas-heading{min-height:120px;padding:16px 0!important}
+ html body #seriesPage .sl-atlas-heading::after{width:52%;opacity:.35}
+ html body #seriesPage .sl-atlas-series-name{grid-template-columns:42px minmax(0,1fr)}
+ html body #seriesPage .sl-atlas-row>div:not(:first-child){padding-left:52px}
+ html body #backdrop .sl-atlas-detail .minibody{gap:5px 8px!important}
+}
