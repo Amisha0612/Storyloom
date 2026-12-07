@@ -441,6 +441,42 @@ export function applyEditorial(html,css){
  if(radar){const heading=radar.querySelector('h2');if(heading)heading.textContent='Filter by reading path';const copy=radar.querySelector('.sectionhead p');if(copy)copy.textContent='Choose a reading status to filter your series.'}
  }
  }
+ // Atlas view mounts only inside Series, keeping existing navigation and filters.
+ if(seriesPage){
+ const head=seriesPage.querySelector(':scope > .sectionhead'),grid=D.getElementById('seriesGrid'),toolbar=seriesPage.querySelector('.sl40-series-toolbar');
+ if(head&&grid){
+ head.classList.add('sl-atlas-heading');const title=head.querySelector('h2');if(title)title.textContent='The Series Atlas';
+ const view=D.createElement('div');view.className='sl-atlas-view';view.setAttribute('role','group');view.setAttribute('aria-label','Series layout');
+ let preferred='index';try{preferred=swStorage.getItem('storyloom.series.atlasView')==='gallery'?'gallery':'index'}catch{}
+ const buttons=[];function choose(v){seriesPage.dataset.atlasView=v;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===v));try{swStorage.setItem('storyloom.series.atlasView',v)}catch{}}
+ for(const [v,label] of [['index','Atlas'],['gallery','Gallery']]){const b=D.createElement('button');b.type='button';b.className='secondary';b.dataset.view=v;b.textContent=label;b.onclick=()=>choose(v);view.append(b);buttons.push(b)}
+ (toolbar||head).append(view);choose(preferred);
+ const cols=D.createElement('div');cols.className='sl-atlas-columns';for(const label of ['Series','Publication status','Your progress','Next book','']){const span=D.createElement('span');span.textContent=label;cols.append(span)}grid.before(cols);
+ const guest=D.createElement('button');guest.type='button';guest.className='sl-atlas-explore';guest.textContent='Explore a series';guest.onclick=()=>{const search=D.getElementById('search');if(search)search.focus();grid.scrollIntoView({block:'start'})};head.append(guest);
+ seriesPage.addEventListener('click',e=>{const b=e.target.closest?.('[data-atlas-series]');if(b)openSeries(b.dataset.atlasSeries)});
+ }
+ }
+ if(seriesDialog){
+ const modal=seriesDialog.querySelector('.modal'),grid=D.getElementById('mBookGrid');
+ if(modal&&grid){
+ modal.classList.add('sl-atlas-detail');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','mTitle');
+ const head=modal.querySelector('.modalhead');head?.classList.add('sl-atlas-heading');const close=D.getElementById('close');if(close)close.textContent='Back to series';
+ const paint=()=>{
+ if(seriesDialog.style.display!=='flex'||!activeSeriesDetail)return;
+ const s=activeSeriesDetail,books=activeSeriesBooks,p=sl62dPath(s,books),next=slAtlasNext(p);
+ let hero=D.getElementById('slAtlasDetailHero');if(!hero){hero=D.createElement('section');hero.id='slAtlasDetailHero';head.after(hero)}
+ hero.replaceChildren();const E=(tag,cls,txt)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ const meta=E('div','sl-atlas-detail-meta'),status=E('span','sl-atlas-status',slAtlasStatus(p));status.dataset.status=p.publication==='verified_complete'?'complete':p.publication==='ongoing'?'ongoing':'uncertain';meta.append(status,E('span','',p.total?p.finished+' of '+p.total+' listed main books read':'Main order unconfirmed'),E('span','',p.missing+' missing main titles'));hero.append(meta);
+ if(next){const card=E('div','sl-atlas-next-card'),cover=E('span','sl-atlas-cover'),copy=E('div');cover.innerHTML=coverPlaceholder(next.book||{title:next.title,author:s.author},'M');copy.append(E('small','',p.verified?'Next in reading order':'Next listed book · publication not verified complete'),E('h3','',next.title),E('span','',next.owned?'In library':'Not in library'));const action=E('button','',next.owned?'View next book':'View book details');action.type='button';action.onclick=()=>openBookDetails(sl115BookKey(s,next));card.append(cover,copy,action);hero.append(card)}else hero.append(E('p','muted',!p.orderKnown?'Reading order needs verification. Review listed titles below.':p.next?sl62dLabels[p.state]||'Review your reading path.':p.publication==='ongoing'?'Caught up with listed books · awaiting publication':p.total?'All listed main books read.':'No confirmed reading order yet.'));
+ const extra=modal.querySelector('.sl40-series-extra'),summary=D.getElementById('sl62SeriesSummary'),review=D.getElementById('sl45SeriesTools');if(extra){if(summary&&summary.parentElement!==extra)extra.append(summary);if(review&&review.parentElement!==extra)extra.append(review)}
+ const filters=D.getElementById('sw897Filters');let filterBox=D.getElementById('slAtlasFilters');if(!filterBox){filterBox=E('details');filterBox.id='slAtlasFilters';filterBox.append(E('summary','','Filter reading order'));grid.before(filterBox)}if(filters&&filters.parentElement!==filterBox)filterBox.append(filters);
+ const shown=books.filter(x=>sw897Match(x,sw897Filter));grid.querySelectorAll(':scope > .bookmini').forEach((row,i)=>{const x=shown[i];if(!x||row.dataset.atlasReady)return;row.dataset.atlasReady='1';const step=E('span','sl-atlas-step',x.number==null||x.number===''?'?':String(x.number));step.setAttribute('aria-label',x.number==null?'Order unconfirmed':'Book '+x.number);if(next&&x.title===next.title)step.dataset.next='true';row.prepend(step);const body=row.querySelector('.minibody'),title=body?.querySelector('h4'),badge=body?.querySelector('.shelf');if(title)title.textContent=x.title;if(badge){badge.textContent=x.kind==='upcoming'?'Announced':x.kind==='uncertain'?'Unconfirmed':x.book?(sl988HasFinished(x.book,getTrack(x.book))?'Finished':shelfNames[getTrack(x.book).shelf]||'Unread'):'Unread';const own=E('span','sl-atlas-membership',x.book?'In library':'Not in library');badge.after(own);if(next&&x.title===next.title)own.after(E('span','sl-atlas-membership','Next in order'))}});
+ hydrateCovers(hero);
+ };
+ let scheduled=false;const queue=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;paint()})};new MutationObserver(queue).observe(grid,{childList:true});new MutationObserver(queue).observe(seriesDialog,{attributes:true,attributeFilter:['style']});
+ seriesDialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.getElementById('bookDetailsBackdrop')?.style.display!=='flex'){e.preventDefault();slAtlasCloseSeries()}});
+ }
+ }
  // Library: put browsing before maintenance. Move live controls, never clone them.
  if(libraryToolsPage){
  const page=libraryToolsPage,header=page.querySelector(':scope > .sectionhead'),grid=D.getElementById('bookGrid');
