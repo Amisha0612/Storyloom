@@ -7,7 +7,7 @@ Visual system: restrained surfaces, deliberate spacing, selective borders, book 
 
 | Surface | Design / new reader acceptance | Source status | Rendered review |
 |---|---|---|---|
-| Home | Compact welcome, reading desk, real stats only, cover-first shelf, useful import/discovery | Rebuilt | Pending |
+| Home | Separate first-reader marketing-inspired landing with real catalogue covers and interactive feature tour; established-reader reading desk | Rebuilt; reference-led landing committed | Pending |
 | Library | Bookshop cover grid, accessible cover opening, search/add/import/clear | V40 presentation implemented | Pending |
 | Standalone | Shared cover shelf; explicit type and filters | V40 presentation implemented | Pending |
 | Bookshelf | Organized personal shelves, clear empty instructions | Shared page system only; dedicated review pending | Pending |
@@ -58,3 +58,9 @@ First-time reader: identify page purpose, primary action, useful catalogue conte
 Established reader: preserve history and access to all actions, efficient repeated flows.
 Required screenshots: 1440px desktop, 1024px tablet/laptop, 390px phone, 320px narrow phone; light and dark; empty and populated. Compare against the approved editorial direction; exact comparison requires the actual reference images.
 Release only after the cumulative build, automated tests, rendered review and account/sync regression are verified.
+
+## Reference sites: specific acceptance criteria
+- [Tome marketing page](https://tome.bndct.sh/): strong product proposition, product-led visuals, feature chapters, direct action. Storyloom's first-reader Home uses its own wording, live catalogue covers and functional destinations; established readers retain their personal dashboard.
+- [BookstoreStudio](https://www.framer.com/marketplace/templates/bookstorestudio/): book-first editorial imagery, author profile presentation and curated shelves. Apply selectively to Collections and Authors, not commerce features.
+- [Phantom Ink Press series guide](https://phantomink.press/pages/the-shadows-creed-saga-glossary): chronological guide and reading order. Use verified catalogue data; no fabricated fictional maps or lore.
+- Earlier V40 preview 4839d5a: Vercel READY, 25 release tests passed, PDF smoke and asset verification passed. New reference-led changes still require their own build and rendered review.
