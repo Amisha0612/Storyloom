@@ -72,3 +72,9 @@ Release only after the cumulative build, automated tests, rendered review and ac
 - Authors: portrait-led directory spacing; alphabet controls and existing bibliography retained.
 - Calendar/planner/help and secondary shelves: responsive presentation refinements.
 - Four targeted automated tests added and wired into the release build. Execution and rendered visual review pending.
+
+## Latest enhancement batch
+- Verified baseline b334d3b: preview READY, 29 release tests passed, no failures; PDF smoke and offline integrity passed.
+- Home: ten distinct curated titles in a public discovery shelf; real seven-day reading activity chart for readers with sessions; pages-only days count toward active days. New readers can explore without creating personal history.
+- PDF onboarding now supports opening an authorized local PDF without prior library entry. Calendar guidance describes dated finishes rather than implying session-only entries. Public author directory no longer requires imported books to suppress onboarding.
+- Two more regression tests added. New batch requires cumulative build and rendered review; no production promotion.
