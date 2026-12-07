@@ -40,6 +40,7 @@ async function slPrivacyKeyTransfer(mode,nonce,value){
 
 async function slPrivacyRouteAccount(account,remote,remember){
  const accountId=account.accountId;
+ if(slPrivacyLeaving)throw Error('Sign-in was cancelled.');
  if(slPrivacyBound(swProfile,swNative)===accountId)return false;
  if(slPrivacyBound(swProfile,swNative)!==''||swProfile.demo)throw Error('Sign out before opening another account.');
  if(!/^[a-f0-9]{32}$/.test(accountId)||!sl63kCheck())throw Error('Could not verify your account.');
@@ -54,7 +55,7 @@ async function slPrivacyRouteAccount(account,remote,remember){
  const written=[];
  try{
   await slPrivacyKeyTransfer('put',nonce,{profile:target.id,account:accountId,key:sl997Cloud.key,fileKeys:sl997Cloud.fileKeys,until});
-  if(!sl63kCheck()||swNative.getItem('sw8.active')!==oldActive||swNative.getItem('sw8.profiles')!==oldProfiles)throw Error('Your library changed. Please sign in again.');
+  if(slPrivacyLeaving||!sl63kCheck()||swNative.getItem('sw8.active')!==oldActive||swNative.getItem('sw8.profiles')!==oldProfiles)throw Error('Your library changed. Please sign in again.');
   if(!match){
    const empty={books:{},sessions:[],rereadDates:{},libraryBase:{books:[],series:[],version:8},goal:12};
    const plan=data?slRC3RestorePlan(data,incoming,empty,empty.libraryBase,{}):{nextTracker:empty,nextOverrides:{}};
@@ -69,6 +70,7 @@ async function slPrivacyRouteAccount(account,remote,remember){
 }
 
 function slPrivacyRememberVerified(account,remember){
+ if(slPrivacyLeaving)throw Error('Sign-in was cancelled.');
  if(slPrivacyBound(swProfile,swNative)!==account)throw Error('Your account does not match this library.');
  const session={profile:swProfile.id,account,token:sl997Cloud.token,session:!!sl997Cloud.session,remember:!!remember,epoch:slPrivacyEpoch(swProfile.id)||'',until:Date.now()+12*3600000};
  slPrivacyWriteSession(session);slPrivacySession=session;slPrivacyAuthorized=true;
@@ -122,6 +124,7 @@ export function applyAccountPrivacy(html){
  patch("function sw8Start(){","function sw8Start(){if(slPrivacyBound(swProfile,swNative)!==''){alert('Your account has one library.');return;}");
  patch("JSON.stringify([{id:'fresh',name}])","JSON.stringify(swProfiles.map(p=>p.id==='fresh'?{...p,name}:p))");
  patch("function sl63kWrite(k,v,remove=false){","function sl63kWrite(k,v,remove=false){if(slPrivacyLeaving)throw Error('Library is closed.');");
+ patch("function sl63kCheck(){","function sl63kCheck(){if(slPrivacyLeaving)return false;");
  patch("swProfiles.find(x=>x.demo!==true)","swProfiles.find(x=>x.demo!==true&&slPrivacyBound(x,swNative)==='')");
  patch("Manage your local profiles, imports and reading preferences.","Manage your library, imports and reading preferences.");
  patch("const list=document.getElementById('sw8profiles');list.replaceChildren();","const signed=slPrivacyAuthorized&&!!slPrivacyBound(swProfile,swNative);root.classList.toggle('sl40-account-owned',signed);root.querySelectorAll('.sw83choice').forEach(section=>{if(section.querySelector('#sw8name,button[onclick^=sw8Create]'))section.hidden=signed});if(!welcome)document.getElementById('sw8intro').textContent=signed?'Your private account library.':'Guest reading stays on this browser. Sign in to sync a private library.';const list=document.getElementById('sw8profiles');list.replaceChildren();");
