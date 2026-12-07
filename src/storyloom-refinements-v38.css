@@ -53,3 +53,32 @@ html:is([data-sl-motion=balanced],[data-sl-motion=high]) body :is(.discovery-boo
 }
 @keyframes sl38-cover-turn{0%{transform:perspective(850px) rotateY(0deg)}45%{transform:perspective(850px) rotateY(-12deg) translateX(-2px)}100%{transform:perspective(850px) rotateY(-5deg)}}
 @media(prefers-reduced-motion:reduce){html body :is(.sw37-queue-row,.cover-image-wrap,.recent-cover,.bookcover,.miniimg,.sw37-cover,.sw972-feature-cover,.sl-editorial-author-covers button,.sl-editorial-cover,.sl-v2-cover){animation:none!important;transform:none!important}}
+
+/* V39 editorial rhythm: preserve theme tokens and existing controls. */
+html body #readingPage.sl-dashboard-v2{row-gap:clamp(18px,3vw,32px)!important}
+html body #readingPage.sl-dashboard-v2>:is(.sl-v2-collections,.sl-signature-quote){border:0!important;border-block-start:1px solid var(--line)!important;border-radius:0!important;padding-block:clamp(16px,2.5vw,24px) 8px!important;box-shadow:none!important}
+html body #readingPage.sl-dashboard-v2>.panel:has(#currentlyReading){border:0!important;border-block-start:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:16px 0!important}
+html body #readingPage #currentlyReading .sw972-feature{background:transparent!important;box-shadow:none!important;border:0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts .book-details-fact,html body #sw878Dialog.sl-author-detail-mode .sl-author-facts>div{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important;min-width:0;overflow-wrap:anywhere}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts,html body #sw878Dialog.sl-author-detail-mode .sl-author-facts{border-block:1px solid var(--line);gap:8px 16px!important;padding-block:6px}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsDescription,html body #sw878Dialog.sl-author-detail-mode .sl-author-about{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 0!important;overflow-wrap:anywhere;line-height:1.7!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions{flex-wrap:wrap!important;min-width:0}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>*{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+html body #mBookGrid .bookmini{border:0!important;border-block-end:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:12px 4px!important}
+html body #sl59Authors .sl59-card{border:0!important;border-block-end:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+html body :is(#readingPage,#booksPage,#seriesPage,#discoverPage,#insightsPage,#sl59Authors){min-width:0;max-width:100%;overflow-wrap:anywhere}
+html body :is(.sl-collections-toolbar,.sl59-tools,.sl983-controls){flex-wrap:wrap!important}
+html body :is(#readingPage,#booksPage,#seriesPage,#discoverPage,#insightsPage,#sl59Authors,#bookDetailsBackdrop) :is(button,a,input,select):focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+@media(max-width:600px){
+html body #bookDetailsBackdrop#bookDetailsBackdrop,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop{padding:8px!important;padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop>.book-details-modal,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop>.book-details-modal{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important;padding:14px!important;overflow-y:auto!important;overflow-x:hidden!important;scroll-padding-block:12px}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>*{min-height:44px!important}
+html body #readingPage #currentlyReading .sw972-feature-copy{min-width:0;overflow-wrap:anywhere}
+html body #readingPage #currentlyReading .sw972-feature-copy .book-actions button{min-height:44px!important}
+html body #readingPage.sl-dashboard-v2{row-gap:20px!important}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+html[data-sl-motion=balanced] body :is(.cover-image-wrap,.recent-cover,.bookcover,.miniimg,.sl-v2-cover):hover{animation:sl39-cover-lift 180ms ease-out both}
+html[data-sl-motion=high] body :is(.cover-image-wrap,.recent-cover,.bookcover,.miniimg,.sl-v2-cover):hover{animation:sl38-cover-turn 340ms cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes sl39-cover-lift{from{transform:translateY(0)}to{transform:translateY(-2px)}}
