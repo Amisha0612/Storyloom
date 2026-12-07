@@ -71,6 +71,34 @@ export function applyEditorial(html,css){
  html=html.replace("No books match these filters. Widen your choices. Missing ratings do not exclude an otherwise eligible book.","No matches yet. Try changing your filters.");
  }
 
+
+ // Reading horizon: use only measured, paired reading sessions. It is a
+ // choice in the existing length filter, not another recommendation engine.
+ if(html.includes('function sw952DiscoveryCandidates(')){
+ const anchor='function sw952DiscoveryCandidates(';
+ assert.equal(html.split(anchor).length,2,'Reading horizon function');
+ const helper=`function sl40ReadingPace(sessions){let pages=0,minutes=0,samples=0;for(const s of Array.isArray(sessions)?sessions:[]){const p=Number(s?.pages),m=Number(s?.minutes);if(!Number.isFinite(p)||!Number.isFinite(m)||p<=0||m<=0||p>1000000||m>1440)continue;pages+=p;minutes+=m;samples++}return samples>=2&&minutes>=10?{pagesPerHour:pages*60/minutes,samples}:null}
+ function sl40ReadingHorizon(pages,pace){return Number.isFinite(pages)&&pages>0&&pace&&Number.isFinite(pace.pagesPerHour)&&pace.pagesPerHour>0?Math.ceil(pages*60/pace.pagesPerHour):null}
+ function sl40LengthMatches(len,pages,pace){if(!len)return true;if(len==='short')return pages>0&&pages<300;if(len==='medium')return pages>=300&&pages<=500;if(len==='long')return pages>500;const hours={'time-3':3,'time-6':6,'time-10':10}[len];if(!hours)return false;const estimate=sl40ReadingHorizon(pages,pace);return estimate!==null&&estimate<=hours*60}
+ `;
+ new Script(helper);
+ html=html.replace(anchor,helper+anchor);
+ const signature="const lowAuthors=new Set(rows.filter";
+ assert.equal(html.split(signature).length,2,'Shared discovery filter');
+ html=html.replace(signature,"const pace=sl40ReadingPace(typeof trackerData==='undefined'?[]:trackerData.sessions);"+signature);
+ const old="(!len||(len==='short'&&pages>0&&pages<300)||(len==='medium'&&pages>=300&&pages<=500)||(len==='long'&&pages>500))";
+ assert.equal(html.split(old).length,2,'Native length filter');
+ html=html.replace(old,"sl40LengthMatches(len,pages,pace)");
+ const opts='<option value="long">Over 500 pages</option></select>';
+ assert.equal(html.split(opts).length,2,'Length menu');
+ html=html.replace(opts,'<option value="long">Over 500 pages</option><optgroup label="Estimated time at your reading pace" id="sl40HorizonOptions"><option value="time-3">Up to 3 hours</option><option value="time-6">Up to 6 hours</option><option value="time-10">Up to 10 hours</option></optgroup></select>');
+ const render='function renderRecommendations(){';
+ assert.equal(html.split(render).length,2,'Recommendation refresh');
+ html=html.replace(render,render+"const pace=sl40ReadingPace(trackerData.sessions),group=document.getElementById('sl40HorizonOptions');if(group){group.disabled=!pace;const menu=document.getElementById('recLength');if(!pace&&menu?.value.startsWith('time-'))menu.value='';const note=document.getElementById('sl40HorizonNote');if(note)note.textContent=pace?'Time estimates use '+Math.round(pace.pagesPerHour)+' pages/hour from '+pace.samples+' logged sessions. Not a promise of finish time.':'Log at least two sessions with pages and time (10 minutes total) to unlock personal reading-time estimates.';}");
+ const note='<span id="sw870Count" role="status"></span>';
+ assert.equal(html.split(note).length,2,'Horizon explanation');
+ html=html.replace(note,note+'<small id="sl40HorizonNote" class="muted"></small>');
+ }
  // Ownership is separate from reading status, using the existing book editor.
  if(html.includes('function trackerFormState(){')){
  const note='<label>Genres (comma-separated)</label>';
