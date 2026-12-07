@@ -80,7 +80,7 @@ try{
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const data=await surface.evaluate(n=>{const d=document.documentElement;return {overflow:Math.max(0,d.scrollWidth-d.clientWidth),viewport:d.clientWidth,scale:window.visualViewport?.scale??1,theme:document.body.dataset.sl105Theme,headings:[...n.querySelectorAll('h1,h2,h3')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,10),visibleControls:[...n.querySelectorAll('button,input,select')].filter(x=>x.getClientRects().length).length}});
     Object.assign(entry,data);if(data.overflow>3)entry.errors.push('Document horizontal overflow '+data.overflow+'px');if(width<=760&&(data.viewport!==width||Math.abs(data.scale-1)>.02))entry.errors.push('Mobile viewport not at native scale');if(data.theme!==theme)entry.errors.push('Unexpected theme change');
-    await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-populated-'+route+'.png',animations:'disabled'});
+    if(!allRoutes||width===1280||width===390||entry.errors.length)await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-populated-'+route+'.png',animations:'disabled'});
    }catch(e){entry.errors.push(e.message)}report.push(entry)}
    if(allRoutes){
     for(const kind of ['quick-find','author-bibliography','add-book']){const entry={width,route:kind,theme,mode,populated:true,errors:[]};try{
@@ -89,12 +89,12 @@ try{
      const modal=page.locator(kind==='add-book'?'#addBookBackdrop .tracker-modal':'#sw878Dialog');await modal.waitFor({state:'visible',timeout:7000});
      const g=await modal.evaluate(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:document.documentElement.clientWidth,height:innerHeight,overflow:Math.max(0,n.scrollWidth-n.clientWidth)}});
      Object.assign(entry,g);if(g.left< -2||g.right>g.width+2||g.top< -2||g.bottom>g.height+2||g.overflow>3)entry.errors.push('Dialog layout exceeds viewport');
-     await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-'+kind+'.png',animations:'disabled'});
+     if(width===1280||width===390||entry.errors.length)await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-'+kind+'.png',animations:'disabled'});
     }catch(e){entry.errors.push(e.message)}finally{await page.evaluate(()=>{document.getElementById('sw878Dialog')?.close();closeAddBook()});}report.push(entry)}
    }
   }catch(e){errors.push(e.message)}finally{report.push({width,route:'theme-runtime',theme,mode,errors:[...new Set(errors)]});await context.close()}
  }
- for(const size of [{width:1280,height:800},{width:390,height:844}])for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:'starry',allRoutes:true});
+ for(const size of sizes)for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:'starry',allRoutes:true});
  for(const theme of presets.filter(x=>x!=='starry'))for(const mode of ['light','dark'])await auditTheme({width:390,height:844,mode,theme,allRoutes:false});
  // Account privacy uses synthetic local records and a mocked identity endpoint.
  // No real account, password, cloud data, or production service is contacted.
