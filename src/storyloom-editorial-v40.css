@@ -519,8 +519,8 @@ html body main.sl40-editorial .sl40-library-tools{margin:0 0 24px;padding:0 0 14
 .sl-review-journal .sl-review-stats,.sl-review-journal .sl-review-distribution{display:none!important}
 .sl-review-journal .sl-review-card{border:0!important;border-bottom:1px solid var(--line)!important;background:transparent!important;border-radius:0!important;padding:18px 0!important;box-shadow:none!important}
 .sl-review-journal .sl-review-list{gap:0!important}
-.sl40-journal-thoughts,.sl-review-journal>.sl40-journal-highlights{margin:26px 0 0!important;padding:20px 0!important;border:0!important;border-top:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;min-width:0}
-.sl40-journal-thoughts h3{font:400 clamp(23px,3vw,29px)/1.25 Georgia,serif;margin:0 0 12px}
+:is(.sl40-journal-thoughts,.sl40-journal-activity),.sl-review-journal>.sl40-journal-highlights{margin:26px 0 0!important;padding:20px 0!important;border:0!important;border-top:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;min-width:0}
+:is(.sl40-journal-thoughts,.sl40-journal-activity) h3{font:400 clamp(23px,3vw,29px)/1.25 Georgia,serif;margin:0 0 12px}
 .sl40-journal-link{min-height:44px}
 .sl-review-journal .highlight-form{display:flex;flex-wrap:wrap;gap:8px}
 .sl-review-journal .highlight-form :is(input,select,textarea,button){min-width:0;max-width:100%;box-sizing:border-box;min-height:44px}
@@ -528,7 +528,7 @@ html body main.sl40-editorial .sl40-library-tools{margin:0 0 24px;padding:0 0 14
 @media(max-width:480px){.sl-review-journal .highlight-form :is(select,input:not([type=checkbox]),textarea){width:100%;max-width:100%!important}}
 
 /* Journal: keep the moved native editor in the normal document flow. */
-html body #sw7Extra .sl-review-journal,html body #sw7Extra .sl-review-journal :is(.sl-review-head,.sl-review-controls,.sl-review-list,.sl-review-card,.sl-review-copy,.sl40-journal-thoughts,.sl40-journal-highlights,.highlight-form,#highlightList){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin-inline:0!important}
+html body #sw7Extra .sl-review-journal,html body #sw7Extra .sl-review-journal :is(.sl-review-head,.sl-review-controls,.sl-review-list,.sl-review-card,.sl-review-copy,:is(.sl40-journal-thoughts,.sl40-journal-activity),.sl40-journal-highlights,.highlight-form,#highlightList){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin-inline:0!important}
 html body #sw7Extra .sl-review-journal .highlight-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
 html body #sw7Extra .sl-review-journal .highlight-form>:is(input,select,textarea,button,label){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin-inline:0!important;white-space:normal!important}
 html body #sw7Extra .sl-review-journal .highlight-form input[type=checkbox]{width:auto!important;min-width:18px!important}
@@ -616,7 +616,7 @@ html body #bookDetailsBackdrop #bookDetailsDescription:not([hidden]){max-width:7
 html body #bookDetailsBackdrop #bookDetailsFacts .book-details-fact{background:transparent!important;box-shadow:none!important}
 html body #bookDetailsBackdrop #sl40EditionInfo{padding-block:14px}
 /* Journal — personal notebook: narrow prose, one editor, no dashboard tiles. */
-html body #sw7Extra .sl-review-journal :is(.sl-review-card,.sl40-journal-entry,.sl40-journal-thoughts){line-height:1.65}
+html body #sw7Extra .sl-review-journal :is(.sl-review-card,.sl40-journal-entry,:is(.sl40-journal-thoughts,.sl40-journal-activity)){line-height:1.65}
 html body #sw7Extra .sl-review-journal :is(.sl-review-card,.sl40-journal-entry) :is(p,small){max-width:72ch}
 html body #sw7Extra .sl-review-journal .highlight-form textarea{min-height:108px;resize:vertical}
 html body #sw7Extra .sl-review-journal .sl40-journal-highlights{margin-block-start:28px!important}
@@ -835,3 +835,30 @@ html body #sessionBackdrop #sl40Tandem summary{cursor:pointer;min-height:40px;fo
 html body #sessionBackdrop #sl40Tandem p{line-height:1.5}
 html body #sessionBackdrop #sl40Tandem :is(select,input){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 @media(max-width:760px){html body #sessionBackdrop{box-sizing:border-box!important;align-items:flex-end!important;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}html body #sessionBackdrop>.tracker-modal{height:auto!important;min-height:0!important;max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain}}
+
+/* V40 component rhythm: common dimensions, distinct page layouts. */
+html body main.sl40-editorial{--sl40-control-gap:clamp(8px,1.2vw,14px);--sl40-section-gap:clamp(20px,2.8vw,34px)}
+html body main.sl40-editorial :is(#booksPage,#seriesPage,#discoverPage,#insightsPage,#sl59Authors,#sw7Extra) :is(.sectionhead,.sl979-pagehead,.sl979-extrahead){min-width:0;max-width:100%;gap:8px 16px}
+html body main.sl40-editorial :is(#booksPage,#seriesPage,#discoverPage,#sl59Authors) :is(.tools,.sl59-controls,.sl-collections-toolbar){align-items:center;flex-wrap:wrap;gap:var(--sl40-control-gap);min-width:0}
+html body main.sl40-editorial :is(.sl40-explorer-controls,.sl-review-controls,.sl40-smart-rules,.sl40-edition-list) :is(input,select,textarea,button){min-width:0;max-width:100%;box-sizing:border-box}
+html body #sw7Extra .sl40-journal-entry{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0!important;min-width:0;overflow-wrap:anywhere}
+html body #sw7Extra .sl40-journal-entry :is(h4,p,small){margin:0!important}
+html body #sw7Extra .sl40-journal-entry :is(button,textarea){max-width:100%;min-width:0;box-sizing:border-box}
+html body #sw7Extra .sl40-journal-entry button{justify-self:start;min-height:44px;white-space:normal}
+html body #sw7Extra .sl40-journal-entry textarea{width:100%;min-height:112px;resize:vertical;padding:12px;line-height:1.6;color:var(--ink);background:var(--paper)}
+html body #sw7Extra .sl40-journal-activity .formgrid{display:grid!important;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin-block:6px}
+html body #sw7Extra .sl40-journal-activity .formgrid label{display:grid;gap:6px;min-width:0}
+html body #sw7Extra .sl40-journal-activity .formgrid input{width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box;color:var(--ink);background:var(--paper)}
+html body #sw7Extra .sl40-journal-activity[hidden]{display:none!important}
+html body #bookDetailsBackdrop #bookDetailsActions{gap:8px 10px!important;align-items:center;flex-wrap:wrap!important}
+html body #bookDetailsBackdrop #bookDetailsActions>*{min-width:0;max-width:100%;white-space:normal}
+html body #backdrop #mBookGrid .minibody{min-width:0;overflow-wrap:anywhere}
+html body #backdrop #mBookGrid .minibody :is(button,a){max-width:100%;white-space:normal}
+html body :is(main.sl40-editorial,#bookDetailsBackdrop,#backdrop,#sessionBackdrop) :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){
+ html body #sw7Extra .sl40-journal-activity .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html body #sw7Extra .sl40-journal-activity .formgrid label:first-child{grid-column:1/-1}
+ html body #sw7Extra .sl40-journal-entry{padding-block:14px!important}
+ html body #bookDetailsBackdrop #bookDetailsActions>*{min-height:44px}
+ html body main.sl40-editorial :is(#booksPage,#seriesPage,#discoverPage,#sl59Authors) :is(.tools,.sl59-controls,.sl-collections-toolbar) > :is(input,select){min-width:0;max-width:100%}
+}
