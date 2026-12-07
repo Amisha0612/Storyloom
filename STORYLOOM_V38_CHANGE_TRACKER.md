@@ -19,3 +19,19 @@ User direction: retain existing themes, desktop vertical navigation and mobile b
 | S02 | Consistent binge planner | Single eligibility evaluation, compact unavailable state, strict guard retained | Source implemented |
 | S03 | Widen Browse covers | Wide adaptive cover gallery with mobile grid | Source implemented |
 Release gate: full build, targeted regression tests, live domain identity, responsive signed-in visual check and performance measurements. No claim of live release before verification.
+
+## V39 cumulative reader experience
+Branch: cumulative-reader-experience-v39. Main unchanged. Existing lite-safeguards-v39 branch not merged or verified.
+| Area | Source status | Verification |
+|---|---|---|
+| Home separators and rhythm | CSS implemented | Visual pending |
+| Book and author details | Metadata and synopsis declutter; mobile safe-area sizing | Visual pending |
+| Authors and Series | Directory and reading-order row styling | Visual pending |
+| Keyboard and touch | Focus and target improvements | Interaction pending |
+| Motion | Distinct balanced/high cover behavior on selected covers | Visual pending |
+| Regression | Generated HTML marker assertions added | Not executed |
+| Account/guest isolation, sync | Pending | Must test account transitions |
+| Catalogue enrichment and deduplication | Pending | No DB writes |
+| New-reader empty states and reading timer | Pending | Functional review required |
+| Previous V38 partial work | Remains open | Browser and performance checks required |
+Production gate: build, tests, mobile and desktop browser checks, signed-in/guest isolation. No deployment yet.
