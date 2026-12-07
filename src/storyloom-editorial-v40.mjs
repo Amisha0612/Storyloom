@@ -452,6 +452,9 @@ export function applyEditorial(html,css){
  const clear=header.querySelector('.sl990-reset');if(clear)filters.append(clear);
  if(intro){const p=intro.querySelector('p');if(p&&p.textContent.trim()==='All your books, in one place.')p.remove()}
  header.prepend(top);header.append(filters);if(intro&&!intro.children.length)intro.remove();
+ const mobileBar=D.getElementById('sl61pLibraryActions');if(mobileBar){const layout=D.getElementById('sl61pLayout');if(layout){layout.classList.add('sl40-library-view-switch');top.append(layout)}mobileBar.hidden=true;}
+ const hint=D.getElementById('sl990TypeHint');if(hint){hint.classList.add('sl40-library-type-hint');const hintBox=D.createElement('details');hintBox.className='sl40-library-filter-help';const summary=D.createElement('summary');summary.textContent='About book types';hintBox.append(summary,hint);filters.after(hintBox)}
+
  // Preserve explanatory copy in reading order instead of leaving it below the filters.
  if(intro&&intro!==header&&intro.querySelector('p')){intro.classList.add('sl40-library-description');top.after(intro)}
  // Avoid a second competing Add button in the first-use guide while retaining Import.
