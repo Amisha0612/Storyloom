@@ -48,6 +48,18 @@ export function applyEditorial(html,css){
  }\n`;
  html=html.slice(0,at)+helper+html.slice(at);
  }
+
+ // Reader-controlled discovery: one exclusion rule shared by recommendations and Surprise Me.
+ if(html.includes('function sw952DiscoveryCandidates(')){
+ const marker="const pages=swPages(x);return (!genre||swGenres(x).includes(genre))";
+ assert.equal(html.split(marker).length,2,'Discovery exclusion anchor');
+ html=html.replace(marker,"const excluded=String(document.getElementById('sl40AvoidAuthors')?.value||'').split(',').map(seriesAuthorNorm).filter(Boolean);if(excluded.includes(seriesAuthorNorm(x.b.author)))return false;"+marker);
+ const checkbox='<label class="muted"><input checked="" id="avoidLowAuthors" type="checkbox"/> Avoid authors I\'ve rated below 3 stars</label>';
+ assert.equal(html.split(checkbox).length,2,'Discovery preferences anchor');
+ html=html.replace(checkbox,()=>'<details class="sl40-discover-preferences"><summary>Reading preferences</summary>'+checkbox+'<label for="sl40AvoidAuthors">Authors to skip (separate with commas)</label><input id="sl40AvoidAuthors" placeholder="Author names" type="text" maxlength="1000"/><button type="button" class="secondary" id="sl40SavePreferences">Save preferences</button><span id="sl40PreferenceStatus" role="status"></span></details>');
+ html=html.replace("Only confirmed standalones or the next unread book in verified completed series, with no minimum community rating. Highest known averages first by default; Surprise Me favours 4.0–5.0 books. Personal ratings remain separate.","Find your next standalone or next book in a completed series.");
+ html=html.replace("No books match these filters. Widen your choices. Missing ratings do not exclude an otherwise eligible book.","No matches yet. Try changing your filters.");
+ }
  // A manual session may be recorded without a catalogue title. Keep the existing
  // timer and PDF callers: they explicitly fill duration/pages after opening.
  if(html.includes('function openSession(){')){
@@ -146,6 +158,25 @@ export function applyEditorial(html,css){
  const toggle=B('Series Concierge',()=>{area.hidden=!area.hidden;toggle.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)paint()});toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',area.id);
  area.append(E('h3','','Series Concierge'),E('p','muted','Your reading paths and saved publication announcements, together.'),B('Refresh',paint),tabs,status,results);header.append(toggle);grid.before(area);
  }
+ }
+
+ const authorPreference=D.getElementById('sl40AvoidAuthors');
+ if(authorPreference){
+ const preferenceKey='storyloom.ui.discovery.avoidAuthors',save=D.getElementById('sl40SavePreferences'),status=D.getElementById('sl40PreferenceStatus');
+ try{authorPreference.value=swStorage.getItem(preferenceKey)||''}catch{}
+ authorPreference.addEventListener('change',()=>renderRecommendations());
+ if(save)save.onclick=()=>{try{swStorage.setItem(preferenceKey,authorPreference.value.trim());status.textContent='Preferences saved.'}catch{status.textContent='Preferences could not be saved.'}renderRecommendations()};
+ D.getElementById('sw870Reset')?.addEventListener('click',()=>{authorPreference.value='';renderRecommendations()});
+ }
+ const insightStats=D.getElementById('insightStats');
+ if(insightStats){
+ const root=D.createElement('section');root.className='sl40-monthly';root.setAttribute('aria-label','Monthly reading summary');insightStats.after(root);
+ const E=(tag,cls,txt)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ const month=E('input');month.type='month';month.setAttribute('aria-label','Reading month');month.value=localDateString().slice(0,7);
+ const header=E('div','sl40-monthly-head');header.append(E('h3','','Your reading month'),month);
+ const metrics=E('div','sl40-monthly-metrics'),actions=E('div','sl40-monthly-actions');root.append(header,metrics,actions);
+ function paintMonth(){const period=month.value;if(!/^\d{4}-\d{2}$/.test(period))return;const rows=sw833VisibleRows(),events=readEventsInYear(rows,period.slice(0,4)).filter(e=>e.date.slice(0,7)===period),sessions=(Array.isArray(trackerData.sessions)?trackerData.sessions:[]).filter(x=>x&&typeof x.date==='string'&&x.date.slice(0,7)===period&&validTrackerDate(x.date));const count=v=>Number.isFinite(Number(v))&&Number(v)>0?Number(v):0;const minutes=sessions.reduce((n,x)=>n+count(x.minutes),0),pages=sessions.reduce((n,x)=>n+count(x.pages),0),days=new Set(sessions.filter(x=>count(x.minutes)||count(x.pages)).map(x=>x.date));metrics.replaceChildren();for(const [label,value] of [['Books finished',events.length],['Unique books',new Set(events.map(e=>bookKey(e.row.b))).size],['Minutes read',minutes],['Pages logged',pages],['Active days',days.size]]){const item=E('div','sl40-monthly-metric');item.append(E('strong','',String(value)),E('span','muted',label));metrics.append(item)}actions.replaceChildren();const b=E('button','secondary','View finished books');b.type='button';b.disabled=!events.length;b.onclick=()=>showInsightBooks('Books finished in '+period,events.map(e=>e.row));actions.append(b,E('small','muted','Based on recorded dates and sessions.'))}
+ month.onchange=paintMonth;new MutationObserver(paintMonth).observe(insightStats,{childList:true});if(insightStats.getClientRects().length)paintMonth();
  }
  const roots=['bookGrid','standaloneGrid'];
  // Reuse the existing tools rather than introduce a second bulk editor.
