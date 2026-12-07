@@ -2,7 +2,7 @@ name: Storyloom V40 browser release audit
 on:
   workflow_dispatch:
   push:
-    branches: [cloud-living-library]
+    branches: [cloud-living-library, series-atlas-preview]
     paths:
       - '.github/workflows/storyloom-v40-browser.yml'
       - 'src/storyloom-editorial-v40.css'
