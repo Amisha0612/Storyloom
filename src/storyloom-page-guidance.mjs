@@ -31,24 +31,25 @@ function paint(){
  queued=false;
  let rows;try{rows=swRows()}catch{return}
  const extra=document.getElementById('sw7Extra'),visible=n=>n&&!n.hidden&&n.getClientRects().length>0;
- const page=visible(extra)?extra:document.getElementById(pages[route]||route+'Page');
+ const page=route==='authors'?document.getElementById('sl59Authors'):visible(extra)?extra:document.getElementById(pages[route]||route+'Page');
  const spec=specs[route];
- const finished=rows.some(r=>sl988HasFinished(r.b,r.t));
+ const finished=()=>rows.some(r=>sl988HasFinished(r.b,r.t));
  const series=()=>sl990BookTypes(rows.map(r=>r.b)).series.length>0;
  const eligible=()=>rows.some(swEligible);
  const dated=()=>rows.some(r=>annualEventsFor(r).some(e=>!e.yearOnly));
  const sessions=()=>Array.isArray(trackerData.sessions)&&trackerData.sessions.length>0;
  let needs=!rows.length, custom=spec;
  if(rows.length){
- if(['tiers','dna','awards'].includes(route))needs=!finished;
+ if(['tiers','dna','awards'].includes(route))needs=!finished();
  if(['calendar'].includes(route))needs=!dated();
  if(['wrapped','compare'].includes(route))needs=!rows.some(r=>annualEventsFor(r).length);
  if(['series','complete','missing','graph'].includes(route))needs=!series();
  if(['nextReads','personalQueue','planner'].includes(route)){needs=!eligible();custom=['Find an eligible next read','Your library has no eligible unread book right now. Explore collections for confirmed standalones or the next unread book in a verified complete series.','Browse collections','collections']}
- if(route==='insights'){needs=!finished&&!sessions();custom=['Record your first reading activity','Log time or pages, or finish a book to reveal your reading patterns.','Log a session','session']}
+ if(route==='insights'){needs=!finished()&&!sessions();custom=['Record your first reading activity','Log time or pages, or finish a book to reveal your reading patterns.','Log a session','session']}
  }
  if(route==='collections')needs=false; // Public catalogue has its own loading and recovery states.
  if(route==='favorites'&&rows.length&&page?.textContent.includes('No favourites yet.'))needs=true;
+ if(route==='authors'&&rows.length&&page?.querySelector('.sl59-grid')?.children.length===0)needs=true;
  const filtered=route==='books'&&rows.length&&page?.querySelector('#bookGrid > .empty');
  if(filtered){needs=true;custom=['No matching books','Your library is safe. Clear your search and shelf filters to see your books again.','Clear filters','reset']}
  for(const n of document.querySelectorAll('.sl-page-guide'))if(n.parentElement!==page||!custom||!needs||n.dataset.guide!==custom[0])n.remove();
@@ -62,7 +63,7 @@ function paint(){
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(paint)}}
 window.slPageGuidance=k=>{route=k;schedule()};
-const observe=()=>{const targets=[...new Set([...Object.values(pages),'sw7Extra','readingPage'])].map(id=>document.getElementById(id)).filter(Boolean);const observer=new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('.sl-page-guide')))schedule()});for(const target of targets)observer.observe(target,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});document.addEventListener('click',e=>{const tab=e.target.closest?.('.tab[data-tab]');if(tab&&!tab.closest('.sw7-original'))window.slPageGuidance(tab.dataset.tab==='discover'?'nextReads':tab.dataset.tab)},true);schedule()};
+const observe=()=>{const targets=[...new Set([...Object.values(pages),'sw7Extra','readingPage','sl59Authors'])].map(id=>document.getElementById(id)).filter(Boolean);const observer=new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('.sl-page-guide')))schedule()});for(const target of targets)observer.observe(target,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});document.addEventListener('click',e=>{const tab=e.target.closest?.('.tab[data-tab]');if(tab&&!tab.closest('.sw7-original'))window.slPageGuidance(tab.dataset.tab==='discover'?'nextReads':tab.dataset.tab)},true);schedule()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe,{once:true});else observe();
 };
 const css='.sl-guide-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none;max-width:100%}.sl-guide-actions button{white-space:normal;max-width:100%}.sl-page-guide button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sl-page-guide>div:first-child{min-width:0;overflow-wrap:anywhere}.sl-page-guide{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,36px);margin:20px 0 28px;background:color-mix(in srgb,var(--paper) 93%,var(--plum));border-radius:8px 28px 8px 28px;grid-column:1/-1;min-width:0;color:var(--ink)}.sl-page-guide h3{font-size:clamp(20px,2.5vw,30px);margin:8px 0}.sl-page-guide p{max-width:62ch;line-height:1.6;margin:0}.sl-page-guide small{letter-spacing:.12em;font-size:11px}.sl-page-guide button{flex-shrink:0;min-height:44px}@media(max-width:600px){.sl-page-guide{align-items:flex-start;flex-direction:column;gap:16px}}';
