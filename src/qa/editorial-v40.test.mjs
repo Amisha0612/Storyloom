@@ -112,3 +112,20 @@ test('Series explorer searches title and author, preserves selection and offers 
  search.value='unknown';search.oninput();assert.equal(select.disabled,true);assert.equal(area.children[0].textContent,'No matching series');
  series.splice(0);const empty=node('main');graph(empty);assert.equal(empty.children[3].children[0].textContent,'Your next adventure awaits');empty.children[3].children.at(-1).onclick();assert.deepEqual(nav,['books']);
 });
+
+test('series following validates portable stable ids and rolls back failed persistence',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40ValidFollows(ids){'),b=h.indexOf('function sl40SeriesFollowControl(s){',a);assert.ok(a>=0&&b>a);
+ const trackerData={},context={trackerData,BASE:{series:[{id:'one'},{id:'two'}]},sl63kCheck:()=>true,window:{sl40UndoBusy:()=>false},persistTracker:()=>true};
+ const api=new Script(h.slice(a,b)+';({valid:sl40ValidFollows,next:sl40NextFollows,toggle:sl40ToggleSeries,following:sl40FollowingSeries})').runInNewContext(context);
+ assert.equal(api.valid(['one','one']),false);assert.equal(api.valid([' one']),false);assert.equal(api.toggle('unknown'),false);assert.equal(api.toggle('one'),true);assert.equal(api.following('one'),true);
+ context.persistTracker=()=>false;assert.equal(api.toggle('one'),false);assert.equal(api.following('one'),true);
+ context.persistTracker=()=>true;assert.equal(api.toggle('one'),true);assert.equal(api.following('one'),false);context.window.sl40UndoBusy=()=>true;assert.equal(api.toggle('two'),false);
+});
+test('PDF session controls pause, resume, end and restart without modifying the book record',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40PdfSessionAction(action){'),b=h.indexOf('function sl40PdfSessionPaint(){',a);assert.ok(a>=0&&b>a);
+ const book={bookId:'a'},session={id:'a',lastPage:4,startedAt:1,pages:2,activeMs:1000},context={pdfDoc:{},pdfSession:session,pdfActiveBookKey:'a',pdfCurrent:4,sw954Restoring:false,sw956ImportBusy:false,sl63kCheck:()=>true,sw833VisibleBooks:()=>[book],bookKey:b=>b.bookId,sw890Flush:()=>true,sw890Tick:()=>{},sw890Input:0,performance:{now:()=>5}};
+ const action=new Script(h.slice(a,b)+';sl40PdfSessionAction').runInNewContext(context);assert.equal(action('pause'),true);assert.equal(session.paused,true);context.pdfCurrent=12;assert.equal(action('resume'),true);assert.equal(session.lastPage,12);assert.equal(session.paused,false);
+ context.sw890Flush=()=>false;assert.equal(action('end'),false);assert.equal(context.pdfSession,session);context.sw890Flush=()=>true;assert.equal(action('end'),true);assert.equal(context.pdfSession,null);assert.equal(action('start'),true);assert.equal(context.pdfSession.lastPage,12);assert.equal(context.pdfSession.pages,0);assert.equal(action('start'),false);
+ assert.match(h,/if\(log&&!session\.paused&&target===session\.lastPage\+1\)session\.pages\+\+/);
+ assert.match(h,/function sw890Active\(\)\{return !sw954Restoring&&!!pdfDoc&&!!pdfSession&&!pdfSession\.paused/);
+});
