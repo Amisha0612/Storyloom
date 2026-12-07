@@ -1218,3 +1218,42 @@ html body #backdrop .sl-atlas-detail #mBookGrid>.bookmini:not(:last-child) .sl-a
  html body #backdrop .sl-atlas-detail #mBookGrid>.bookmini[data-atlas-ready="1"] .miniimg{width:48px!important;height:72px!important}
  html body #backdrop .sl-atlas-detail #mBookGrid>.bookmini:not(:last-child) .sl-atlas-step::after{height:56px}
 }
+
+/* Atlas screenshot review: preserve the app shell, reduce repeated controls and
+   keep reading order above the fold wherever the viewport permits. */
+html body #seriesPage .sl-atlas-search[hidden]{display:none!important}
+html body #seriesPage .sl-atlas-heading{min-height:112px!important;padding:10px 0 12px!important}
+html body #seriesPage .sl-atlas-heading h2{margin:0!important}
+html body #seriesPage .sl-atlas-heading p{margin:6px 0 0!important}
+html body #seriesPage .sl-atlas-heading::after{opacity:.6!important}
+html body #seriesPage .sl-atlas-series-name .sl-atlas-cover{max-height:76px}
+html body #seriesPage .sl-atlas-row{padding:9px 0!important}
+html body #seriesPage .sl-atlas-cover .cover-placeholder,html body #backdrop .sl-atlas-cover .cover-placeholder{overflow:hidden;overflow-wrap:normal!important;word-break:normal!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3px!important;font-size:9px!important;line-height:1.2!important}
+html body #seriesPage .sl-atlas-next .sl-atlas-cover{display:none!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-heading{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;min-height:0!important;padding:0 0 12px!important;align-items:start!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-heading>div:first-of-type{width:100%;min-width:0}
+html body #backdrop .sl-atlas-detail .sl-atlas-heading #close{justify-self:start;position:relative!important;inset:auto!important;min-height:36px!important;width:auto!important;padding:5px 10px!important;background:transparent!important;color:var(--ink)!important;border:1px solid transparent!important;box-shadow:none!important;font-size:13px!important;text-align:left}
+html body #backdrop .sl-atlas-detail .sl-atlas-heading #mTitle{font-size:clamp(24px,4vw,42px)!important;line-height:1.1!important;margin:0 0 4px!important;max-width:78%!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-detail-actions{display:flex!important;gap:8px!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;margin:0!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-detail-actions button{min-height:34px!important;width:auto!important;margin:0!important;padding:6px 10px!important;font-size:12px!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-detail-actions button[hidden]{display:none!important}
+html body #backdrop .sl-atlas-detail #slAtlasDetailHero{margin:0 0 10px!important;padding:0!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-detail-meta{gap:7px 12px!important;margin:0 0 10px!important;align-items:center!important;font-size:13px!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-next-card{margin:0!important;padding:10px!important;gap:10px!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-next-card h3{margin:4px 0!important;font-size:clamp(17px,2.5vw,23px)!important;line-height:1.16!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-next-card button{background:var(--ink)!important;color:var(--paper)!important;min-height:40px!important;border:1px solid var(--ink)!important}
+html body #backdrop .sl-atlas-detail .sl-atlas-next-card button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+html body #backdrop .sl-atlas-detail .sectionhead:has(#mProgress){padding:8px 0!important;margin:8px 0!important}
+html body #backdrop .sl-atlas-detail .sectionhead:has(#mProgress) h2{margin:0!important}
+html body #backdrop .sl-atlas-detail .sectionhead:has(#mProgress) p{display:none!important}
+html body #backdrop .sl-atlas-detail #mProgress{margin:0!important}
+@media(max-width:760px){
+ html body #seriesPage .sl-atlas-heading{min-height:82px!important}
+ html body #backdrop .sl-atlas-detail .sl-atlas-heading{padding:0 0 8px!important;gap:4px!important}
+ html body #backdrop .sl-atlas-detail .sl-atlas-heading #mTitle{max-width:85%!important;font-size:25px!important}
+ html body #backdrop .sl-atlas-detail .sl-atlas-heading::after{width:42%!important;opacity:.42!important}
+ html body #backdrop .sl-atlas-detail .sl-atlas-next-card{grid-template-columns:42px minmax(0,1fr)!important}
+ html body #backdrop .sl-atlas-detail .sl-atlas-next-card .sl-atlas-cover{width:42px!important}
+ html body #backdrop .sl-atlas-detail .sl-atlas-next-card button{grid-column:1/-1;margin:0!important;width:100%!important}
+ html body #backdrop .sl-atlas-detail #mBookGrid>.bookmini[data-atlas-ready="1"]{min-height:76px!important}
+}
