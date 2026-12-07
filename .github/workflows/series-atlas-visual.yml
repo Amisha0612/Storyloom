@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts --omit=dev --no-audit --no-fund
+      - name: Test constellation reachability through 500 series
+        run: node qa/series-universe-layout.mjs
       - run: node release-production.mjs
       - run: |
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
