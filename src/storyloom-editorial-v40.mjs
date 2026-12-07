@@ -30,6 +30,24 @@ export function applyEditorial(html,css){
  html=html.replace("function sw88SafeDuplicates(){const rows=","function sw88SafeDuplicates(){if(!sl63kCheck()||sl40UndoBusy())return alert('Finish your current reading session or import before reviewing editions.');const rows=");
  html=html.replace(" · ID ${esc(String(x.bookId))}","");
  }
+
+ // Edition information is optional and never rewrites the reader's selected work.
+ if(html.includes('function openBookDetails(enc){')){
+ const anchor="const facts=[];const add=(label,value)=>";
+ assert.equal(html.split(anchor).length,2,'Book facts integration');
+ html=html.replace(anchor,"sl40EditionInfo(b,info);"+anchor);
+ const at=html.indexOf('function openBookDetails(enc){');
+ const helper=`function sl40EditionInfo(b,info){
+ const host=document.getElementById('bookDetailsFacts');if(!host)return;
+ let root=document.getElementById('sl40EditionInfo');if(!root){root=document.createElement('details');root.id='sl40EditionInfo';host.after(root)}
+ root.replaceChildren();root.open=false;
+ const e=(tag,txt)=>{const n=document.createElement(tag);n.textContent=txt;return n};
+ const fields=[['Format',info?.format||b.format||b.binding],['Language',info?.language||b.language],['Publisher',info?.publisher||b.publisher],['ISBN',b.isbn13||b.isbn||info?.isbn13]];
+ const present=fields.filter(([,v])=>typeof v==='string'&&v.trim());root.hidden=!present.length;
+ if(!present.length)return;root.append(e('summary','Edition details'));const list=e('dl','');for(const [k,v] of present){list.append(e('dt',k),e('dd',v))}root.append(list);
+ }\n`;
+ html=html.slice(0,at)+helper+html.slice(at);
+ }
  // A manual session may be recorded without a catalogue title. Keep the existing
  // timer and PDF callers: they explicitly fill duration/pages after opening.
  if(html.includes('function openSession(){')){
@@ -137,8 +155,8 @@ export function applyEditorial(html,css){
  const bulkPanel=bulk?.closest('.panel'),auditPanel=audit?.parentElement,shelfPanel=shelves?.closest('.panel');
  if(header&&(bulkPanel||auditPanel||shelfPanel)){
  const details=D.createElement('details');details.className='sl40-library-tools';const summary=D.createElement('summary');summary.textContent='Manage library';details.append(summary);
- const intro=D.createElement('p');intro.className='muted';intro.textContent='Organize several books, create shelves or review editions.';details.append(intro);
- for(const panel of new Set([bulkPanel,auditPanel,shelfPanel].filter(Boolean)))details.append(panel);
+ const intro=D.createElement('p');intro.className='muted';intro.textContent='Organize your books and personal shelves.';details.append(intro);
+ for(const panel of new Set([bulkPanel,shelfPanel].filter(Boolean)))details.append(panel);if(auditPanel){const advanced=D.createElement('details'),label=D.createElement('summary');label.textContent='Advanced library repair';advanced.append(label,auditPanel);details.append(advanced)}
  header.after(details);
  details.addEventListener('toggle',()=>{if(!details.open)return;renderBulkBooks();renderCustomShelves()});
  }
