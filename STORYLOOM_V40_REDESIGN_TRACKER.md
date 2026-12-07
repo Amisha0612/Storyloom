@@ -153,3 +153,8 @@ Current pass: tracker retrieved and updated; no new UI implementation or test ex
 - e3d347a: finite nonnegative session/progress calculations, stable header action nodes, direct next-read action for readers without an active title, timer selects a visible widget with PDF route fallback. Greeting included in render signature. Source readback verified, not runtime tested.
 - 0b5e05a: returning-reader greeting hierarchy, flexible action row, 44px targets, mobile two-column actions with single-column narrow fallback, compact metrics and reading desk typography.
 - No push workflow run found for preceding tracker commit 3302c3b; workflow currently triggers only on workflow file changes or manual dispatch. Browser and cumulative build results for this batch are not verified. Home remains active; no production promotion or library writes.
+
+### UI finishing phase · 2026-12-07
+- 784eff0: automatic browser audit triggers expanded to editorial CSS, Living Library, QA and release entrypoint changes; cancel superseded runs on same ref. Workflow configuration committed, execution not yet confirmed.
+- 1a57013: Book Details source refinement: desktop maximum 960px, wider cover column, 44px actions, primary action hierarchy, sticky mobile header, wrapping actions, synopsis readability and subtle related-shelf separation. This is a queued-page source pass, not acceptance; Home visual gate remains open.
+- Keep Home and Book Details in verification queue. Remaining Library, Discover, Collections, Series, Authors, reader, Journey, Insights, Settings and cross-cutting release gates remain open. No production promotion or personal data mutation. 
