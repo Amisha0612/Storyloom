@@ -7,7 +7,7 @@ Visual system: restrained surfaces, deliberate spacing, selective borders, book 
 
 | Surface | Design / new reader acceptance | Source status | Rendered review |
 |---|---|---|---|
-| Home | Separate first-reader marketing-inspired landing with real catalogue covers and interactive feature tour; established-reader reading desk | Rebuilt; reference-led landing committed | Pending |
+| Home | Separate first-reader marketing-inspired landing with real catalogue covers and interactive feature tour; established-reader reading desk | Rebuilt; reference-led landing, real current progress and daily session totals | Pending |
 | Library | Bookshop cover grid, accessible cover opening, search/add/import/clear | V40 presentation implemented | Pending |
 | Standalone | Shared cover shelf; explicit type and filters | V40 presentation implemented | Pending |
 | Bookshelf | Organized personal shelves, clear empty instructions | Shared page system only; dedicated review pending | Pending |
@@ -18,27 +18,27 @@ Visual system: restrained surfaces, deliberate spacing, selective borders, book 
 | Missing books | Reading progress and missing titles clearly separate | Shared system; dedicated layout review pending | Pending |
 | Series explorer / map | Readable connected titles and useful empty guidance | Shared system; dedicated review pending | Pending |
 | Discover / Next Reads | Verified eligible choices only, clear path to catalogue | V40 presentation implemented | Pending |
-| Collections | Editorial cover gallery, readable filters and recovery | V40 detail presentation implemented; hub review pending | Pending |
+| Collections | Editorial cover gallery, readable filters and recovery | V40 editorial hub and detail gallery implemented | Pending |
 | Authors | Portrait spotlight, clear directory, no hidden onboarding | V40 presentation implemented | Pending |
 | Author bibliography | Keep native dialog and search/retry | Prior implementation; dedicated review pending | Pending |
 | Queue | Distinct order controls and eligible suggestions | Shared system; dedicated review pending | Pending |
-| Planner | Useful dated plans, empty guidance | Shared system; dedicated review pending | Pending |
+| Planner | Useful dated plans, empty guidance | V40 responsive controls and calendar presentation | Pending |
 | Reading Journey | Compact stats, chart layout, native data | V40 presentation implemented | Pending |
 | Reading DNA | Honest partial data and meaningful categories | Shared system; dedicated review pending | Pending |
-| Calendar | Dated history, readable mobile cells | Shared system; dedicated review pending | Pending |
+| Calendar | Dated history, readable mobile cells | V40 responsive calendar presentation | Pending |
 | Year in Books | Year-specific real data, no fake statistics | Shared system; dedicated review pending | Pending |
 | Year comparison | Correct finish history | Shared system; dedicated review pending | Pending |
 | Awards | Meaningful milestones, no fabricated progress | Shared system; dedicated review pending | Pending |
 | Reviews / notes | Clear editor and empty state | Shared system; dedicated review pending | Pending |
 | PDF Reader | Comfortable reading setup and canvas, session controls | V40 setup presentation implemented | Pending |
 | Book details | Cover-led desktop dialog and mobile flow | V40 presentation implemented | Pending |
-| Series details | Reading order, useful progress and sources | Prior implementation; dedicated review pending | Pending |
+| Series details | Reading order, useful progress and sources | V40 chronological cover-and-details rows implemented | Pending |
 | Quick find | Search, retry, preserved results, keyboard focus | Reliability stage integrated; review pending | Pending |
 | Add/import | Manual fallback, explicit first-book action | Reliability stage integrated; review pending | Pending |
 | Settings | Safe account/library management and sync status | Dedicated review pending | Pending |
 | Appearance | All themes and motion settings | Theme tokens inherited; dedicated review pending | Pending |
 | Undo | Profile isolation and safe restoration | Dedicated review pending | Pending |
-| Help | Clear first-time path | Dedicated review pending | Pending |
+| Help | Clear first-time path | V40 surface styling; flow review pending | Pending |
 | Navigation | Desktop sidebar/mobile tabs; consistent back | Dedicated review pending | Pending |
 
 ## Component gates
@@ -64,3 +64,11 @@ Release only after the cumulative build, automated tests, rendered review and ac
 - [BookstoreStudio](https://www.framer.com/marketplace/templates/bookstorestudio/): book-first editorial imagery, author profile presentation and curated shelves. Apply selectively to Collections and Authors, not commerce features.
 - [Phantom Ink Press series guide](https://phantomink.press/pages/the-shadows-creed-saga-glossary): chronological guide and reading order. Use verified catalogue data; no fabricated fictional maps or lore.
 - Earlier V40 preview 4839d5a: Vercel READY, 25 release tests passed, PDF smoke and asset verification passed. New reference-led changes still require their own build and rendered review.
+
+## Current cumulative batch
+- Reading desk shows actual current page, total pages, percentage and today's session totals, and opens the session form with the current title selected.
+- Collections: cover-led editorial panels, responsive three/two/one-column layout; retained native collection actions and filters.
+- Series detail: chronological reading-order rows using existing book numbers and statuses, not invented lore.
+- Authors: portrait-led directory spacing; alphabet controls and existing bibliography retained.
+- Calendar/planner/help and secondary shelves: responsive presentation refinements.
+- Four targeted automated tests added and wired into the release build. Execution and rendered visual review pending.
