@@ -652,3 +652,55 @@ dialog[data-sl40-shelf-editor="true"] h2{font:400 clamp(24px,3vw,32px)/1.2 Georg
 dialog[data-sl40-shelf-editor="true"] .sl40-shelf-picker-list input[type=checkbox]{flex:0 0 18px;width:18px;min-height:0;height:18px;margin:0}
 dialog[data-sl40-shelf-editor="true"] .sw907-row{border-bottom:1px solid var(--line);padding-block:10px}
 dialog[data-sl40-shelf-editor="true"] .sw907-row span{min-width:0;overflow-wrap:anywhere}
+
+
+/* Complete the secondary surfaces without adding duplicate panels. */
+/* Favourites: personal gallery, not a second dashboard. */
+html body #sw7Extra .sl40-fav-tools{margin-block:0 8px;gap:10px}
+html body #sw7Extra .sl40-fav-tools input{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html body #sw7Extra .sl40-fav-empty{border:0!important;background:linear-gradient(120deg,color-mix(in srgb,var(--paper) 92%,var(--accent)),var(--paper))!important;border-radius:16px!important}
+html body #sw7Extra .sl40-fav-status{font-size:13px;margin-block-end:20px}
+/* Series explorer: compact vertical reading trail, with numbering as the visual anchor. */
+html body #sw7Extra .sl40-explorer-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:780px;margin-block:8px 14px}
+html body #sw7Extra .sl40-explorer-controls :is(input,select){width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;background:var(--paper)!important;color:var(--ink)!important}
+html body #sw7Extra .sw37-series-flow{display:grid;grid-template-columns:minmax(0,1fr)!important;max-width:760px;gap:14px!important;align-items:start}
+html body #sw7Extra .sw37-series-flow>h3{font:400 clamp(25px,3vw,34px)/1.25 Georgia,serif;margin-block:12px 8px}
+html body #sw7Extra .sw37-series-node{display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;gap:14px!important;align-items:start!important;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:12px 0!important}
+html body #sw7Extra .sw37-series-node .sw37-step{display:grid;place-items:center;min-height:36px;min-width:36px;border-radius:50%;background:color-mix(in srgb,var(--paper) 85%,var(--accent))!important;color:var(--ink)!important}
+html body #sw7Extra .sw37-series-node .sw37-card{display:grid!important;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:10px 14px!important;padding:0 0 12px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:0;text-align:start!important}
+html body #sw7Extra .sw37-series-node .sw37-cover{grid-row:1 / span 3;width:64px!important;height:auto!important;aspect-ratio:2/3;min-width:0;max-width:100%}
+html body #sw7Extra .sw37-series-node .sw37-actions{grid-column:2;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-start!important}
+/* Quick Find and author bibliography share a single adaptive dialogue. */
+html body #sw878Dialog{box-sizing:border-box;max-width:calc(100% - 28px);background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:16px!important}
+html body #sw878Dialog .sw36-palette-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+html body #sw878Dialog #sw878Title{font:400 clamp(24px,3vw,34px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+html body #sw878Dialog #sw878Close{min-width:44px;min-height:44px;flex:0 0 auto}
+html body #sw878Dialog #sw878Query{min-width:0;max-width:100%;min-height:48px;box-sizing:border-box;color:var(--ink)!important;background:var(--paper)!important;border-color:var(--line)!important}
+html body #sw878Dialog #sw878Results{min-width:0;max-width:100%;overscroll-behavior:contain}
+html body #sw878Dialog #sw878Results :is(button,a){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html body #sw878Dialog.sl-author-detail-mode #sw878Results{padding-block:4px 12px}
+ /* Add/edit book, session and import controls: same interaction language, no new dialogs. */
+html body :is(#addBookBackdrop,#trackerBackdrop,#sessionBackdrop) .tracker-modal{box-sizing:border-box;max-width:100%;background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:clamp(16px,3vw,28px)!important}
+html body :is(#addBookBackdrop,#trackerBackdrop,#sessionBackdrop) .tracker-modal .sectionhead{align-items:start;gap:12px;flex-wrap:wrap}
+html body :is(#addBookBackdrop,#trackerBackdrop,#sessionBackdrop) .tracker-modal .sectionhead h2{font:400 clamp(24px,3vw,32px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+html body :is(#addBookBackdrop,#trackerBackdrop,#sessionBackdrop) .tracker-modal :is(input,select,textarea,button){max-width:100%;min-width:0;box-sizing:border-box}
+html body :is(#addBookBackdrop,#trackerBackdrop,#sessionBackdrop) .tracker-modal :is(input:not([type=checkbox]):not([type=hidden]),select,textarea){min-height:44px;background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html body #addBookBackdrop .sw8search{display:flex;flex-wrap:wrap;gap:8px}
+html body #addBookBackdrop .sw8search>input{flex:1 1 200px}
+html body #addBookBackdrop .sw8search>button{min-height:44px}
+html body #addBookBackdrop #sw8results{max-width:100%;min-width:0}
+ /* Appearance: swatches lead; settings remain accessible and secondary. */
+html body #sl105StudioRoot .sl105-intro{padding:clamp(16px,3vw,28px) 0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body #sl105StudioRoot .sl105-intro h3{font:400 clamp(27px,4vw,42px)/1.15 Georgia,serif}
+html body #sl105StudioRoot .sl105-quick,html body #sl105StudioRoot .sl105-control-panel{background:transparent!important;border:0!important;border-block-start:1px solid var(--line)!important;box-shadow:none!important;border-radius:0!important;padding:18px 0!important}
+html body #sl105StudioRoot .sl105-gallery{gap:16px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+html body #sl105StudioRoot .sl105-card{min-width:0;box-sizing:border-box;box-shadow:none!important;border-radius:12px!important}
+html body #sl105StudioRoot .sl105-controls{min-width:0;max-width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
+html body #sl105StudioRoot .sl105-controls :is(select,input,button){max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:760px){
+ html body #sw7Extra .sl40-explorer-controls{grid-template-columns:minmax(0,1fr)}
+ html body #sw878Dialog{max-width:100%;width:100%!important;border-radius:16px 16px 0 0!important}
+ html body :is(#addBookBackdrop,#trackerBackdrop,#sessionBackdrop) .tracker-modal .formgrid{grid-template-columns:minmax(0,1fr)!important}
+ html body #sl105StudioRoot .sl105-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+}
+@media(max-width:350px){html body #sl105StudioRoot .sl105-gallery{grid-template-columns:minmax(0,1fr)!important}}
