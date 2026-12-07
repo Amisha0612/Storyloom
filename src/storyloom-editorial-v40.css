@@ -152,3 +152,68 @@ html body #sw7Extra .sl40-fav-status{margin:10px 0 20px}
 html body #sw7Extra .sl40-fav-empty{display:grid;justify-items:start;gap:10px;padding:clamp(18px,3vw,36px);background:color-mix(in srgb,var(--paper) 94%,var(--accent));border-radius:12px;max-width:680px}
 html body #sw7Extra .sl40-fav-empty h3{font:400 clamp(23px,3vw,32px)/1.2 Georgia,serif;margin:0}
 html body #sw7Extra .sl40-fav-empty p{margin:0;line-height:1.55}
+
+/* Book dossier: one calm surface, cover artwork and open typography.
+   Repeated ID specificity deliberately supersedes the legacy V23/V25 dialog rules. */
+html body #bookDetailsBackdrop#bookDetailsBackdrop>.book-details-modal,
+html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop>.book-details-modal{
+ width:min(880px,100%)!important;max-width:100%!important;max-height:90dvh!important;
+ padding:clamp(24px,3.4vw,40px)!important;border:0!important;border-radius:20px!important;
+ background:var(--paper)!important;color:var(--ink)!important;box-shadow:0 20px 70px #0004!important;
+ overflow:auto!important;scrollbar-gutter:stable;overscroll-behavior:contain
+}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .modalhead{border:0!important;background:var(--paper)!important;padding:0!important;margin:0 0 22px!important;gap:12px!important;align-items:start!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsTitle{font:400 clamp(27px,3.5vw,40px)/1.13 Georgia,serif!important;letter-spacing:-.035em;margin:0 0 6px!important;overflow-wrap:anywhere}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsAuthor{font-size:15px!important;color:var(--muted)!important;margin:0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .modalclose{background:color-mix(in srgb,var(--paper) 92%,var(--ink))!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;min-width:44px!important;min-height:44px!important;border-radius:50%!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sw964-author-actions{gap:16px!important;margin:6px 0 0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop :is(#sl59BookAuthor,.sw921-edit,.relationship-return,.sl-series-return){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:4px;padding:4px 0!important;min-height:36px!important;font-size:13px!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{display:grid!important;grid-template-columns:clamp(120px,17vw,174px) minmax(0,1fr)!important;gap:clamp(20px,3vw,34px)!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 0 30px!important;align-items:start!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsCover{width:100%!important;height:auto!important;aspect-ratio:2/3!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:5px 9px 9px 5px!important;background:transparent!important;box-shadow:0 9px 24px #0002!important;overflow:hidden}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsCover :is(img,.cover-placeholder){width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important;border:0!important;border-radius:inherit}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top>div:last-child{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr))!important;gap:15px 20px!important;margin:0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts .book-details-fact{padding:0!important;min-width:0;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;display:flex;flex-direction:column;gap:4px}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts .book-details-fact b{font:400 clamp(16px,2vw,22px)/1.25 Georgia,serif!important;color:var(--ink)!important;overflow-wrap:anywhere}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts .book-details-fact small{font-size:12px!important;line-height:1.4;color:var(--muted)!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsPublisher{font-size:12px!important;line-height:1.6;color:var(--muted)!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #sl1013BookEvidence{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--muted)!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #sl1013BookEvidence summary{cursor:pointer;font-size:12px;padding:5px 0;color:var(--ink)}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #sw867Progress{padding:12px 14px!important;margin:0!important;background:color-mix(in srgb,var(--paper) 93%,var(--accent))!important;border:0!important;box-shadow:none!important;border-radius:9px!important;font-size:12px}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #sw867Progress progress{height:6px!important;accent-color:var(--accent)!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions{display:flex!important;align-items:center!important;justify-content:start!important;gap:6px 14px!important;margin:4px 0 0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>:is(button,a){flex:0 1 auto!important;min-height:40px!important;white-space:normal!important;width:auto!important;border:0!important;box-shadow:none!important;border-radius:8px!important;font-size:13px!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>.sl40-book-primary{order:-1;background:var(--ink)!important;color:var(--paper)!important;padding:10px 16px!important;font-weight:650!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>.sl40-book-secondary{background:transparent!important;color:var(--ink)!important;padding:8px 0!important;text-decoration:underline!important;text-underline-offset:3px}
+html body #bookDetailsBackdrop#bookDetailsBackdrop :is(.sw879-actions,.sw928-actions){display:flex!important;align-items:center;justify-content:start;flex-wrap:wrap;gap:5px 12px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sw879-actions>strong{flex-basis:100%;font-size:11px!important;letter-spacing:.06em;color:var(--muted)}
+html body #bookDetailsBackdrop#bookDetailsBackdrop :is(.sw879-actions,.sw928-actions)>button{min-height:36px!important;width:auto!important;flex:0 1 auto!important;padding:6px 0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px;font-size:12px!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sw879-actions>button[aria-pressed=true]{color:var(--accent)!important;font-weight:700}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sl40-about-heading{font:400 clamp(23px,2.5vw,29px)/1.2 Georgia,serif!important;letter-spacing:-.02em;margin:0 0 12px!important;color:var(--ink)}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsDescription:not([hidden]){padding:0!important;margin:0 0 26px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;font-size:15px!important;line-height:1.8!important;max-width:72ch}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsDescription::before{content:none!important;display:none!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sl991-synopsis p{margin:0 0 13px}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sl991-synopsis p:last-child{margin-bottom:0}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #sw895Related{border:0!important;box-shadow:none!important;background:transparent!important;margin:28px 0 12px!important;padding:0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #sw895Related h3{font:400 22px/1.25 Georgia,serif!important;margin:22px 0 12px!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-rail{gap:16px!important;padding:3px 2px 12px!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-book{flex-basis:112px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsSource{font-size:12px;line-height:1.5;color:var(--muted)}
+html body #bookDetailsBackdrop#bookDetailsBackdrop [hidden]{display:none!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop :is(button,a):focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px}
+html body #sw878Dialog#sw878Dialog.sl-author-detail-mode .sl-author-about,html body #sw878Dialog#sw878Dialog.sl-author-detail-mode .sl-author-facts>div{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+html body #sw878Dialog#sw878Dialog.sl-author-detail-mode .sl-author-facts{gap:16px!important}
+html body #sw878Dialog#sw878Dialog.sl-author-detail-mode .sl-author-about{line-height:1.8!important}
+html body #backdrop#backdrop .modalintro{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+html body #backdrop#backdrop .modalhead{border:0!important}
+html body #relationshipGraphBackdrop .relationship-summary>div{border:0!important;box-shadow:none!important;background:transparent!important;padding:8px 0!important}
+@media(max-width:600px){
+ html body #bookDetailsBackdrop#bookDetailsBackdrop>.book-details-modal,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop>.book-details-modal{padding:18px!important;max-height:92dvh!important;border-radius:14px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{grid-template-columns:94px minmax(0,1fr)!important;gap:14px!important;margin-bottom:24px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts .book-details-fact b{font-size:16px!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>.sl40-book-primary{flex-basis:100%!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsDescription:not([hidden]){font-size:14px!important;line-height:1.75!important}
+ html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-book{flex-basis:92px!important}
+}
+@media(max-width:350px){html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{grid-template-columns:1fr!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsCover{width:100px!important}}
