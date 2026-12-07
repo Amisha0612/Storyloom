@@ -45,6 +45,36 @@ export function applyEditorial(html,css){
  const discover=D.getElementById('discoverPage');const trimDiscover=()=>{if(!discover)return;for(const a of discover.querySelectorAll('.discover-jumps a[href="#slStoryloomCollections"],.discover-jumps a[href="#slPublicDiscovery"]'))a.remove();const hub=discover.querySelector('#slStoryloomCollections');if(hub&&typeof window.slMountCollections==='function')hub.remove();};
  if(discover){trimDiscover();new MutationObserver(trimDiscover).observe(discover,{childList:true,subtree:true});}
 
+
+ const library=D.getElementById('booksPage');
+ if(library){
+ const header=library.querySelector('.sectionhead'),grid=D.getElementById('bookGrid');
+ if(header&&grid){
+ const E=(tag,cls,txt)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ const B=(txt,fn)=>{const b=E('button','secondary',txt);b.type='button';b.onclick=fn;return b};
+ const area=E('section','sl40-health');area.hidden=true;area.id='sl40LibraryHealth';area.setAttribute('aria-label','Library health');
+ const heading=E('h3','','Library health'),description=E('p','muted','Review potential issues in your visible library. Nothing is changed automatically.'),summary=E('div','sl40-health-summary'),issues=E('div','sl40-health-results'),status=E('p','muted');status.setAttribute('role','status');
+ let active='all',records=[];
+ const definitions=[['duplicate','Possible duplicate editions'],['cover','Missing cover URL'],['author','Missing author'],['progress','Progress exceeds page count'],['finish','Finished without recorded date']];
+ const norm=v=>String(v??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+ const missing=v=>!String(v??'').trim()||/^(unknown|unknown author|not supplied|n\/a)$/i.test(String(v).trim());
+ function scan(){
+ let rows;try{rows=sw833VisibleRows()}catch{status.textContent='Library could not be scanned. Try again.';return}
+ records=[];const groups=new Map();const add=(kind,r)=>records.push({kind,r});
+ for(const r of rows){const b=r.b,t=r.t||{};if(!b)continue;const title=norm(b.title),author=norm(b.author);if(title&&!missing(author)){const k=JSON.stringify([title,author]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+ if(missing(b.author))add('author',r);if(!String(b.coverUrl||'').trim())add('cover',r);
+ const total=Number(t.total||b.pages),page=Number(t.page);if(Number.isFinite(total)&&total>0&&Number.isFinite(page)&&page>total)add('progress',r);
+ if(t.shelf==='read'&&!t.finished&&!b.dateRead)add('finish',r)}
+ for(const group of groups.values())if(new Set(group.map(r=>bookKey(r.b))).size>1)for(const r of group)add('duplicate',r);
+ status.textContent=rows.length+' library titles scanned · '+new Set(records.map(x=>bookKey(x.r.b))).size+' titles to review. Cover URLs and recorded dates are indicative, not verified errors.';paint();
+ }
+ function paint(){summary.replaceChildren();for(const [key,label] of [['all','All findings'],...definitions]){const n=key==='all'?records.length:records.filter(x=>x.kind===key).length;const b=B(label+' · '+n,()=>{active=key;paint();summary.querySelector('[aria-pressed="true"]')?.focus()});b.setAttribute('aria-pressed',String(active===key));summary.append(b)}
+ issues.replaceChildren();const selected=records.filter(x=>active==='all'||x.kind===active);if(!selected.length){issues.append(E('p','muted','No findings in this category.'));return}
+ const list=E('div','sl40-health-list');for(const item of selected.slice(0,100)){const row=E('div','sl40-health-row'),copy=E('div','sl40-health-copy');copy.append(E('strong','',item.r.b.title||'Untitled book'),E('small','muted',(item.r.b.author||'Author unavailable')+' · '+definitions.find(d=>d[0]===item.kind)[1]));row.append(copy,B('Review book',()=>openBookDetails(safeEncode(bookKey(item.r.b)))));list.append(row)}issues.append(list);if(selected.length>100)issues.append(E('p','muted','Showing first 100 findings. Choose a category to narrow the list.'))}
+ const toggle=B('Library health',()=>{area.hidden=!area.hidden;toggle.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)scan()});toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',area.id);
+ const controls=E('div','sl40-health-controls');controls.append(B('Refresh scan',scan),B('Close',()=>{area.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus()}));area.append(heading,description,controls,status,summary,issues);header.append(toggle);grid.before(area);
+ }
+ }
  const roots=['bookGrid','standaloneGrid'];
  const update=()=>{for(const id of roots){const grid=D.getElementById(id);if(!grid||!grid.getClientRects().length)continue;for(const tile of grid.querySelectorAll(':scope > .tile')){const cover=tile.querySelector('.bookcover'),action=tile.querySelector('.tilefoot button');if(!cover||!action||cover.dataset.sl40Action)continue;cover.dataset.sl40Action='true';const button=D.createElement('button');button.type='button';button.className='sl40-cover-action';button.setAttribute('aria-label','View '+(tile.querySelector('h3')?.textContent||'book'));while(cover.firstChild)button.append(cover.firstChild);cover.append(button);button.onclick=()=>action.click()}}};
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
