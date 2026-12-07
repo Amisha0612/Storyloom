@@ -40,3 +40,11 @@ test('favourites distinguish an empty shelf from a filtered result and recover i
 test('reading desk can switch between multiple current books and log against the chosen one',()=>{const f=fixture([{b:{bookId:'a',title:'First',pages:100},t:{shelf:'currently-reading',page:20}},{b:{bookId:'b',title:'Second',pages:200},t:{shelf:'currently-reading',page:60}}]);const picker=f.find('ll-current-picker');assert.equal(picker.children.length,2);picker.value='b';picker.onchange();assert.equal(f.find('ll-progress').value,60);f.find('ll-reading-actions').children[0].onclick();assert.equal(f.select.value,'b');assert.equal(f.selected(),1)});
 test('session-only readers can keep logging without adding a book',()=>{const f=fixture([],[{date:'2026-12-07',minutes:3,pages:0}]);const log=f.find('ll-current').children.find(n=>n.textContent==='Log reading session');assert.ok(log);log.onclick();assert.equal(f.selected(),1)});
 test('fresh reader can choose to log a session without a catalogue title',()=>{const f=fixture();const action=f.find('ll-first-copy').children.find(n=>n.textContent==='Log a reading session without a book');assert.ok(action);action.onclick();assert.equal(f.selected(),1)});
+
+test('manual reading dialog offers an unlinked session and leaves duration and pages blank',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function openSession(){'),b=h.indexOf('function closeSession(){',a);assert.ok(a>=0&&b>a);
+ const nodes=Object.fromEntries(['sessionBook','sessionDate','sessionMinutes','sessionPages','sessionThought','sessionBackdrop'].map(id=>[id,{value:'',style:{}}]));
+ const context={document:{getElementById:id=>nodes[id]},sw833VisibleBooks:()=>[],bookCatalog:()=>[],bookKey:b=>b.bookId,esc:v=>v,getTrack:()=>({}),localDateString:()=> '2026-12-07'};
+ new Script(h.slice(a,b)+';openSession();').runInNewContext(context);
+ assert.match(nodes.sessionBook.innerHTML,/No specific book/);assert.equal(nodes.sessionMinutes.value,'');assert.equal(nodes.sessionPages.value,'');assert.equal(nodes.sessionBackdrop.style.display,'flex');
+});
