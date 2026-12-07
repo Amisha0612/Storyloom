@@ -406,3 +406,7 @@ Each page must receive its own inspection and be marked verified only after rend
 - c258385: theme-aware optional disclosure and safe mobile modal height/scrolling without hiding overflow or disabling zoom.
 - 746e4c2 / af42e4c: unit coverage for invalid duplicate/empty selections, time allocation, history-only positions and failed atomic saves. Expanded browser matrix opens the tandem form at all six widths in light/dark and records two synthetic entries, checks exact totals and unchanged progress. Latest cumulative verification 47827909976 was in progress when observed; no pass claimed yet.
 - Remaining: tandem linked reading plans and simultaneous document switching; advanced session correction and real PDF lifecycle verification; explicit guest migration including files; real sign-in/cross-device sync; private cache at-rest protection; active edition switching; EPUB; live release monitoring; catalogue enrichment/dedup and human visual/accessibility review. No production promotion or personal data mutation.
+
+## Historical session safety follow-up
+- e9be0de: selecting a past session date defaults to activity-only; users may explicitly enable progress updates. Added generated-source regression for past/today date transitions. Test execution and browser verification pending.
+- Continue on cloud-living-library only; do not merge the stale cumulative-reader-experience-v39 branch. Existing release gates and pending items remain open. No production promotion.
