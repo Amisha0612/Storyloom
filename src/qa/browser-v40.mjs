@@ -51,6 +51,51 @@ try{
  }catch(e){details.errors.push(e.message)}report.push(details);
  report.push({width:size.width,route:'runtime',errors:[...new Set(errors)]});await context.close();
  }
+
+ // Render every primary route for a populated library in both modes at the
+ // desktop and mobile reference widths. Theme gallery sampling below covers
+ // all twelve built-in presets without pretending screenshots are human review.
+ const presets=['starry','frost','rain','forest','academia','cherry','autumn','gothic','ocean','lavender','aurora','sunset'];
+ async function auditTheme({width,height,mode,theme,allRoutes}){
+  const context=await browser.newContext({viewport:{width,height},isMobile:width<=760,hasTouch:width<=760,serviceWorkers:'block',reducedMotion:'reduce',colorScheme:mode});
+  const errors=[];try{
+   await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+   await page.addInitScript(({mode,theme})=>{
+    if(localStorage.getItem('visual.fixture.seeded'))return;
+    localStorage.setItem('visual.fixture.seeded','1');
+    localStorage.setItem('sw8.profiles',JSON.stringify([{id:'visual-fixture',name:'Sample reading library',demo:false}]));
+    localStorage.setItem('sw8.active','visual-fixture');localStorage.setItem('storyloom.guestProfile','visual-fixture');
+    const prefix='sw8.visual-fixture.',titles=['A long title for responsive typography and careful line wrapping','A finished story','The next chapter'];
+    localStorage.setItem(prefix+'storyloom.ui.themeStudio.105',JSON.stringify({theme,mode,background:'plain',decor:false,animations:false,rotation:'off',surface:'minimal',overrides:{}}));
+    localStorage.setItem(prefix+'shelfwise.tracker.v1',JSON.stringify({books:{'visual-a':{shelf:'currently-reading',page:54,total:200},'visual-b':{shelf:'read',rating:5,finished:'2026-12-06',total:260},'visual-c':{shelf:'to-read',total:180}},sessions:[{id:'visual-a',date:'2026-12-06',minutes:32,pages:18,thought:'A memorable chapter.'}],customBooks:titles.map((title,i)=>({bookId:'visual-'+['a','b','c'][i],title,author:'Fixture Author',pages:[200,260,180][i]})),libraryBase:{books:[],series:[],version:8},customShelves:[{name:'Weekend reads',bookKeys:['visual-c']}],sw37:{favorites:['visual-b']},goal:12}));
+   },{mode,theme});
+   await page.goto(base,{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>typeof window.sw878Navigate==='function'&&document.getElementById('ll-new')?.dataset.llMounted==='true',{},{timeout:30000});
+   const actual=await page.evaluate(()=>({theme:document.body.dataset.sl105Theme,mode:getComputedStyle(document.body).colorScheme,books:bookCatalog().some(b=>bookKey(b)==='visual-a')}));
+   const themeEntry={width,route:'theme-fixture',theme,mode,actual,errors:[]};if(actual.theme!==theme||!actual.mode.includes(mode)||!actual.books)themeEntry.errors.push('Theme or populated fixture did not load');report.push(themeEntry);
+   const scope=allRoutes?routes:routes.filter(([r])=>['reading','themeStudio'].includes(r));
+   for(const [route,selector] of scope){const entry={width,route,theme,mode,populated:true,errors:[]};try{
+    await page.evaluate(r=>window.sw878Navigate(r),route);const surface=page.locator(selector).first();await surface.waitFor({state:'visible',timeout:7000});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const data=await surface.evaluate(n=>{const d=document.documentElement;return {overflow:Math.max(0,d.scrollWidth-d.clientWidth),viewport:d.clientWidth,scale:window.visualViewport?.scale??1,theme:document.body.dataset.sl105Theme,headings:[...n.querySelectorAll('h1,h2,h3')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,10),visibleControls:[...n.querySelectorAll('button,input,select')].filter(x=>x.getClientRects().length).length}});
+    Object.assign(entry,data);if(data.overflow>3)entry.errors.push('Document horizontal overflow '+data.overflow+'px');if(width<=760&&(data.viewport!==width||Math.abs(data.scale-1)>.02))entry.errors.push('Mobile viewport not at native scale');if(data.theme!==theme)entry.errors.push('Unexpected theme change');
+    await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-populated-'+route+'.png',animations:'disabled'});
+   }catch(e){entry.errors.push(e.message)}report.push(entry)}
+   if(allRoutes){
+    for(const kind of ['quick-find','author-bibliography','add-book']){const entry={width,route:kind,theme,mode,populated:true,errors:[]};try{
+     await page.evaluate(()=>window.sw878Navigate('books'));
+     if(kind==='add-book')await page.evaluate(()=>openAddBook());else if(kind==='author-bibliography')await page.evaluate(()=>window.sl59OpenBibliography('Fixture Author'));else await page.keyboard.press('Control+k');
+     const modal=page.locator(kind==='add-book'?'#addBookBackdrop .tracker-modal':'#sw878Dialog');await modal.waitFor({state:'visible',timeout:7000});
+     const g=await modal.evaluate(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:document.documentElement.clientWidth,height:innerHeight,overflow:Math.max(0,n.scrollWidth-n.clientWidth)}});
+     Object.assign(entry,g);if(g.left< -2||g.right>g.width+2||g.top< -2||g.bottom>g.height+2||g.overflow>3)entry.errors.push('Dialog layout exceeds viewport');
+     await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-'+kind+'.png',animations:'disabled'});
+    }catch(e){entry.errors.push(e.message)}finally{await page.evaluate(()=>{document.getElementById('sw878Dialog')?.close();closeAddBook()});}report.push(entry)}
+   }
+  }catch(e){errors.push(e.message)}finally{report.push({width,route:'theme-runtime',theme,mode,errors:[...new Set(errors)]});await context.close()}
+ }
+ for(const size of [{width:1280,height:800},{width:390,height:844}])for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:'starry',allRoutes:true});
+ for(const theme of presets.filter(x=>x!=='starry'))for(const mode of ['light','dark'])await auditTheme({width:390,height:844,mode,theme,allRoutes:false});
  // Account privacy uses synthetic local records and a mocked identity endpoint.
  // No real account, password, cloud data, or production service is contacted.
  const privacy={width:390,route:'account-privacy',errors:[]};let pc;
