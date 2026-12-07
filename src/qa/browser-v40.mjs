@@ -80,6 +80,16 @@ try{
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const data=await surface.evaluate(n=>{const d=document.documentElement;return {overflow:Math.max(0,d.scrollWidth-d.clientWidth),viewport:d.clientWidth,scale:window.visualViewport?.scale??1,theme:document.body.dataset.sl105Theme,headings:[...n.querySelectorAll('h1,h2,h3')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,10),visibleControls:[...n.querySelectorAll('button,input,select')].filter(x=>x.getClientRects().length).length}});
     Object.assign(entry,data);if(data.overflow>3)entry.errors.push('Document horizontal overflow '+data.overflow+'px');if(width<=760&&(data.viewport!==width||Math.abs(data.scale-1)>.02))entry.errors.push('Mobile viewport not at native scale');if(data.theme!==theme)entry.errors.push('Unexpected theme change');
+    const intro=await surface.evaluate(n=>{
+     const head=n.querySelector(':scope > .sl979-pagehead,:scope > .sl979-extrahead,:scope > .sectionhead');
+     if(!head)return null;
+     const visible=x=>!!x?.getClientRects().length&&!x.closest('[hidden]');
+     const h=[...head.querySelectorAll('h1,h2')].find(visible),p=[...head.querySelectorAll('p')].find(visible);
+     if(!h||!p)return null;
+     const a=h.getBoundingClientRect(),b=p.getBoundingClientRect(),r=head.getBoundingClientRect(),style=getComputedStyle(p);
+     return {heading:h.textContent.trim(),description:p.textContent.trim(),offset:Math.abs(a.left-b.left),verticalGap:b.top-a.bottom,rightOverflow:b.right-r.right,align:style.textAlign,fontSize:parseFloat(style.fontSize),lineHeight:parseFloat(style.lineHeight)};
+    });entry.headerAlignment=intro;
+    if(intro&&(intro.offset>3||intro.verticalGap<0||intro.rightOverflow>3||!['left','start'].includes(intro.align)))entry.errors.push('Page heading/description alignment: '+JSON.stringify(intro));
     if(route==='books'){
      const layout=await surface.evaluate(n=>{
       const visible=x=>!!x?.getClientRects().length&&!x.closest('[hidden]');
