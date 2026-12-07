@@ -188,3 +188,14 @@ test('reading analytics reject malformed activity and extreme pace outliers',()=
  assert.equal(count({type:'logged-pages'},[],{},'2026-12-07',logs),15);
  assert.equal(count({type:'days'},[],{},'2026-12-07',null),0);
 });
+
+test('activity corrections retain metadata and reject unsafe edits',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8'),a=h.indexOf('function sl40CorrectActivity('),b=h.indexOf('function sl40JournalExtras(',a);assert.ok(a>=0&&b>a);
+ const correct=new Script(h.slice(a,b)+';sl40CorrectActivity').runInNewContext({});
+ const date='2026-12-07',valid=v=>/^\d{4}-\d{2}-\d{2}$/.test(v),original={id:'a',date,minutes:20,pages:5,thought:'keep',mood:'Cozy'};
+ const next=correct(original,{date:'2026-12-06',minutes:'30',pages:'10'},date,valid);
+ assert.equal(next.id,'a');assert.equal(next.thought,'keep');assert.equal(next.mood,'Cozy');assert.equal(next.minutes,30);assert.equal(next.pages,10);assert.equal(original.minutes,20);
+ for(const values of [{date:'2026-12-08',minutes:20,pages:1},{date,minutes:1441,pages:1},{date,minutes:1,pages:-1},{date,minutes:0,pages:0},{date,minutes:1.5,pages:1}])assert.equal(correct(original,values,date,valid),null);
+ assert.equal(correct({...original,sessionKind:'tandem'},{date,minutes:30,pages:10},date,valid),null);
+ assert(h.includes("['activity','Reading activity']"));assert(h.includes("owner.sessions[index]=x"));
+});
