@@ -40,11 +40,13 @@ export function applyEditorial(html,css){
  const helper=`function sl40EditionInfo(b,info){
  const host=document.getElementById('bookDetailsFacts');if(!host)return;
  let root=document.getElementById('sl40EditionInfo');if(!root){root=document.createElement('details');root.id='sl40EditionInfo';host.after(root)}
- root.replaceChildren();root.open=false;
+ const current=bookKey(b),same=root.dataset.book===current;root.dataset.book=current;root.replaceChildren();if(!same)root.open=false;
  const e=(tag,txt)=>{const n=document.createElement(tag);n.textContent=txt;return n};
  const fields=[['Format',info?.format||b.format||b.binding],['Language',info?.language||b.language],['Publisher',info?.publisher||b.publisher],['ISBN',b.isbn13||b.isbn||info?.isbn13]];
  const present=fields.filter(([,v])=>typeof v==='string'&&v.trim());root.hidden=!present.length;
- if(!present.length)return;root.append(e('summary','Edition details'));const list=e('dl','');for(const [k,v] of present){list.append(e('dt',k),e('dd',v))}root.append(list);
+ const ids=new Set(sw831Ids(b)),variants=new Map();for(const item of [...BASE.books,...(trackerData.customBooks||[]),...(trackerData.syncedBooks||[])]){if(ids.has(bookKey(item)))variants.set(bookKey(item),item)}
+ root.hidden=!present.length&&variants.size<2;if(root.hidden)return;root.append(e('summary',variants.size>1?'Editions · '+variants.size:'Edition details'));if(present.length){const list=e('dl','');for(const [k,v] of present){list.append(e('dt',k),e('dd',v))}root.append(list)}
+ if(variants.size>1){const group=e('div','');group.className='sl40-edition-list';for(const item of variants.values()){const row=e('article','');const name=[item.format||item.binding,item.language,item.publisher].filter(Boolean).join(' · ')||item.title;row.append(e('strong',name),e('small',[Number(item.pages)>0?item.pages+' pages':'',item.isbn13||item.isbn||''].filter(Boolean).join(' · ')));if(bookKey(item)===current)row.append(e('small','Current library edition'));group.append(row)}root.append(group)}
  }\n`;
  html=html.slice(0,at)+helper+html.slice(at);
  }
@@ -110,8 +112,8 @@ export function applyEditorial(html,css){
  const helper=String.raw`function sl40SmartMatches(b,mode,today){
  if(mode==='all')return true;
  if(['owned','borrowed','wishlist'].includes(mode))return b.ownership===mode;
- if(mode==='short')return b.shelf==='to-read'&&Number(b.pages)>0&&Number(b.pages)<300;
- if(mode==='unrated')return b.shelf==='read'&&!(Number(b.rating)>0);
+ if(mode==='short'){const pages=Number(b.total||b.pages);return b.shelf==='to-read'&&Number.isFinite(pages)&&pages>0&&pages<300;}
+ if(mode==='unrated')return b.shelf==='read'&&!(Number(b.rating)>0&&Number(b.rating)<=5);
  if(!['due','overdue'].includes(mode)||b.ownership!=='borrowed'||!b.returnDue||!validTrackerDate(b.returnDue))return false;
  if(mode==='overdue')return b.returnDue<today;
  const days=(Date.parse(b.returnDue+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000;
@@ -261,7 +263,7 @@ export function applyEditorial(html,css){
  const label=D.createElement('label');label.className='sl40-smart-shelf';label.textContent='My shelves ';
  const select=D.createElement('select');select.id='sl40SmartShelf';select.setAttribute('aria-label','My shelves');
  for(const [v,n] of [['all','All books'],['owned','Owned'],['borrowed','Borrowed'],['wishlist','Wishlist'],['due','Returns due within 7 days'],['overdue','Overdue returns'],['short','Short unread books'],['unrated','Finished, not rated']]){const o=D.createElement('option');o.value=v;o.textContent=n;select.append(o)}
- label.append(select);header.append(label);select.onchange=()=>{shelfwisePages.books=1;render()};
+ label.append(select);header.append(label);const key='storyloom.ui.smartShelf.v40';try{const saved=swStorage.getItem(key);if([...select.options].some(o=>o.value===saved))select.value=saved}catch{}select.onchange=()=>{try{swStorage.setItem(key,select.value)}catch{}shelfwisePages.books=1;render()};
  }
  }
  const update=()=>{for(const id of roots){const grid=D.getElementById(id);if(!grid||!grid.getClientRects().length)continue;for(const tile of grid.querySelectorAll(':scope > .tile')){const cover=tile.querySelector('.bookcover'),action=tile.querySelector('.tilefoot button');if(!cover||!action||cover.dataset.sl40Action)continue;cover.dataset.sl40Action='true';const button=D.createElement('button');button.type='button';button.className='sl40-cover-action';button.setAttribute('aria-label','View '+(tile.querySelector('h3')?.textContent||'book'));while(cover.firstChild)button.append(cover.firstChild);cover.append(button);button.onclick=()=>action.click()}}};
