@@ -1027,3 +1027,11 @@ html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-description>
 html body main.sl40-editorial :is(.sl979-pagehead,.sl979-extrahead)>div:has(>p):not(.sl40-library-title):not(.sl40-library-filters){width:100%!important;max-width:100%!important;justify-self:stretch!important}
 html body main.sl40-editorial #booksPage .sl40-library-filter:has(#sl40SmartShelf){min-width:0}
 html body main.sl40-editorial #booksPage .sl40-library-filter :is(select,button){max-width:100%!important}
+
+/* The Living Library owns the greeting and reading actions when enabled.
+   Retain legacy controls when the user disables that dashboard widget. */
+html body #readingPage:has(> #ll-new:not(.sw37-hidden)) > :is(.sl-v2-greeting,.sl979-pagehead):not(#ll-new){display:none!important}
+html body #readingPage:has(> #ll-new:not(.sw37-hidden)) > .sw871-chapters{display:none!important}
+html body #readingPage #ll-new .ll-welcome-copy{align-items:start;justify-items:start}
+html body #readingPage #ll-new .ll-welcome .ll-actions{margin:0!important;padding:0!important}
+html body #readingPage #ll-new .ll-welcome .ll-actions button{border-radius:10px!important}
