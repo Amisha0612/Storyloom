@@ -15,7 +15,9 @@ function slPrivacyBoot(){
  const profile=swProfiles.find(p=>p.id===active),account=profile&&slPrivacyBound(profile,swNative);if(!swProfiles.some(p=>p.id==='fresh'))try{if(slPrivacyBound({id:'fresh'},swNative)===''&&swNative.getItem('sw8.fresh.shelfwise.tracker.v1'))swProfiles.push({id:'fresh',name:'Guest library',demo:false})}catch{}
  if(profile&&account&&!blocked){
   let epoch='',remembered=null;try{epoch=swNative.getItem('storyloom.accountEpoch.'+profile.id)||'';remembered=JSON.parse(swNative.getItem('sw8.'+profile.id+'.storyloom.cloud.rememberedSession')||'null')}catch{}
-  if(!slPrivacyValidSession(session,profile.id,account,epoch,Date.now())&&remembered?.account===account&&/^[a-f0-9]{64}$/.test(remembered.token||''))session={profile:profile.id,account,token:remembered.token,session:true,remember:true,epoch,until:Date.now()+12*3600000};
+  if(slPrivacyValidSession(session,profile.id,account,epoch,Date.now())&&session.handoff)return {profile,session};
+  let marker='';try{marker=swNative.getItem('sw8.'+profile.id+'.storyloom.firebase.connected')||''}catch{}
+  if(marker===account||remembered?.account===account&&/^[a-f0-9]{64}$/.test(remembered.token||''))return {profile,session:{profile:profile.id,account,epoch,native:true}};
   if(slPrivacyValidSession(session,profile.id,account,epoch,Date.now()))return {profile,session};
  }
  if(profile&&profile.demo&&slPrivacyBound(profile,swNative)==='')return {profile,session:null};
@@ -29,7 +31,7 @@ function slPrivacyGate(locked){if(locked)document.documentElement.setAttribute('
 
 function slPrivacyEpoch(profile){try{return swNative.getItem('storyloom.accountEpoch.'+profile)||''}catch{return null}}
 
-function slPrivacySessionCurrent(){try{return !!slPrivacySession&&swNative.getItem('sw8.active')===swProfile.id&&slPrivacyValidSession(slPrivacySession,swProfile.id,slPrivacyBound(swProfile,swNative),slPrivacyEpoch(swProfile.id),Date.now())}catch{return false}}
+function slPrivacySessionCurrent(){try{const v=slPrivacySession,account=slPrivacyBound(swProfile,swNative),epoch=slPrivacyEpoch(swProfile.id);return !!v&&swNative.getItem('sw8.active')===swProfile.id&&(v.native?v.profile===swProfile.id&&v.account===account&&v.epoch===epoch:slPrivacyValidSession(v,swProfile.id,account,epoch,Date.now()))}catch{return false}}
 
 function slPrivacyWriteSession(session){sessionStorage.setItem('storyloom.accountSession.v40',JSON.stringify(session));sessionStorage.removeItem('storyloom.signedOut.v40')}
 
@@ -74,8 +76,7 @@ function slPrivacyRememberVerified(account,remember){
  if(slPrivacyBound(swProfile,swNative)!==account)throw Error('Your account does not match this library.');
  const session={profile:swProfile.id,account,token:sl997Cloud.token,session:!!sl997Cloud.session,remember:!!remember,epoch:slPrivacyEpoch(swProfile.id)||'',until:Date.now()+12*3600000};
  slPrivacyWriteSession(session);slPrivacySession=session;slPrivacyAuthorized=true;
- if(remember&&session.session)sl63hRememberWrite({token:session.token,account});
- else sl63hRememberWrite(null);
+ // Native authentication owns remembered-session metadata and renewal.
  slPrivacyGate(false);
 }
 
@@ -85,14 +86,14 @@ function slPrivacyLeave(revoke=true){
  if(account&&slPrivacyAuthorized&&revoke){try{sw890Flush()}catch{}}
  slPrivacyLeaving=true;slPrivacyAuthorized=false;
  try{sessionStorage.removeItem('storyloom.accountSession.v40');sessionStorage.setItem('storyloom.signedOut.v40','1')}catch{}
- let ownsActive=false;try{ownsActive=swNative.getItem('sw8.active')===swProfile.id}catch{}if(account&&(revoke||ownsActive)&&(!prior||prior.epoch===slPrivacyEpoch(swProfile.id))){try{swNative.setItem('storyloom.accountEpoch.'+swProfile.id,crypto.randomUUID());swNative.removeItem(swPrefix+'storyloom.cloud.rememberedSession');/* Account binding is retained even when signed out. */}catch{}}
+ let ownsActive=false;try{ownsActive=swNative.getItem('sw8.active')===swProfile.id}catch{}if(account&&(revoke||ownsActive)&&(!prior||prior.epoch===slPrivacyEpoch(swProfile.id))){try{swNative.setItem('storyloom.accountEpoch.'+swProfile.id,crypto.randomUUID());swNative.setItem(swPrefix+'storyloom.cloud.boundAccount',account);swNative.removeItem(swPrefix+'storyloom.cloud.rememberedSession');swNative.removeItem(swPrefix+'storyloom.firebase.connected');}catch{}}
  try{if(revoke&&prior?.token&&prior.token!==sl997Cloud.token&&prior.session)fetch(slCloudApiURL('api/logout'),{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',headers:{Authorization:'Bearer '+prior.token}}).catch(()=>{});if(revoke)sl997Disconnect(true,false);else{clearInterval(sl997Cloud.timer);Object.assign(sl997Cloud,{token:'',key:null,fileKeys:null,fileAccount:null,session:false,revision:null,last:null,timer:null})}}catch{}
  try{const guest=slPrivacyGuest(swProfiles,'',swNative.getItem('storyloom.guestProfile'),swNative);if(!swProfiles.some(p=>p.id===guest.id))swProfiles.push(guest);swNative.setItem('sw8.profiles',JSON.stringify(swProfiles));swNative.setItem('storyloom.guestProfile',guest.id);if(ownsActive)swNative.setItem('sw8.active',guest.id)}catch{}
- location.reload();
+ if(revoke&&typeof sl42SDKPromise!=='undefined'&&sl42SDKPromise){Promise.race([sl42Sdk().then(({auth,client})=>auth.signOut(client)).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]).finally(()=>location.reload());}else location.reload();
 }
 
 async function slPrivacyResume(){
- if(!slPrivacySession)return;
+ if(!slPrivacySession||slPrivacySession.native)return;
  try{
   if(!slPrivacySessionCurrent())throw Error('Sign-in expired.');
   const session=slPrivacySession;const response=await fetch(slCloudApiURL('api/account'),{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+session.token}});
@@ -118,29 +119,38 @@ export function applyAccountPrivacy(html){
  const profile="const swProfile=swProfiles.find(p=>p.id===(()=>{try{return swNative.getItem('sw8.active')}catch(e){return null}})())||swProfiles[0]||{id:'fresh',name:'New reader'};";
  const helpers=[slPrivacyBound,slPrivacyValidSession,slPrivacyGuest,slPrivacyVisible,slPrivacyBoot,slPrivacyGate,slPrivacyEpoch,slPrivacySessionCurrent,slPrivacyWriteSession,slPrivacyKeyTransfer,slPrivacyRouteAccount,slPrivacyRememberVerified,slPrivacyLeave,slPrivacyResume].map(f=>f.toString()).join('\n');
  patch(profile,helpers+"\nconst slPrivacyInitial=slPrivacyBoot();const swProfile=slPrivacyInitial.profile;let slPrivacySession=slPrivacyInitial.session,slPrivacyAuthorized=false,slPrivacyLeaving=false;if(slPrivacySession)slPrivacyGate(true);");
- patch("for(const p of swProfiles){let b=document.createElement('button');b.textContent=p.name+(p.id===swProfile.id?' (active)':'');","for(const p of slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative)){let b=document.createElement('button');b.textContent=slPrivacyBound(swProfile,swNative)?'My library':p.name+(p.id===swProfile.id?' (active)':'');");
+ const modern=html.includes('function slAccountVisibleProfiles(){');
+ if(modern){
+ patch("function slAccountVisibleProfiles(){return slAccountHasLibrary()?[swProfile]:swProfiles;}","function slAccountVisibleProfiles(){return slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative);}");
+ patch("if(!bound&&!swProfile.demo)return false;","if(slPrivacyLeaving)throw Error('Sign-in was cancelled.');if(!bound&&!swProfile.demo){swNative.setItem('storyloom.guestProfile',swProfile.id);sessionStorage.removeItem('storyloom.signedOut.v40');}");
+ patch("if(!sw957SwitchProfile(match.id))throw Error('Could not open your saved library. Your data remains unchanged.');","if(slPrivacyBound(match,swNative)!==accountId||!sl63kCheck()||slPrivacyLeaving)throw Error('Could not open your saved library.');sw890Flush();swNative.setItem('sw8.active',match.id);slPrivacyGate(true);location.reload();");
+ const switchStart=html.indexOf('function sl43SwitchAccount(){'),switchEnd=html.indexOf('function sl43OrganizeAccount(',switchStart);assert(switchStart>=0&&switchEnd>switchStart,'Account switch boundary');html=html.slice(0,switchStart)+"function sl43SwitchAccount(){return sl42SignOut();}\n"+html.slice(switchEnd);
+ const logoutStart=html.indexOf('async function sl42SignOut(){'),logoutEnd=html.indexOf('function sl42Mount(){',logoutStart);assert(logoutStart>=0&&logoutEnd>logoutStart,'Sign-out boundary');html=html.slice(0,logoutStart)+"async function sl42SignOut(){return slPrivacyLeave(true)}\n"+html.slice(logoutEnd);
+ }else patch("for(const p of swProfiles){let b=document.createElement('button');b.textContent=p.name+(p.id===swProfile.id?' (active)':'');","for(const p of slPrivacyVisible(swProfiles,swProfile,slPrivacyAuthorized,swNative)){let b=document.createElement('button');b.textContent=slPrivacyBound(swProfile,swNative)?'My library':p.name+(p.id===swProfile.id?' (active)':'');");
  patch("function sw957SwitchProfile(id){if(id===swProfile.id)return false;","function sw957SwitchProfile(id){if(id===swProfile.id)return false;const p=swProfiles.find(x=>x.id===id);if(!p||slPrivacyBound(p,swNative)!==''||slPrivacyBound(swProfile,swNative)!==''){alert('Sign in or sign out to change account libraries.');return false;}");
  patch("function sw8Create(name,demo=false){","function sw8Create(name,demo=false){if(slPrivacyBound(swProfile,swNative)!==''){alert('Your account has one library. Sign out to use guest mode.');return;}");
- patch('<button id="sl997Connect">Sign in &amp; unlock</button>','<label class="sw7-controls"><input id="sl40GuestTransfer" type="checkbox"> Copy my guest books and reading history if this account has no library yet</label><p class="muted">Your guest library stays on this browser. Local PDF files are not copied.</p><button id="sl997Connect">Sign in &amp; unlock</button>');
+
  patch("function sw8Start(){","function sw8Start(){if(slPrivacyBound(swProfile,swNative)!==''){alert('Your account has one library.');return;}");
  patch("JSON.stringify([{id:'fresh',name}])","JSON.stringify(swProfiles.map(p=>p.id==='fresh'?{...p,name}:p))");
  patch("function sl63kWrite(k,v,remove=false){","function sl63kWrite(k,v,remove=false){if(slPrivacyLeaving)throw Error('Library is closed.');");
  patch("function sl63kCheck(){","function sl63kCheck(){if(slPrivacyLeaving)return false;");
  patch("swProfiles.find(x=>x.demo!==true)","swProfiles.find(x=>x.demo!==true&&slPrivacyBound(x,swNative)==='')");
- patch("Manage your local profiles, imports and reading preferences.","Manage your library, imports and reading preferences.");
+ html=html.replace("Manage your local profiles, imports and reading preferences.","Manage your library, imports and reading preferences.");
  patch("const list=document.getElementById('sw8profiles');list.replaceChildren();","const signed=slPrivacyAuthorized&&!!slPrivacyBound(swProfile,swNative);root.classList.toggle('sl40-account-owned',signed);root.querySelectorAll('.sw83choice').forEach(section=>{if(section.querySelector('#sw8name,button[onclick^=sw8Create]'))section.hidden=signed});if(!welcome)document.getElementById('sw8intro').textContent=signed?'Your private account library.':'Guest reading stays on this browser. Sign in to sync a private library.';const list=document.getElementById('sw8profiles');list.replaceChildren();");
- patch("const remote=await sl997Api();if(remote.revision===0){sl997Cloud.revision=0;","const remote=await sl997Api();if(await slPrivacyRouteAccount(account,remote,remember))return;if(remote.revision===0){sl997Cloud.revision=0;");
- patch("swStorage.setItem('storyloom.cloud.boundAccount',account.accountId);if(remember&&sl997Cloud.session)","swStorage.setItem('storyloom.cloud.boundAccount',account.accountId);slPrivacyRememberVerified(account.accountId,remember);if(remember&&sl997Cloud.session)");
- patch("host.querySelector('#sl997Disconnect').onclick=()=>{if(!sl997Cloud.busy)sl997Disconnect();else sl997CloudStatus('A cloud request is in progress. Disconnect after it completes.');};","host.querySelector('#sl997Disconnect').onclick=()=>slPrivacyLeave(true);");
- patch("if(r.status===401){sl63hRememberWrite(null);","if(r.status===401){if(slPrivacyAuthorized)slPrivacyLeave(false);sl63hRememberWrite(null);");
+ patch("const remote=await sl997Api();if(remote.revision===0)","const remote=await sl997Api();if(await slPrivacyRouteAccount(account,remote,remember))return;if(remote.revision===0)");
+ patch("swStorage.setItem('storyloom.cloud.boundAccount',account.accountId);","if(slPrivacyLeaving)throw Error('Sign-in was cancelled.');swStorage.setItem('storyloom.cloud.boundAccount',account.accountId);slPrivacyRememberVerified(account.accountId,remember);");
+ if(!modern)patch("host.querySelector('#sl997Disconnect').onclick=()=>{if(!sl997Cloud.busy)sl997Disconnect();else sl997CloudStatus('A cloud request is in progress. Disconnect after it completes.');};","host.querySelector('#sl997Disconnect').onclick=()=>slPrivacyLeave(true);");
+ const apiStart=html.indexOf("async function sl997Api("),apiEnd=html.indexOf("function sl997B64(",apiStart);assert(apiStart>=0&&apiEnd>apiStart,'Cloud API boundary');let api=html.slice(apiStart,apiEnd);assert(api.includes("sl63hRememberWrite(null);"),'Revocation hook');api=api.replace("sl63hRememberWrite(null);","if(slPrivacyAuthorized)slPrivacyLeave(false);sl63hRememberWrite(null);");html=html.slice(0,apiStart)+api+html.slice(apiEnd);
  const runtime=function(){
   const check=()=>{if(slPrivacySession&&!slPrivacySessionCurrent())slPrivacyLeave(false)};
   window.addEventListener('storage',e=>{if(e.key===null||e.key==='storyloom.accountEpoch.'+swProfile.id||e.key==='sw8.active')check()});window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   function init(){const host=document.getElementById('sl997CloudPanel');if(host&&!host.querySelector('#sl40AccountLogout')){const b=document.createElement('button');b.id='sl40AccountLogout';b.type='button';b.className='secondary';b.textContent='Sign out';b.onclick=()=>slPrivacyLeave(true);host.prepend(b)}const b=document.getElementById('sl40AccountLogout');if(b)b.hidden=!slPrivacyAuthorized||!!sl997Cloud.key;}
-  const status=sl997CloudStatus;sl997CloudStatus=function(...args){const r=status.apply(this,args);init();return r};init();if(slPrivacySession)slPrivacyResume();setInterval(check,30000);
+  const status=sl997CloudStatus;sl997CloudStatus=function(...args){const r=status.apply(this,args);init();return r};init();if(slPrivacySession&&!slPrivacySession.native)slPrivacyResume();if(slPrivacySession?.native&&typeof slStartupRestoreAutomatically==='function')slStartupRestoreAutomatically();
+  if(slPrivacySession){const gate=document.createElement('section');gate.id='sl40AccountGate';gate.setAttribute('aria-label','Open your library');const title=document.createElement('h2');title.textContent='Opening your library';const copy=document.createElement('p');copy.textContent='Sign in to see your private books.';const guest=document.createElement('button');guest.type='button';guest.textContent='Continue as guest';guest.onclick=()=>slPrivacyLeave(true);gate.append(title,copy,guest);document.body.append(gate)}
+  setInterval(check,30000);
  };
  const js='('+runtime.toString()+')();';new Script(js);
- const style='<style id="storyloom-account-privacy-v40">html[data-sl40-account-gate="locked"] body{display:none!important}html[data-sl40-account-gate="locked"]::before{content:"Opening your library…";display:block;text-align:center;padding:24vh 16px;font:400 22px Georgia,serif;color:#655568}#sl40AccountLogout[hidden]{display:none!important}</style>';
+ const style='<style id="storyloom-account-privacy-v40">#sl40AccountGate{display:none}html[data-sl40-account-gate="locked"] body>:not(#sl40AccountGate):not(script):not(style){display:none!important}html[data-sl40-account-gate="locked"] #sl40AccountGate{display:grid!important;gap:14px;justify-items:center;max-width:420px;margin:15vh auto;padding:24px;text-align:center;color:var(--ink)}#sl40AccountGate button{min-height:44px}#sl40AccountLogout[hidden]{display:none!important}</style>';
  patch('</head>',style+'</head>');patch('</body>','<script>'+js+'</script></body>');
  for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(match[2].includes('slPrivacyInitial')||match[2].includes('async function sl997Connect('))if(!/type=["']module/.test(match[1]))new Script(match[2]);
  return html;
