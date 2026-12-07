@@ -147,3 +147,9 @@ Current pass: tracker retrieved and updated; no new UI implementation or test ex
 - 9cdfd31: Home-scoped typography, section separators instead of boxes, responsive feature grid, 44px touch targets for selected actions and reduced-motion treatment.
 - 2ea6d3b: browser acceptance checks for one visible Home h1, three first-reader feature chapters, five hero covers and one Collections action; full-page Home screenshots at six widths.
 - Source changes committed; build, browser execution, theme, populated/empty account and manual visual sign-off remain pending. Home remains active; no production promotion or data writes.
+
+### Home refinement II · 2026-12-07
+- Compared Hardcover's shipped current-reading progress and dashboard customization (https://roadmap.hardcover.app/feature-requests/posts/progress-bar; https://emgoto.com/hardcover-dashboard/) and Bookmory's timer, progress and analytics (https://apps.apple.com/in/app/bookmory-book-tracker-tbr/id1515533482). Timer alone is not a unique feature; Storyloom differentiates through its integrated PDF/session/series workflow. Feature comparison, not rendered visual parity.
+- e3d347a: finite nonnegative session/progress calculations, stable header action nodes, direct next-read action for readers without an active title, timer selects a visible widget with PDF route fallback. Greeting included in render signature. Source readback verified, not runtime tested.
+- 0b5e05a: returning-reader greeting hierarchy, flexible action row, 44px targets, mobile two-column actions with single-column narrow fallback, compact metrics and reading desk typography.
+- No push workflow run found for preceding tracker commit 3302c3b; workflow currently triggers only on workflow file changes or manual dispatch. Browser and cumulative build results for this batch are not verified. Home remains active; no production promotion or library writes.
