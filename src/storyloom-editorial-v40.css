@@ -336,3 +336,14 @@ html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-rail{max-width:100%;mi
 #ll-new .ll-today{line-height:1.55;margin:0}
 @media(max-width:760px){#ll-new .ll-welcome .ll-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#ll-new .ll-welcome-copy h1{font-size:clamp(27px,7vw,36px)}#ll-new .ll-current-copy h2{font-size:21px}#ll-new .ll-metric strong{font-size:clamp(22px,6vw,30px)}}
 @media(max-width:350px){#ll-new .ll-welcome .ll-actions{grid-template-columns:minmax(0,1fr)}}
+
+/* Book dossier finishing pass: preserve native controls and reading order. */
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsDescription:not([hidden]){text-wrap:pretty;overflow-wrap:anywhere}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsFacts .book-details-fact small{letter-spacing:.015em}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>:is(button,a){min-height:44px!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>.sl40-book-primary{min-width:min(100%,140px)!important;text-align:center}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .modalhead{align-items:start!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop #sw895Related{padding-block-start:20px!important;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important}
+html body #bookDetailsBackdrop#bookDetailsBackdrop .sw895-book:focus-visible{outline-offset:2px}
+@media(min-width:761px){html body #bookDetailsBackdrop#bookDetailsBackdrop>.book-details-modal,html body #bookDetailsBackdrop.sl-detail-screen#bookDetailsBackdrop>.book-details-modal{width:min(960px,100%)!important}html body #bookDetailsBackdrop#bookDetailsBackdrop .book-details-top{grid-template-columns:clamp(138px,17vw,186px) minmax(0,1fr)!important}}
+@media(max-width:760px){html body #bookDetailsBackdrop#bookDetailsBackdrop .modalhead{position:sticky!important;top:0!important;z-index:2;padding-block:8px!important;background:var(--paper)!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions{flex-wrap:wrap!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsActions>.sl40-book-primary{flex-basis:100%!important}html body #bookDetailsBackdrop#bookDetailsBackdrop #bookDetailsDescription:not([hidden]){line-height:1.75!important}}
