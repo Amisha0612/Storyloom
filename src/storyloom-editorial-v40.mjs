@@ -59,6 +59,15 @@ export function applyEditorial(html,css){
  html=html.slice(0,at)+helper+html.slice(at);
  }
 
+
+ // Author following uses the existing favourite-author record, never a second list.
+ if(html.includes('function sl60ToggleAuthor(name){')){
+ const a=html.indexOf('function sl60ToggleAuthor(name){'),b=html.indexOf('\nfunction sl59AuthorDirectory(',a);assert.ok(b>a,'Author follow boundary');
+ const replacement=`function sl60ToggleAuthor(name){const label=String(name||'').trim(),key=window.sl59AuthorKey(label);if(!key||label.length>300||trackerLoadFailed||sw954Restoring||!sl63kCheck()||(typeof window.sl40UndoBusy==='function'&&window.sl40UndoBusy()))return false;const old=trackerData.favouriteAuthors,owner=trackerData,list=sl60AuthorFavourites(old),exists=list.some(v=>window.sl59AuthorKey(v)===key);if(!exists&&list.length>=2000)return false;trackerData.favouriteAuthors=exists?list.filter(v=>window.sl59AuthorKey(v)!==key):[...list,label];try{if(!persistTracker())throw Error('Save failed')}catch{if(trackerData===owner){if(old===undefined)delete owner.favouriteAuthors;else owner.favouriteAuthors=old}return false}if(typeof window.dispatchEvent==='function')window.dispatchEvent(new Event('storyloom:author-follow'));return true}`;
+ new Script(replacement);html=html.slice(0,a)+replacement+html.slice(b);
+ const names=[["'Favourite authors'","'Following authors'"],["'Favourites first'","'Following first'"],["'Remove favourite author '","'Unfollow author '"],["'Favourite author '","'Follow author '"]];
+ for(const [a,b] of names)html=html.replace(a,b);
+ }
  // Reader-controlled discovery: one exclusion rule shared by recommendations and Surprise Me.
  if(html.includes('function sw952DiscoveryCandidates(')){
  const marker="const pages=swPages(x);return (!genre||swGenres(x).includes(genre))";
@@ -292,17 +301,17 @@ export function applyEditorial(html,css){
  const area=E('section','sl40-concierge');area.id='sl40Concierge';area.hidden=true;
  const tabs=E('div','sl40-concierge-tabs'),results=E('div','sl40-concierge-results'),status=E('p','muted');status.setAttribute('role','status');
  let mode='continue';
- const categories=[['continue','Continue reading'],['binge','Ready to binge'],['missing','Missing next book'],['caught','Caught up'],['ongoing','Still publishing'],['finished','Finished series'],['release','Release radar'],['following','Following'],['review','Needs verification'],['held','Paused / abandoned']];
+ const categories=[['continue','Continue reading'],['binge','Ready to binge'],['missing','Missing next book'],['caught','Caught up'],['ongoing','Still publishing'],['finished','Finished series'],['release','Release radar'],['following','Following series'],['author-release','Followed author releases'],['review','Needs verification'],['held','Paused / abandoned']];
  function classify(p){if(['abandoned','excluded','held'].includes(p.state))return 'held';if(p.state==='missing')return 'missing';if(p.state==='ready')return p.readingState==='not_started'?'binge':'continue';if(p.state==='reading')return 'continue';if(p.state==='waiting'&&p.readingState==='caught_up'&&p.total>0)return 'caught';if(p.state==='waiting')return 'ongoing';if(p.state==='finished')return 'finished';if(['review','order'].includes(p.state))return 'review';return ''}
  function safeSource(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
  function paint(){
- let rows;try{bookCatalog();rows=BASE.series.filter(s=>sw833SeriesBooks(s).length||(typeof sl40FollowingSeries==='function'&&sl40FollowingSeries(s.id))).map(s=>({s,m:meta(s),p:sl62dPath(s)}))}catch{status.textContent='Could not load series. Try again.';return}
+ let rows;const followedAuthor=s=>typeof sl60IsFavourite==='function'&&(typeof sl61AuthorNames==='function'?sl61AuthorNames([s.author,...(Array.isArray(s.authors)?s.authors:[])]):[s.author]).some(name=>sl60IsFavourite(name));try{bookCatalog();rows=BASE.series.filter(s=>sw833SeriesBooks(s).length||(typeof sl40FollowingSeries==='function'&&sl40FollowingSeries(s.id))||followedAuthor(s)).map(s=>({s,m:meta(s),p:sl62dPath(s)}))}catch{status.textContent='Could not load series. Try again.';return}
  const groups=Object.fromEntries(categories.map(([k])=>[k,[]]));
- const follows=id=>typeof sl40FollowingSeries==='function'&&sl40FollowingSeries(id);for(const x of rows){const k=classify(x.p);if(k)groups[k].push(x);if(follows(x.s.id))groups.following.push(x);if(!['abandoned','excluded'].includes(x.p.state)){for(const title of sl62Planned(x.m)){if(!sw833SeriesExcluded(x.s,title.title))groups.release.push({...x,release:title})}}}
+ const follows=id=>typeof sl40FollowingSeries==='function'&&sl40FollowingSeries(id);for(const x of rows){const k=classify(x.p);if(k)groups[k].push(x);if(follows(x.s.id))groups.following.push(x);if(!['abandoned','excluded'].includes(x.p.state)){for(const title of sl62Planned(x.m)){if(!sw833SeriesExcluded(x.s,title.title)){const release={...x,release:title};groups.release.push(release);if(followedAuthor(x.s))groups['author-release'].push(release)}}}}
  for(const item of (Array.isArray(trackerData.watchlist)?trackerData.watchlist:[])){if(!item||!String(item.title||'').trim())continue;const date=typeof item.date==='string'&&item.date&&validTrackerDate(item.date)?item.date:'';groups.release.push({manual:true,s:{name:String(item.series||'Personal watchlist')},release:{title:String(item.title)},date})}
  tabs.replaceChildren();for(const [key,label] of categories){const b=B(label+' · '+groups[key].length,()=>{mode=key;paint();tabs.querySelector('[aria-pressed="true"]')?.focus()});b.setAttribute('aria-pressed',String(mode===key));tabs.append(b)}
- results.replaceChildren();const selected=groups[mode].sort((a,b)=>mode==='release'?String(a.date||'9999').localeCompare(String(b.date||'9999'))||a.s.name.localeCompare(b.s.name):a.s.name.localeCompare(b.s.name));status.textContent=mode==='release'?'Upcoming titles and your watchlist. Check release dates before buying.':mode==='following'?'Series you follow. Release information is based on saved sources, not live alerts.':'Based on your library and recorded publication evidence.';
- if(!selected.length){results.append(E('p','muted',mode==='following'?'Follow a series from its reading-order details to keep it here.':'Nothing in this category yet. Explore your series below.'));return}
+ results.replaceChildren();const selected=groups[mode].sort((a,b)=>mode==='release'?String(a.date||'9999').localeCompare(String(b.date||'9999'))||a.s.name.localeCompare(b.s.name):a.s.name.localeCompare(b.s.name));status.textContent=mode==='release'?'Upcoming titles and your watchlist. Check release dates before buying.':mode==='author-release'?'Known series announcements from authors you follow. These are saved announcements, not live release alerts.':mode==='following'?'Series you follow. Release information is based on saved sources, not live alerts.':'Based on your library and recorded publication evidence.';
+ if(!selected.length){results.append(E('p','muted',mode==='following'?'Follow a series from its reading-order details to keep it here.':mode==='author-release'?'No saved announcements from authors you follow yet. Follow authors in the author directory.':'Nothing in this category yet. Explore your series below.'));return}
  for(const x of selected.slice(0,100)){const row=E('article','sl40-concierge-row'),copy=E('div','sl40-concierge-copy');copy.append(E('h4','',x.release?x.release.title:x.s.name),E('p','muted',x.release?x.s.name+' · '+(x.s.author||''):(x.s.author||'')+' · '+x.p.finished+'/'+x.p.total+' known main books read'));
  if(x.manual){copy.append(E('p','muted',x.date?x.date+' · '+sw859DateStatus(x.date,localDateString()):'Date TBA'),E('p','muted','Your watchlist'));row.append(copy);results.append(row);continue}
  if(x.release){copy.append(E('p','muted',x.release.note+' · '+(x.release.optional?'Optional / companion':'Announced title')+' · Date TBA'));const url=safeSource(x.m.sourceUrl);if(url){const a=E('a','','Check saved source');a.href=url;a.target='_blank';a.rel='noopener noreferrer';copy.append(a)}}
@@ -311,7 +320,7 @@ export function applyEditorial(html,css){
  if(selected.length>100)results.append(E('p','muted','Showing first 100 results.'));
  }
  const toggle=B('Series Concierge',()=>{area.hidden=!area.hidden;toggle.setAttribute('aria-expanded',String(!area.hidden));const radar=D.getElementById('seriesRadar')?.closest('.radar-panel');if(radar)radar.hidden=!area.hidden;if(!area.hidden)paint()});toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',area.id);
- area.append(E('h3','','Series Concierge'),E('p','muted','Your reading paths and saved publication announcements, together.'),B('Refresh',paint),tabs,status,results);header.append(toggle);grid.before(area);if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('storyloom:series-follow',()=>{if(!area.hidden)paint()});
+ area.append(E('h3','','Series Concierge'),E('p','muted','Your reading paths and saved publication announcements, together.'),B('Refresh',paint),tabs,status,results);header.append(toggle);grid.before(area);if(typeof window!=='undefined'&&typeof window.addEventListener==='function')for(const event of ['storyloom:series-follow','storyloom:author-follow'])window.addEventListener(event,()=>{if(!area.hidden)paint()});
  }
  }
 
