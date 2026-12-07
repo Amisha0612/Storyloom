@@ -1586,3 +1586,24 @@ html body #seriesPage .sl-universe-quickitem[aria-pressed=true]{background:color
 html body #seriesPage .sl-universe-quickitem>div{flex:1;min-width:0}
 html body #seriesPage .sl-universe-quickitem .sl-sequence-segments{margin:5px 0 0}
 @media(max-width:650px){html body .sw7-sub[data-series-editorial=true]{gap:2px 12px!important;padding-bottom:6px!important}html body .sw7-sub[data-series-editorial=true]>button[data-series-view]{font-size:11px!important;min-height:36px!important}html body #seriesPage .sl40-series-toolbar>.sl-atlas-scope{margin-left:0}}
+
+/* Concept 03: identical clean heading across all display modes, no house artwork. */
+html body main.sl40-editorial #seriesPage .sl-atlas-heading::after,html body #backdrop.sl-world-page .sl-atlas-heading::after{content:none!important;display:none!important;background:none!important;mask:none!important}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-row{padding:12px 0!important;gap:16px!important;min-height:0!important}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-columns{font-size:10px!important;text-transform:uppercase;letter-spacing:.09em;padding:9px 0!important;color:var(--muted)!important}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-cover{width:48px;min-width:48px;aspect-ratio:2/3}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-title{font-size:19px!important}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-row small{color:var(--muted)!important;font-size:11px}
+html body #seriesPage[data-atlas-view=gallery] #seriesGrid{gap:26px 20px!important}
+html body #seriesPage .sl-world-gallery-art{background:radial-gradient(ellipse at 50% 68%,color-mix(in srgb,var(--gallery-hue) 20%,transparent),transparent 74%),color-mix(in srgb,var(--paper) 60%,var(--bg));min-height:190px;padding:18px 10px;gap:6px;overflow:visible;isolation:isolate}
+html body #seriesPage .sl-world-gallery-art>.sl-universe-cover{max-width:105px;width:29%;box-shadow:3px 8px 16px #0004;transform:translateY(var(--jacket-offset,0px))}
+html body #seriesPage .sl-world-gallery-art[data-cover-count='1']>.sl-universe-cover{width:50%;max-width:125px}
+html body #seriesPage .sl-world-gallery-art[data-cover-count='2']>.sl-universe-cover{width:40%}
+html body #seriesPage .sl-world-gallery-art>.sl-universe-cover:nth-child(2){--jacket-offset:-5px;transform:translateY(var(--jacket-offset))}
+html body #seriesPage .sl-world-gallery-info{padding:13px 1px 4px;gap:6px}
+html body #seriesPage .sl-world-gallery-next{padding-top:4px;margin-top:0}
+html body #seriesPage .sl-world-gallery-card:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-cover,.sl-atlas-cover){animation:none!important;transform-origin:center center!important;transition:transform 380ms cubic-bezier(.2,.75,.25,1),box-shadow 380ms ease!important}
+@media(hover:hover) and (pointer:fine){html:is([data-sl-motion=balanced],[data-sl-motion=high]) body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-cover,.sl-atlas-cover)[data-sl-jacket-hover=true]{transform:perspective(650px) translateY(calc(var(--jacket-offset,0px) - 3px)) rotateX(var(--sl-tilt-x,0deg)) rotateY(var(--sl-tilt-y,0deg)) scale(1.035)!important;box-shadow:4px 9px 18px #0004;z-index:3}}
+@media(prefers-reduced-motion:reduce){html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-cover,.sl-atlas-cover){animation:none!important;transition:none!important;transform:translateY(var(--jacket-offset,0px))!important}}
+@media(max-width:650px){html body #seriesPage[data-atlas-view=index] .sl-atlas-row{gap:6px 9px!important;padding:11px 0!important}html body #seriesPage[data-atlas-view=index] .sl-atlas-row>[data-index-label]::before{content:attr(data-index-label);display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:3px 0}html body #seriesPage[data-atlas-view=index] .sl-atlas-title{font-size:17px!important}html body #seriesPage .sl-world-gallery-art{min-height:125px;padding:12px 7px}html body #seriesPage[data-atlas-view=gallery] #seriesGrid{gap:20px 12px!important}}
