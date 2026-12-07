@@ -362,40 +362,6 @@ export function applyEditorial(html,css){
  }
  }
 
- // Keep reading order prominent; preserve research and planning as optional disclosures.
- const seriesDialog=D.getElementById('backdrop');
- if(seriesDialog){
- const modal=seriesDialog.querySelector('.modal'),intro=seriesDialog.querySelector('.modalintro'),grid=D.getElementById('mBookGrid'),evidence=D.getElementById('evidence'),links=D.getElementById('mLinks'),binge=D.getElementById('sw858Binge'),covers=D.getElementById('mCovers');
- if(modal&&intro&&grid){
- const extra=D.createElement('details');extra.className='sl40-series-extra';const label=D.createElement('summary');label.textContent='Sources & series planning';extra.append(label);
- for(const node of [evidence,links,binge].filter(Boolean))extra.append(node);
- grid.after(extra);
- if(covers){covers.hidden=true;covers.setAttribute('aria-hidden','true')}
- const order=grid.previousElementSibling;
- if(order?.classList.contains('sectionhead')){const copy=order.querySelector('p');if(copy)copy.remove()}
- new MutationObserver(()=>{if(seriesDialog.style.display==='none')extra.open=false}).observe(seriesDialog,{attributes:true,attributeFilter:['style']});
- }
- }
- // Series pointer lighting follows the cursor without moving the cards.
- if(seriesPage){
- seriesPage.addEventListener('pointermove',event=>{
- if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.slMotion==='minimal')return;
- const card=event.target.closest?.('#seriesGrid > .sw868-series');if(!card)return;const box=card.getBoundingClientRect();
- card.style.setProperty('--sl-series-x',(event.clientX-box.left)+'px');card.style.setProperty('--sl-series-y',(event.clientY-box.top)+'px');
- },{passive:true});
- }
- // Series browsing: show the collection first and keep advanced reading paths accessible.
- if(seriesPage){
- const header=seriesPage.querySelector(':scope > .sectionhead'),grid=D.getElementById('seriesGrid'),radar=D.getElementById('seriesRadar')?.closest('.radar-panel');
- if(header&&grid){
- const intro=header.querySelector('p');if(intro)intro.textContent='Follow your series, find the next book and see your reading progress.';
- const label=seriesPage.querySelector(':scope > .sw-section-label');if(label&&label.textContent.trim()==='Browse your series collection')label.remove();
- const tools=D.createElement('div');tools.className='sl40-series-toolbar';
- const count=D.getElementById('seriesCount'),toggle=header.querySelector('[aria-controls="sl40Concierge"]');if(count)tools.append(count);if(toggle){toggle.textContent='Reading paths & releases';tools.append(toggle)}
- if(tools.children.length)header.after(tools);
- if(radar){const heading=radar.querySelector('h2');if(heading)heading.textContent='Filter by reading path';const copy=radar.querySelector('.sectionhead p');if(copy)copy.textContent='Choose a reading status to filter your series.'}
- }
- }
  const authorPreference=D.getElementById('sl40AvoidAuthors');
  if(authorPreference){
  const preferenceKey='storyloom.ui.discovery.avoidAuthors',save=D.getElementById('sl40SavePreferences'),status=D.getElementById('sl40PreferenceStatus');
@@ -439,6 +405,40 @@ export function applyEditorial(html,css){
  const select=D.createElement('select');select.id='sl40SmartShelf';select.setAttribute('aria-label','My shelves');
  for(const [v,n] of [['all','All books'],['owned','Owned'],['borrowed','Borrowed'],['wishlist','Wishlist'],['due','Returns due within 7 days'],['overdue','Overdue returns'],['short','Short unread books'],['unrated','Finished, not rated']]){const o=D.createElement('option');o.value=v;o.textContent=n;select.append(o)}
  label.append(select);header.append(label);const key='storyloom.ui.smartShelf.v40';const ruleKey='storyloom.ui.smartRules.v40';const rules=new Map();const readRules=()=>{try{const portable=trackerData.storyloomSmartShelves;if(portable!==undefined)return sl40ValidSmartRules(portable)?portable:[];const legacy=JSON.parse(swStorage.getItem(ruleKey)||'[]');return sl40ValidSmartRules(legacy)?legacy:[]}catch{return []}};let rulesBaseline=JSON.stringify(readRules());for(const item of readRules())rules.set(item.name,item.mode);const rebuild=()=>{for(const o of [...select.options])if(o.value.startsWith('saved:'))o.remove();for(const [name,mode] of rules){const o=D.createElement('option');o.value='saved:'+mode+':'+name;o.textContent=name;select.append(o)}};rebuild();const manage=D.createElement('details');manage.className='sl40-smart-rules';const summary=D.createElement('summary');summary.textContent='Personalize shelves';const name=D.createElement('input');name.placeholder='Shelf name';name.maxLength=60;name.setAttribute('aria-label','Shelf name');const rule=D.createElement('select');rule.setAttribute('aria-label','Shelf rule');for(const o of [...select.options].filter(o=>o.value!=='all'&&!o.value.startsWith('saved:'))){const copy=D.createElement('option');copy.value=o.value;copy.textContent=o.textContent;rule.append(copy)}const second=rule.cloneNode(true);second.setAttribute('aria-label','Optional second shelf rule');const any=D.createElement('option');any.value='';any.textContent='No additional rule';second.prepend(any);second.value='';const save=D.createElement('button');save.type='button';save.textContent='Save shelf';const remove=D.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove saved shelf';const message=D.createElement('small');message.setAttribute('role','status');const persist=()=>{const next=[...rules].map(([name,mode])=>({name,mode}));if(!sl40ValidSmartRules(next)||!sl63kCheck()||typeof window.sl40UndoBusy!=='function'||window.sl40UndoBusy()||JSON.stringify(readRules())!==rulesBaseline)return false;const owner=trackerData,previous=owner.storyloomSmartShelves;owner.storyloomSmartShelves=next;try{if(!persistTracker())throw Error('save failed');rulesBaseline=JSON.stringify(next);return true}catch{if(trackerData===owner){if(previous===undefined)delete owner.storyloomSmartShelves;else owner.storyloomSmartShelves=previous}return false}};save.onclick=()=>{const n=name.value.trim();if(!n||n.length>60){message.textContent='Enter a shelf name up to 60 characters.';return}const modes=[...new Set([rule.value,second.value].filter(Boolean))];if(modes.length===2&&modes.every(v=>['owned','borrowed','wishlist'].includes(v))){message.textContent='Choose compatible ownership rules.';return}const mode=modes.join('+');const before=new Map(rules);rules.set(n,mode);if(!persist()){rules.clear();for(const [k,v] of before)rules.set(k,v);message.textContent='Could not save shelf. If your library changed, reload and try again.';return}rebuild();select.value='saved:'+mode+':'+n;select.onchange();name.value='';message.textContent='Shelf saved.'};remove.onclick=()=>{if(!select.value.startsWith('saved:')){message.textContent='Choose a saved shelf first.';return}const n=select.value.split(':').slice(2).join(':'),mode=rules.get(n);if(!rules.has(n)){message.textContent='Choose a saved shelf first.';return}rules.delete(n);if(!persist()){rules.set(n,mode);message.textContent='Could not remove shelf. If your library changed, reload and try again.';return}rebuild();select.value='all';select.onchange();message.textContent='Shelf removed.'};manage.append(summary,name,rule,second,save,remove,message);select.addEventListener('change',()=>{if(!select.value.startsWith('saved:'))return;const [,mode,...parts]=select.value.split(':');name.value=parts.join(':');const [a,b]=mode.split('+');rule.value=a;second.value=b||''});label.after(manage);try{const saved=swStorage.getItem(key);if([...select.options].some(o=>o.value===saved))select.value=saved}catch{}select.onchange=()=>{try{swStorage.setItem(key,select.value)}catch{}shelfwisePages.books=1;render()};
+ }
+ }
+ // Keep reading order prominent; preserve research and planning as optional disclosures.
+ const seriesDialog=D.getElementById('backdrop');
+ if(seriesDialog){
+ const modal=seriesDialog.querySelector('.modal'),intro=seriesDialog.querySelector('.modalintro'),grid=D.getElementById('mBookGrid'),evidence=D.getElementById('evidence'),links=D.getElementById('mLinks'),binge=D.getElementById('sw858Binge'),covers=D.getElementById('mCovers');
+ if(modal&&intro&&grid){
+ const extra=D.createElement('details');extra.className='sl40-series-extra';const label=D.createElement('summary');label.textContent='Sources & series planning';extra.append(label);
+ for(const node of [evidence,links,binge].filter(Boolean))extra.append(node);
+ grid.after(extra);
+ if(covers){covers.hidden=true;covers.setAttribute('aria-hidden','true')}
+ const order=grid.previousElementSibling;
+ if(order?.classList.contains('sectionhead')){const copy=order.querySelector('p');if(copy)copy.remove()}
+ new MutationObserver(()=>{if(seriesDialog.style.display==='none')extra.open=false}).observe(seriesDialog,{attributes:true,attributeFilter:['style']});
+ }
+ }
+ // Series pointer lighting follows the cursor without moving the cards.
+ if(seriesPage){
+ seriesPage.addEventListener('pointermove',event=>{
+ if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.slMotion==='minimal')return;
+ const card=event.target.closest?.('#seriesGrid > .sw868-series');if(!card)return;const box=card.getBoundingClientRect();
+ card.style.setProperty('--sl-series-x',(event.clientX-box.left)+'px');card.style.setProperty('--sl-series-y',(event.clientY-box.top)+'px');
+ },{passive:true});
+ }
+ // Series browsing: show the collection first and keep advanced reading paths accessible.
+ if(seriesPage){
+ const header=seriesPage.querySelector(':scope > .sectionhead'),grid=D.getElementById('seriesGrid'),radar=D.getElementById('seriesRadar')?.closest('.radar-panel');
+ if(header&&grid){
+ const intro=header.querySelector('p');if(intro)intro.textContent='Follow your series, find the next book and see your reading progress.';
+ const label=seriesPage.querySelector(':scope > .sw-section-label');if(label&&label.textContent.trim()==='Browse your series collection')label.remove();
+ const tools=D.createElement('div');tools.className='sl40-series-toolbar';
+ const count=D.getElementById('seriesCount'),toggle=header.querySelector('[aria-controls="sl40Concierge"]');if(count)tools.append(count);if(toggle){toggle.textContent='Reading paths & releases';tools.append(toggle)}
+ if(tools.children.length)header.after(tools);
+ if(radar){const heading=radar.querySelector('h2');if(heading)heading.textContent='Filter by reading path';const copy=radar.querySelector('.sectionhead p');if(copy)copy.textContent='Choose a reading status to filter your series.'}
  }
  }
  // Library: put browsing before maintenance. Move live controls, never clone them.
