@@ -413,3 +413,19 @@ html body #sw7Extra .sl104-setting-card :is(input,select,button){max-width:100%;
  html body main.sl40-editorial #sl59Authors .sl59-card{grid-template-columns:44px minmax(0,1fr)!important}
  html body main.sl40-editorial #sl59Authors .sl59-card>button:last-child{grid-column:2}
 }
+
+/* Reader toolkit: read-only library diagnostics and book-specific reading history. */
+html body main.sl40-editorial #booksPage>.sl40-health{margin-block:0 28px;padding:clamp(16px,3vw,30px);border-radius:14px;background:color-mix(in srgb,var(--paper) 95%,var(--accent));min-width:0;max-width:100%;box-sizing:border-box}
+html body main.sl40-editorial #booksPage>.sl40-health[hidden]{display:none!important}
+.sl40-health h3{font:400 clamp(24px,3vw,32px)/1.2 Georgia,serif;margin:0 0 8px;color:var(--ink)}
+.sl40-health p{line-height:1.6;overflow-wrap:anywhere}
+.sl40-health-controls,.sl40-health-summary{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.sl40-health :is(button){min-height:44px;max-width:100%;white-space:normal}
+.sl40-health-summary button[aria-pressed=true]{background:var(--ink)!important;color:var(--paper)!important}
+.sl40-health-list{display:grid;gap:0;max-height:420px;overflow-y:auto;overscroll-behavior:contain}
+.sl40-health-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.sl40-health-copy{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+#ll-new .ll-recent-sessions{width:100%;margin-top:8px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+#ll-new .ll-recent-sessions h3{font:400 18px/1.3 Georgia,serif;margin:0 0 8px}
+#ll-new .ll-session-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;padding:6px 0;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.sl40-health-row{align-items:start;flex-direction:column}.sl40-health-summary button{flex:1 1 120px}}
