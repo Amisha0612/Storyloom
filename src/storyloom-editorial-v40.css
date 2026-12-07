@@ -915,3 +915,32 @@ html body #readingPage #recentFinished .readingrow:last-child{border-bottom:0!im
  html body #readingPage #ll-new :is(.ll-rail,.ll-public-rail){grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body #readingPage #ll-new .ll-current-book{grid-template-columns:64px minmax(0,1fr)!important}
 }
+
+/* Library acceptance: browsing-first header, one control row, consistent volumes. */
+html body main.sl40-editorial #booksPage{--library-radius:10px;--library-pad:clamp(12px,1.8vw,22px);--library-gap:clamp(12px,1.8vw,22px)}
+html body main.sl40-editorial #booksPage>.sectionhead{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;margin-block:0 20px!important;padding:0 0 16px!important;align-items:stretch!important}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-title{display:flex!important;align-items:center!important;flex-wrap:wrap;gap:8px 14px!important;min-width:0;justify-content:flex-start!important}
+html body main.sl40-editorial #booksPage .sl40-library-title h2{margin:0!important}
+html body main.sl40-editorial #booksPage .sl40-library-title #bookCount{font-size:13px;line-height:1.4}
+html body main.sl40-editorial #booksPage .sl40-library-title .sl981-add{margin-inline-start:auto;min-height:44px}
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end!important;gap:10px 14px!important;min-width:0;justify-content:stretch!important}
+html body main.sl40-editorial #booksPage .sl40-library-filter{display:grid;gap:6px;min-width:0}
+html body main.sl40-editorial #booksPage .sl40-library-filter label{display:grid!important;gap:6px!important;min-width:0;line-height:1.35;font-size:12px}
+html body main.sl40-editorial #booksPage .sl40-library-filter select{width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px;border-radius:var(--library-radius)!important}
+html body main.sl40-editorial #booksPage .sl40-library-filters .sl990-reset{min-height:44px;align-self:end;white-space:normal;border-radius:var(--library-radius)!important}
+html body main.sl40-editorial #booksPage #bookGrid{align-items:stretch!important;gap:var(--library-gap)!important}
+html body main.sl40-editorial #booksPage #bookGrid>.tile{display:flex!important;flex-direction:column!important;height:100%!important;align-self:stretch!important;min-width:0;box-sizing:border-box;border:1px solid var(--line)!important;border-radius:var(--library-radius)!important;background:var(--paper)!important;padding:12px!important;gap:10px!important;box-shadow:none!important}
+html body main.sl40-editorial #booksPage #bookGrid .bookcover{width:100%!important;aspect-ratio:2/3!important;height:auto!important;overflow:hidden!important;border-radius:var(--library-radius)!important;flex:none!important}
+html body main.sl40-editorial #booksPage #bookGrid .bookcover img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:inherit!important}
+html body main.sl40-editorial #booksPage #bookGrid .tilebody{flex:1 1 auto;min-width:0;gap:6px}
+html body main.sl40-editorial #booksPage #bookGrid .booktitle{line-height:1.4;overflow-wrap:anywhere}
+html body main.sl40-editorial #booksPage #bookGrid .tilefoot{margin-top:auto;align-items:center;gap:8px}
+html body main.sl40-editorial #booksPage #bookGrid .tilefoot button{min-height:44px;border-radius:var(--library-radius)!important}
+html body main.sl40-editorial #booksPage>.sl40-library-tools{border:1px solid var(--line)!important;border-radius:var(--library-radius)!important;padding:0 var(--library-pad)!important;margin:20px 0 0!important;background:var(--paper)!important}
+html body main.sl40-editorial #booksPage .sl40-smart-rules{border-radius:var(--library-radius)!important}
+html body main.sl40-editorial #booksPage>.sl-page-guide{border-radius:var(--library-radius)!important;padding:var(--library-pad)!important;margin:0 0 16px!important}
+@media(max-width:760px){
+html body main.sl40-editorial #booksPage>.sectionhead>.sl40-library-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html body main.sl40-editorial #booksPage #bookGrid>.tile{padding:9px!important;gap:8px!important}
+}
+@media(max-width:360px){html body main.sl40-editorial #booksPage #bookGrid>.tile{padding:8px!important}html body main.sl40-editorial #booksPage .sl40-library-title .sl981-add{margin-inline-start:0}}
