@@ -785,3 +785,44 @@ html body #readingPage #ll-new #slQuickActivityToggle:not(:disabled){background:
 html body #readingPage #ll-new .ll-timer-slot #slQuickActivityAdd{display:none!important}
 html body #readingPage #ll-new.ll-first-time>.ll-timer-slot{margin-block:0}
 html body #readingPage #ll-new.ll-first-time>.ll-timer-slot #slQuickActivity{background:transparent!important;box-shadow:none!important}
+
+/* Page identities: one visual hierarchy per destination, not a repeated card template. */
+main.sl40-editorial{--sl40-page-rule:color-mix(in srgb,var(--ink) 17%,var(--paper));--sl40-page-wash:color-mix(in srgb,var(--paper) 94%,var(--accent))}
+html body main.sl40-editorial :is(#booksPage,#standalonePage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage)>.sl979-pagehead{border-bottom:1px solid var(--sl40-page-rule)!important;padding-bottom:clamp(14px,2vw,22px)!important}
+ /* Library: a bookshop shelf, with a single shared toolbar and no tile frame. */
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid)>.tile{padding:0 0 12px!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
+html body main.sl40-editorial :is(#bookGrid,#standaloneGrid) .bookcover{box-shadow:0 4px 9px color-mix(in srgb,var(--ink) 12%,transparent)!important}
+ /* Discover: cover-led magazine entries, with the reading horizon inside existing filters. */
+html body main.sl40-editorial #discoverPage #recommendations:not(.sw870-surprise){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 clamp(16px,3vw,32px)!important}
+html body main.sl40-editorial #discoverPage #recommendations .discovery-book{display:grid!important;grid-template-columns:minmax(74px,.48fr) minmax(0,1fr)!important;gap:clamp(12px,1.7vw,20px)!important;align-items:start!important;min-width:0;background:transparent!important;border:0!important;border-bottom:1px solid var(--sl40-page-rule)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0!important}
+html body main.sl40-editorial #discoverPage #recommendations .discovery-book .miniimg{height:auto!important;width:100%!important;max-width:126px;aspect-ratio:2/3;border-radius:5px 8px 8px 5px!important;overflow:hidden}
+html body main.sl40-editorial #discoverPage #recommendations .discovery-book .miniimg img{width:100%!important;height:100%!important;object-fit:contain!important}
+html body main.sl40-editorial #discoverPage #recommendations .minibody{min-width:0;overflow-wrap:anywhere;padding:0!important}
+html body main.sl40-editorial #discoverPage #recommendations .minibody h4{font:400 clamp(17px,1.9vw,23px)/1.25 Georgia,serif!important}
+html body main.sl40-editorial #discoverPage .sw964-rec-meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-block:8px}
+html body main.sl40-editorial #discoverPage .sw964-rec-actions{display:flex;flex-wrap:wrap;gap:6px 12px}
+html body main.sl40-editorial #discoverPage .sw964-rec-actions button{min-height:40px;white-space:normal;max-width:100%}
+html body main.sl40-editorial #discoverPage #sl40HorizonNote{flex:1 1 100%;display:block;line-height:1.5;max-width:70ch}
+ /* Series: a reading route; the cover cluster remains the sole framed visual. */
+html body main.sl40-editorial #seriesPage>.radar-panel{padding:clamp(16px,2vw,24px)!important;border:1px solid var(--sl40-page-rule)!important;border-radius:12px!important;background:var(--sl40-page-wash)!important;box-shadow:none!important}
+html body main.sl40-editorial #seriesPage>.sl40-concierge{border:1px solid var(--sl40-page-rule)!important}
+html body main.sl40-editorial #missingPage .sl983-progress-head{border-bottom:1px solid var(--sl40-page-rule);padding-bottom:12px;gap:10px;flex-wrap:wrap}
+ /* Collections: exhibition plates rather than enclosed dashboard tiles. */
+html body main.sl40-editorial .sl-editorial-grid .sl-editorial-card{background:transparent!important;border:0!important;border-bottom:1px solid var(--sl40-page-rule)!important;border-radius:0!important;box-shadow:none!important}
+html body main.sl40-editorial .sl-editorial-grid .sl-editorial-cover-strip{border-radius:12px!important;border:1px solid color-mix(in srgb,var(--ink) 10%,var(--paper))!important}
+ /* Authors: portrait directory; a single feature spotlight, airy name rows. */
+html body main.sl40-editorial #sl59Authors .sl-editorial-author-spotlight{border:1px solid var(--sl40-page-rule)!important}
+html body main.sl40-editorial #sl59Authors .sl59-controls{border-bottom:1px solid var(--sl40-page-rule);padding-block:8px 16px}
+ /* Insights: report layout, not a wall of statistic boxes. */
+html body main.sl40-editorial #insightStats{border-block:1px solid var(--sl40-page-rule);padding-block:16px;gap:0!important}
+html body main.sl40-editorial #insightStats .hubcard{border:0!important;padding:12px 16px!important}
+html body main.sl40-editorial #insightStats .hubcard+.hubcard{border-inline-start:1px solid var(--sl40-page-rule)!important}
+html body main.sl40-editorial #insightsPage .insightgrid>.panel{border-top:1px solid var(--sl40-page-rule)!important;padding-block:18px!important}
+ /* Reader: a quiet workbench, distinct from the book gallery. */
+html body main.sl40-editorial #pdfReaderPage>.panel:has(.pdf-layout){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body main.sl40-editorial #pdfReaderPage .pdf-side{border:1px solid var(--sl40-page-rule)!important;border-radius:12px!important}
+html body main.sl40-editorial #pdfReaderPage .pdf-controls{border-bottom:1px solid var(--sl40-page-rule);padding-block:8px 12px}
+ /* Journal: continuous prose with a clear ruled heading. */
+html body #sw7Extra .sl-review-journal header.sl-review-head{border-bottom:1px solid var(--sl40-page-rule)!important;margin-bottom:18px!important}
+@media(max-width:1050px){html body main.sl40-editorial #discoverPage #recommendations:not(.sw870-surprise){grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){html body main.sl40-editorial #discoverPage #recommendations .discovery-book{grid-template-columns:80px minmax(0,1fr)!important;gap:12px!important}html body main.sl40-editorial #insightStats .hubcard{padding:12px!important}html body main.sl40-editorial #insightStats .hubcard:nth-child(odd){border-inline-start:0!important}}
