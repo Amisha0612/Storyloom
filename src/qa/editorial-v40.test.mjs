@@ -68,3 +68,6 @@ test('book dossier retains a unique semantic About heading and native book contr
 });
 
 test('pages-only activity displays pages and rejects non-finite values',()=>{const f=fixture([],[{date:'2026-12-07',minutes:Infinity,pages:12},{date:'2026-12-07',minutes:-2,pages:Infinity}]);assert.equal(f.find('ll-today').textContent,'Today · 0 min · 12 pages');assert.equal(f.find('ll-rhythm-summary').children[0].textContent,'12 pages');assert.equal(f.find('ll-week-chart')['aria-label'],'Pages read over the last seven days')});
+
+test('reading estimate uses only paired sessions for selected book',()=>{const f=fixture([{b:{bookId:'a',title:'Book',pages:200},t:{shelf:'currently-reading',page:100}}],[{id:'a',date:'2026-12-07',minutes:20,pages:10},{id:'a',date:'2026-12-07',minutes:100,pages:0},{id:'b',date:'2026-12-07',minutes:1,pages:100}]);const copy=f.find('ll-current-copy');assert.ok(copy.children.some(n=>n.textContent==='Estimated reading time left: 3h 20m · based on logged sessions'))});
+test('reading estimate remains absent without paired samples',()=>{const f=fixture([{b:{bookId:'a',title:'Book',pages:200},t:{shelf:'currently-reading',page:100}}],[{id:'a',date:'2026-12-07',minutes:20,pages:0}]);assert.ok(!f.find('ll-current-copy').children.some(n=>n.textContent.startsWith('Estimated reading time left:')))});
