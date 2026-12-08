@@ -186,3 +186,14 @@ Exact feedback: “no not a quieter navigation instead incorporate them in serie
 - Original inspector hierarchy, reading statistics and Index styling integrated at 6dacadb; real completed-volume guidance corrected at 3c36aa0.
 - Native navigation, account isolation, data and 5% minimum workspace margins retained. Compact desktop map and narrow inspector are deliberate adaptations, not exact prototype dimensions. Gallery remains an extension.
 - Pending: latest focused and full application audits, rendered side-by-side comparison and authenticated private-library approval. Production held.
+
+
+### Cumulative Atlas refinement (Dec 8)
+- Shared Index inspector, preserved Map selection, corrected delegated navigation and return focus.
+- Publication Complete native heading/cards restored; public eligibility retained.
+- Evidence and management moved to an editorial reference section below the volume register; contextual link in Path and List.
+- Equal-height desktop Map/Index/Path/List panels; 5% minimum workspace margins; natural heights on phones.
+- Breadcrumb/header rhythm repaired; actual edge, gap and component measurements added to focused audit.
+- Responsive inspector and long-series native volume selector (over 12 volumes) implemented. This threshold and mobile breakpoints are deliberate Storyloom adaptations.
+- Latest rendered checks and full regression remain release gates. Previous audit failures included legacy selectors and actual Index event delegation, now addressed in source; no passing result claimed for this cumulative batch.
+- Production remains held pending approval.
