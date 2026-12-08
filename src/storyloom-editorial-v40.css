@@ -2267,3 +2267,32 @@ html body #seriesPage .sl-universe-index-mode .sl-universe-index-list{min-height
 html body #seriesPage .sl-universe-node.sl-universe-cluster .sl-universe-orbit{width:62px!important;height:62px!important}
 html body #seriesPage .sl-universe-index-item .sl-universe-index-count{max-width:62px;white-space:normal}
 }
+
+
+/* MagicPath source parity: equal outer panel heights at desktop, natural on phones.
+   Keep the map artwork at its own size and center it inside the stretched viewport.
+   Quick navigation, volume register and reference tools remain outside this row. */
+@media(min-width:1051px){
+ html body #seriesPage .sl-universe:not(.sl-universe-focus),
+ html body #backdrop.sl-world-page .sl-sequence-layout{align-items:stretch!important}
+ html body #seriesPage .sl-universe:not(.sl-universe-focus)>:is(.sl-reference-left,.sl-reference-right),
+ html body #backdrop.sl-world-page .sl-sequence-layout>:is(.sl-reference-left,.sl-reference-right){align-self:stretch!important;min-height:0!important;grid-row:1!important}
+ html body #seriesPage .sl-universe:not(.sl-universe-focus)>.sl-reference-left>.sl-universe-map,
+ html body #seriesPage .sl-universe:not(.sl-universe-focus)>.sl-reference-right>.sl-universe-inspector,
+ html body #backdrop.sl-world-page .sl-sequence-layout>.sl-reference-left>.sl-sequence-map,
+ html body #backdrop.sl-world-page .sl-sequence-layout>.sl-reference-right>.sl-sequence-inspector{display:flex!important;flex-direction:column!important;flex:1 0 auto!important;align-self:stretch!important;height:auto!important;width:100%!important;min-height:0!important;box-sizing:border-box!important}
+ html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-map>.sl-universe-viewport:not([hidden]),
+ html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-map>.sl-sequence-viewport{flex:1 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:safe center!important;min-height:0!important;height:auto!important;overflow:auto!important}
+ html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-viewport>.sl-universe-field,
+ html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-viewport>.sl-sequence-field{flex:0 0 auto!important;width:100%!important}
+ html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-inspector>.sl-universe-enter{margin-top:auto!important}
+ html body #seriesPage .sl-universe-index-mode .sl-universe-index-list{min-height:0!important;max-height:475px!important;overflow-y:auto!important;scrollbar-gutter:stable;flex:1 1 auto!important}
+ html body #backdrop.sl-world-page .sl-sequence-map.sl-world-order-panel>.sl-world-order-list{flex:1 1 auto!important}
+ html body #seriesPage .sl-universe:not(.sl-universe-focus)>.sl-universe-quick{grid-row:2!important;align-self:start!important}
+ html body #backdrop.sl-world-page .sl-world-all-volumes{margin-top:16px!important}
+}
+@media(max-width:1050px){
+ html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-map,
+ html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-inspector,
+ html body #backdrop.sl-world-page .sl-sequence-layout :is(.sl-sequence-map,.sl-sequence-inspector){height:auto!important;align-self:start!important;min-height:0!important}
+}
