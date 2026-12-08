@@ -203,3 +203,10 @@ Exact feedback: “no not a quieter navigation instead incorporate them in serie
 - Commit fef0988: focused Series Atlas visual evidence workflow 48089250376 and full Storyloom V40 browser release audit 48089250404 both completed successfully. This verifies automated fixtures, not subjective design equivalence or live private-library access.
 - Series remains the sole active design scope. All other design/component ideas are deferred in STORYLOOM_V40_REDESIGN_TRACKER.md. Use MagicPath and Figma before approved design-to-code implementation.
 - Remaining: inspect latest rendered desktop/mobile evidence against the approved MagicPath design, confirm preview readiness and user approval using real library data. Keep production unchanged until approval.
+
+
+## Rendered geometry review — Dec 8
+- Reviewed fef0988 artifact 16181496716: populated desktop/phone Map, Index, Gallery, Path, List, Publication Complete and Missing Books. Actual desktop workspace 1074.6px (90% of 1194px), 59.7px gutters, 16px panel gap, zero top/bottom alignment difference; app header clearance 24px desktop/18px phone. Phone 390px workspace 351px, gutters 19.5px.
+- e48557c: widen the desktop inspector to clamp(235px, 25.5%, 300px), improve cover/title alignment and action wrapping, preserve approved outer margins and matched heights. Mobile control spacing refined.
+- 7724fb9: prevent individual reading-list rows from stretching when outer panels match heights. Keep evidence link at the bottom of the panel.
+- Earlier fixture baseline fef0988 and documentation-only 98e24d4 passed focused CI; full application audit fef0988 passed. Latest layout changes require new rendered evidence. Approved MagicPath fidelity and actual private-library review remain user acceptance gates. No production promotion.
