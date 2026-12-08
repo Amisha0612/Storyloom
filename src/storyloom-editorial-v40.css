@@ -2461,3 +2461,33 @@ html body #backdrop.sl-world-page .sl-sequence-toolbar{border:0!important;box-sh
  html body #backdrop.sl-world-page>.modal.sl-atlas-detail>.sl-atlas-heading .sl-world-title-block{grid-row:1!important;grid-column:1!important}
  html body #backdrop.sl-world-page>.modal.sl-atlas-detail>.sl-atlas-heading{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
 }
+
+
+/* Reading progress is not ownership. Unstarted volumes remain hollow. */
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-sequence-segments,.sl-index-segments)>span{box-sizing:border-box;min-width:0;height:5px!important;border-radius:2px}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-sequence-segments,.sl-index-segments)>span.is-unread{background:transparent!important;border:1px solid color-mix(in srgb,var(--muted) 60%,transparent)!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-sequence-segments,.sl-index-segments)>span.is-finished{background:var(--accent)!important;border:1px solid var(--accent)!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-sequence-segments,.sl-index-segments)>span.is-reading{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)!important;border:1px solid var(--accent)!important}
+html body #seriesPage .sl-world-fresh-note{font-size:11px;color:var(--muted);margin-top:-3px}
+/* Reader-led tools: concise disclosures with one visible topic per action. */
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;border-top:0!important;padding:0!important;margin-top:24px!important;align-items:start}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>.sl-world-tools-heading{grid-column:1/-1;font-size:22px!important;margin:0 0 3px!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>details{border:0!important;background:color-mix(in srgb,var(--accent) 5%,var(--paper))!important;border-radius:8px!important;padding:0 13px!important;min-width:0!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>details[hidden]{display:none!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>details[open]{grid-column:1/-1!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>details>summary{font-size:16px!important;line-height:1.25!important;padding:14px 0!important;gap:8px!important;min-height:50px!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>details>summary::after{content:'↗';font-size:14px}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>details[open]>summary::after{content:'−'}
+html body #backdrop.sl-world-page .sl-world-tool-column :is(.sl-world-source-notes,.sl-world-advanced){padding:0!important;margin:6px 0 10px!important;background:none!important;box-shadow:none!important;border:0!important}
+html body #backdrop.sl-world-page .sl-world-tool-column :is(.sl-world-source-notes,.sl-world-advanced)>summary{cursor:pointer;color:var(--muted);font-size:12px;min-height:40px;display:flex;align-items:center;gap:6px}
+html body #backdrop.sl-world-page .sl-world-tool-column :is(.sl-world-source-notes,.sl-world-advanced)>summary::before{content:'+';color:var(--accent)}
+html body #backdrop.sl-world-page .sl-world-tool-column :is(.sl-world-source-notes,.sl-world-advanced)[open]>summary::before{content:'−'}
+html body #backdrop.sl-world-page .sl-world-tool-column #mLinks{display:flex!important;gap:8px 16px;flex-wrap:wrap;margin:3px 0 8px!important}
+html body #backdrop.sl-world-page .sl-world-tool-column #mLinks a[hidden]{display:none!important}
+html body #backdrop.sl-world-page .sl-world-tool-column .sl-atlas-detail-actions{display:flex!important;flex-wrap:wrap;gap:8px!important;padding:0!important;margin:4px 0 10px!important}
+html body #backdrop.sl-world-page .sl-world-tool-column #sw858Binge{margin:0!important;padding:8px 0!important;border:0!important;box-shadow:none!important;background:none!important}
+html body #backdrop.sl-world-page .sl-world-tool-column #sw858Binge h3{font:500 18px/1.3 Georgia,serif!important}
+@media(max-width:650px){
+ html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+ html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column>details>summary{min-height:46px!important;padding:11px 0!important}
+}
