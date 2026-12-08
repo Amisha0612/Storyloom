@@ -1502,7 +1502,7 @@ html body #backdrop.sl-world-page .sl-sequence-node:hover .sl-sequence-jacket,ht
 /* One literary identity across the preserved Series destinations. */
 html body main.sl40-editorial .sl-universe-secondary>.sectionhead h2,html body main.sl40-editorial .sl-universe-explorer .sl979-extrahead h2{font:500 clamp(35px,4.2vw,60px)/1.1 Georgia,serif!important;letter-spacing:-.045em!important;margin:6px 0 10px!important}
 html body main.sl40-editorial .sl-universe-secondary>.sectionhead,html body main.sl40-editorial .sl-universe-explorer .sl979-extrahead{border:0!important;padding:18px 0 20px!important;margin:0 0 10px!important}
-html body #completePage #completeGrid>.sw868-series,html body #missingPage #seriesProgressOverview>.series-progress-card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;padding:12px!important}
+html body #missingPage #seriesProgressOverview>.series-progress-card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;padding:12px!important}
 html body #missingPage #slSeriesPassport{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px 0!important}
 html body #missingPage .sl-passport-grid{border-block:1px solid var(--line);gap:0!important;padding:14px 0}
 html body #missingPage .sl-passport-stat{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px!important}
@@ -1644,10 +1644,10 @@ html body #seriesPage .sl40-concierge-tabs button{font-size:11px!important;min-h
 html body #seriesPage .sl40-concierge-tabs button[aria-pressed=true]{background:var(--soft)!important;color:var(--ink)!important}
 html body #seriesPage .sl40-concierge-row{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:13px 0!important;background:none!important;box-shadow:none!important}
 html body #seriesPage .sl-world-legend{font-size:10px;color:var(--muted)}
-html body :is(#completePage,#missingPage).sl-universe-secondary>.sectionhead{padding:18px 0!important;margin:0 0 12px!important;background:none!important;border:0!important;box-shadow:none!important}
-html body :is(#completePage,#missingPage).sl-universe-secondary>.sectionhead h2{font:500 clamp(35px,4.5vw,64px)/1.09 Georgia,serif!important;letter-spacing:-.045em!important;margin:6px 0 8px!important}
-html body :is(#completePage,#missingPage).sl-universe-secondary>.sectionhead p{color:var(--muted)!important;font-size:13px!important}
-@media(max-width:650px){html body #backdrop.sl-world-page .sl-world-related-list{grid-template-columns:repeat(2,minmax(0,1fr))}html body #backdrop.sl-world-page .sl-sequence-inspector{padding:13px!important;gap:10px!important}html body :is(#completePage,#missingPage).sl-universe-secondary>.sectionhead h2{font-size:36px!important}}
+html body #missingPage.sl-universe-secondary>.sectionhead{padding:18px 0!important;margin:0 0 12px!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #missingPage.sl-universe-secondary>.sectionhead h2{font:500 clamp(35px,4.5vw,64px)/1.09 Georgia,serif!important;letter-spacing:-.045em!important;margin:6px 0 8px!important}
+html body #missingPage.sl-universe-secondary>.sectionhead p{color:var(--muted)!important;font-size:13px!important}
+@media(max-width:650px){html body #backdrop.sl-world-page .sl-world-related-list{grid-template-columns:repeat(2,minmax(0,1fr))}html body #backdrop.sl-world-page .sl-sequence-inspector{padding:13px!important;gap:10px!important}html body #missingPage.sl-universe-secondary>.sectionhead h2{font-size:36px!important}}
 
 /* World order: a new editorial list with a shared selected-volume inspector. */
 html body #backdrop.sl-world-page,html body #backdrop.sl-world-page>.modal.sl-world-order-ready{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important}
@@ -1784,10 +1784,7 @@ html body #seriesPage[data-atlas-tone=light],html body #backdrop.sl-world-page>.
 html body .sw7-sub[data-series-editorial=true]{position:relative!important;z-index:21!important;pointer-events:auto!important;isolation:isolate;overflow:visible!important}
 html body .sw7-sub[data-series-editorial=true]>button[data-series-view]{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation;white-space:nowrap!important}
 html body .sw7-sub[data-series-editorial=true]>button[data-series-view]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-html body :is(#completePage,#missingPage).sl-universe-secondary:not([hidden]){min-width:0;max-width:none!important}
-html body #completePage:not([hidden]) #completeGrid .sl-atlas-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px!important;min-width:0}
-html body #completePage:not([hidden]) #completeGrid .sl-atlas-series-name{grid-column:1/-1}
-html body #completePage:not([hidden]) #completeGrid .sl-atlas-title{white-space:normal!important;text-align:left!important}
+html body #missingPage.sl-universe-secondary:not([hidden]){min-width:0;max-width:none!important}
 
 /* Reference detail: All volumes immediately beneath the sequence, not after the tall tools column. */
 html body #backdrop.sl-world-page .sl-sequence-layout{grid-template-rows:auto 1fr auto!important;align-items:start!important}
@@ -1798,9 +1795,8 @@ html body #backdrop.sl-world-page .sl-sequence-inspector{grid-row:1!important;gr
 html body #seriesPage .sl-universe-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;max-width:100%;box-sizing:border-box}
 html body #seriesPage .sl-universe-empty>strong{font:500 23px/1.2 Georgia,serif;color:var(--ink)}
 html body #seriesPage .sl-universe-empty>p{max-width:300px;margin:0;font-size:12px}
-html body #completePage[data-atlas-public=true] .sl-atlas-progress,html body #completePage[data-atlas-public=true] .sl-atlas-next small{display:none!important}
 @media(max-width:1050px){html body #backdrop.sl-world-page .sl-sequence-layout{grid-template-rows:none!important}html body #backdrop.sl-world-page .sl-sequence-map,html body #backdrop.sl-world-page .sl-sequence-inspector,html body #backdrop.sl-world-page .sl-world-tool-column,html body #backdrop.sl-world-page .sl-world-all-volumes{grid-column:1!important;grid-row:auto!important}html body #backdrop.sl-world-page .sl-world-all-volumes{order:2}html body #backdrop.sl-world-page .sl-world-tool-column{order:3}}
-@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){html:not([data-sl-motion=minimal]) body :is(#seriesPage,#completePage,#backdrop.sl-world-page) :is(.sl-universe-node,.sl-sequence-node,.sl-world-order-row,.sl-world-volume-item,.sl-world-gallery-card,.sl-universe-quickitem):active :is(.sl-universe-cover,.sl-atlas-cover){scale:.96!important;rotate:-2deg!important;transition:scale 95ms ease-out,rotate 95ms ease-out!important}html:not([data-sl-motion=minimal]) body :is(#seriesPage,#completePage,#backdrop.sl-world-page) :is(.sl-universe-cover,.sl-atlas-cover){transition:scale 160ms cubic-bezier(.2,.7,.25,1),rotate 160ms cubic-bezier(.2,.7,.25,1)!important}}
+@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){html:not([data-sl-motion=minimal]) body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-node,.sl-sequence-node,.sl-world-order-row,.sl-world-volume-item,.sl-world-gallery-card,.sl-universe-quickitem):active :is(.sl-universe-cover,.sl-atlas-cover){scale:.96!important;rotate:-2deg!important;transition:scale 95ms ease-out,rotate 95ms ease-out!important}html:not([data-sl-motion=minimal]) body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-cover,.sl-atlas-cover){transition:scale 160ms cubic-bezier(.2,.7,.25,1),rotate 160ms cubic-bezier(.2,.7,.25,1)!important}}
 
 /* Reference composition: independent vertical columns, identical gutters and compact inspector rhythm. */
 html body[data-sw844-page=series] main#sl49-main.sl40-editorial,html body.sl-world-open main#sl49-main.sl40-editorial{padding-inline:clamp(40px,4vw,64px)!important;box-sizing:border-box!important}
@@ -2194,3 +2190,22 @@ html body #seriesPage .sl-universe-index-copy .sl-sequence-segments{max-width:26
 html body #seriesPage .sl-universe-index-count{font-size:12px;flex:none;max-width:86px;color:var(--muted);text-align:right}
 html body #seriesPage .sl-universe-index-mode .sl-universe-map{height:auto!important;min-width:0}
 @media(max-width:650px){html body #seriesPage .sl-universe-index-list{padding:0 9px 8px;min-height:0}html body #seriesPage .sl-universe-index-item{gap:9px!important;min-height:66px!important}html body #seriesPage .sl-universe-index-count{font-size:10px;max-width:65px}}
+
+/* Atlas layout final alignment pass: the workspace is measured after navigation. */
+html body #backdrop.sl-world-page>.modal.sl-atlas-detail{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-reference-left,.sl-reference-right,.sl-universe-map,.sl-sequence-map,.sl-universe-inspector,.sl-sequence-inspector){min-width:0!important;box-sizing:border-box!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-top,.sl-sequence-head){display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:14px 16px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-top,.sl-sequence-head)>div:first-child{min-width:0}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-controls,.sl-sequence-controls){flex:none;gap:4px}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickstrip,.sl-world-volume-strip){align-items:start;min-width:0}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickhead,.sl-world-volumes-head){display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+html body #seriesPage .sl-universe-index-item .sl-universe-cover{min-width:0!important}
+@media(min-width:1051px){
+html body #seriesPage .sl-universe:not(.sl-universe-focus),html body #backdrop.sl-world-page .sl-sequence-layout{grid-template-columns:minmax(0,1fr) minmax(235px,22%)!important;gap:16px!important}
+html body #seriesPage .sl-universe-index-mode .sl-universe-map{align-self:start!important}
+}
+@media(max-width:650px){
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-top,.sl-sequence-head){padding:12px 10px!important;gap:8px;flex-wrap:wrap}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-controls,.sl-sequence-controls){max-width:100%;flex-wrap:wrap}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickstrip,.sl-world-volume-strip){grid-template-columns:minmax(0,1fr)!important}
+}
