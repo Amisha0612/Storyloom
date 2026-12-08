@@ -2322,3 +2322,27 @@ html body #seriesPage .sl-universe:not(.sl-universe-focus){row-gap:18px!importan
  html body #backdrop.sl-world-page>.modal.sl-atlas-detail>.sl-atlas-heading #close{margin:0!important;min-height:40px!important;align-self:start!important}
  html body #backdrop.sl-world-page #slUniverseSequence>.sl-sequence-toolbar{padding-bottom:12px!important;gap:8px!important}
 }
+
+
+/* Source-responsive inspector composition: full-width cover and statistics,
+   paired reading actions on tablets and phones; compact long-series jump. */
+html body #backdrop.sl-world-page .sl-world-volume-select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font:12px/1.4 system-ui,sans-serif;padding:9px 10px;margin-top:7px;min-height:40px}
+html body #backdrop.sl-world-page .sl-world-volume-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body #backdrop.sl-world-page .sl-sequence-node .sl-sequence-check{width:19px!important;height:19px!important;display:grid!important;place-items:center!important;padding:0!important;background:var(--accent)!important;color:var(--accent-contrast,var(--accent-ink,#fff))!important;border:0!important;font-size:10px!important}
+html body #backdrop.sl-world-page .sl-sequence-node[data-status="Next in order"]>small,html body #backdrop.sl-world-page .sl-sequence-node[data-status="Reading now"]>small{color:var(--accent)!important;font-weight:650!important}
+@media(min-width:390px) and (max-width:1050px){
+ html body #seriesPage .sl-universe:not(.sl-universe-focus)>.sl-reference-right>.sl-universe-inspector,
+ html body #backdrop.sl-world-page .sl-sequence-layout>.sl-reference-right>.sl-sequence-inspector{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center!important;gap:10px 12px!important}
+ html body #seriesPage .sl-universe-inspector>*,
+ html body #backdrop.sl-world-page .sl-sequence-inspector>*{grid-column:1/-1;min-width:0}
+ html body #seriesPage .sl-universe-inspector .sl-universe-preview,
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-profile{grid-template-columns:82px minmax(0,1fr)!important;gap:14px!important}
+ html body #seriesPage .sl-universe-inspector .sl-sequence-statline{grid-column:1}
+ html body #seriesPage .sl-universe-inspector>.sl-sequence-segments{grid-column:2;align-self:center!important;margin:0!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-actions{display:flex!important;flex-wrap:wrap;gap:9px!important;align-items:center!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-actions button{flex:1 1 auto!important;min-height:44px!important}
+}
+@media(max-width:650px){
+ html body #backdrop.sl-world-page .sl-world-volume-select{min-height:44px}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-world-volume-buttons{gap:7px!important}
+}
