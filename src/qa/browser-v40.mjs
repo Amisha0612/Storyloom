@@ -139,7 +139,18 @@ try{
    }
   }catch(e){errors.push(e.message)}finally{report.push({width,route:'theme-runtime',theme,mode,errors:[...new Set(errors)]});await context.close()}
  }
- if(qualityTheme){if(!presets.includes(qualityTheme))throw Error('Unknown quality theme '+qualityTheme);for(const size of [{width:1280,height:800},{width:390,height:844}])for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:qualityTheme,allRoutes:true})}else{for(const size of sizes)for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:'starry',allRoutes:true});for(const theme of presets.filter(x=>x!=='starry'))for(const mode of ['light','dark'])await auditTheme({width:390,height:844,mode,theme,allRoutes:false});}
+ async function auditGuestQuality({width,height,mode,theme}){
+  const context=await browser.newContext({viewport:{width,height},isMobile:width<=760,hasTouch:width<=760,serviceWorkers:'block',reducedMotion:'reduce',colorScheme:mode});
+  const page=await context.newPage(),runtime=[];page.on('pageerror',e=>runtime.push(e.message));
+  try{
+   await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+   await page.addInitScript(({mode,theme})=>{const id='quality-guest',prefix='sw8.'+id+'.';localStorage.setItem('sw8.profiles',JSON.stringify([{id,name:'Empty test library',demo:false}]));localStorage.setItem('sw8.active',id);localStorage.setItem('storyloom.guestProfile',id);localStorage.setItem(prefix+'storyloom.ui.themeStudio.105',JSON.stringify({theme,mode,background:'plain',decor:false,animations:false,rotation:'off',surface:'minimal',overrides:{}}));localStorage.setItem(prefix+'shelfwise.tracker.v1',JSON.stringify({books:{},libraryBase:{books:[],series:[],version:8},customBooks:[]}))},{mode,theme});
+   await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof window.sw878Navigate==='function'&&document.getElementById('ll-new')?.dataset.llMounted==='true',{},{timeout:30000});
+   const actual=await page.evaluate(()=>({theme:document.body.dataset.sl105Theme,mode:getComputedStyle(document.body).colorScheme,books:bookCatalog().length}));const e={width,mode,theme,route:'guest-quality-fixture',actual,errors:[]};if(actual.theme!==theme||!actual.mode.includes(mode)||actual.books!==0)e.errors.push('Guest theme or privacy fixture did not load');report.push(e);
+   for(const [route,selector] of routes){const entry={width,mode,theme,route,guest:true,errors:[]};try{await page.evaluate(r=>window.sw878Navigate(r),route);await page.locator(selector).first().waitFor({state:'visible',timeout:7000});await auditUI(page,entry);if(entry.errors.length||entry.uiQuality.axe.incomplete.length||entry.uiQuality.geometry.review.length)await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-guest-'+route+'.png',fullPage:true,animations:'disabled'})}catch(error){entry.errors.push(error.message)}report.push(entry)}
+  }catch(error){runtime.push(error.message)}finally{report.push({width,mode,theme,route:'guest-quality-runtime',errors:[...new Set(runtime)]});await context.close()}
+ }
+ if(qualityTheme){if(!presets.includes(qualityTheme))throw Error('Unknown quality theme '+qualityTheme);for(const size of [{width:1280,height:800},{width:390,height:844}])for(const mode of ['light','dark']) {await auditTheme({...size,mode,theme:qualityTheme,allRoutes:true});await auditGuestQuality({...size,mode,theme:qualityTheme})}}else{for(const size of sizes)for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:'starry',allRoutes:true});for(const theme of presets.filter(x=>x!=='starry'))for(const mode of ['light','dark'])await auditTheme({width:390,height:844,mode,theme,allRoutes:false});}
  // Account privacy uses synthetic local records and a mocked identity endpoint.
  // No real account, password, cloud data, or production service is contacted.
  const privacy={width:390,route:'account-privacy',errors:[]};let pc;
@@ -177,4 +188,4 @@ try{
  }catch(e){privacy.errors.push(e.message)}finally{if(pc)await pc.close();report.push(privacy)}
 
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await writeFile(output+'/report.json',JSON.stringify(report,null,2))}
-const failed=report.filter(r=>r.errors.length);console.log(JSON.stringify({checks:report.length,failed:failed.length,failures:failed},null,2));assert.equal(failed.length,0,'Browser release checks failed; inspect screenshots and report');
+const failed=report.filter(r=>r.errors.length);console.log(JSON.stringify({checks:report.length,failed:failed.length,failures:failed.map(({width,route,theme,mode,guest,errors})=>({width,route,theme,mode,guest,errors})),manualReview:report.filter(x=>x.uiQuality?.axe.incomplete.length||x.uiQuality?.geometry.review.length).map(({width,route,theme,mode,guest,uiQuality})=>({width,route,theme,mode,guest,incomplete:uiQuality.axe.incomplete.length,geometry:uiQuality.geometry.review.length}))},null,2));assert.equal(failed.length,0,'Browser release checks failed; inspect screenshots and report');

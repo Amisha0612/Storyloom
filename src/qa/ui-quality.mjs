@@ -1,10 +1,10 @@
 // QA only: inspect a rendered fixture, never a user's private account.
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const axePath=require.resolve('axe-core/axe.min.js');
+
 export async function auditUI(page,entry,scope='body'){
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
- if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:axePath});
+ if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
  const axe=await page.evaluate(async scope=>{const root=document.querySelector(scope);if(!root)throw Error('Missing audit surface '+scope);const result=await window.axe.run(root,{runOnly:{type:'rule',values:['color-contrast','button-name','link-name','label','aria-valid-attr-value','aria-required-attr','image-alt','target-size']},resultTypes:['violations','incomplete']});const simplify=x=>({id:x.id,impact:x.impact,nodes:x.nodes.map(n=>({target:n.target,summary:n.failureSummary,html:n.html.slice(0,300),data:n.any.map(y=>y.data)}))});return {violations:result.violations.map(simplify),incomplete:result.incomplete.map(simplify)}},scope);
  const geometry=await page.evaluate(scope=>{
   const root=document.querySelector(scope),doc=document.documentElement,round=x=>Math.round(x*10)/10;
