@@ -1938,9 +1938,9 @@ html body #backdrop.sl-world-page .sl-world-volume-item small{font-size:10px!imp
 @media(max-width:650px){html body[data-sw844-page=series] main#sl49-main.sl40-editorial,html body.sl-world-open main#sl49-main.sl40-editorial{--atlas-workspace-gutter:14px}}
 
 /* Batch 26: wider shared workspace and reference proportions. */
-html body.sl-world-open main#sl49-main.sl40-editorial>#backdrop.sl-world-page{padding-top:20px!important}
+html body.sl-world-open main#sl49-main.sl40-editorial>#backdrop.sl-world-page{padding-block:24px 28px!important;padding-inline:0!important}
 @media(min-width:1051px){html body #seriesPage .sl-universe:not(.sl-universe-focus),html body #backdrop.sl-world-page .sl-sequence-layout{grid-template-columns:minmax(0,1fr) minmax(235px,21%)!important;gap:13px!important}html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field{min-height:385px!important}html body #backdrop.sl-world-page .sl-sequence-field{height:355px!important}html body #seriesPage .sl-universe-quickstrip,html body #backdrop.sl-world-page .sl-world-volume-strip{gap:7px 12px!important}}
-@media(max-width:650px){html body.sl-world-open main#sl49-main.sl40-editorial>#backdrop.sl-world-page{padding-top:12px!important}}
+@media(max-width:650px){html body.sl-world-open main#sl49-main.sl40-editorial>#backdrop.sl-world-page{padding-block:18px 22px!important}}
 
 
 /* Approved workspace proportions: 5% minimum gutters on each side of the
