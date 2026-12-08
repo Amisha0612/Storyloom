@@ -2427,3 +2427,13 @@ html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gal
  html body #backdrop.sl-world-page .sl-sequence-inspector .sl-world-volume-buttons{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
  html body #backdrop.sl-world-page .sl-sequence-inspector .sl-world-volume-buttons button{min-width:36px!important;min-height:36px!important}
 }
+
+
+/* Equal outer panels must not stretch individual reading-list rows. */
+html body #backdrop.sl-world-page .sl-world-order-list{align-content:start!important;grid-auto-rows:max-content!important;min-width:0!important}
+html body #backdrop.sl-world-page .sl-world-order-row{min-height:82px!important;height:auto!important;align-self:start!important;box-sizing:border-box!important}
+html body #backdrop.sl-world-page .sl-world-order-row:last-child{border-bottom:0!important}
+html body #backdrop.sl-world-page .sl-world-order-copy{min-width:0!important;overflow-wrap:anywhere}
+html body #backdrop.sl-world-page .sl-world-order-status{min-width:0!important;overflow-wrap:anywhere}
+html body #backdrop.sl-world-page .sl-world-order-panel>.sl-world-evidence-link{margin-top:auto!important}
+@media(max-width:650px){html body #backdrop.sl-world-page .sl-world-order-row{min-height:76px!important}}
