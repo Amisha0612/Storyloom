@@ -2412,3 +2412,8 @@ html body .sl-waiting-search input{flex:1 1 220px;max-width:400px;min-width:0;mi
 html body .sl-waiting-search .sl-waiting-hint{font-size:12px;margin:0}
 html body .sl-waiting-search input[hidden]{display:none!important}
 @media(max-width:650px){html body .sl-waiting-search{display:grid;grid-template-columns:minmax(0,1fr)}html body .sl-waiting-search input{width:100%;max-width:none}}
+
+/* Touch targets follow the cover footprint, rather than only the text label. */
+html body #seriesPage .sl-universe-node .sl-universe-orbit{pointer-events:auto!important;touch-action:manipulation!important}
+html body #seriesPage .sl-universe-node .sl-universe-cover{pointer-events:auto!important;touch-action:manipulation!important}
+html body #seriesPage .sl-universe-node .sl-universe-cover :is(img,svg,.cover-placeholder){pointer-events:none!important}
