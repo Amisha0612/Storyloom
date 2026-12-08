@@ -2013,3 +2013,18 @@ html body #seriesPage[data-atlas-view=gallery] #seriesGrid{grid-template-columns
 html body #seriesPage[data-atlas-view=gallery] .sl-world-gallery-art{min-height:112px;aspect-ratio:4/3;padding:10px 4px}
 html body #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info h3{font-size:16px!important}
 html body #seriesPage[data-atlas-view=index] .sl-atlas-row{padding:12px 0!important}}
+
+
+/* Preserve dense constellation space instead of overriding the layout engine's height. */
+html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field[data-density=dense]{min-height:560px!important}
+html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field[data-density=medium]{min-height:480px!important}
+html body #backdrop.sl-world-page .sl-world-volume-buttons{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+html body #backdrop.sl-world-page .sl-world-volume-buttons button{min-width:32px!important;min-height:32px!important}
+html body #backdrop.sl-world-page .sl-world-volume-buttons button[aria-pressed=true]{background:var(--accent)!important;color:var(--bg)!important}
+html body #backdrop.sl-world-page .sl-world-volume-strip{align-items:start!important}
+html body #backdrop.sl-world-page .sl-world-volume-item{min-width:0!important}
+html body #backdrop.sl-world-page .sl-world-volume-item>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){
+html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field[data-density=dense]{min-height:600px!important}
+html body #backdrop.sl-world-page .sl-world-volume-buttons button{min-width:44px!important;min-height:44px!important}
+}
