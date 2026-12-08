@@ -8,12 +8,12 @@ export function universeLayout(rows,group='stage',cluster='',page=0,limit=12){
  const buckets=new Map();for(const row of rows){const k=key(row);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(row)}
  const valid=!!cluster&&buckets.has(cluster),grouped=rows.length>size&&!valid&&group!=='all',items=grouped?[...buckets].map(([key,rs])=>({key,label:key,count:rs.length,cluster:true})):valid?buckets.get(cluster):rows;
  const pages=Math.max(1,Math.ceil(items.length/size)),current=Math.min(pages-1,Math.max(0,Math.floor(Number(page)||0))),visible=items.slice(current*size,(current+1)*size),cols=Math.min(4,Math.max(1,visible.length)),lines=Math.max(1,Math.ceil(visible.length/cols));
- return {total:rows.length,grouped,cluster:valid?cluster:'',pages,page:current,items:visible.map((item,i)=>{const row=Math.floor(i/cols),col=i%cols,n=Math.min(cols,visible.length-row*cols);const organic=visible.length===1?[[50,50]]:visible.length===2?[[30,43],[70,57]]:visible.length===3?[[19,33],[51,62],[82,32]]:visible.length===4?[[20,26],[72,22],[34,72],[84,70]]:visible.length===5?[[17,24],[50,19],[83,34],[33,74],[73,78]]:visible.length===6?[[20,27],[55,20],[79,46],[34,61],[68,79],[13,80]]:null;return {...item,x:organic?organic[i][0]:((col+.5)/n)*100,y:organic?organic[i][1]:((row+.5)/lines)*100+(lines===1?Math.sin(i*1.7)*9:Math.sin(col*1.9)*3)}})};
+ return {total:rows.length,grouped,cluster:valid?cluster:'',pages,page:current,items:visible.map((item,i)=>{const row=Math.floor(i/cols),col=i%cols,n=Math.min(cols,visible.length-row*cols);const organic=visible.length===1?[[50,50]]:visible.length===2?[[30,43],[70,57]]:visible.length===3?[[19,33],[51,62],[82,32]]:visible.length===4?[[20,26],[72,22],[34,72],[84,70]]:visible.length===5?[[17,24],[50,19],[83,34],[33,74],[73,78]]:visible.length===6?[[18,28],[51,22],[82,32],[32,69],[67,72],[87,76]]:null;return {...item,x:organic?organic[i][0]:((col+.5)/n)*100,y:organic?organic[i][1]:((row+.5)/lines)*100+(lines===1?Math.sin(i*1.7)*9:Math.sin(col*1.9)*3)}})};
 }
 // Each page is a bounded portion of the actual ordered rows, never inferred numbering.
 export function universeSequenceLayout(rows,selected=0,pageSize=6){
  const size=Math.max(1,Math.min(6,Math.floor(Number(pageSize)||6))),total=rows.length,index=total?Math.min(total-1,Math.max(0,Math.floor(Number(selected)||0))):0,page=Math.floor(index/size),start=page*size,visible=rows.slice(start,start+size);
- return {index,page,start,pages:Math.max(1,Math.ceil(total/size)),total,items:visible.map((row,i)=>({row,index:start+i,x:visible.length===1?50:13+i*74/(visible.length-1),y:43+Math.sin(i*1.75)*20}))};
+ return {index,page,start,pages:Math.max(1,Math.ceil(total/size)),total,items:visible.map((row,i)=>({row,index:start+i,x:visible.length===1?50:13+i*74/(visible.length-1),y:visible.length===1?45:45+Math.sin(i/(visible.length-1)*Math.PI*2-.65)*17}))};
 }
 export function applyEditorial(html,css){
  if(html.includes('id="storyloom-editorial-v40"'))return html;
