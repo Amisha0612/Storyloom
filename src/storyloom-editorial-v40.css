@@ -2058,3 +2058,20 @@ html body #seriesPage .sl-universe-quick{padding-block:10px!important}
 }
 html body #seriesPage .sl-universe-inspector .sl-universe-enter{margin-top:4px!important;flex:none!important}
 html body #seriesPage .sl-universe-inspector .sl-universe-preview>div{min-width:0!important}
+
+
+/* Atlas editorial finishing: covers carry the visual emphasis, not their containers. */
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-node,.sl-sequence-node)>strong{padding:0!important;line-height:1.2!important;font-weight:500!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-node,.sl-sequence-node)>small{padding:0!important;line-height:1.25!important}
+html body #backdrop.sl-world-page .sl-sequence-node[data-selected=true] .sl-sequence-jacket{outline-width:1px!important;outline-offset:5px!important;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 24%,transparent)!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item)>div{flex:1;min-width:0}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item)[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 9%,transparent)!important;border-radius:6px!important}
+html body #backdrop.sl-world-page .sl-sequence-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html body #backdrop.sl-world-page .sl-sequence-actions button{min-height:36px!important;font-size:12px!important}
+html body #backdrop.sl-world-page .sl-sequence-actions .booklink{font-size:11px!important}
+html body #backdrop.sl-world-page .sl-world-volume-jump{border-top:1px solid var(--line)!important;padding-top:12px!important}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html:not([data-sl-motion=minimal]) body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-node,.sl-sequence-node,.sl-universe-quickitem,.sl-world-volume-item):hover .sl-universe-cover{rotate:-3deg!important;transition:rotate 220ms ease,scale 220ms ease!important}
+html:not([data-sl-motion=minimal]) body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-node,.sl-sequence-node):nth-child(even):hover .sl-universe-cover{rotate:3deg!important}
+}
+@media(max-width:650px){html body #backdrop.sl-world-page .sl-sequence-actions button{min-height:44px!important}html body #backdrop.sl-world-page .sl-sequence-node>strong{font-size:11px!important;line-height:1.15!important}}
