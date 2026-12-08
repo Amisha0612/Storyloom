@@ -1989,3 +1989,12 @@ html body #seriesPage .sl-universe-quickstrip,html body #backdrop.sl-world-page 
 html body #seriesPage .sl-universe-quickitem,html body #backdrop.sl-world-page .sl-world-volume-item{min-height:48px!important}
 html body #backdrop.sl-world-page .sl-sequence-viewport{overflow-x:auto!important}
 html body #backdrop.sl-world-page .sl-sequence-field{min-width:560px!important;width:100%!important}}
+
+/* Mobile sequence already paginates to three volumes: fit those in the workspace. */
+@media(max-width:650px){
+html body #backdrop.sl-world-page .sl-sequence-field{min-width:100%!important;width:100%!important}
+html body #backdrop.sl-world-page .sl-sequence-node{width:clamp(58px,19vw,75px)!important;max-width:75px!important}
+html body #backdrop.sl-world-page .sl-sequence-node>strong{overflow-wrap:anywhere}
+}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item):focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-inspector,.sl-sequence-inspector){min-width:0;overflow-wrap:anywhere}
