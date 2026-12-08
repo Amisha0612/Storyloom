@@ -2132,3 +2132,31 @@ html body #seriesPage .sl-universe-inspector .sl-universe-preview,html body #bac
 html body #seriesPage .sl-universe-inspector .sl-universe-preview h3,html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-profile h3{font-size:24px!important}
 html body :is(#seriesPage,#backdrop.sl-world-page) .sl-universe-enter,html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-actions button{min-height:44px!important}
 }
+
+
+/* Rendered evidence corrections: one starfield, bounded map, independent inspector.
+   Match the exported three-layer background without stacking another dot grid. */
+html body #seriesPage .sl-universe-viewport,
+html body #backdrop.sl-world-page .sl-sequence-viewport{background:transparent!important}
+html body #seriesPage .sl-universe-field,
+html body #backdrop.sl-world-page .sl-sequence-field{background:radial-gradient(circle at 25% 25%,color-mix(in srgb,var(--world-hue,var(--accent)) 12%,transparent),transparent 33%),radial-gradient(circle at 77% 63%,color-mix(in srgb,#9b89bd 11%,transparent),transparent 38%),radial-gradient(circle,var(--line) .8px,transparent 1px)!important;background-size:auto,auto,19px 19px!important}
+html body #seriesPage .sl-universe-quickitem .sl-universe-cover,
+html body #backdrop.sl-world-page .sl-world-volume-item .sl-universe-cover{width:37px!important}
+html body #seriesPage .sl-universe-quickitem,
+html body #backdrop.sl-world-page .sl-world-volume-item{border-bottom:1px solid var(--line)!important;padding:9px 5px!important;gap:12px!important}
+html body #seriesPage .sl-universe-quickitem[aria-pressed=true],
+html body #backdrop.sl-world-page .sl-world-volume-item[aria-pressed=true]{background:var(--soft)!important;border-radius:5px!important}
+@media(min-width:1051px){
+html body #backdrop.sl-world-page .sl-sequence-layout{align-items:start!important}
+html body #backdrop.sl-world-page .sl-sequence-layout>.sl-reference-left,
+html body #backdrop.sl-world-page .sl-sequence-layout>.sl-reference-right{align-self:start!important}
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-map{flex:0 0 auto!important;height:auto!important;min-height:0!important;align-self:start!important;width:100%!important;box-sizing:border-box}
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-viewport{flex:0 0 auto!important;min-height:0!important;height:auto!important}
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-field{height:clamp(355px,39vh,420px)!important;min-height:0!important}
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-inspector{flex:0 0 auto!important;height:auto!important}
+html body #backdrop.sl-world-page .sl-world-all-volumes{margin-top:18px!important}
+}
+@media(max-width:650px){
+html body #seriesPage .sl-universe-quickitem,
+html body #backdrop.sl-world-page .sl-world-volume-item{gap:9px!important;padding:8px 4px!important}
+}
