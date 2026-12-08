@@ -2401,3 +2401,14 @@ html body #backdrop.sl-world-page #slWorldFallbackList>article{display:flex;alig
 html body #backdrop.sl-world-page #slWorldFallbackList button{white-space:normal;text-align:left;min-width:0;overflow-wrap:anywhere}
 html body #backdrop.sl-world-page .sl-world-fallback #mBookGrid:empty{display:none!important}
 @media(max-width:650px){html body #seriesPage .sl40-concierge-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important}html body #seriesPage .sl40-concierge-actions{justify-content:flex-start!important;flex-wrap:wrap!important}html body #seriesPage .sl40-concierge-pager{font-size:12px}}
+
+/* Native cover buttons remain stable under pointer and keyboard input. */
+html body #seriesPage .sl-universe-node{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent}
+html body #seriesPage .sl-universe-node:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px!important;border-radius:8px}
+html body #seriesPage .sl-universe-node.is-selected>strong{color:var(--accent)!important;text-decoration:underline;text-underline-offset:3px}
+html body #seriesPage .sl-universe-viewport{overscroll-behavior-x:contain}
+html body .sl-waiting-search{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:10px 0}
+html body .sl-waiting-search input{flex:1 1 220px;max-width:400px;min-width:0;min-height:44px}
+html body .sl-waiting-search .sl-waiting-hint{font-size:12px;margin:0}
+html body .sl-waiting-search input[hidden]{display:none!important}
+@media(max-width:650px){html body .sl-waiting-search{display:grid;grid-template-columns:minmax(0,1fr)}html body .sl-waiting-search input{width:100%;max-width:none}}
