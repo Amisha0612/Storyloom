@@ -210,3 +210,9 @@ Exact feedback: “no not a quieter navigation instead incorporate them in serie
 - e48557c: widen the desktop inspector to clamp(235px, 25.5%, 300px), improve cover/title alignment and action wrapping, preserve approved outer margins and matched heights. Mobile control spacing refined.
 - 7724fb9: prevent individual reading-list rows from stretching when outer panels match heights. Keep evidence link at the bottom of the panel.
 - Earlier fixture baseline fef0988 and documentation-only 98e24d4 passed focused CI; full application audit fef0988 passed. Latest layout changes require new rendered evidence. Approved MagicPath fidelity and actual private-library review remain user acceptance gates. No production promotion.
+
+
+## Reader-first tools and reading-state indicators — Dec 8
+- f619983 / 0848d5a: separate sources, planning and connections into compact reader-facing disclosures; full evidence and advanced controls retained behind optional details; hide irrelevant personal tools in public catalogue views. Removed duplicate Goodreads search link from visible actions.
+- Guest selected-world inspector uses zero recorded volumes read and hollow main-volume segments without accessing private library data. Owned unread remains hollow; currently reading uses a half-filled status marker (not page completion); finished is filled. Apply consistently to progress indicators.
+- 829b1ef: update focused browser expectations to verify guest zero-state without personal statistics. Latest render and full regression must be checked before production; do not conflate earlier passing builds with this change.
