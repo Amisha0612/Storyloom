@@ -2387,3 +2387,17 @@ html body #sw859Waiting>.feature-row>p{margin:0!important;overflow-wrap:anywhere
 html body #sw859Waiting>.feature-row>button{margin-top:auto;align-self:flex-start;min-height:40px}
 html body .sl-waiting-pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 4px;font-size:12px}
 @media(max-width:650px){html body #seriesPage .sl-universe-index-list>.sl-universe-index-item{grid-template-columns:36px minmax(0,1fr) minmax(35px,auto)!important;gap:8px!important;min-height:70px!important}html body #seriesPage .sl-universe-index-item>.sl-universe-cover{width:34px!important}html body #seriesPage .sl-universe-index-count{max-width:56px!important}html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-art{--jacket-width:clamp(26px,calc(100% / 3.4),62px)}html body #seriesPage .sl40-concierge-more{margin-left:0}html body #sw859Waiting{grid-template-columns:minmax(0,1fr)}}
+
+/* Finish the personal-series browsing and recovery refinements. */
+html body #seriesPage .sl40-concierge-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;grid-column:1/-1;padding:10px 0}
+html body #seriesPage .sl40-concierge-pager button{min-height:40px}
+html body #seriesPage .sl40-concierge-row{min-width:0;align-items:start!important;overflow-wrap:anywhere}
+html body #seriesPage .sl40-concierge-copy{min-width:0}
+html body #seriesPage .sl-universe-index-mode .sl-universe-map{overflow:visible!important}
+html body #seriesPage .sl-universe-index-list .sl-universe-index-item[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 8%,var(--paper))!important}
+html body #backdrop.sl-world-page #slWorldRecovery{padding:12px 14px;border-left:3px solid var(--accent);background:var(--soft);margin:12px 0}
+html body #backdrop.sl-world-page #slWorldFallbackList{display:grid;gap:8px;margin:12px 0}
+html body #backdrop.sl-world-page #slWorldFallbackList>article{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;border-bottom:1px solid var(--line);padding:8px 0}
+html body #backdrop.sl-world-page #slWorldFallbackList button{white-space:normal;text-align:left;min-width:0;overflow-wrap:anywhere}
+html body #backdrop.sl-world-page .sl-world-fallback #mBookGrid:empty{display:none!important}
+@media(max-width:650px){html body #seriesPage .sl40-concierge-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important}html body #seriesPage .sl40-concierge-actions{justify-content:flex-start!important;flex-wrap:wrap!important}html body #seriesPage .sl40-concierge-pager{font-size:12px}}
