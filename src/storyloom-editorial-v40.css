@@ -1945,3 +1945,28 @@ html body #backdrop.sl-world-page .sl-world-volume-item small{font-size:10px!imp
 html body.sl-world-open main#sl49-main.sl40-editorial>#backdrop.sl-world-page{padding-top:20px!important}
 @media(min-width:1051px){html body #seriesPage .sl-universe:not(.sl-universe-focus),html body #backdrop.sl-world-page .sl-sequence-layout{grid-template-columns:minmax(0,1fr) minmax(235px,21%)!important;gap:13px!important}html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field{min-height:385px!important}html body #backdrop.sl-world-page .sl-sequence-field{height:355px!important}html body #seriesPage .sl-universe-quickstrip,html body #backdrop.sl-world-page .sl-world-volume-strip{gap:7px 12px!important}}
 @media(max-width:650px){html body.sl-world-open main#sl49-main.sl40-editorial>#backdrop.sl-world-page{padding-top:12px!important}}
+
+
+/* Approved workspace proportions: 5% minimum gutters on each side of the
+   available main area (excluding navigation), shared by all Series views. */
+html body[data-sw844-page=series] main#sl49-main.sl40-editorial,
+html body.sl-world-open main#sl49-main.sl40-editorial {
+  --atlas-workspace-max: none;
+  --atlas-workspace-gutter: 5%;
+  padding-inline: 0!important;
+}
+html body[data-sw844-page=series] main#sl49-main.sl40-editorial>#seriesPage,
+html body.sl-world-open main#sl49-main.sl40-editorial>#backdrop.sl-world-page,
+html body[data-sw844-page=series] main#sl49-main.sl40-editorial>.sw7-sub[data-series-editorial=true] {
+  width:90%!important;
+  max-width:90%!important;
+  margin-inline:auto!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:1051px){
+  html body #seriesPage .sl-universe:not(.sl-universe-focus),
+  html body #backdrop.sl-world-page .sl-sequence-layout {
+    grid-template-columns:minmax(0,1fr) minmax(235px,22%)!important;
+    column-gap:16px!important;
+  }
+}
