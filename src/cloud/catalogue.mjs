@@ -89,9 +89,9 @@ export async function reserve(db,now=Date.now()){
  return res.rows.length>0;
 }
 const queryHash=q=>hash(JSON.stringify([q.mode,q.norm,q.isbn,q.authorId,q.page]));
-export async function searchCatalogue(db,q,{expand=true,fetcher=fetch,now=Date.now()}={}){
+export async function searchCatalogue(db,q,{expand=true,fetcher=fetch,now=Date.now(),refresh=false}={}){
  const indexed=await indexedSearch(db,q);
- const key=queryHash(q),cached=(await db.execute(stmt('SELECT result FROM catalogue_queries WHERE id=? AND expires_at>?',[key,now]))).rows[0];
+ const key=queryHash(q),cached=refresh?null:(await db.execute(stmt('SELECT result FROM catalogue_queries WHERE id=? AND expires_at>?',[key,now]))).rows[0];
  if(cached){const old=JSON.parse(cached.result);return {...old,rows:old.rows,ok:true,cached:true,shared:true};}
  // Serve already-indexed results immediately for general searches; author mode fills incomplete bibliographies.
  if(!expand||(indexed.rows.length&&q.mode!=='author'&&q.page===0))return {...indexed,ok:true,shared:true,cached:true,more:indexed.more||(!q.isbn&&indexed.rows.length>0)};
