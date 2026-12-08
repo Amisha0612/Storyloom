@@ -2346,3 +2346,22 @@ html body #backdrop.sl-world-page .sl-sequence-node[data-status="Next in order"]
  html body #backdrop.sl-world-page .sl-world-volume-select{min-height:44px}
  html body #backdrop.sl-world-page .sl-sequence-inspector .sl-world-volume-buttons{gap:7px!important}
 }
+
+
+/* Index is the navigation surface itself: no duplicated quick register.
+   On small screens retain access to the selected world without a long list
+   forcing the inspector several screens below the selection. */
+html body #seriesPage .sl-universe.sl-universe-index-mode{grid-template-rows:auto!important;row-gap:16px!important}
+html body #seriesPage .sl-universe-index-list{scrollbar-width:thin;scroll-padding:8px;overscroll-behavior:contain}
+html body #seriesPage .sl-universe-index-item[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)!important}
+html body #seriesPage .sl-universe-index-item[aria-pressed=true] .sl-universe-index-count{color:var(--accent)!important;font-weight:650}
+html body #seriesPage .sl-universe-index-item .sl-universe-index-copy{padding:3px 0}
+html body #seriesPage .sl-universe-index-item .sl-universe-index-count{font-variant-numeric:tabular-nums}
+@media(max-width:1050px){
+ html body #seriesPage .sl-universe.sl-universe-index-mode{grid-template-rows:auto auto!important;row-gap:14px!important}
+ html body #seriesPage .sl-universe-index-mode .sl-universe-index-list{max-height:360px!important;overflow-y:auto!important;min-height:0!important}
+}
+@media(max-width:650px){
+ html body #seriesPage .sl-universe-index-mode .sl-universe-index-list{max-height:255px!important;scroll-padding:6px}
+ html body #seriesPage .sl-universe-index-item{min-height:64px!important}
+}
