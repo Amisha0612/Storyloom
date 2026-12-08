@@ -174,3 +174,8 @@ Exact feedback: “no not a quieter navigation instead incorporate them in serie
 
 ## Approved workspace width refinement
 - User explicitly requested at least 5% space on both sides, not edge-to-edge. Commit 098cf424 applies a centered 90% workspace to Series overview modes, editorial subviews and same-tab world detail, removes the fixed maximum width, and targets a 78:22 desktop map/inspector split with a 235px inspector minimum and 16px gap. Existing responsive stacking is retained. Source committed; rendered desktop/mobile geometry and visual fidelity remain unverified. Production hold unchanged.
+
+
+## Cumulative workspace and navigation upgrade
+- Approved 90% workspace and 5% minimum side gutters; regression assertions added. Gallery and Index responsive editorial refinements, six-world constellation and reading trail geometry changes, mobile sequence fitting, selected-volume jump across pages, full matching-volume register for up to 24 rows, bounded pagination beyond 24, density-aware constellation heights and 44px mobile volume controls.
+- Latest commits b0948a6 and 4830a68. Existing focused audit at 2440af0 passed build, browser, real-cover and 500-series stress checks; subsequent runs were cancelled by newer commits or pending at inspection. Do not transfer the earlier pass to the new code. Exact reference screenshot comparison, authenticated regression and cumulative release audit remain open. Production hold unchanged.
