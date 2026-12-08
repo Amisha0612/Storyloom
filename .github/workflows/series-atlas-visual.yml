@@ -1,0 +1,48 @@
+name: Series Atlas focused visual evidence
+on:
+  push:
+    branches: [series-atlas-preview, series-atlas-production-candidate, cloud-living-library]
+  workflow_dispatch:
+concurrency:
+  group: atlas-visual-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  atlas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --omit=dev --no-audit --no-fund
+      - name: Test constellation reachability through 500 series
+        run: node qa/series-universe-layout.mjs
+      - run: node release-production.mjs
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - run: node qa/series-atlas-visual.mjs
+      - name: Verify real external book covers on desktop and mobile
+        if: always()
+        env:
+          ATLAS_LIVE_COVERS: '1'
+        run: node qa/series-atlas-visual.mjs
+      - name: Stress test 500 native series on desktop and mobile
+        if: always()
+        env:
+          ATLAS_SCALE: '1'
+        run: node qa/series-atlas-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-visual-evidence
+          path: src/qa-artifacts/atlas/
+          retention-days: 7
