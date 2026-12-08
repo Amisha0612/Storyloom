@@ -2389,3 +2389,17 @@ html body #seriesPage .sl-universe-index-item .sl-universe-index-count{font-vari
  html body #seriesPage .sl-universe-top>.sl-universe-controls button,
  html body #backdrop.sl-world-page .sl-sequence-head>.sl-sequence-controls button{min-width:24px!important;padding:4px!important}
 }
+
+
+/* Gallery owns its layout; legacy tile chrome must not leak into this view. */
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] #seriesGrid>.sw868-series{display:block!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] #seriesGrid>.sw868-series::before{display:none!important}
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-card{height:auto!important;min-width:0!important;padding:0!important}
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-art{box-sizing:border-box;min-width:0!important;width:100%!important;overflow:hidden!important}
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info{min-width:0!important;padding:14px 2px 8px!important;gap:7px!important}
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info :is(h3,p){margin:0!important;overflow-wrap:anywhere}
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-meta{align-items:baseline!important;gap:6px!important}
+html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-meta small{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){
+ html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info{padding:10px 1px 6px!important;gap:5px!important}
+}
