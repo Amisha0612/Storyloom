@@ -434,3 +434,30 @@ Each page must receive its own inspection and be marked verified only after rend
 - 66d86c6: page-specific spacing, directory rows, report metrics, cover alignment and reader controls.
 - 4bf1432: updated acceptance criteria for the intentionally unframed reading desk; added checks for section bounds, gaps, cover proportions, touch targets and timer nesting. Workflow 47856785462 completed successfully: 672 browser checks, 325 upstream tests and 77 cumulative tests, zero failures. Earlier 34 failures were obsolete framed-desk expectations, not confirmed functional failures.
 - Production remains on the previously deployed commit. Real Firebase authentication, cross-device restoration, physical-device visual review and other outstanding reader/catalogue tasks remain release gates. Do not describe the offline fixture audit as verification of real account login.
+
+
+## Deferred design and component backlog — 2026-12-08
+**Status: parked. Active priority: Series Atlas only.** Do not implement the items below or redesign unrelated pages until the user chooses the next scope.
+
+### Design-first workflow agreed with the user
+- Use MagicPath (referred to as Mindpath by the user) and Figma for design exploration and approval before converting selected designs to code.
+- Preserve existing functionality, account/library isolation, book IDs, reading history, themes and responsive behavior. Compare the implemented desktop and phone pages against approved designs, rather than treating a prototype as production code.
+- Use the reference libraries selectively; verify the license of each actual component and retain required notices. Adapt to the existing JavaScript/CSS architecture where appropriate. Do not import entire frameworks or proprietary artwork merely for visual effects.
+- Maintain a shared DESIGN.md when the broader design-system work is approved.
+
+| Deferred idea | Reference | Intended area |
+| --- | --- | --- |
+| Reading Island / expandable active session | Cult UI Dynamic Island, Timer | Persistent reading session controls |
+| Command search and natural-language filter shortcuts | Watermelon UI, Manus | Global book, author and series search |
+| Direction-aware tabs / restrained transitions | Cult UI | Navigation across Series, Discover and Library (only after design approval) |
+| Sortable lists | Cult UI | Dashboard customization and personal queue |
+| Intro disclosure and action-first onboarding | Cult UI, Manus | New-reader experience |
+| Responsive sheets | Watermelon UI | Mobile filters and book details |
+| Scrub slider | Watermelon UI | Reading progress and PDF/EPUB navigation |
+| Revealing cards and cover-only motion | Watermelon UI, Cult UI | Discovery and book browsing |
+| Editorial analytics and page-specific compositions | Refero Styles (Steep, Linear) | Insights, Home, Authors, Collections, Journal, Library, Settings |
+| Consistent spacing, type, theme, motion and component system | Refero Styles + approved Figma designs | Shared design system |
+
+Reference links: https://ui.watermelon.sh/ ; https://manus.im/ ; https://www.cult-ui.com/ ; https://styles.refero.design/
+
+**Next scope:** finish the approved Series Atlas design, review rendered desktop/mobile pages with the user, and obtain approval before production promotion. Home and Discover redesigns and all deferred ideas remain out of scope.
