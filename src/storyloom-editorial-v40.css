@@ -2365,3 +2365,27 @@ html body #seriesPage .sl-universe-index-item .sl-universe-index-count{font-vari
  html body #seriesPage .sl-universe-index-mode .sl-universe-index-list{max-height:255px!important;scroll-padding:6px}
  html body #seriesPage .sl-universe-index-item{min-height:64px!important}
 }
+
+
+/* Measured phone refinement: keep map title and zoom controls in the same row.
+   Preserve the approved outer gutters and page-heading rhythm. */
+@media(max-width:650px){
+ html body #seriesPage .sl-universe-map>.sl-universe-top,
+ html body #backdrop.sl-world-page .sl-sequence-map>.sl-sequence-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:7px!important;padding:13px 11px!important}
+ html body #seriesPage .sl-universe-top h3,
+ html body #backdrop.sl-world-page .sl-sequence-head h3{font-size:18px!important;line-height:1.13!important;margin:4px 0 0!important;overflow-wrap:normal!important}
+ html body #seriesPage .sl-universe-top small,
+ html body #backdrop.sl-world-page .sl-sequence-head small{font-size:9px!important;letter-spacing:.07em!important}
+ html body #seriesPage .sl-universe-top>.sl-universe-controls,
+ html body #backdrop.sl-world-page .sl-sequence-head>.sl-sequence-controls{display:flex!important;flex-wrap:nowrap!important;align-self:center!important;gap:0!important}
+ html body #seriesPage .sl-universe-top>.sl-universe-controls button,
+ html body #backdrop.sl-world-page .sl-sequence-head>.sl-sequence-controls button{min-width:28px!important;padding:5px!important;font-size:10px!important}
+ html body #seriesPage .sl-universe-index-mode .sl-universe-top{grid-template-columns:minmax(0,1fr)!important}
+ html body #seriesPage .sl-universe-index-mode .sl-universe-controls[hidden]{display:none!important}
+}
+@media(max-width:360px){
+ html body #seriesPage .sl-universe-top h3,
+ html body #backdrop.sl-world-page .sl-sequence-head h3{font-size:17px!important}
+ html body #seriesPage .sl-universe-top>.sl-universe-controls button,
+ html body #backdrop.sl-world-page .sl-sequence-head>.sl-sequence-controls button{min-width:24px!important;padding:4px!important}
+}
