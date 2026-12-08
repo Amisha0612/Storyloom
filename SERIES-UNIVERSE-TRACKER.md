@@ -197,3 +197,9 @@ Exact feedback: “no not a quieter navigation instead incorporate them in serie
 - Responsive inspector and long-series native volume selector (over 12 volumes) implemented. This threshold and mobile breakpoints are deliberate Storyloom adaptations.
 - Latest rendered checks and full regression remain release gates. Previous audit failures included legacy selectors and actual Index event delegation, now addressed in source; no passing result claimed for this cumulative batch.
 - Production remains held pending approval.
+
+
+## Verified Series baseline and active scope — Dec 8
+- Commit fef0988: focused Series Atlas visual evidence workflow 48089250376 and full Storyloom V40 browser release audit 48089250404 both completed successfully. This verifies automated fixtures, not subjective design equivalence or live private-library access.
+- Series remains the sole active design scope. All other design/component ideas are deferred in STORYLOOM_V40_REDESIGN_TRACKER.md. Use MagicPath and Figma before approved design-to-code implementation.
+- Remaining: inspect latest rendered desktop/mobile evidence against the approved MagicPath design, confirm preview readiness and user approval using real library data. Keep production unchanged until approval.
