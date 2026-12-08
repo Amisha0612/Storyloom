@@ -179,3 +179,10 @@ Exact feedback: “no not a quieter navigation instead incorporate them in serie
 ## Cumulative workspace and navigation upgrade
 - Approved 90% workspace and 5% minimum side gutters; regression assertions added. Gallery and Index responsive editorial refinements, six-world constellation and reading trail geometry changes, mobile sequence fitting, selected-volume jump across pages, full matching-volume register for up to 24 rows, bounded pagination beyond 24, density-aware constellation heights and 44px mobile volume controls.
 - Latest commits b0948a6 and 4830a68. Existing focused audit at 2440af0 passed build, browser, real-cover and 500-series stress checks; subsequent runs were cancelled by newer commits or pending at inspection. Do not transfer the earlier pass to the new code. Exact reference screenshot comparison, authenticated regression and cumulative release audit remain open. Production hold unchanged.
+
+
+### MagicPath export integration
+- Original exported constellation coordinates, sequence curve and SVG geometry integrated; focused browser audit at bf7ed76 passed (run 48073513167).
+- Original inspector hierarchy, reading statistics and Index styling integrated at 6dacadb; real completed-volume guidance corrected at 3c36aa0.
+- Native navigation, account isolation, data and 5% minimum workspace margins retained. Compact desktop map and narrow inspector are deliberate adaptations, not exact prototype dimensions. Gallery remains an extension.
+- Pending: latest focused and full application audits, rendered side-by-side comparison and authenticated private-library approval. Production held.
