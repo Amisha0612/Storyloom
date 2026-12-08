@@ -1,7 +1,7 @@
 name: Series Atlas focused visual evidence
 on:
   push:
-    branches: [series-atlas-preview, series-atlas-production-candidate, series-atlas-reconciled-release, series-atlas-refinement-preview, cloud-living-library]
+    branches: ['**']
   workflow_dispatch:
 concurrency:
   group: atlas-visual-${{ github.ref }}
@@ -29,9 +29,11 @@ jobs:
         run: node qa/series-universe-layout.mjs
       - run: node release-production.mjs
       - run: |
-          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1 axe-core@4.14.1
           npx playwright install --with-deps chromium
       - run: node qa/series-atlas-visual.mjs
+        env:
+          UI_QUALITY: '1'
       - name: Verify real external book covers on desktop and mobile
         if: always()
         env:

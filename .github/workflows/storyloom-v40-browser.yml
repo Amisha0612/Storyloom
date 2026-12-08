@@ -1,8 +1,9 @@
 name: Storyloom V40 browser release audit
 on:
   workflow_dispatch:
+  pull_request:
   push:
-    branches: [cloud-living-library, series-atlas-preview, series-atlas-production-candidate, series-atlas-reconciled-release, series-atlas-refinement-preview]
+    branches: ['**']
     paths:
       - '.github/workflows/storyloom-v40-browser.yml'
       - 'src/storyloom-editorial-v40.css'
@@ -12,6 +13,8 @@ on:
       - 'src/storyloom-living-library.mjs'
       - 'src/qa/**'
       - 'src/release-production.mjs'
+      - 'src/**'
+      - '.github/workflows/**'
 concurrency:
   group: v40-browser-${{ github.ref }}
   cancel-in-progress: false
@@ -37,9 +40,11 @@ jobs:
         run: node release-production.mjs
       - name: Install isolated browser test dependency
         run: |
-          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1 axe-core@4.14.1
           npx playwright install --with-deps chromium
       - name: Run browser audit
+        env:
+          UI_QUALITY: '1'
         run: node qa/browser-v40.mjs
       - name: Retain screenshots and audit report
         if: always()
@@ -48,3 +53,35 @@ jobs:
           name: v40-browser-audit
           path: src/qa-artifacts/v40/
           retention-days: 3
+  theme-quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [starry, frost, rain, forest, academia, cherry, autumn, gothic, ocean, lavender, aurora, sunset]
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --omit=dev --no-audit --no-fund
+      - run: node --check qa/ui-quality.mjs && node --check qa/browser-v40.mjs && node release-production.mjs
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1 axe-core@4.14.1
+          npx playwright install --with-deps chromium
+      - name: Audit every route in light and dark on desktop and phone
+        env:
+          UI_QUALITY_THEME: ${{ matrix.theme }}
+        run: node qa/browser-v40.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-quality-${{ matrix.theme }}
+          path: src/qa-artifacts/v40/
+          retention-days: 7

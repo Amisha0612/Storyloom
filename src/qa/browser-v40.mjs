@@ -2,6 +2,7 @@
 // installing Playwright + Chromium. Local static assets only; never sign in or
 // mutate a hosted library. Screenshots are evidence, not automatic design approval.
 import {chromium} from 'playwright';
+import {auditUI} from './ui-quality.mjs';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
@@ -20,9 +21,10 @@ const base='http://127.0.0.1:'+server.address().port;
 const routes=[['reading','#readingPage'],['books','#booksPage'],['standalone','#booksPage'],['authors','#sl59Authors'],['collections','#slStoryloomCollections'],['nextReads','#discoverPage'],['series','#seriesPage'],['complete','#completePage'],['missing','#missingPage'],['pdfReader','#pdfReaderPage'],['insights','#insightsPage'],...['shelf','favorites','tiers','personalQueue','planner','reviews','dna','calendar','wrapped','compare','awards','settings','themeStudio','undo','help'].map(r=>[r,'#sw7Extra']),['graph','#seriesPage']];
 const sizes=[{width:1440,height:1000},{width:1280,height:800},{width:1024,height:768},{width:390,height:844},{width:360,height:800},{width:320,height:740}];
 const report=[];let browser;
+const qualityTheme=process.env.UI_QUALITY_THEME||'';const qualityEnabled=process.env.UI_QUALITY==='1'||!!qualityTheme;
 try{
  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
- for(const size of sizes){
+ if(!qualityTheme)for(const size of sizes){
  const context=await browser.newContext({viewport:size,isMobile:size.width<=760,hasTouch:size.width<=760,deviceScaleFactor:size.width<=760?2:1,serviceWorkers:'block',reducedMotion:'reduce'});
  // Prevent fixture browsing from sending personal or catalogue requests outside this test server.
  await context.route('**/*',route=>{const url=new URL(route.request().url());return url.origin===base?route.continue():route.abort()});
@@ -39,6 +41,7 @@ try{
  const result=await page.evaluate(sel=>{const n=document.querySelector(sel),doc=document.documentElement;return {pageOverflow:Math.max(0,doc.scrollWidth-doc.clientWidth),viewport:doc.clientWidth,scale:window.visualViewport?.scale??1,surfaceWidth:n.getBoundingClientRect().width,overflowing:[...document.body.querySelectorAll('*')].filter(x=>x.getClientRects().length&&x.getBoundingClientRect().right>doc.clientWidth+3&&!x.closest('.sw895-rail,.sw7-scroll,.activity-scroll')).sort((a,b)=>b.getBoundingClientRect().right-a.getBoundingClientRect().right).slice(0,12).map(x=>({tag:x.tagName,id:x.id,cls:String(x.className).slice(0,100),right:Math.round(x.getBoundingClientRect().right),scrollWidth:x.scrollWidth,clientWidth:x.clientWidth,position:getComputedStyle(x).position})),journalGeometry:sel==='#sw7Extra'&&n.querySelector('.sl-review-journal')?[n,...n.querySelectorAll('.sl-review-journal,.sl-review-journal *')].filter(x=>x.getClientRects().length&&(x===n||x.scrollWidth>x.clientWidth+3||x.matches('.sl-review-journal,.sl40-journal-highlights,.highlight-form'))).slice(0,35).map(x=>{const r=x.getBoundingClientRect(),c=getComputedStyle(x);return {tag:x.tagName,id:x.id,cls:String(x.className).slice(0,100),parent:x.parentElement?.className?.toString().slice(0,100),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:x.scrollWidth,clientWidth:x.clientWidth,display:c.display,position:c.position,overflowX:c.overflowX,transform:c.transform}}):undefined,headings:[...n.querySelectorAll('h1,h2')].filter(x=>x.getClientRects().length).map(x=>x.textContent.trim()).slice(0,8)}},selector);
  Object.assign(entry,result);if(result.pageOverflow>3)entry.errors.push('Document horizontal overflow '+result.pageOverflow+'px');if(size.width<=760&&(result.viewport!==size.width||Math.abs(result.scale-1)>.02))entry.errors.push('Mobile viewport not at native scale: '+result.viewport+' / '+result.scale);
  if(route==='reading'){const home=await page.locator('#ll-new').evaluate(n=>{const visible=x=>!!x.getClientRects().length&&!x.closest('[hidden]');return {headings:[...n.querySelectorAll('h1')].filter(visible).length,features:[...n.querySelectorAll('.ll-feature')].filter(visible).length,first:n.classList.contains('ll-first-time'),covers:[...n.querySelectorAll('.ll-public-volume')].filter(visible).length,collectionsActions:[...n.querySelectorAll('button')].filter(x=>visible(x)&&/^(Explore collections|All collections|Explore discover)$/.test(x.textContent.trim())).length}});entry.home=home;if(home.headings!==1)entry.errors.push('Home must have one visible primary heading');if(home.first&&(home.features!==3||home.covers!==5||home.collectionsActions!==1))entry.errors.push('First-reader Home hierarchy or duplicate collection actions');await page.screenshot({path:output+'/'+size.width+'-home-full.png',fullPage:true,animations:'disabled'});}
+ if(qualityEnabled)await auditUI(page,entry);
  await page.screenshot({path:output+'/'+size.width+'-'+route+'.png',fullPage:false,animations:'disabled'});
  }catch(e){entry.errors.push(e.message)}report.push(entry);
  }
@@ -102,6 +105,7 @@ try{
      if(geometry.covers.some(x=>x.width<1||Math.abs(x.height/x.width-1.5)>.12))entry.errors.push('Inconsistent Home book cover aspect ratio');
     }
     if(route==='nextReads'){const horizon=await page.evaluate(()=>{const group=document.getElementById('sl40HorizonOptions'),note=document.getElementById('sl40HorizonNote');return {count:document.querySelectorAll('#sl40HorizonOptions').length,disabled:group?.disabled,note:note?.textContent,options:[...group?.querySelectorAll('option')||[]].map(x=>x.value)}});entry.readingHorizon=horizon;if(horizon.count!==1||horizon.disabled!==true||!horizon.note?.includes('two sessions')||horizon.options.join(',')!=='time-3,time-6,time-10')entry.errors.push('Personal reading horizon must not estimate from the one-session fixture');}
+    if(qualityEnabled)await auditUI(page,entry);
     if(!allRoutes||width===1280||width===390||entry.errors.length)await page.screenshot({path:output+'/'+width+'-'+theme+'-'+mode+'-populated-'+route+'.png',animations:'disabled'});
    }catch(e){entry.errors.push(e.message)}report.push(entry)}
    if(allRoutes){
@@ -135,8 +139,7 @@ try{
    }
   }catch(e){errors.push(e.message)}finally{report.push({width,route:'theme-runtime',theme,mode,errors:[...new Set(errors)]});await context.close()}
  }
- for(const size of sizes)for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:'starry',allRoutes:true});
- for(const theme of presets.filter(x=>x!=='starry'))for(const mode of ['light','dark'])await auditTheme({width:390,height:844,mode,theme,allRoutes:false});
+ if(qualityTheme){if(!presets.includes(qualityTheme))throw Error('Unknown quality theme '+qualityTheme);for(const size of [{width:1280,height:800},{width:390,height:844}])for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:qualityTheme,allRoutes:true})}else{for(const size of sizes)for(const mode of ['light','dark'])await auditTheme({...size,mode,theme:'starry',allRoutes:true});for(const theme of presets.filter(x=>x!=='starry'))for(const mode of ['light','dark'])await auditTheme({width:390,height:844,mode,theme,allRoutes:false});}
  // Account privacy uses synthetic local records and a mocked identity endpoint.
  // No real account, password, cloud data, or production service is contacted.
  const privacy={width:390,route:'account-privacy',errors:[]};let pc;
