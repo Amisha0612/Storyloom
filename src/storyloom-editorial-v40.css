@@ -1970,3 +1970,22 @@ html body[data-sw844-page=series] main#sl49-main.sl40-editorial>.sw7-sub[data-se
     column-gap:16px!important;
   }
 }
+
+
+/* MagicPath composition: clean labels, selected-world prominence, and spacious paths. */
+html body #seriesPage .sl-universe-node.is-selected,
+html body #backdrop.sl-world-page .sl-sequence-node[data-selected=true]{z-index:4!important}
+html body #seriesPage .sl-universe-node>strong,
+html body #backdrop.sl-world-page .sl-sequence-node>strong,
+html body #backdrop.sl-world-page .sl-sequence-node>small{background:transparent!important;text-shadow:0 1px 4px var(--bg)}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-viewport,.sl-sequence-viewport){background-image:radial-gradient(ellipse at 32% 38%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 58%),radial-gradient(circle,color-mix(in srgb,var(--muted) 24%,transparent) .65px,transparent .9px)!important;background-size:auto,18px 18px!important}
+html body #seriesPage .sl-universe-quickitem,html body #backdrop.sl-world-page .sl-world-volume-item{border-bottom:0!important;min-width:0!important}
+@media(min-width:1051px){
+html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field{min-height:clamp(385px,43vh,510px)!important}
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-field{height:clamp(355px,42vh,490px)!important;min-height:355px!important}
+html body #seriesPage .sl-universe-quickstrip,html body #backdrop.sl-world-page .sl-world-volume-strip{gap:12px 18px!important}}
+@media(max-width:650px){
+html body #seriesPage .sl-universe-quickstrip,html body #backdrop.sl-world-page .sl-world-volume-strip{grid-template-columns:minmax(0,1fr)!important}
+html body #seriesPage .sl-universe-quickitem,html body #backdrop.sl-world-page .sl-world-volume-item{min-height:48px!important}
+html body #backdrop.sl-world-page .sl-sequence-viewport{overflow-x:auto!important}
+html body #backdrop.sl-world-page .sl-sequence-field{min-width:560px!important;width:100%!important}}
