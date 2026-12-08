@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts --omit=dev --no-audit --no-fund
+      - name: Validate browser audit syntax before installing browser dependencies
+        run: node --check qa/series-atlas-visual.mjs
       - name: Test constellation reachability through 500 series
         run: node qa/series-universe-layout.mjs
       - run: node release-production.mjs
