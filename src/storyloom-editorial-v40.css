@@ -2209,3 +2209,39 @@ html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-top,.sl-sequ
 html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-controls,.sl-sequence-controls){max-width:100%;flex-wrap:wrap}
 html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickstrip,.sl-world-volume-strip){grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* Reference geometry: retain readable cover labels and adapt the canvas to world count.
+   5% outer gutters remain the approved Storyloom adaptation. */
+html body #seriesPage .sl-universe-node>strong,html body #backdrop.sl-world-page .sl-sequence-node>strong{background:color-mix(in srgb,var(--paper) 92%,transparent)!important;padding:3px 5px!important;border-radius:3px!important;line-height:1.15!important;text-shadow:none!important}
+html body #seriesPage .sl-universe-node>small,html body #backdrop.sl-world-page .sl-sequence-node>small{background:color-mix(in srgb,var(--paper) 90%,transparent)!important;border-radius:3px!important;padding:2px 4px!important;text-shadow:none!important}
+html body #seriesPage .sl-universe-field{--world-hue:var(--accent)}
+html body #backdrop.sl-world-page .sl-sequence-field{background:radial-gradient(ellipse at 28% 30%,color-mix(in srgb,var(--world-hue,var(--accent)) 15%,transparent),transparent 45%),radial-gradient(ellipse at 76% 70%,color-mix(in srgb,var(--world-hue,var(--accent)) 9%,transparent),transparent 50%),radial-gradient(circle,var(--line) .7px,transparent .9px)!important;background-size:auto,auto,20px 20px!important}
+html body #backdrop.sl-world-page .sl-sequence-inspector{border-top-color:var(--world-hue,var(--accent))!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-top,.sl-sequence-head) h3{letter-spacing:-.025em!important;margin:5px 0 0!important}
+html body #seriesPage .sl-universe-top{padding:16px 18px!important}
+html body #backdrop.sl-world-page .sl-sequence-head{padding:17px 18px 8px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-controls,.sl-sequence-controls){gap:2px!important}
+html body #seriesPage .sl-universe-controls,html body #backdrop.sl-world-page .sl-sequence-head .sl-sequence-controls{border:1px solid var(--line);border-radius:5px;padding:0!important}
+html body #seriesPage .sl-universe-controls button,html body #backdrop.sl-world-page .sl-sequence-head .sl-sequence-controls button{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:5px 8px!important;min-width:24px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-footer,.sl-sequence-footer){padding:11px 14px!important;gap:15px!important;flex-wrap:wrap}
+html body #seriesPage .sl-universe-quickitem .sl-universe-cover{width:37px!important}
+html body #backdrop.sl-world-page .sl-world-volume-item .sl-universe-cover{width:42px!important}
+html body #backdrop.sl-world-page .sl-world-volume-item{padding:11px 7px!important}
+html body #backdrop.sl-world-page .sl-world-evidence-link{max-width:100%;overflow-wrap:anywhere}
+@media(min-width:1051px){
+html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field[data-density=six-worlds]{height:430px!important;min-height:430px!important}
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-field{height:395px!important;min-height:395px!important}
+html body #seriesPage .sl-universe-quickstrip{gap:8px!important}
+html body #backdrop.sl-world-page .sl-world-volume-strip{gap:10px!important}
+}
+@media(max-width:650px){
+html body #seriesPage .sl-universe-top,html body #backdrop.sl-world-page .sl-sequence-head{padding:13px 11px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-footer,.sl-sequence-footer){padding:9px!important;gap:8px!important}
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-field{height:310px!important;min-height:310px!important}
+}
+@media(min-width:390px) and (max-width:650px){
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickstrip,.sl-world-volume-strip){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item){gap:7px!important;padding:8px 3px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item) strong{font-size:12px!important;overflow-wrap:anywhere}
+}
