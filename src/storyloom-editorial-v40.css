@@ -2417,3 +2417,6 @@ html body .sl-waiting-search input[hidden]{display:none!important}
 html body #seriesPage .sl-universe-node .sl-universe-orbit{pointer-events:auto!important;touch-action:manipulation!important}
 html body #seriesPage .sl-universe-node .sl-universe-cover{pointer-events:auto!important;touch-action:manipulation!important}
 html body #seriesPage .sl-universe-node .sl-universe-cover :is(img,svg,.cover-placeholder){pointer-events:none!important}
+
+html body #backdrop.sl-world-page .sl-world-order-note{font-size:12px!important;line-height:1.45!important;color:var(--muted)!important;margin:5px 0 0!important;max-width:48ch}
+html body #backdrop.sl-world-page .sl-world-order-row[data-status=Finished] .sl-world-order-status{color:var(--accent)!important}
