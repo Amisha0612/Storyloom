@@ -1998,3 +1998,18 @@ html body #backdrop.sl-world-page .sl-sequence-node>strong{overflow-wrap:anywher
 }
 html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item):focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
 html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-inspector,.sl-sequence-inspector){min-width:0;overflow-wrap:anywhere}
+
+
+/* Editorial alternate views: gallery is cover-led; index remains a readable register. */
+html body #seriesPage[data-atlas-view=gallery] #seriesGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;gap:28px 22px!important;align-items:start!important}
+html body #seriesPage[data-atlas-view=gallery] .sl-world-gallery-art{min-height:210px;aspect-ratio:4/3;padding:20px 12px;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--gallery-hue,var(--accent)) 17%,transparent),transparent 72%)!important}
+html body #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info{padding:10px 2px 0!important;min-width:0}
+html body #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info h3{font:500 clamp(17px,1.5vw,23px)/1.2 Georgia,serif!important;overflow-wrap:anywhere}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-row{padding:14px 0!important;min-width:0}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-row>*{min-width:0;overflow-wrap:anywhere}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-title{font-family:Georgia,serif!important;line-height:1.2!important}
+@media(max-width:650px){
+html body #seriesPage[data-atlas-view=gallery] #seriesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 12px!important}
+html body #seriesPage[data-atlas-view=gallery] .sl-world-gallery-art{min-height:112px;aspect-ratio:4/3;padding:10px 4px}
+html body #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info h3{font-size:16px!important}
+html body #seriesPage[data-atlas-view=index] .sl-atlas-row{padding:12px 0!important}}
