@@ -2075,3 +2075,29 @@ html:not([data-sl-motion=minimal]) body :is(#seriesPage,#backdrop.sl-world-page)
 html:not([data-sl-motion=minimal]) body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-node,.sl-sequence-node):nth-child(even):hover .sl-universe-cover{rotate:3deg!important}
 }
 @media(max-width:650px){html body #backdrop.sl-world-page .sl-sequence-actions button{min-height:44px!important}html body #backdrop.sl-world-page .sl-sequence-node>strong{font-size:11px!important;line-height:1.15!important}}
+
+
+/* MagicPath source port: Design.css, original constellation and reading sequence.
+   Keep Storyloom theme tokens, native shell, approved gutters and accessible controls. */
+html body #seriesPage .sl-universe-orbit{padding:10px!important;border:1px solid color-mix(in srgb,var(--world-hue) 70%,transparent)!important;border-radius:50%!important;background:color-mix(in srgb,var(--world-hue) 9%,var(--paper))!important;box-shadow:0 0 20px color-mix(in srgb,var(--world-hue) 15%,transparent)!important}
+html body #seriesPage .sl-universe-orbit .sl-universe-cover{width:47px!important}
+html body #seriesPage .sl-universe-node.is-selected .sl-universe-orbit{outline:2px solid var(--accent)!important;outline-offset:4px!important;box-shadow:0 0 28px color-mix(in srgb,var(--accent) 24%,transparent)!important}
+html body #backdrop.sl-world-page .sl-sequence-field{background:radial-gradient(ellipse at 28% 30%,color-mix(in srgb,var(--world-hue,var(--accent)) 15%,transparent),transparent 45%),radial-gradient(ellipse at 76% 70%,color-mix(in srgb,var(--world-hue,var(--accent)) 9%,transparent),transparent 50%),radial-gradient(circle,var(--line) .7px,transparent .9px)!important;background-size:auto,auto,20px 20px!important;isolation:isolate}
+html body #backdrop.sl-world-page .sl-sequence-jacket .sl-universe-cover{width:66px!important}
+html body #backdrop.sl-world-page .sl-sequence-node[data-selected=true] .sl-sequence-jacket{outline:2px solid var(--accent)!important;outline-offset:5px!important;box-shadow:0 0 28px color-mix(in srgb,var(--world-hue,var(--accent)) 35%,transparent)!important}
+html body #backdrop.sl-world-page .sl-sequence-node[data-selected=true]>strong{color:var(--accent)!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-map,.sl-universe-inspector,.sl-sequence-map,.sl-sequence-inspector){border-radius:9px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item) .sl-universe-cover{width:42px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item) strong{font:500 15px/1.2 Georgia,serif!important}
+@media(min-width:1051px){
+html body #backdrop.sl-world-page .sl-sequence-layout .sl-sequence-field{height:395px!important;min-height:395px!important}
+html body #backdrop.sl-world-page .sl-sequence-node>strong{font-size:14px!important;min-height:30px}
+html body #seriesPage .sl-universe-top h3{font:500 22px/1.1 Georgia,serif!important}
+html body #backdrop.sl-world-page .sl-sequence-head h3{font:500 24px/1.1 Georgia,serif!important}
+}
+@media(max-width:650px){
+html body #seriesPage .sl-universe-orbit{padding:6px!important}
+html body #seriesPage .sl-universe-orbit .sl-universe-cover{width:36px!important}
+html body #backdrop.sl-world-page .sl-sequence-jacket .sl-universe-cover{width:48px!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item) strong{font-size:13px!important}
+}
