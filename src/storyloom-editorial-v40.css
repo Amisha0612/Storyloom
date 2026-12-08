@@ -2045,3 +2045,16 @@ html body #backdrop.sl-world-page .sl-world-order-row{display:grid!important;gri
 html body #backdrop.sl-world-page .sl-world-order-row[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 10%,transparent)!important;box-shadow:inset 2px 0 var(--accent)!important}
 html body #backdrop.sl-world-page .sl-world-order-copy{min-width:0!important;overflow-wrap:anywhere}
 @media(max-width:650px){html body #backdrop.sl-world-page .sl-world-order-row{grid-template-columns:24px 38px minmax(0,1fr)!important;gap:7px!important;padding:9px 5px!important}html body #backdrop.sl-world-page .sl-world-order-status{grid-column:3!important;text-align:left!important}html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-preview,.sl-sequence-profile){grid-template-columns:64px minmax(0,1fr)!important}}
+
+
+/* Compact reference composition for ordinary six-world maps; retain room for dense maps. */
+@media(min-width:1051px){
+html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-field[data-density=open]{min-height:clamp(300px,36vh,370px)!important;height:clamp(300px,36vh,370px)!important}
+html body #seriesPage .sl-universe:not(.sl-universe-focus)>.sl-reference-right{align-self:start!important}
+html body #seriesPage .sl-universe:not(.sl-universe-focus) .sl-universe-inspector{flex:0 0 auto!important;height:auto!important;align-self:start!important;width:100%!important;box-sizing:border-box!important}
+html body #seriesPage .sl-universe-quickstrip{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px 16px!important}
+html body #seriesPage .sl-universe-quickitem{min-height:54px!important;padding:5px!important}
+html body #seriesPage .sl-universe-quick{padding-block:10px!important}
+}
+html body #seriesPage .sl-universe-inspector .sl-universe-enter{margin-top:4px!important;flex:none!important}
+html body #seriesPage .sl-universe-inspector .sl-universe-preview>div{min-width:0!important}
