@@ -19,12 +19,18 @@ export function catalogueListResult(result){
  return {...pick(result,['ok','shared','cached','more','limited','expansionDeferred','error']),rows:Array.isArray(result?.rows)?result.rows.map(catalogueListRow):[]};
 }
 const permitted=new Set(['q','mode','page','authorId','expand','view']);
-export function catalogueCacheHeaders(req,url,status,result){
- const h={'Cache-Control':'no-store'};
+export function isPublicCatalogueListRequest(req,url){
  // Cache only the isolated, anonymous, successful list representation. Never vary by profile.
- if(req.method!=='GET'||url.pathname!=='/api/catalogue'||status!==200||url.searchParams.get('view')!=='list'||!url.searchParams.get('q')||result?.ok!==true||result?.shared!==true||result.limited||result.expansionDeferred||!Array.isArray(result.rows)||!result.rows.length)return h;
- if([...url.searchParams.keys()].some(k=>!permitted.has(k)||url.searchParams.getAll(k).length!==1))return h;
+ if(req.method!=='GET'||url.pathname!=='/api/catalogue'||url.searchParams.get('view')!=='list'||!url.searchParams.get('q'))return false;
+ if([...url.searchParams.keys()].some(k=>!permitted.has(k)||url.searchParams.getAll(k).length!==1))return false;
  const incoming=Object.fromEntries(Object.entries(req.headers||{}).map(([k,v])=>[k.toLowerCase(),v]));
- if(incoming.authorization||incoming.cookie||incoming['proxy-authorization']||incoming.range||/no-cache|no-store/i.test(String(incoming['cache-control']||''))||/no-cache/i.test(String(incoming.pragma||'')))return h;
+ if(incoming.authorization||incoming.cookie||incoming['proxy-authorization']||incoming.range||/no-cache|no-store/i.test(String(incoming['cache-control']||''))||/no-cache/i.test(String(incoming.pragma||'')))return false;
+ return true;
+}
+export function isCacheableCatalogueListResult(result){
+ return result?.ok===true&&result.shared===true&&!result.limited&&!result.expansionDeferred&&Array.isArray(result.rows)&&result.rows.length>0;
+}
+export function catalogueCacheHeaders(req,url,status,result){
+ if(status!==200||!isPublicCatalogueListRequest(req,url)||!isCacheableCatalogueListResult(result))return {'Cache-Control':'no-store'};
  return {'Cache-Control':'public, max-age=15','Vercel-CDN-Cache-Control':'public, s-maxage=60'};
 }

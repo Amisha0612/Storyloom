@@ -1,11 +1,19 @@
+import {catalogueEditionDetails} from '../cloud/catalogue-edition-details.mjs';
 import {canonicalResults} from '../cloud/catalogue-canonical.mjs';
 import {catalogueDB,querySpec,searchCatalogue,catalogueCounts} from '../cloud/catalogue.mjs';
 import {createCatalogueSearch,annotate} from '../cloud/catalogue-search-service.mjs';
 import {improveCatalogue} from '../cloud/catalogue-result-quality.mjs';
 import {hydrateCatalogueMetadata} from '../cloud/catalogue-metadata-overlay.mjs';
-import {catalogueListResult,catalogueCacheHeaders} from '../cloud/catalogue-transfer.mjs';
+import {catalogueListResult,catalogueCacheHeaders,isPublicCatalogueListRequest,isCacheableCatalogueListResult} from '../cloud/catalogue-transfer.mjs';
+import {createCatalogueResponseCache} from '../cloud/catalogue-response-cache.mjs';
 import {slIndexValidWorkId} from '../cloud/collection-index.mjs';
 const shared=createCatalogueSearch(async(spec,opts)=>searchCatalogue(await catalogueDB(),spec,opts));
+const finalized=createCatalogueResponseCache({cacheable:isCacheableCatalogueListResult});
+async function finalize(result){
+ const db=await catalogueDB();
+ const enriched=await hydrateCatalogueMetadata(result,db);
+ return improveCatalogue(annotate(await canonicalResults(enriched,db)));
+}
 export default async function catalogue(req,res){
  let url;
  const send=(status,data,allowList=false)=>{const list=allowList&&url?.searchParams.get('view')==='list';const headers=list?catalogueCacheHeaders(req,url,status,data):{'Cache-Control':'no-store'};res.writeHead(status,{'Content-Type':'application/json; charset=utf-8',...headers,'X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(list?catalogueListResult(data):data));};
@@ -13,6 +21,12 @@ export default async function catalogue(req,res){
  try{
   url=new URL(req.url,'https://storyloom.invalid');
   if(url.pathname!=='/api/catalogue')return send(404,{error:'Not found'});
+  if(url.searchParams.has('goodreadsId')){
+   const id=url.searchParams.get('goodreadsId');
+   if(!/^\d{1,16}$/.test(id))return send(400,{error:'Invalid book ID'});
+   const detail=await catalogueEditionDetails(await catalogueDB(),id);
+   return detail?send(200,{ok:true,book:detail}):send(404,{ok:false,error:'No unambiguous matching book'});
+  }
   if(url.searchParams.has('workId')){
    const id=url.searchParams.get('workId');if(!slIndexValidWorkId(id)||url.searchParams.getAll('workId').length!==1)return send(400,{error:'Invalid work ID'});
    const db=await catalogueDB();const result=await db.execute({sql:'SELECT data FROM catalogue_works WHERE id=? LIMIT 1',args:[id]});
@@ -23,8 +37,13 @@ export default async function catalogue(req,res){
   if(url.searchParams.get('status')==='1')return send(200,{ok:true,...await catalogueCounts(await catalogueDB())});
   let spec;try{spec=querySpec(url.searchParams.get('q'),url.searchParams.get('mode'),Number(url.searchParams.get('page')||0),url.searchParams.get('authorId')||'');}catch{return send(400,{error:'Invalid search query'});}
   const options={expand:url.searchParams.get('expand')!=='0'};
-  const result=url.searchParams.get('refresh')==='1'?await searchCatalogue(await catalogueDB(),spec,{...options,refresh:true}):await shared.search(spec,options);
-  const enriched=await hydrateCatalogueMetadata(result,await catalogueDB());
-  return send(200,improveCatalogue(annotate(await canonicalResults(enriched,await catalogueDB()))),true);
+  if(url.searchParams.get('refresh')==='1'){
+   shared.clear();finalized.clear();
+   try{return send(200,await finalize(await searchCatalogue(await catalogueDB(),spec,{...options,refresh:true})),true);}
+   finally{shared.clear();finalized.clear();}
+  }
+  const load=async()=>finalize(await shared.search(spec,options));
+  const result=isPublicCatalogueListRequest(req,url)?await finalized.get(JSON.stringify([spec,options.expand]),load):await load();
+  return send(200,result,true);
  }catch(e){return send(503,{ok:false,rows:[],error:'Catalogue temporarily unavailable'});}
 }
