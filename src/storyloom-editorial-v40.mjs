@@ -649,31 +649,6 @@ export function applyEditorial(html,css){
  seriesDialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.getElementById('bookDetailsBackdrop')?.style.display!=='flex'){e.preventDefault();slAtlasCloseSeries()}});
  }
  }
- // Library: put browsing before maintenance. Move live controls, never clone them.
- if(libraryToolsPage){
- const page=libraryToolsPage,header=page.querySelector(':scope > .sectionhead'),grid=D.getElementById('bookGrid');
- if(header&&grid){
- const title=header.querySelector('h2'),intro=title?.parentElement,add=header.querySelector('button[onclick="openAddBook()"]'),tools=page.querySelector('.sl40-library-tools'),personalize=page.querySelector('.sl40-smart-rules');
- const top=D.createElement('div');top.className='sl40-library-title';if(title)top.append(title);const count=D.getElementById('bookCount');if(count)top.append(count);if(add)top.append(add);
- const filters=D.createElement('div');filters.className='sl40-library-filters';filters.setAttribute('role','group');filters.setAttribute('aria-label','Library filters');
- for(const id of ['sw934Type','booksSort','sl40SmartShelf']){const field=D.getElementById(id);if(!field)continue;const label=field.closest('label')||header.querySelector('label[for="'+id+'"]');const group=D.createElement('div');group.className='sl40-library-filter';if(label&&label.contains(field)){group.append(label)}else{if(label)group.append(label);group.append(field)}filters.append(group)}
- const clear=header.querySelector('.sl990-reset');if(clear)filters.append(clear);
- if(intro){const p=intro.querySelector('p');if(p&&p.textContent.trim()==='All your books, in one place.')p.remove()}
- header.prepend(top);header.append(filters);if(intro&&!intro.children.length)intro.remove();
- const mobileBar=D.getElementById('sl61pLibraryActions');if(mobileBar){const layout=D.getElementById('sl61pLayout');if(layout){layout.classList.add('sl40-library-view-switch');top.append(layout)}mobileBar.hidden=true;}
- const hint=D.getElementById('sl990TypeHint');if(hint){hint.classList.add('sl40-library-type-hint');const hintBox=D.createElement('details');hintBox.className='sl40-library-filter-help';const summary=D.createElement('summary');summary.textContent='About book types';hintBox.append(summary,hint);filters.after(hintBox)}
-
- // Preserve explanatory copy in reading order instead of leaving it below the filters.
- if(intro&&intro!==header&&intro.querySelector('p')){intro.classList.add('sl40-library-description');top.after(intro)}
- // Avoid a second competing Add button in the first-use guide while retaining Import.
- const dedupeGuide=()=>{const guide=page.querySelector(':scope > .sl-page-guide');if(!guide||!top.querySelector('.sl981-add'))return;for(const b of guide.querySelectorAll('button'))if(b.textContent.trim()==='Add a book')b.remove()};
- new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.sl-page-guide')||n.querySelector?.('.sl-page-guide')))))dedupeGuide()}).observe(page,{childList:true,subtree:true});dedupeGuide();
- for(const child of [...header.children])if(child!==top&&child!==filters&&!child.children.length&&!child.textContent.trim())child.remove();
- if(tools){if(personalize)tools.append(personalize);grid.after(tools)}
- const refresh=()=>{for(const node of header.querySelectorAll(':scope > div:not(.sl40-library-title):not(.sl40-library-filters)')){if(!node.children.length&&!node.textContent.trim())node.remove()}};
- refresh();
- }
- }
  const update=()=>{for(const id of roots){const grid=D.getElementById(id);if(!grid||!grid.getClientRects().length)continue;for(const tile of grid.querySelectorAll(':scope > .tile')){const cover=tile.querySelector('.bookcover'),action=tile.querySelector('.tilefoot button');if(!cover||!action||cover.dataset.sl40Action)continue;cover.dataset.sl40Action='true';const button=D.createElement('button');button.type='button';button.className='sl40-cover-action';button.setAttribute('aria-label','View '+(tile.querySelector('h3')?.textContent||'book'));while(cover.firstChild)button.append(cover.firstChild);cover.append(button);button.onclick=()=>action.click()}}};
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
  for(const id of roots){const grid=D.getElementById(id);if(grid)new MutationObserver(schedule).observe(grid,{childList:true})}
