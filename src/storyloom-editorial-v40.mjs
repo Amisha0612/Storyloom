@@ -20,6 +20,9 @@ export function applyEditorial(html,css){
  // Integrate into the regenerated release, not just the checked-in HTML snapshot.
  if(html.includes('function seriesTile(s,plan=sl62dPath(s)){')&&!html.includes('function slAtlasPublic(){')){
  const atlasReplace=(old,next)=>{assert.equal(html.split(old).length,2,'Atlas release anchor: '+old.slice(0,70));html=html.replace(old,()=>next)};
+ // Accessible calendar month input and readable sample jacket across themes.
+ atlasReplace('type="month" id="sw7Month"','type="month" id="sw7Month" aria-label="Reading calendar month"');
+ atlasReplace("['GOLDEN HOUR','#a06b43']","['GOLDEN HOUR','#95613b']");
  // Shared pagination: remove the entire host for a single page, not merely its buttons.
  atlasReplace('pageSize=swPageSizes[key]||40;const pageCount=',"pageSize=key==='series'?40:(swPageSizes[key]||40);const pageCount=");
  atlasReplace("let pager=root.nextElementSibling;if(!pager||!pager.classList.contains('paging-host'))","let pager=root.nextElementSibling;if(key==='series'&&pageCount<=1){if(pager?.classList.contains('paging-host'))pager.remove();return}if(!pager||!pager.classList.contains('paging-host'))");

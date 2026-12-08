@@ -2420,3 +2420,9 @@ html body #seriesPage .sl-universe-node .sl-universe-cover :is(img,svg,.cover-pl
 
 html body #backdrop.sl-world-page .sl-world-order-note{font-size:12px!important;line-height:1.45!important;color:var(--muted)!important;margin:5px 0 0!important;max-width:48ch}
 html body #backdrop.sl-world-page .sl-world-order-row[data-status=Finished] .sl-world-order-status{color:var(--accent)!important}
+
+/* WCAG contrast repairs: use the active theme's readable foreground on tinted surfaces, not a second muted opacity. */
+html body header .head>.sw869-brand>p,html body header .sl982-brand-detail{color:var(--ink)!important;opacity:1!important}
+html body #seriesPage .sl-universe-quickitem .sl-quick-read-count,html body #backdrop.sl-world-page .sl-world-volume-item .muted,html body #backdrop.sl-world-page .sl-world-order-note{color:var(--ink)!important;opacity:1!important}
+html body #sw7Extra .sl995-tier-label>small,html body #sw7Extra div[data-tier]>small,html body .sw975-dna-tabs>button:not([aria-selected=true]):not(.active),html body #sw966Recap>span,html body #yearHighlightSubtitle,html body label[for=yearHighlightSelect]{color:var(--ink)!important;opacity:1!important}
+html body .sl35-shelf-demo:nth-child(3)>.sl35-sample-book{background-color:#95613b!important;color:#fff!important}
