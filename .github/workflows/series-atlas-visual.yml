@@ -1,7 +1,7 @@
 name: Series Atlas focused visual evidence
 on:
   push:
-    branches: [series-atlas-preview, series-atlas-production-candidate, series-atlas-reconciled-release, cloud-living-library]
+    branches: [series-atlas-preview, series-atlas-production-candidate, series-atlas-reconciled-release, series-atlas-refinement-preview, cloud-living-library]
   workflow_dispatch:
 concurrency:
   group: atlas-visual-${{ github.ref }}
