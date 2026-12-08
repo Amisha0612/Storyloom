@@ -2403,3 +2403,27 @@ html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gal
 @media(max-width:650px){
  html body main.sl40-editorial #seriesPage[data-atlas-view=gallery] .sl-world-gallery-info{padding:10px 1px 6px!important;gap:5px!important}
 }
+
+
+/* Rendered review: preserve the approved workspace, allocate more room to
+   long book titles, and keep the inspector from inflating the reading map. */
+@media(min-width:1051px){
+ html body #seriesPage .sl-universe:not(.sl-universe-focus),
+ html body #backdrop.sl-world-page .sl-sequence-layout{grid-template-columns:minmax(0,1fr) clamp(235px,25.5%,300px)!important;gap:16px!important}
+ html body #seriesPage .sl-universe-inspector .sl-universe-preview,
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-profile{grid-template-columns:72px minmax(0,1fr)!important;gap:11px!important;align-items:start!important}
+ html body #seriesPage .sl-universe-inspector .sl-universe-preview .sl-universe-cover,
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-profile .sl-universe-cover{width:72px!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-profile h3,
+ html body #seriesPage .sl-universe-inspector .sl-universe-preview h3{font-size:21px!important;line-height:1.18!important;overflow-wrap:anywhere}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-actions{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-actions button{flex:1 1 auto!important;min-width:0!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-sequence-actions .booklink{flex:0 0 auto!important;padding:8px 3px!important;white-space:nowrap}
+}
+@media(max-width:650px){
+ html body #backdrop.sl-world-page>.modal.sl-atlas-detail>.sl-atlas-heading{padding-bottom:12px!important;row-gap:10px!important}
+ html body #backdrop.sl-world-page #slUniverseSequence>.sl-sequence-toolbar{padding-bottom:12px!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-world-volume-jump{padding-top:9px!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-world-volume-buttons{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+ html body #backdrop.sl-world-page .sl-sequence-inspector .sl-world-volume-buttons button{min-width:36px!important;min-height:36px!important}
+}
