@@ -2245,3 +2245,25 @@ html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickstrip,.
 html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item){gap:7px!important;padding:8px 3px!important}
 html body :is(#seriesPage,#backdrop.sl-world-page) :is(.sl-universe-quickitem,.sl-world-volume-item) strong{font-size:12px!important;overflow-wrap:anywhere}
 }
+
+
+/* Fit MagicPath's content-first hierarchy within Storyloom's existing header. */
+html body #seriesPage .sl-universe-node .sl-universe-orbit{box-sizing:content-box!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;display:grid!important;place-items:center}
+html body #seriesPage .sl-universe-node.sl-universe-cluster .sl-universe-orbit{box-sizing:border-box!important;width:76px!important;height:76px!important;display:flex!important;flex-direction:column}
+html body #seriesPage .sl-universe-orbit .sl-universe-cover{padding:0!important;aspect-ratio:2/3!important}
+html body :is(#seriesPage,#backdrop.sl-world-page) .sl-universe-cover .cover-placeholder{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.15!important;padding:5px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--world-hue,var(--gallery-hue,var(--accent))) 28%,var(--paper)),var(--paper) 83%)!important}
+html body #seriesPage .sl-universe-index-list .sl-universe-index-item:last-child{border-bottom:0!important}
+html body #seriesPage .sl-universe-index-list{gap:0!important}
+html body #seriesPage .sl-universe-index-item .sl-universe-index-copy strong{margin-bottom:2px!important}
+html body #seriesPage .sl-universe-index-copy .sl-sequence-segments{height:5px!important}
+html body #backdrop.sl-world-page .sl-sequence-number{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+@media(min-width:1051px){
+html body main#sl49-main.sl40-editorial #seriesPage>.sl-atlas-reference-heading{padding:10px 0 12px!important}
+html body #seriesPage .sl-universe-quick{margin-top:0!important;padding-top:2px!important}
+html body #seriesPage .sl-universe-quickstrip .sl-universe-quickitem{min-height:58px!important}
+html body #seriesPage .sl-universe-index-mode .sl-universe-index-list{min-height:clamp(340px,42vh,475px)!important}
+}
+@media(max-width:650px){
+html body #seriesPage .sl-universe-node.sl-universe-cluster .sl-universe-orbit{width:62px!important;height:62px!important}
+html body #seriesPage .sl-universe-index-item .sl-universe-index-count{max-width:62px;white-space:normal}
+}
