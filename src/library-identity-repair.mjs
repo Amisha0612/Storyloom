@@ -34,7 +34,12 @@ try{
  const known=String(d.goodreadsId??'');
  const prior=(await db.execute({sql:'SELECT kind,value,work_id FROM catalogue_identifiers WHERE work_id=?',args:[row.id]})).rows;
  const kinds=[...new Set(prior.filter(x=>/goodreads|^gr$/i.test(x.kind)&&(!known||x.value===known)).map(x=>x.kind))];
- if(!kinds.length){result.unresolved.push({id,reason:'no established Goodreads identifier type'});continue}
+ if(!kinds.length){
+ const established=(await db.execute({sql:"SELECT DISTINCT kind FROM catalogue_identifiers WHERE value=? AND work_id IN (SELECT id FROM catalogue_works WHERE CAST(json_extract(data,'$.goodreadsId') AS TEXT)=?)",args:['217536270','217536270']})).rows;
+ const eligible=[...new Set(established.map(x=>x.kind).filter(x=>/goodreads|^gr$/i.test(x)))];
+ if(eligible.length!==1){result.unresolved.push({id,reason:'ambiguous or absent canonical Goodreads identifier type'});continue;}
+ kinds.push(eligible[0]);
+ }
  for(const kind of kinds)await db.execute({sql:'INSERT OR IGNORE INTO catalogue_identifiers(kind,value,work_id) VALUES (?,?,?)',args:[kind,id,row.id]});
  const check=(await db.execute({sql:'SELECT kind,work_id FROM catalogue_identifiers WHERE value=?',args:[id]})).rows;
  if(check.some(x=>kinds.includes(x.kind)&&x.work_id===row.id))result.linked++;else result.unresolved.push({id,reason:'readback failed'});

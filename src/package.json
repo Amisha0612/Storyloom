@@ -1,6 +1,6 @@
 {
   "name": "storyloom-cloud",
-  "version": "10.38.0",
+  "version": "10.40.1",
   "private": true,
   "scripts": {
     "build": "npm run source:check && node smoke-pdf.mjs && node build.mjs && node verify-build.mjs",
@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "pdfjs-dist": "6.5.438",
-    "@libsql/client": "0.18.0"
+    "@libsql/client": "0.18.0",
+    "@napi-rs/canvas": "1.0.13"
   }
 }

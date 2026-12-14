@@ -27,17 +27,51 @@
       const b=$('slPdfActivitySave');if(b)b.disabled=!p.book||!p.s||(!(Number(p.s.pages)>0)&&!(Number(p.s.activeMs)>=60000));
     }
   }
-  function mount(){
-    const home=$('readingPage');if(home&&!$('slQuickActivity')){
-      const details=el('details','slQuickActivity');details.className='panel sl-quick-activity';
-      const summary=el('summary');summary.append(el('strong',null,'Reading activity'),el('span','slQuickActivityToday','0 min · 0 pages today'),el('span','slQuickActivityClock','00:00:00'));
-      const content=el('div');content.className='sl-quick-activity-body';
-      const controls=el('div');controls.className='sl-quick-activity-actions';
-      controls.append(btn('Start','slQuickActivityToggle',()=>clickOriginal('sw852Toggle')),btn('Log session','slQuickActivityLog',()=>clickOriginal('sw852Log')),btn('Add entry','slQuickActivityAdd',()=>{if(!pdfState().active&&typeof openSession==='function')openSession();}),btn('Reset','slQuickActivityReset',()=>clickOriginal('sw852Reset')));
-      content.append(el('small','slQuickActivityStatus','Ready to read'),controls);details.append(summary,content);
-      const header=home.querySelector('.sectionhead');if(header&&header.parentElement===home)header.after(details);else home.prepend(details);
-      const old=header&&Array.from(header.querySelectorAll('button')).find(b=>/^\s*＋?\s*Log reading session\s*$/i.test(b.textContent));if(old)old.hidden=true;
+
+  let observedNav=null,navObserver=null;
+  function openReadingActivity(event){
+    event?.preventDefault();
+    if(typeof window.sw878Navigate==='function')window.sw878Navigate('insights');
+    else document.querySelector('.tab[data-tab="insights"]')?.click();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const journey=$('insightsPage');
+      const clock=$('sw852Clock');
+      const section=clock&&journey?.contains(clock)?(clock.closest('details.sw931-group')||clock.closest('details')||clock.closest('.sw930-activity')||clock.closest('.sw852-timer')):null;
+      if(!section)return;
+      for(let n=section;n&&n!==journey;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
+      for(let n=clock;n&&n!==section;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
+      const heading=section.querySelector(':scope > summary')||section;
+      heading.scrollIntoView({block:'start',behavior:'instant'});
+      if(heading.tagName==='SUMMARY')heading.focus({preventScroll:true});
+    }));
+  }
+  function installHomeShortcut(){
+    const home=$('readingPage');if(!home)return;
+    $('slQuickActivity')?.remove();
+    const nav=home.querySelector('.sw871-chapters');if(!nav)return;
+    const button=nav.querySelector('#slHomeReadingActivityJump')||Array.from(nav.querySelectorAll('button')).find(b=>/notes(?:\s*&\s*highlights)?\s*$/i.test(b.textContent.trim()))||nav.querySelector('button:last-child');
+    if(!button)return;
+    button.id='slHomeReadingActivityJump';
+    const prefix=button.textContent.trim().match(/^\d+\s*\/\s*/)?.[0]||'';
+    const label=prefix+'Reading activity';
+    if(button.textContent!==label)button.textContent=label;
+    button.setAttribute('aria-label','Open Reading Activity in Reading Journey');
+    button.removeAttribute('title');
+    button.onclick=openReadingActivity;
+    if(observedNav!==nav){
+      navObserver?.disconnect();
+      observedNav=nav;
+      navObserver=new MutationObserver(()=>installHomeShortcut());
+      navObserver.observe(nav,{childList:true,characterData:true,subtree:true});
     }
+    // The Home page has a single shortcut rather than duplicate timer or log controls.
+    const header=home.querySelector('.sectionhead');
+    const log=header&&Array.from(header.querySelectorAll('button')).find(b=>/^\s*[+＋]?\s*Log reading session\s*$/i.test(b.textContent));
+    if(log)log.hidden=true;
+  }
+
+  function mount(){
+    installHomeShortcut();
     const pdf=$('pdfReaderPage');const bar=pdf?.querySelector('.pdf-controls');if(bar&&!$('slPdfActivity')){
       const p=el('div','slPdfActivity');p.className='sl-quick-pdf-activity';p.hidden=true;
       const info=el('div');info.className='sl-quick-pdf-info';info.append(el('strong','slPdfActivityClock','00:00:00'),el('span','slPdfActivityPages','0 pages'),el('small','slPdfActivityStatus','Automatically logging reading activity'));

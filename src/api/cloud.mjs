@@ -6,8 +6,9 @@ export function normalizeCloudRoute(raw){if(typeof raw!=='string'||!raw.startsWi
 let handler;
 export default async function cloud(req,res){
  try{
+  let normalized;try{normalized=normalizeCloudRoute(req.url);}catch{res.writeHead(400,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify({error:'Invalid account request. Refresh Storyloom and try again.'}));}
   if(!handler){handler=(async()=>{const client=await createRemoteClient();try{return createTursoHandler({client,allowedOrigins:vercelOrigins(),ipOf:r=>normalizeIp(process.env.VERCEL==='1'?r.headers['x-vercel-forwarded-for']:r.socket?.remoteAddress)||'unknown'});}catch(e){client.close();throw e;}})();handler.catch(()=>{handler=null;});}
-  req.url=normalizeCloudRoute(req.url);
+  req.url=normalized;
   return await (await handler)(req,res);
  }catch(e){if(!res.headersSent){res.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({error:'Cloud service is not configured or unavailable.'}));}}
 }

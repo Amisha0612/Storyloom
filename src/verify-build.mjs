@@ -3,10 +3,16 @@ import {readFile,lstat,realpath,readdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const core=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','pdf-cache-files.js','sw.js'];
+const core=['index.html','404.html','manifest.webmanifest','icon-192.png','icon-512.png','pdf-cache-files.js','sw.js','catalogue-classifications.json'];
 const safeName=name=>typeof name==='string'&&name.length<=512&&!name.includes('\\')&&!name.startsWith('/')&&name.split('/').every(x=>x&&x!=='.'&&x!=='..'&&!x.startsWith('.'));
 export async function verifyBuild(directory='dist'){
  const root=await realpath(directory);
+ const classification=JSON.parse((await bytes('catalogue-classifications.json')).toString('utf8'));
+ assert(classification.version===1&&Array.isArray(classification.labels)&&Array.isArray(classification.rows),'Invalid classification index');
+ assert(classification.labels.every(v=>typeof v==='string'&&v.trim()&&v.length<=100),'Invalid classification labels');
+ assert(classification.rows.every(r=>Array.isArray(r)&&r.length===9&&r.slice(0,5).every(v=>typeof v==='string')&&r.slice(5).every(g=>Array.isArray(g)&&g.every(i=>Number.isInteger(i)&&i>=0&&i<classification.labels.length))),'Invalid classification rows');
+ if(process.env.VERCEL==='1')assert(classification.rows.length>0,'Empty hosted classification index');
+
  async function bytes(name){assert(safeName(name),'Invalid asset path');const requested=path.join(root,name);const resolved=await realpath(requested);assert.equal(resolved,requested,'Symlink or redirected asset: '+name);const s=await lstat(requested);assert(s.isFile()&&s.size>0,'Missing or empty asset: '+name);return readFile(requested);}
  const text=(await bytes('pdf-cache-files.js')).toString('utf8');assert(text.startsWith('window.sl61oPdfCacheFiles='),'Invalid PDF asset inventory');const files=JSON.parse(text.slice(text.indexOf('=')+1).trim().replace(/;$/, ''));
  assert(Array.isArray(files)&&files.length>10&&files.length<=10000,'Missing or oversized PDF assets');assert(files.every(n=>safeName(n)&&n.startsWith('vendor/'))&&new Set(files).size===files.length,'Invalid or duplicate PDF asset path');

@@ -8,5 +8,5 @@ const rel=$('discoverJump8')?.closest('details');retire(rel);retire(series.query
 
 const activity=journey.querySelector('.sw930-activity');if(activity)group(journey,'Reading activity',[activity]);const oldGrid=discover.querySelector('.insightgrid');if(oldGrid&&!oldGrid.children.length)oldGrid.remove();discover.querySelector('.discover-jumps')?.remove();discover.querySelector('h2').textContent='Discover books';discover.querySelector('.sectionhead p').textContent='Browse your library and find your next eligible read.';
 // Refresh relocated tools when their destination is opened.
-document.querySelector('.tab[data-tab="series"]')?.addEventListener('click',()=>sw859Render());
+// Series Watch is rendered only when its disclosure is opened.
 })();

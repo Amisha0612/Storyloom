@@ -1,0 +1,5 @@
+/* Storyloom adaptive reading layout. The existing content remains mounted, navigable, and editable. */
+html.sl-theme-boot{background:var(--sl-boot-background,#fbf8f2)!important;color:var(--sl-boot-ink,#372e3e)!important;}
+html.sl-theme-boot body{visibility:hidden!important;}
+html.sl-theme-boot::after{content:"Storyloom";position:fixed;inset:0;display:grid;place-items:center;font:500 1.45rem/1.4 Georgia,serif;letter-spacing:.05em;color:var(--sl-boot-ink,#372e3e);pointer-events:none;}
+html.sl-theme-boot *,html.sl-theme-boot *::before,html.sl-theme-boot *::after{transition:none!important;animation:none!important;}

@@ -1,0 +1,588 @@
+[
+  {
+    "name": "Crown of Hearts and Chaos",
+    "author": "Caroline Peckham",
+    "main": [
+      "Hollow",
+      "Lightwing"
+    ],
+    "upcoming": [
+      "Moonsinger"
+    ],
+    "numbers": {
+      "Hollow": 1,
+      "Lightwing": 2,
+      "Moonsinger": 3
+    },
+    "status": "ongoing",
+    "source": "https://www.simonandschuster.com/series/Crown-of-Hearts-Chaos",
+    "note": "Publisher shows two released novels and book 3 forthcoming; coauthored with Susanne Valenti.",
+    "secondary": "https://www.fantasticfiction.com/p/caroline-peckham/crown-of-hearts-and-chaos/",
+    "confirmedFuture": {
+      "Moonsinger": "https://www.simonandschuster.net/books/Moonsinger-%28Book-3-in-the-Crown-of-Hearts-Chaos-series%29/Caroline-Peckham/Crown-of-Hearts-Chaos/9781918335088"
+    },
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://www.simonandschuster.net/books/Moonsinger-%28Book-3-in-the-Crown-of-Hearts-Chaos-series%29/Caroline-Peckham/Crown-of-Hearts-Chaos/9781918335088"
+    ],
+    "reviewState": "addressed"
+  },
+  {
+    "name": "The Ever Seas",
+    "author": "L.J. Andrews",
+    "main": [
+      "The Ever King",
+      "The Ever Queen",
+      "The Mist Thief",
+      "The Stolen Crown"
+    ],
+    "upcoming": [
+      "The Ever Seas Book 5",
+      "The Ever Seas Book 6"
+    ],
+    "numbers": {
+      "The Ever King": 1,
+      "The Ever Queen": 2,
+      "The Mist Thief": 3,
+      "The Stolen Crown": 4,
+      "The Ever Seas Book 5": 5,
+      "The Ever Seas Book 6": 6
+    },
+    "status": "ongoing",
+    "source": "https://ljandrews.net/reading-order/",
+    "note": "Author lists four main books, bonus prequel and holiday bonus book; books 5 and 6 planned for 2027 and 2028.",
+    "novella": [
+      "When Fate Is Cruel"
+    ],
+    "companion": [
+      "These Wicked Crowns"
+    ],
+    "secondary": "https://ljandrews.net/where-to-start/",
+    "confirmedFuture": {
+      "The Ever Seas Book 5": "https://ljandrews.net/reading-order/",
+      "The Ever Seas Book 6": "https://ljandrews.net/reading-order/"
+    },
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://ljandrews.net/reading-order/",
+      "https://ljandrews.net/reading-order/"
+    ],
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Fae Kings of Eden",
+    "author": "Jamie Applegate Hunter",
+    "main": [
+      "Viciously Yours",
+      "Obsessively Yours",
+      "Tragically Yours",
+      "Brutally Yours"
+    ],
+    "upcoming": [],
+    "numbers": {
+      "Viciously Yours": 1,
+      "Obsessively Yours": 2,
+      "Tragically Yours": 3,
+      "Brutally Yours": 4
+    },
+    "status": "catalogue_complete",
+    "source": "https://www.authorjah.com/fae-kings-of-eden",
+    "note": "Author bibliography lists four released interconnected standalones. A secondary catalogue lists an unconfirmed fifth-book placeholder. Keep that placeholder uncertain and outside published and announced totals; no finale or release date is inferred. Author catalogue and Goodreads currently list four works; Risingshadow still lists a fifth placeholder. Absence from the author catalogue alone does not prove cancellation.",
+    "secondary": "https://www.risingshadow.net/series/12451-fae-kings-of-eden",
+    "sourceTitle": "Author bibliography",
+    "retainedUncertain": [
+      "Fae Kings of Eden Book 5"
+    ],
+    "checkedOn": "2026-12-10",
+    "reviewState": "held"
+  },
+  {
+    "name": "Cadence of the Fallen",
+    "author": "Hazel S. Wilkes",
+    "main": [
+      "A Requiem for Fallen Stars",
+      "A Ballad for the Broken"
+    ],
+    "source": "https://www.hazelwilkes.com/",
+    "status": "ongoing",
+    "upcoming": [
+      "A Lament for the Lost",
+      "A Hymn for the Forgotten"
+    ],
+    "novella": [
+      "A Composition of Scars"
+    ],
+    "companion": [],
+    "numbers": {
+      "A Requiem for Fallen Stars": 1,
+      "A Composition of Scars": 1.5,
+      "A Ballad for the Broken": 2,
+      "A Lament for the Lost": 2.5,
+      "A Hymn for the Forgotten": 3
+    },
+    "optionalUpcoming": [
+      "A Lament for the Lost"
+    ],
+    "note": "Author identifies the main trilogy and interstitial novellas. Book 2.5 is due May 25, 2027; the third and final novel is due June 29, 2027.",
+    "confirmedFuture": {
+      "A Hymn for the Forgotten": "https://www.hazelwilkes.com/",
+      "A Lament for the Lost": "https://www.hazelwilkes.com/"
+    },
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://www.hazelwilkes.com/",
+      "https://www.hazelwilkes.com/"
+    ],
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Celestials of Arcadia",
+    "author": "K.L. DeVore",
+    "main": [
+      "A Touch of Gold and Madness",
+      "A Shade of Chrome and Malice"
+    ],
+    "source": "https://www.goodreads.com/series/399127-celestials-of-arcadia",
+    "status": "ongoing",
+    "upcoming": [
+      "A Breath of Cobalt and Chaos"
+    ],
+    "novella": [],
+    "companion": [
+      "The Embrace of Steel and Sorrow"
+    ],
+    "numbers": {
+      "A Touch of Gold and Madness": 1,
+      "A Shade of Chrome and Malice": 2,
+      "A Breath of Cobalt and Chaos": 3,
+      "The Embrace of Steel and Sorrow": 1.5
+    },
+    "secondary": "https://www.fantasticfiction.com/d/k-l-devore/celestials-of-arcadia/",
+    "note": "Goodreads distinguishes the main sequence from the Insurgency prequel trilogy; retain its first prequel as a related companion without counting it as main book two. Main book three is forthcoming in 2027.",
+    "confirmedFuture": {
+      "A Breath of Cobalt and Chaos": "https://www.fantasticfiction.com/d/k-l-devore/"
+    },
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://www.fantasticfiction.com/d/k-l-devore/"
+    ],
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Kingdom of Shifters and Witches",
+    "author": "Lacey Carter Andersen",
+    "main": [
+      "Their Witch Bride",
+      "Their Cursed Wolves",
+      "Their Fated Magic"
+    ],
+    "source": "https://laceycarterandersen.net/books/",
+    "status": "verified_complete",
+    "upcoming": [],
+    "novella": [],
+    "companion": [],
+    "numbers": {
+      "Their Witch Bride": 1,
+      "Their Cursed Wolves": 2,
+      "Their Fated Magic": 3
+    },
+    "secondary": "https://www.goodreads.com/book/show/246095800-kingdom-of-shifters-and-witches",
+    "note": "Author lists three novels. The publisher-supplied complete-collection description explicitly identifies Their Fated Magic as the conclusion. Retire only the unsupported unowned fourth-book placeholder; retain the original claim and evidence for audit. Any owned, published or announced matching volume must still block the correction.",
+    "resolvedPlaceholders": [
+      "Kingdom of Shifters and Witches Book 4"
+    ],
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://www.fantasticfiction.com/a/lacey-carter-andersen/kingdom-of-shifters-and-witches/",
+      "https://www.goodreads.com/book/show/246095800-kingdom-of-shifters-and-witches"
+    ],
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Hades Hangmen",
+    "author": "Tillie Cole",
+    "main": [
+      "It Ain’t Me, Babe",
+      "Heart Recaptured",
+      "Souls Unfractured",
+      "Deep Redemption",
+      "Damnable Grace",
+      "Crux Untamed",
+      "Darkness Embraced",
+      "My Maddie"
+    ],
+    "source": "https://www.fantasticfiction.com/c/tillie-cole/hades-hangmen/",
+    "status": "unknown",
+    "upcoming": [],
+    "novella": [
+      "Valentine's Novella",
+      "I Do, Babe",
+      "Beauty Found"
+    ],
+    "companion": [],
+    "numbers": {
+      "It Ain’t Me, Babe": 1,
+      "Heart Recaptured": 2,
+      "Valentine's Novella": 2.5,
+      "Souls Unfractured": 3,
+      "Deep Redemption": 4,
+      "Damnable Grace": 5,
+      "I Do, Babe": 5.5,
+      "Crux Untamed": 6,
+      "Beauty Found": 6.5,
+      "Darkness Embraced": 7,
+      "My Maddie": 8,
+      "Sins Unatoned": 9
+    },
+    "retainedUncertain": [
+      "Sins Unatoned"
+    ],
+    "secondary": "https://www.goodreads.com/series/128581-hades-hangmen",
+    "note": "Catalogues agree on eight published main novels and two numbered novellas; Goodreads additionally lists a released free 2.5 novella. Book nine lacks verified release evidence; retain it as uncertain, not published or announced. The author withdrew the series from ebook retailers in 2023; this does not establish cancellation or release of book nine.",
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://lunch.publishersmarketplace.com/2023/11/author-removes-self-published-series-hades-hangman-from-sale/"
+    ],
+    "reviewState": "held"
+  },
+  {
+    "name": "Their Reaper",
+    "author": "Lacey Carter Andersen",
+    "main": [
+      "Reaper Hospital: Code Possessive Boss",
+      "Reaper Hospital: Code Hot Nurse"
+    ],
+    "source": "https://laceycarterandersen.net/books/",
+    "status": "verified_complete",
+    "numbers": {
+      "Unlikely Reaper": 0.5,
+      "Reaper Hospital: Code Possessive Boss": 1,
+      "Reaper Hospital: Code Hot Nurse": 2
+    },
+    "upcoming": [],
+    "novella": [
+      "Unlikely Reaper"
+    ],
+    "collection": [
+      "Their Reaper"
+    ],
+    "secondary": "https://www.fantasticfiction.com/a/lacey-carter-andersen/their-reaper/",
+    "note": "Author bibliography lists the three stories, including a short prequel. The complete collection is not a fourth novel. Saved omnibus must not mark individual works read automatically.",
+    "collectionContents": {
+      "Their Reaper": [
+        "Unlikely Reaper",
+        "Reaper Hospital: Code Possessive Boss",
+        "Reaper Hospital: Code Hot Nurse"
+      ]
+    },
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://www.fantasticfiction.com/a/lacey-carter-andersen/their-reaper/"
+    ],
+    "aliases": {
+      "Their Reaper": [
+        "Their Reaper: The Complete Series"
+      ]
+    },
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Merciless",
+    "author": "W. Winters",
+    "main": [
+      "Merciless",
+      "Heartless",
+      "Breathless",
+      "Endless"
+    ],
+    "source": "https://willowwinterswrites.com/pages/merciless-world",
+    "status": "verified_complete",
+    "numbers": {
+      "Merciless": 1,
+      "Heartless": 2,
+      "Breathless": 3,
+      "Endless": 4
+    },
+    "upcoming": [],
+    "collection": [
+      "All He'll Ever Be"
+    ],
+    "secondary": "https://willow-winters.squarespace.com/books",
+    "note": "Author identifies four main novels and their collected edition. Preserve collection ownership and individual reading histories independently.",
+    "collectionContents": {
+      "All He'll Ever Be": [
+        "Merciless",
+        "Heartless",
+        "Breathless",
+        "Endless"
+      ]
+    },
+    "checkedOn": "2026-12-10",
+    "additionalEvidence": [
+      "https://willowwinterswrites.com/products/collection-paperbacks-hardbacks-ebooks"
+    ],
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Exodus",
+    "author": "Avina St. Graves",
+    "main": [
+      "Scorpion"
+    ],
+    "numbers": {
+      "Scorpion": null
+    },
+    "status": "unknown",
+    "scope": "author_contribution",
+    "source": "https://avinastgraves.com/scorpion",
+    "secondary": "https://www.fantasticfiction.com/s/avina-st-graves/scorpion.htm",
+    "note": "Scorpion is this author’s single catalogued contribution to a multi-author shared world. The other works have different authors and catalogues disagree about numbering. Do not assign a fictitious position or treat this author-only list as the complete shared universe. The author lists the book and the bookseller-supplied synopsis explicitly identifies the other participating authors. Full shared-world sequence remains separate.",
+    "aliases": {
+      "Scorpion": [
+        "Scorpion (The Exodus)"
+      ]
+    },
+    "checkedOn": "2026-12-10",
+    "reviewState": "held"
+  },
+  {
+    "name": "Marino Brothers Duet",
+    "author": "TheFeveredBookaholic",
+    "main": [
+      "Knox"
+    ],
+    "numbers": {
+      "Knox": 1,
+      "Felix": 2
+    },
+    "status": "unknown",
+    "source": "https://www.goodreads.com/book/show/58873042-knox",
+    "secondary": "https://app.thestorygraph.com/books/8c3578da-0982-4e2c-8c3b-2d644a9abda9/editions",
+    "retainedUncertain": [
+      "Felix"
+    ],
+    "knownUncertain": [
+      "Felix"
+    ],
+    "note": "Knox is catalogued as book one. Felix is listed as book two but the edition has no publication date, publisher, identifier or pagination. Do not claim it is published or that the duet is complete. StoryGraph still lists no date, page count, identifier or publisher; an online copy of the first book mentions a sequel cover and synopsis, not a verified released sequel.",
+    "checkedOn": "2026-12-10",
+    "reviewState": "held"
+  },
+  {
+    "name": "The Ashen",
+    "author": "Demi Winters",
+    "main": [
+      "The Road of Bones",
+      "Kingdom of Claw",
+      "Dawn of the North"
+    ],
+    "novella": [
+      "Roots of Darkness"
+    ],
+    "upcoming": [
+      "Embers of Chaos",
+      "Book 5"
+    ],
+    "numbers": {
+      "The Road of Bones": 1,
+      "Kingdom of Claw": 2,
+      "Roots of Darkness": 2.5,
+      "Dawn of the North": 3,
+      "Embers of Chaos": 4,
+      "Book 5": 5
+    },
+    "aliases": {
+      "Book 5": [
+        "Book 5 (title TBA)",
+        "The Ashen Book 5"
+      ]
+    },
+    "status": "ongoing",
+    "source": "https://demiwinters.com/faqs/",
+    "secondary": "https://www.penguinrandomhouse.com/books/774276/embers-of-chaos-by-demi-winters/9780593975718/",
+    "confirmedFuture": {
+      "Embers of Chaos": "https://www.penguinrandomhouse.com/books/774276/embers-of-chaos-by-demi-winters/9780593975718/",
+      "Book 5": "https://demiwinters.com/faqs/"
+    },
+    "note": "Author confirms five planned novels. Three novels and one novella released; book four is due May 18, 2027 and book five is untitled.",
+    "checkedOn": "2026-12-10",
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Coven of Bones",
+    "author": "Harper L. Woods",
+    "main": [
+      "The Coven",
+      "The Cursed",
+      "The Damned"
+    ],
+    "upcoming": [
+      "The Divine"
+    ],
+    "numbers": {
+      "The Coven": 1,
+      "The Cursed": 2,
+      "The Damned": 3,
+      "The Divine": 4
+    },
+    "status": "ongoing",
+    "source": "https://www.harperlwoods.com/contact",
+    "secondary": "https://us.macmillan.com/books/9781250365262/thedivine/",
+    "confirmedFuture": {
+      "The Divine": "https://us.macmillan.com/books/9781250365262/thedivine/"
+    },
+    "note": "Fourth novel is forthcoming December 29, 2026 in US edition; not yet published as of December 10.",
+    "checkedOn": "2026-12-10",
+    "reviewState": "addressed"
+  },
+  {
+    "name": "The Mortal Fates",
+    "author": "J. Bree",
+    "main": [
+      "The Crown of Oaths and Curses",
+      "The Throne of Honor and Blood"
+    ],
+    "novella": [
+      "The Scepter",
+      "The Sword"
+    ],
+    "upcoming": [],
+    "numbers": {
+      "The Scepter": 0.1,
+      "The Sword": 0.2,
+      "The Crown of Oaths and Curses": 1,
+      "The Throne of Honor and Blood": 2
+    },
+    "aliases": {
+      "The Scepter": [
+        "The Scepter (The Mortal Fates, #0.1)"
+      ],
+      "The Sword": [
+        "The Sword (The Mortal Fates, #0.2)"
+      ],
+      "The Throne of Honor and Blood": [
+        "The Throne of Honour and Blood"
+      ]
+    },
+    "status": "ongoing",
+    "source": "https://www.jbreeauthor.com/books-1",
+    "secondary": "https://www.fantasticfiction.com/b/j-bree/mortal-fates/",
+    "note": "Author describes the series as incomplete and shows two novels and two prequel novellas. No unverified future title or publication date added.",
+    "checkedOn": "2026-12-10",
+    "reviewState": "addressed"
+  },
+  {
+    "name": "The Crimson Moth",
+    "author": "Kristen Ciccarelli",
+    "main": [
+      "Heartless Hunter",
+      "Rebel Witch"
+    ],
+    "upcoming": [
+      "Dark Descent",
+      "The Crimson Moth Book 4"
+    ],
+    "numbers": {
+      "Heartless Hunter": 1,
+      "Rebel Witch": 2,
+      "Dark Descent": 3,
+      "The Crimson Moth Book 4": 4
+    },
+    "aliases": {
+      "Heartless Hunter": [
+        "The Crimson Moth"
+      ],
+      "Dark Descent": [
+        "The Dark Descent"
+      ],
+      "The Crimson Moth Book 4": [
+        "Crimson Moth Book 4"
+      ]
+    },
+    "status": "ongoing",
+    "source": "https://www.kristenciccarelli.com/",
+    "secondary": "https://www.thebookseller.com/rights/harpermagpie-acquires-new-duology-in-kristen-ciccarellis-crimson-moth-series",
+    "confirmedFuture": {
+      "Dark Descent": "https://us.macmillan.com/books/9781250456199/darkdescent/",
+      "The Crimson Moth Book 4": "https://www.thebookseller.com/rights/harpermagpie-acquires-new-duology-in-kristen-ciccarellis-crimson-moth-series"
+    },
+    "note": "Author and publisher confirm Dark Descent August 3, 2027 and a subsequent new book. Keep the latter untitled.",
+    "checkedOn": "2026-12-10",
+    "reviewState": "addressed"
+  },
+  {
+    "name": "The Empyrean",
+    "author": "Rebecca Yarros",
+    "main": [
+      "Fourth Wing",
+      "Iron Flame",
+      "Onyx Storm"
+    ],
+    "upcoming": [
+      "Empyrean Book 4",
+      "Empyrean Book 5"
+    ],
+    "collection": [
+      "Threshing Day"
+    ],
+    "numbers": {
+      "Fourth Wing": 1,
+      "Iron Flame": 2,
+      "Onyx Storm": 3,
+      "Empyrean Book 4": 4,
+      "Empyrean Book 5": 5
+    },
+    "aliases": {
+      "Empyrean Book 4": [
+        "Empyrean Book 4 (title TBA)",
+        "The Empyrean Book 4"
+      ],
+      "Empyrean Book 5": [
+        "Empyrean Book 5 (title TBA)",
+        "The Empyrean Book 5"
+      ]
+    },
+    "status": "ongoing",
+    "source": "https://rebeccayarros.com/empyrean",
+    "secondary": "https://rbmediaglobal.com/rbmedia-to-publish-audio-for-rebecca-yarros-empyrean-series-across-multiple-languages-and-formats/",
+    "confirmedFuture": {
+      "Empyrean Book 4": "https://rbmediaglobal.com/rbmedia-to-publish-audio-for-rebecca-yarros-empyrean-series-across-multiple-languages-and-formats/",
+      "Empyrean Book 5": "https://rbmediaglobal.com/rbmedia-to-publish-audio-for-rebecca-yarros-empyrean-series-across-multiple-languages-and-formats/"
+    },
+    "note": "Publisher audio rights announcement confirms five main novels. Author bibliography lists first three. Threshing Day is separate collection, not book four; future main titles and release dates are not inferred.",
+    "checkedOn": "2026-12-10",
+    "reviewState": "addressed"
+  },
+  {
+    "name": "Crescent City",
+    "author": "Sarah J. Maas",
+    "main": [
+      "House of Earth and Blood",
+      "House of Sky and Breath",
+      "House of Flame and Shadow"
+    ],
+    "upcoming": [
+      "Crescent City Book 4"
+    ],
+    "numbers": {
+      "House of Earth and Blood": 1,
+      "House of Sky and Breath": 2,
+      "House of Flame and Shadow": 3,
+      "Crescent City Book 4": 4
+    },
+    "aliases": {
+      "Crescent City Book 4": [
+        "Crescent City Book 4 (title TBA)"
+      ]
+    },
+    "status": "ongoing",
+    "source": "https://sarahjmaas.com/crescent-city-series/",
+    "secondary": "https://www.glamour.com/story/acotar-6-and-7-sarah-j-maas-just-confirmed-the-release-dates",
+    "confirmedFuture": {
+      "Crescent City Book 4": "https://www.glamour.com/story/acotar-6-and-7-sarah-j-maas-just-confirmed-the-release-dates"
+    },
+    "note": "Author confirms future fourth novel, title and publication date not announced.",
+    "checkedOn": "2026-12-10",
+    "reviewState": "addressed"
+  }
+]

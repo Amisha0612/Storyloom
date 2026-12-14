@@ -1,0 +1,20 @@
+
+/* Preserve inline author-link treatment, but give the link a real target box. */
+html body button.sl59-author-link:is([data-sl59-author],#sl59BookAuthor,#sl59SeriesAuthor),
+html body :is(#booksPage,#insightsPage,#sw7Extra,#readingPage) button.sl59-author-link {
+ display:inline-flex!important; align-items:center; min-height:24px!important; min-block-size:24px!important; max-width:100%; box-sizing:border-box;
+}
+html body #ll-new .ll-first-covers button.ll-public-volume {min-width:24px!important;min-inline-size:24px!important;min-height:24px!important;}
+html body :is(#sw7Extra,#pdfReaderPage,#discoverPage,#insightsPage,#booksPage) input:is([type=checkbox],[type=radio]) {
+ min-width:24px!important;min-height:24px!important;min-inline-size:24px!important;min-block-size:24px!important;box-sizing:border-box;flex-shrink:0;
+}
+html body #booksPage #sl61pLayout {min-width:24px!important;min-height:24px!important;}
+/* Keep each preview's own palette. Only the tiny title surface is opaque. */
+html body .sl105-card .sl105-mini .sl105-mini-body > strong {
+ display:inline-block; background:var(--pv-paper)!important; color:var(--pv-ink)!important; padding:2px 4px; border-radius:3px; max-width:100%; box-sizing:border-box;
+}
+html body .sl105-card button.sl105-fav {
+ background:var(--paper)!important; color:var(--ink)!important; min-width:32px!important;min-height:32px!important;
+}
+html body .sl105-card button.sl105-fav[aria-pressed=true] {color:var(--accent)!important;}
+html body .sl105-card button.sl105-fav:focus-visible {outline:2px solid var(--accent)!important;outline-offset:2px;}

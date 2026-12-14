@@ -1,0 +1,8 @@
+/* V17 collection polish: native controls first */
+.sl-v2-collection-dialog:has(input[type=search]:not(.sl-v16-filter input)) .sl-v16-filter{display:none!important}
+.sl-v2-collection-dialog :is(input[type=search],select){min-height:40px;max-width:100%;box-sizing:border-box}
+.sl-v2-collection-dialog :is(h2,h3){overflow-wrap:anywhere}
+.sl-v2-collection-dialog .sl-collection-close{touch-action:manipulation}
+#sl59Authors :is(input,select){max-width:100%;min-width:0}
+#sl59Authors .sl-editorial-author-covers button:focus-visible{transform:none}
+@media(max-width:600px){.sl-v2-collection-dialog :is(input[type=search],select){font-size:16px}.sl-v2-collection-dialog .sl-public-detail-link{flex-wrap:wrap}.sl-v2-collection-dialog .sl-public-detail-link>*{min-height:44px}}

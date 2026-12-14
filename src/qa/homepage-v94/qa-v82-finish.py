@@ -1,0 +1,34 @@
+import sys,json,os,hashlib
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(sys.argv[1]);raw=(root/'index.html').read_text();w=int(sys.argv[2]);mode=sys.argv[3];empty='empty' in sys.argv[4:];errors=[];c={};result=dict(width=w,mode=mode,empty=empty,sourceSha256=hashlib.sha256(raw.encode()).hexdigest())
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('STORYLOOM_QA_CHROMIUM') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').exists() else None),args=['--no-sandbox','--disable-dev-shm-usage']);page=b.new_page(viewport={'width':w,'height':900},has_touch=w<500,is_mobile=w<500,reduced_motion='no-preference' if 'motion' in sys.argv else 'reduce',color_scheme=mode,device_scale_factor=1);page.set_default_timeout(5000);page.on('pageerror',lambda e:errors.append(str(e)))
+ page.route('**/*',lambda r:r.abort())
+ try:
+  seed=raw[raw.index('function slAtlasSampleSeed'):raw.index('function sw8DemoData')]; inject=seed+""";(()=>{function store(){const m=new Map();return {getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}}const local=store(),session=store();Object.defineProperty(window,'localStorage',{get:()=>local});Object.defineProperty(window,'sessionStorage',{get:()=>session});const empty="""+str(empty).lower()+""";local.setItem('sw8.profiles',JSON.stringify([{id:'qa',name:'QA',demo:!empty}]));local.setItem('sw8.active','qa');local.setItem('storyloom.guestProfile','qa');const prefix='sw8.qa.'+(empty?'':'demoSandbox.');local.setItem(prefix+'shelfwise.ui.theme','"""+('1' if mode=='dark' else '0')+"""');const data=slAtlasSampleSeed();if(empty){data.libraryBase={books:[],series:[],version:8};data.books={};data.sessions=[];delete data.atlasReferenceDemo;}local.setItem(prefix+'shelfwise.tracker.v1',JSON.stringify(data));})();""";page.set_content(raw.replace('<head>','<head><script>'+inject+'</script>',1),wait_until='domcontentloaded',timeout=18000);page.wait_for_function('typeof window.sw878Navigate==="function"');page.evaluate("window.sw878Navigate('reading')");page.wait_for_function("document.querySelector('#ll-new')?.dataset.llMounted==='true'");R=page.locator('#ll-new');c['state']=page.evaluate('BASE.books.length===0')==empty;c['viewportFit']=page.evaluate('document.documentElement.scrollWidth<=innerWidth+2');page.evaluate("mode=>{if(document.body.classList.contains('sw54-dark')!==(mode==='dark'))window.sl105ToggleMode?.()}",mode);page.wait_for_timeout(150);c['theme']=page.evaluate("document.body.classList.contains('sw54-dark')")== (mode=='dark')
+  if empty:
+   c['firstReader']=R.locator('.ll-first-impression').is_visible();c['firstBook']=R.get_by_role('button',name='Find your first book',exact=True).is_visible()
+  else:
+   page.evaluate('window.slLivingCustomize()');d=page.locator('.ll-custom-dialog');d.get_by_role('button',name='Show all',exact=True).click();d.get_by_role('button',name='Done',exact=True).click();book=R.locator('.ll-journal');tabs=R.locator('.ll-journal-tabs');out=Path(__file__).parent/'previews'/'v82';out.mkdir(parents=True,exist_ok=True)
+   c['greetingTypography']=R.locator('.ll-v81-greeting').evaluate("e=>{let a=getComputedStyle(e),b=getComputedStyle(e.parentElement);return ['fontFamily','fontSize','fontStyle','fontWeight','letterSpacing'].every(k=>a[k]===b[k])}");c['fourTabs']=tabs.get_by_role('button').count()==4
+   if w>760:
+    states={}
+    for state in ['expanded','collapsed']:
+     toggle=page.locator('.sw87-nav-toggle').first;target='true' if state=='expanded' else 'false'
+     if toggle.get_attribute('aria-expanded')!=target:toggle.click();page.wait_for_timeout(450)
+     g=R.evaluate("r=>{let p=r.parentElement.getBoundingClientRect(),q=r.getBoundingClientRect(),h=document.querySelector('body>header .wrap.head').getBoundingClientRect(),b=r.querySelector('.ll-journal').getBoundingClientRect(),a=r.querySelector('.ll-v65-room-art').getBoundingClientRect();return {left:q.left-p.left,right:p.right-q.right,ratio:q.width/p.width,headerLeft:h.left,headerRight:h.right,railLeft:q.left,railRight:q.right,book:b.width,lampGap:b.left-a.right}}")
+     states[state]=g;c['rail_'+state]=abs(g['left']-g['right'])<3 and .905<=g['ratio']<=.915;c['header_'+state]=abs(g['headerLeft']-g['railLeft'])<2 and abs(g['headerRight']-g['railRight'])<2;c['book_'+state]=book.evaluate("e=>getComputedStyle(e).transform==='none'&&Math.abs(e.parentElement.clientWidth-e.offsetWidth-12)<2");c['lamp_'+state]=g['lampGap']>=20 if w>=1200 else True
+     page.evaluate('scrollTo(0,0)');page.screenshot(path=str(out/f'{w}-{mode}-{state}.png'),timeout=6000,animations='disabled')
+    result['geometry']=states;c['seriesCovers']=R.locator('.ll-v64-series-cover:visible').evaluate_all('a=>a.length>0&&a.every(e=>Math.abs(e.getBoundingClientRect().width-62)<1)');c['threeCollections']=R.locator('.ll-collection-link:visible').count()==3;c['mountainAspect']=R.locator('.ll-journal-right').evaluate("e=>getComputedStyle(e).backgroundSize.includes('auto 100%')")
+   for label in ['Quote','Up next','Finished','Reading','Quote']:
+    tab=tabs.get_by_role('button',name=label,exact=True);tab.click();page.wait_for_timeout(1000 if 'motion' in sys.argv else 80);c['selected_'+label]=tab.get_attribute('aria-pressed')=='true';c['settled_'+label]=R.locator('.ll-turn-viewport').count()==0
+    if label=='Quote':
+     c['quoteVisible']=R.locator('.ll-v82-quote-page:visible').count()==1 and R.locator('.ll-v82-quote-page p').inner_text().strip()!='';c['quoteAttribution']=R.locator('.ll-v82-quote-page').evaluate("e=>{const s=e.querySelector('.ll-v82-quote-speaker')?.textContent,t=e.querySelector('.ll-v82-quote-source')?.textContent;return ({'Sherlock Holmes':'The Boscombe Valley Mystery · Arthur Conan Doyle','Jane Eyre':'Jane Eyre · Charlotte Brontë','Ishmael':'Moby-Dick · Herman Melville'})[s]===t}");c['quoteFits']=R.locator('.ll-journal-right').evaluate('e=>e.scrollHeight<=e.clientHeight+2&&e.scrollWidth<=e.clientWidth+2');page.screenshot(path=str(out/f'{w}-{mode}-quote.png'),timeout=6000,animations='disabled')
+    else:c['quoteNotDuplicated_'+label]=R.locator('.ll-v82-quote-page:visible').count()==0
+   c['noOverflow']=page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+  page.evaluate('scrollTo(0,0)');out=Path(__file__).parent/'previews'/'v82';out.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(out/(f'{w}-{mode}-'+('empty' if empty else 'home')+'.png')),timeout=6000,animations='disabled')
+ except Exception as e:result['error']=str(e)[:700]
+ result.update(checks=c,errors=errors,passed=bool(c) and all(c.values()) and not errors and 'error' not in result);print(json.dumps(result),flush=True);b.close()
+
+sys.exit(0 if result['passed'] else 1)

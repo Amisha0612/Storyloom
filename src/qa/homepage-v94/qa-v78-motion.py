@@ -1,0 +1,18 @@
+"""The two intentional chapter transitions; stationary ornaments at normal motion."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import sys,os,json,hashlib
+root=Path(sys.argv[1]);w=int(sys.argv[2]);mode=sys.argv[3];raw=(root/'index.html').read_text();seed=raw[raw.index('function slAtlasSampleSeed'):raw.index('function sw8DemoData')];inject=(root/'qa/atlas-local/release/qa/qa-app-contrast-audit.mjs').read_text().split('`<script>')[1].split('</script>`')[0];c={};errors=[];result=dict(width=w,mode=mode,motion='no-preference',sourceSha256=hashlib.sha256(raw.encode()).hexdigest())
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('STORYLOOM_QA_CHROMIUM') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').exists() else None),args=['--no-sandbox','--disable-dev-shm-usage']);pg=b.new_page(viewport={'width':w,'height':900},has_touch=w<500,is_mobile=w<500,reduced_motion='no-preference',color_scheme=mode);pg.route('**/*',lambda r:r.abort());pg.set_default_timeout(6500);pg.on('pageerror',lambda e:errors.append(str(e)))
+ try:
+  ins=inject.replace('${seed}',seed).replace('${empty}','false').replace('${theme}',mode).replace("${theme==='dark'?'1':'0'}",'1' if mode=='dark' else '0');pg.set_content(raw.replace('<head>','<head><script>'+ins+'</script>',1),wait_until='domcontentloaded',timeout=18000);pg.wait_for_function('typeof window.sw878Navigate==="function"');pg.evaluate("window.sw878Navigate('reading');document.documentElement.dataset.slMotion='high'");pg.wait_for_function("document.querySelector('#ll-new')?.dataset.llMounted==='true'");R=pg.locator('#ll-new');pg.evaluate('window.slLivingCustomize()');d=pg.locator('.ll-custom-dialog');d.get_by_role('button',name='Show all',exact=True).click();d.get_by_role('button',name='Done',exact=True).click();book=R.locator('.ll-journal');pg.wait_for_timeout(700)
+  results=[]
+  for target in ['Up next','Reading']:
+   pg.evaluate('''t=>{const b=[...document.querySelectorAll('#ll-new .ll-journal-tabs button')].find(e=>e.textContent===t);b.click()}''',target)
+   r=book.evaluate('''e=>({overlays:e.querySelectorAll('.ll-turn-viewport').length,mobile:[...e.querySelectorAll('.ll-book-stage,.ll-journal-right')].flatMap(n=>n.getAnimations()).some(a=>a.id==='ll-v78-phone-transition'),chapter:e.dataset.chapter})''');pg.wait_for_timeout(1000 if w>760 else 420);r['end']=book.evaluate('''e=>({overlays:e.querySelectorAll('.ll-turn-viewport').length,animations:[...e.querySelectorAll('.ll-book-stage,.ll-journal-right')].flatMap(n=>n.getAnimations()).filter(a=>a.id==='ll-v78-phone-transition').length,opacity:getComputedStyle(e.querySelector('.ll-journal-right')).opacity})''');results.append(r)
+  result['turns']=results;c['distinctMotion']=all(r['overlays']==0 and r['mobile'] for r in results) if w<=760 else all(r['overlays']==1 and not r['mobile'] for r in results);c['bothDirections']=[r['chapter'] for r in results]==['shelf','journal'];c['cleanup']=all(r['end']['overlays']==0 and r['end']['animations']==0 and r['end']['opacity']=='1' for r in results);c['viewportFit']=pg.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+  c['ornamentsStatic']=R.locator('.ll-v64-section-title').evaluate_all("a=>a.every(e=>{const s=getComputedStyle(e,'::after');return s.animationName==='none'&&s.transitionDuration==='0s'&&s.transform==='none'})")
+ except Exception as e:result['error']=str(e)[:1000]
+ result.update(checks=c,errors=errors,passed=bool(c) and all(c.values()) and not errors and 'error' not in result);print(json.dumps(result),flush=True);b.close()
+sys.exit(not result['passed'])

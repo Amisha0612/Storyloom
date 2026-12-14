@@ -1,0 +1,9 @@
+
+html body .sw7-sub button[data-series-view="series"],html body .sw7-sub button[data-series-view="complete"],html body .sw7-sub button[data-series-view="missing"]{display:none!important}
+html body #seriesPage .sl-universe-map>.sl-universe-viewport:not([hidden]){box-sizing:border-box!important;height:600px!important;min-height:600px!important;max-height:600px!important;flex:0 0 auto!important;overflow:hidden!important}
+html body #seriesPage .sl-universe-map>.sl-universe-viewport>.sl-universe-field[data-atlas-sky]{height:600px!important;min-height:600px!important;max-height:600px!important}
+html body #seriesPage .sl-universe-field[data-atlas-sky] .sl-universe-node{transform:translate(-50%,-50%) scale(var(--atlas-node-scale,1))!important;transform-origin:center!important}
+/* Reserve footer room on both single-page and paginated maps. */
+html body #seriesPage .sl-universe-map>.sl-universe-footer:not([hidden]){box-sizing:border-box!important;min-height:64px!important}
+@media(max-width:899px){html body #seriesPage .sl-universe-map>.sl-universe-viewport:not([hidden]),html body #seriesPage .sl-universe-map>.sl-universe-viewport>.sl-universe-field[data-atlas-sky]{height:420px!important;min-height:420px!important;max-height:420px!important}}
+@media(max-width:760px){html body #seriesPage .sl-universe-map>.sl-universe-viewport:not([hidden]),html body #seriesPage .sl-universe-map>.sl-universe-viewport>.sl-universe-field[data-atlas-sky]{height:340px!important;min-height:340px!important;max-height:340px!important}}

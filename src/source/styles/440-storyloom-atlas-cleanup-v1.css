@@ -1,0 +1,7 @@
+
+/* Scope these removals to Series Atlas, not other application pages. Keep keyboard search available. */
+html body:is([data-sw844-page="series"],.sl-world-open) :is(#sw878Launch,#sw965Top){display:none!important}
+html body #backdrop.sl-world-page :is(#slAtlasRelationship,[data-atlas-redundant-publication="true"]){display:none!important}
+/* Stable covers do not run entry animations again on active/pressed state changes. */
+html body #seriesPage .sl-universe-node .cover-placeholder,html body #backdrop.sl-world-page :is(.sl-sequence-node,.sl-world-volume-item) .cover-placeholder{animation:none!important}
+html body #seriesPage .sl-universe-node .cover-placeholder img,html body #backdrop.sl-world-page :is(.sl-sequence-node,.sl-world-volume-item) .cover-placeholder img{animation:none!important}

@@ -1,0 +1,21 @@
+
+/* Navigation is rebuilt dynamically. Match the real controls, not an optional marker. */
+html body .sw7-sub button:is([data-series-view=series],[data-series-view=complete],[data-series-view=missing]){display:none!important}
+html body .sw7-sub:has(button:is([data-series-view=series],[data-series-view=complete],[data-series-view=missing])):not(:has(button:not([data-series-view=series],[data-series-view=complete],[data-series-view=missing]))){display:none!important}
+/* Same toolbar, balanced flanks. On narrow desktops, use available centre space. */
+html body #seriesPage .sl40-series-toolbar>.sl-atlas-right-controls{display:flex!important;align-items:center!important;justify-content:flex-end;gap:5px;min-width:0;white-space:nowrap}
+html body #seriesPage .sl-atlas-right-controls>.sl-atlas-advanced,html body #seriesPage .sl-atlas-right-controls>.sl-atlas-view{flex:0 0 auto!important;margin:0!important;white-space:nowrap!important}
+html body #seriesPage .sl-atlas-right-controls>.sl-atlas-view button,html body #seriesPage .sl-atlas-right-controls>.sl-atlas-advanced>summary{min-height:34px!important;padding:6px 7px!important;font-size:11px!important}
+@media(min-width:900px){
+ html body #seriesPage .sl40-series-toolbar>.sl-atlas-stagebar,html body #seriesPage .sl40-series-toolbar>.sl-atlas-right-controls{flex:1 1 0!important;min-width:max-content!important;max-width:none!important}
+ html body #seriesPage .sl40-series-toolbar>.sl-atlas-stagebar{justify-content:flex-start}
+ html body #seriesPage .sl40-series-toolbar>.sl-atlas-stagebar button{font-size:11px!important;padding:6px!important}
+ html body #seriesPage .sl40-series-toolbar>.sl-atlas-search{flex:0 1 clamp(120px,calc(100% - 740px),200px)!important;width:clamp(120px,calc(100% - 740px),200px)!important;max-width:220px!important;min-width:100px!important;margin-inline:0!important}
+}
+@media(min-width:900px) and (max-width:1149px){html body #seriesPage .sl40-series-toolbar>.sl-atlas-stagebar button{font-size:10px!important;padding:5px!important}html body #seriesPage .sl-atlas-right-controls>.sl-atlas-view button,html body #seriesPage .sl-atlas-right-controls>.sl-atlas-advanced>summary{font-size:10px!important;padding:5px!important}}
+@media(max-width:899px){html body #seriesPage .sl40-series-toolbar>.sl-atlas-stagebar{flex:1 1 100%!important;order:0}html body #seriesPage .sl40-series-toolbar>.sl-atlas-search{flex:1 1 120px!important;max-width:220px!important;margin-inline:auto!important;order:1}html body #seriesPage .sl40-series-toolbar>.sl-atlas-right-controls{flex:1 1 100%!important;order:2;justify-content:space-between;flex-wrap:wrap}}
+@media(max-width:650px){html body #seriesPage .sl40-series-toolbar>.sl-atlas-right-controls{flex:1 1 100%!important;justify-content:space-between;gap:6px}html body #seriesPage .sl-atlas-right-controls>.sl-atlas-view{display:flex!important;flex:1 1 auto!important}html body #seriesPage .sl-atlas-right-controls>.sl-atlas-view>button{flex:1 1 auto!important;min-height:40px!important}html body #seriesPage .sl-atlas-right-controls>.sl-atlas-advanced>summary{min-height:44px!important;display:flex!important;align-items:center!important}}
+/* All volumes is a normal section, not a disclosure. No change to pagination for very long series. */
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-all-volumes{min-width:0}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-all-volumes>.sl-world-volumes-head{display:flex!important;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html body :is(#seriesPage,#backdrop.sl-world-page) .sl-sequence-ministats>div>small{white-space:normal!important;overflow-wrap:normal!important;line-height:1.25!important;text-align:center}

@@ -8,7 +8,7 @@ n=rep(n,'function applyWidgets(){',"let slV2Registered=false;\nwindow.slRegister
 n=rep(n,'showWidgets();window.slAppendSignatureWidgetOptions?.(widgetList);wd.showModal()','showWidgets();wd.showModal()');
 n=rep(n,"E('h2','','Dashboard Studio')","E('h2','','Customize dashboard')");
 n=rep(n,"Choose what appears, rearrange sections and choose a full or half-width layout.","Choose visible sections and move them into the order you want on Home.");
-new vm.Script(n);writeFileSync(native,n);
+n=n.replace(String.fromCharCode(92)+'nfunction applyWidgets(){',String.fromCharCode(10)+'function applyWidgets(){');new vm.Script(n);writeFileSync(native,n);
 const path='source/scripts/089-sl63i-onboarding-script.js';let s=readFileSync(path,'utf8');
 s=rep(s,'const defaults={hero:true,shortcuts:true,quote:true,series:false}','const defaults={hero:false,shortcuts:true,quote:true,series:false}');
 s=rep(s,"[\"I am not young enough to know everything.\",\"Lord Illingworth\",\"A Woman of No Importance\",\"Oscar Wilde\"]","[\"I’m not young enough to know everything.\",\"Ernest\",\"The Admirable Crichton\",\"J. M. Barrie\"]");

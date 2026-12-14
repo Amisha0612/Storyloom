@@ -2,6 +2,26 @@
   "schema": 1,
   "parts": [
     {
+      "slot": "SL_SOURCE_SLOT_157",
+      "kind": "script",
+      "file": "scripts/200-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_153",
+      "kind": "style",
+      "file": "styles/061-theme-critical.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_158",
+      "kind": "script",
+      "file": "scripts/202-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_152",
+      "kind": "script",
+      "file": "scripts/093-theme-first-paint.js"
+    },
+    {
       "slot": "SL_SOURCE_SLOT_001",
       "kind": "style",
       "file": "styles/001-base.css"
@@ -27,7 +47,102 @@
       "file": "styles/004-sl63h-mobile-layout.css"
     },
     {
-      "slot": "SL_SOURCE_SLOT_006",
+      "slot": "SL_SOURCE_SLOT_159",
+      "kind": "style",
+      "file": "styles/209-storyloom-editorial-accessibility-v15.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_160",
+      "kind": "style",
+      "file": "styles/210-storyloom-collection-shelf-v16.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_161",
+      "kind": "style",
+      "file": "styles/211-storyloom-collection-polish-v17.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_162",
+      "kind": "style",
+      "file": "styles/212-storyloom-about-v19.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_163",
+      "kind": "style",
+      "file": "styles/213-storyloom-tropes-collections-v20.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_164",
+      "kind": "style",
+      "file": "styles/214-storyloom-detail-design-v21.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_165",
+      "kind": "style",
+      "file": "styles/215-storyloom-author-speed-v22.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_166",
+      "kind": "style",
+      "file": "styles/216-storyloom-compact-book-details-v23.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_167",
+      "kind": "style",
+      "file": "styles/217-storyloom-sidebar-az-v24.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_168",
+      "kind": "style",
+      "file": "styles/218-storyloom-dialog-consistency-v25.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_169",
+      "kind": "style",
+      "file": "styles/219-storyloom-shared-synopsis-v26.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_170",
+      "kind": "style",
+      "file": "styles/220-storyloom-author-handoff-v27.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_171",
+      "kind": "style",
+      "file": "styles/221-storyloom-synopsis-motion-v28.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_172",
+      "kind": "style",
+      "file": "styles/222-storyloom-motion-polish-v29.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_173",
+      "kind": "style",
+      "file": "styles/223-storyloom-catalogue-repair-v30.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_174",
+      "kind": "style",
+      "file": "styles/224-storyloom-account-privacy-v40.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_175",
+      "kind": "script",
+      "file": "scripts/225-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_176",
+      "kind": "style",
+      "file": "styles/226-local-extension.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_154",
+      "kind": "script",
+      "file": "scripts/094-theme-body-init.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_177",
       "kind": "script",
       "file": "scripts/002-sw829NormalizeProfiles.js"
     },
@@ -77,7 +192,7 @@
       "file": "scripts/010-inline.js"
     },
     {
-      "slot": "SL_SOURCE_SLOT_016",
+      "slot": "SL_SOURCE_SLOT_178",
       "kind": "script",
       "file": "scripts/011-inline.js"
     },
@@ -750,6 +865,356 @@
       "slot": "SL_SOURCE_SLOT_150",
       "kind": "style",
       "file": "styles/059-sl1038-touch-a11y.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_151",
+      "kind": "script",
+      "file": "scripts/092-reading-activity-quick.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_155",
+      "kind": "style",
+      "file": "styles/060-adaptive-layout.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_156",
+      "kind": "script",
+      "file": "scripts/095-theme-ready.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_179",
+      "kind": "style",
+      "file": "styles/376-storyloom-release-overlay-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_180",
+      "kind": "script",
+      "file": "scripts/377-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_181",
+      "kind": "style",
+      "file": "styles/378-storyloom-collection-finish-v2.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_182",
+      "kind": "script",
+      "file": "scripts/379-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_183",
+      "kind": "style",
+      "file": "styles/380-storyloom-native-motion-v3.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_184",
+      "kind": "script",
+      "file": "scripts/381-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_185",
+      "kind": "style",
+      "file": "styles/382-storyloom-discover-layout-v4.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_186",
+      "kind": "style",
+      "file": "styles/383-storyloom-fast-feedback-v6.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_187",
+      "kind": "script",
+      "file": "scripts/384-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_188",
+      "kind": "style",
+      "file": "styles/385-storyloom-dashboard-bulk-v7.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_189",
+      "kind": "script",
+      "file": "scripts/386-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_190",
+      "kind": "style",
+      "file": "styles/387-storyloom-reader-navigation-v8.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_191",
+      "kind": "script",
+      "file": "scripts/388-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_192",
+      "kind": "style",
+      "file": "styles/389-storyloom-detail-routes-v9.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_193",
+      "kind": "script",
+      "file": "scripts/390-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_194",
+      "kind": "style",
+      "file": "styles/391-storyloom-detail-stability-v10.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_195",
+      "kind": "script",
+      "file": "scripts/392-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_196",
+      "kind": "style",
+      "file": "styles/393-storyloom-major-experience-v11.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_197",
+      "kind": "style",
+      "file": "styles/394-storyloom-portable-experience-v12.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_198",
+      "kind": "style",
+      "file": "styles/395-storyloom-collection-navigation-v13.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_199",
+      "kind": "script",
+      "file": "scripts/396-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_200",
+      "kind": "style",
+      "file": "styles/397-storyloom-editorial-redesign-v14.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_201",
+      "kind": "script",
+      "file": "scripts/398-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_202",
+      "kind": "script",
+      "file": "scripts/399-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_203",
+      "kind": "script",
+      "file": "scripts/400-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_204",
+      "kind": "script",
+      "file": "scripts/401-storyloom-public-history-v18.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_205",
+      "kind": "script",
+      "file": "scripts/402-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_206",
+      "kind": "script",
+      "file": "scripts/403-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_207",
+      "kind": "style",
+      "file": "styles/404-sl-quick-find-spacing.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_208",
+      "kind": "style",
+      "file": "styles/405-storyloom-next-ux-v31.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_209",
+      "kind": "script",
+      "file": "scripts/406-storyloom-next-ux-v31-script.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_210",
+      "kind": "style",
+      "file": "styles/407-storyloom-home-polish-v37.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_211",
+      "kind": "style",
+      "file": "styles/408-storyloom-refinements-v38.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_212",
+      "kind": "style",
+      "file": "styles/409-living-library-cloud.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_213",
+      "kind": "script",
+      "file": "scripts/410-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_214",
+      "kind": "style",
+      "file": "styles/411-sl-page-guidance.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_215",
+      "kind": "script",
+      "file": "scripts/412-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_216",
+      "kind": "style",
+      "file": "styles/413-storyloom-reliability-v40.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_217",
+      "kind": "script",
+      "file": "scripts/414-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_218",
+      "kind": "style",
+      "file": "styles/415-storyloom-editorial-v40.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_219",
+      "kind": "script",
+      "file": "scripts/416-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_220",
+      "kind": "style",
+      "file": "styles/417-local-extension.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_221",
+      "kind": "script",
+      "file": "scripts/418-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_222",
+      "kind": "script",
+      "file": "scripts/419-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_223",
+      "kind": "style",
+      "file": "styles/420-local-extension.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_224",
+      "kind": "script",
+      "file": "scripts/421-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_225",
+      "kind": "style",
+      "file": "styles/422-local-extension.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_226",
+      "kind": "script",
+      "file": "scripts/423-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_227",
+      "kind": "style",
+      "file": "styles/424-local-extension.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_228",
+      "kind": "style",
+      "file": "styles/425-storyloom-series-journey-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_229",
+      "kind": "style",
+      "file": "styles/426-storyloom-atlas-local-review-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_230",
+      "kind": "style",
+      "file": "styles/427-storyloom-atlas-sidebar-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_231",
+      "kind": "style",
+      "file": "styles/428-storyloom-atlas-full-volumes-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_232",
+      "kind": "style",
+      "file": "styles/429-storyloom-atlas-design-finish-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_233",
+      "kind": "style",
+      "file": "styles/430-storyloom-atlas-viewport-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_234",
+      "kind": "style",
+      "file": "styles/431-storyloom-world-tools-repair-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_235",
+      "kind": "style",
+      "file": "styles/432-storyloom-atlas-completion-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_236",
+      "kind": "style",
+      "file": "styles/433-storyloom-atlas-stability-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_237",
+      "kind": "script",
+      "file": "scripts/434-local-extension.js"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_238",
+      "kind": "style",
+      "file": "styles/435-storyloom-atlas-card-height-v3.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_239",
+      "kind": "style",
+      "file": "styles/436-storyloom-atlas-card-height-v4.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_240",
+      "kind": "style",
+      "file": "styles/437-storyloom-atlas-polish-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_241",
+      "kind": "style",
+      "file": "styles/438-storyloom-atlas-focus-mobile-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_242",
+      "kind": "style",
+      "file": "styles/439-storyloom-atlas-flow-visibility-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_243",
+      "kind": "style",
+      "file": "styles/440-storyloom-atlas-cleanup-v1.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_244",
+      "kind": "style",
+      "file": "styles/441-storyloom-atlas-author-parent-v1-css.css"
+    },
+    {
+      "slot": "SL_SOURCE_SLOT_245",
+      "kind": "script",
+      "file": "scripts/442-storyloom-atlas-author-parent-v2.js"
     }
   ]
 }

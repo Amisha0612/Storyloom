@@ -1,0 +1,51 @@
+/* Storyloom physical leaf turn and subtle interface motion. */
+.sl-page-turn-layer{position:fixed;z-index:2147483000;pointer-events:none;overflow:hidden;perspective:1600px;contain:layout paint;}
+.sl-page-turn-leaf{position:absolute;backface-visibility:hidden;transform-style:preserve-3d;box-shadow:8px 2px 20px #0003;background:#fff;}
+.sl-page-turn-leaf canvas{display:block;width:100%;height:100%;max-width:none!important;max-height:none!important;margin:0!important;}
+@media(prefers-reduced-motion:no-preference){
+html:is([data-sl-motion="balanced"],[data-sl-motion="high"]) :is(.cover-image-wrap,.recent-cover,.bookcover,.sl-v2-collection-book,.discovery-book){transition:transform 220ms cubic-bezier(.2,.7,.2,1),box-shadow 220ms ease;}
+html:is([data-sl-motion="balanced"],[data-sl-motion="high"]) :is(.goal-progress,.sw36-progress,.track-progress,.series-progress-card progress){transition:width 420ms ease,transform 420ms ease;}
+html:is([data-sl-motion="balanced"],[data-sl-motion="high"]) :is(.sw37-queue-row,.sl-v2-collection-book){transition:transform 220ms ease,opacity 180ms ease;}
+html:is([data-sl-motion="balanced"],[data-sl-motion="high"]) :is(#sw878Dialog[open],.sl-v2-collection-dialog[open]){animation:sl-soft-panel-in 260ms cubic-bezier(.2,.7,.2,1);}
+@media(hover:hover) and (pointer:fine){html[data-sl-motion="high"] :is(.cover-image-wrap,.recent-cover,.bookcover,.sl-v2-collection-book,.discovery-book):hover{transform:translateY(-3px);}}
+@keyframes sl-soft-panel-in{from{opacity:.6;scale:.985}to{opacity:1;scale:1}}
+}
+@media(prefers-reduced-motion:reduce){.sl-page-turn-layer{display:none!important}}
+@media(prefers-reduced-motion:no-preference){
+html[data-sl-motion="high"] #discoverPage .discovery-book:nth-child(-n+6),html[data-sl-motion="high"] #recommendations .bookmini:nth-child(-n+6){animation:sl-soft-reveal 340ms cubic-bezier(.2,.7,.2,1) both;}
+html[data-sl-motion="high"] #discoverPage .discovery-book:nth-child(2),html[data-sl-motion="high"] #recommendations .bookmini:nth-child(2){animation-delay:35ms;}
+html[data-sl-motion="high"] #discoverPage .discovery-book:nth-child(3),html[data-sl-motion="high"] #recommendations .bookmini:nth-child(3){animation-delay:70ms;}
+html[data-sl-motion="high"] .sl-series-passport .sl-passport-stat{animation:sl-soft-stamp 480ms cubic-bezier(.18,.85,.35,1) both;}
+html[data-sl-motion="high"] .sl-series-passport .sl-passport-stat:nth-child(2){animation-delay:50ms;}
+html[data-sl-motion="high"] .sl-series-passport .sl-passport-stat:nth-child(3){animation-delay:100ms;}
+@keyframes sl-soft-reveal{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes sl-soft-stamp{from{opacity:.4;transform:scale(.94)}65%{opacity:1;transform:scale(1.015)}to{opacity:1;transform:none}}
+}
+/* Compact series controls and optional publication detail, across viewport sizes. */
+html body #backdrop #sl61rSeriesSources{display:block!important;margin:16px 0 0!important;padding:0 12px!important;min-height:0!important;height:auto!important;align-self:stretch;box-sizing:border-box}
+html body #backdrop #sl61rSeriesSources>summary{display:flex!important;min-height:36px!important;font-size:12px;opacity:.85}
+html body #backdrop #sl61rSeriesSources:not([open])>:not(summary){display:none!important}
+html body #backdrop .modalintro{min-height:0!important;height:auto!important;align-items:center!important}
+html body #backdrop .modalintro>div:not(#mCovers):empty{display:none!important}
+html body #backdrop .modalintro:has(#mCovers:empty){display:none!important}
+html body #sw897Filters{margin:8px 0 12px!important;padding:0!important}
+#sw897Filters .sw897-buttons{gap:7px;align-items:center;flex-wrap:wrap}
+#sw897Filters select{max-width:100%;min-height:36px;border-radius:9px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px 9px;font:inherit}
+#sw897Filters button[aria-pressed=true]{background:var(--soft);outline:1px solid var(--accent);outline-offset:0}
+.sl-author-profile-info{grid-column:1/-1;min-width:0;font-size:13px;line-height:1.65}.sl-author-profile-info:empty{display:none}.sl-author-profile-info p{margin:8px 0;white-space:normal;overflow-wrap:anywhere}.sl-author-bio-credit{display:block;font-size:11px;color:var(--muted);margin-top:4px}.sl61s-author-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* Coordinated motion: limited to compositor-friendly transforms and opacity where possible. */
+@media(prefers-reduced-motion:no-preference){html:not([data-sl-motion=minimal]) :is(.tab,.sw897-buttons button,.sl59-card,.sl61s-author-result,.sw36-result,.sl-passport-stat){transition:background-color .24s ease,color .24s ease,border-color .24s ease,box-shadow .24s ease,opacity .24s ease}html:not([data-sl-motion=minimal]) :is(.sl61s-author-avatar img,#bookDetailsCover img){transition:opacity .25s ease,transform .3s cubic-bezier(.2,.75,.25,1)}html:not([data-sl-motion=minimal]) :is(.sl45-review,#sw878Dialog){transition:opacity .23s ease,transform .26s cubic-bezier(.2,.75,.25,1),display .26s allow-discrete,overlay .26s allow-discrete}html:not([data-sl-motion=minimal]) :is(.sl45-review,#sw878Dialog):not([open]){opacity:0;transform:translateY(7px) scale(.99)}@starting-style{html:not([data-sl-motion=minimal]) :is(.sl45-review,#sw878Dialog)[open]{opacity:0;transform:translateY(7px) scale(.99)}}}
+@media(prefers-reduced-motion:reduce){.sl-author-profile-info,#sw897Filters{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){html:not([data-sl-motion=minimal]) :is(#goalBar,#pdfProgressBar,#sw867Progress) {transition:width .42s cubic-bezier(.2,.75,.25,1),background-color .24s ease}html:not([data-sl-motion=minimal]) :is(#hubStats,#insightStats,#sw852Clock,#sw852Status,#sl59Authors .sl59-card,#sw878Results .sw36-palette-row) {transition:background-color .24s ease,color .24s ease,box-shadow .24s ease}html:not([data-sl-motion=minimal]) :is(#sw852Toggle,#sw852Log,#sw852Reset,.sl61s-author-favourite) {transition:transform .2s ease,background-color .24s ease,color .24s ease}html:not([data-sl-motion=minimal]) :is(#sw852Toggle,#sw852Log,#sw852Reset,.sl61s-author-favourite):active{transform:scale(.97)}html:not([data-sl-motion=minimal]) :is(#bookDetailsBackdrop,#sessionBackdrop,#addBookBackdrop){transition:opacity .26s ease,display .26s allow-discrete}html:not([data-sl-motion=minimal]) :is(#bookDetailsBackdrop,#sessionBackdrop,#addBookBackdrop)[style*='display: none']{opacity:0}@starting-style{html:not([data-sl-motion=minimal]) :is(#bookDetailsBackdrop,#sessionBackdrop,#addBookBackdrop){opacity:0}}}
+
+/* Shared transitions, without changing layout or delaying user actions. */
+.tabs.shelf-nav{position:relative}.sl-tab-indicator{position:absolute;left:0;bottom:0;height:2px;border-radius:2px;background:var(--accent);pointer-events:none;z-index:1}.sl-motion-confirm{position:fixed;z-index:2147483000;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 8px 28px #0002;pointer-events:none;max-width:90vw;text-align:center}
+@media(prefers-reduced-motion:no-preference){html:not([data-sl-motion=minimal]) .sl-tab-indicator{transition:transform .3s cubic-bezier(.2,.75,.25,1),width .3s cubic-bezier(.2,.75,.25,1)}html:not([data-sl-motion=minimal]) :is(body,.tab,.tile,.card,.panel,.pdf-controls){transition-property:background-color,color,border-color;transition-duration:.25s;transition-timing-function:ease}html:not([data-sl-motion=minimal]) :is(#bookDetailsBackdrop,#addBookBackdrop,#trackerBackdrop,#sessionBackdrop){transition:opacity .28s ease,display .28s allow-discrete}html:not([data-sl-motion=minimal]) :is(#bookDetailsBackdrop,#addBookBackdrop,#trackerBackdrop,#sessionBackdrop)[style*="display: none"]{opacity:0}@starting-style{html:not([data-sl-motion=minimal]) :is(#bookDetailsBackdrop,#addBookBackdrop,#trackerBackdrop,#sessionBackdrop){opacity:0}}html:not([data-sl-motion=minimal]) .pdf-controls button{transition:background-color .2s ease,opacity .2s ease,transform .2s ease}html:not([data-sl-motion=minimal]) .pdf-controls button:active{transform:scale(.96)}}
+/* Keep the accessible number at its actual value; the animated number is decorative. */
+#hubStats .hubcard b,#insightStats .hubcard b{position:relative;font-variant-numeric:tabular-nums}
+.sl-count-real{opacity:0}.sl-count-visual{position:absolute;inset:0;pointer-events:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.sl-count-real{opacity:1}.sl-count-visual{display:none}}
+
+/* Avoid motion in hidden search/reader elements; preserve existing theme transitions. */
+@media(prefers-reduced-motion:no-preference){html[data-sl-motion=high] #sw878Results{will-change:auto}html:not([data-sl-motion=minimal]) #backdrop .sw897-buttons{flex-wrap:wrap!important;overflow-x:visible!important}html:not([data-sl-motion=minimal]) .pdf-fs-toolbar button{transition:background-color .2s ease,opacity .2s ease,transform .2s ease}}
+html[data-sl-motion=minimal] #backdrop .sw897-buttons{flex-wrap:wrap!important;overflow-x:visible!important}

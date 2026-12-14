@@ -1,0 +1,15 @@
+
+/* Scoped to the existing Atlas inspector. Keep its theme and original outer layout. */
+html body #seriesPage .sl-atlas-volume-preview{gap:8px;margin-top:8px;min-width:0}
+html body #seriesPage .sl-atlas-volume-list{list-style:none!important;gap:0!important;margin:0!important;padding:0!important;min-width:0;max-width:100%;overflow:visible}
+html body #seriesPage .sl-atlas-volume-list>li{padding:5px 3px!important;gap:7px;align-items:start;list-style:none!important;min-width:0;box-sizing:border-box}
+html body #seriesPage .sl-atlas-volume-list>li::marker{content:''}
+html body #seriesPage .sl-atlas-volume-list>li[data-next="true"]{background:color-mix(in srgb,var(--accent) 7%,transparent)!important;border-radius:5px}
+html body #seriesPage .sl-atlas-volume-list>li[data-state="missing"] .sl-atlas-volume-dot{border-style:dashed; color:var(--ink)}
+html body #seriesPage .sl-atlas-volume-list .sl-atlas-volume-copy{min-width:0;overflow-wrap:anywhere}
+html body #seriesPage .sl-atlas-volume-list .sl-atlas-volume-copy>small{color:var(--ink)!important;opacity:1}
+html body #seriesPage .sl-atlas-volume-list[data-long="true"]{max-height:min(320px,45dvh);overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding-right:5px!important;scroll-padding:5px}
+html body #seriesPage .sl-atlas-volume-list[data-long="true"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+html body #seriesPage .sl-atlas-volume-preview .sl-atlas-volume-more{display:none!important}
+html body #seriesPage .sl-atlas-volume-notice{font-size:11px;line-height:1.4;color:var(--ink);margin:0}
+@media(max-width:650px){html body #seriesPage .sl-atlas-volume-list[data-long="true"]{max-height:none;overflow:visible;padding-right:0!important}html body #seriesPage .sl-atlas-volume-list>li{padding:6px 3px!important}}

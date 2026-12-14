@@ -434,3 +434,29 @@ Each page must receive its own inspection and be marked verified only after rend
 - 66d86c6: page-specific spacing, directory rows, report metrics, cover alignment and reader controls.
 - 4bf1432: updated acceptance criteria for the intentionally unframed reading desk; added checks for section bounds, gaps, cover proportions, touch targets and timer nesting. Workflow 47856785462 completed successfully: 672 browser checks, 325 upstream tests and 77 cumulative tests, zero failures. Earlier 34 failures were obsolete framed-desk expectations, not confirmed functional failures.
 - Production remains on the previously deployed commit. Real Firebase authentication, cross-device restoration, physical-device visual review and other outstanding reader/catalogue tasks remain release gates. Do not describe the offline fixture audit as verification of real account login.
+
+
+<!-- atlas-all-series-audit-v1 -->
+### Series Atlas: full library reconciliation (pending after design approval)
+- [ ] Audit every series against the current personal library and recorded publication evidence, including ACOTAR (reported five read), Alliance and any unpopulated series.
+- [ ] Reconcile distinct published-volume counts, main-story counts, editions/aliases, novellas, ownership and read history.
+- [ ] Verify reading order and missing volumes; keep unknown/announced titles separate. Do not infer completion or fabricate dates.
+- [ ] Confirm corrected metrics across Map, Index, Gallery and world detail; retain the main-story recommendation guards.
+- [ ] Run full desktop/mobile and 12-theme contrast and interaction regression checks before release.
+
+
+<!-- atlas-completion-v1 -->
+### Atlas completion batch — 9 December 2026
+- [x] Prepared compact measured map row bands, theme-aware resource accordion tint and exact-series public bibliography correction for ACOTAR and Alliance.
+- [ ] Run local all-series audit (`storyloomSeriesAudit()`) and review conflicts and missing titles.
+- [ ] Verify real ACOTAR read history and Alliance catalogue matches; no fabricated history.
+- [ ] Run current Atlas local tests and full browser/theme matrix; resolve genuine failures and update obsolete assertions.
+- [ ] Wire approved local transformations into durable release sources after approval; no deployment from this batch.
+
+
+<!-- atlas-stability-v1 -->
+### Atlas viewport stability and audit follow-up
+- [x] Local repair: fixed 600/420/340px map heights; legacy navigation suppression.
+- [ ] Re-run both failed navigation suites and the new height regression suite; full theme matrix still pending.
+- [ ] Reconcile 76 flagged series from personal audit (342 total, zero execution errors); inspect full JSON and verify evidence.
+- [ ] Durable source integration and release review; no production deployment.

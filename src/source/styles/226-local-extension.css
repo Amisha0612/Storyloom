@@ -1,0 +1,15 @@
+
+/* Larger hit targets without changing the app's palette, typography or layout model. */
+html body :is(#readingPage,#booksPage,#seriesPage,#completePage,#missingPage,#discoverPage,#insightsPage,#pdfReaderPage,#sw7Extra) summary {
+ box-sizing:border-box; min-block-size:24px !important; padding-block:3px;
+}
+html body button.sl59-author-link {min-block-size:24px !important;}
+html body button.ll-public-volume {min-inline-size:24px !important; min-block-size:24px !important;}
+html body input:is(.bulkBook,#highlightSpoiler,#sl35CoverOnly,.sl37-missing)[type="checkbox"],
+html body[data-sw844-page="themeStudio"] input:is([type="checkbox"],[type="radio"]) {
+ box-sizing:border-box; min-inline-size:24px !important; min-block-size:24px !important; flex-shrink:0;
+}
+/* Preserve focus visibility; do not change position or z-index to silence hit-test warnings. */
+html body :is(summary,button.sl59-author-link,button.ll-public-volume):focus-visible {
+ outline:2px solid var(--accent,currentColor); outline-offset:2px;
+}

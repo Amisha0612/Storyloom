@@ -47,12 +47,12 @@ export function normalizeGutenberg(d){
 function multi(table,cols,values,tail=''){return stmt('INSERT '+(tail?'':'OR IGNORE ')+'INTO '+table+'('+cols.join(',')+') VALUES '+values.map(v=>'('+v.map(()=>'?').join(',')+')').join(',')+' '+tail,values.flat());}
 export async function storeWorks(db,records,now=Date.now()){
  const valid=records.filter(Boolean);
- for(let start=0;start<valid.length;start+=60){
- const chunk=valid.slice(start,start+60),w=[],a=new Map(),c=[],i=[],terms=[];
+ for(let start=0;start<valid.length;start+=120){
+ const chunk=valid.slice(start,start+120),w=[],a=new Map(),c=[],i=[],terms=[];
  for(const {row,credits,ids} of chunk){w.push([row.workId,row.title,fold(row.title),row.author,JSON.stringify(row),now]);
  for(const v of credits){a.set(v.id,[v.id,v.name,authorKey(v.name)]);c.push([v.id,row.workId]);}
  for(const [k,v] of ids)i.push([k,v,row.workId]);
- for(const token of new Set(fold([row.title,row.author].join(' ')).split(' ').filter(x=>x.length>1).slice(0,50)))terms.push([token,row.workId]);}
+ for(const token of new Set(fold([row.title,row.originalTitle,row.author].join(' ')).split(' ').filter(x=>x.length>1).slice(0,50)))terms.push([token,row.workId]);}
  const jobs=[multi('catalogue_works',['id','title','title_key','author_text','data','updated_at'],w,'ON CONFLICT(id) DO UPDATE SET title=excluded.title,title_key=excluded.title_key,author_text=excluded.author_text,data=excluded.data,updated_at=excluded.updated_at')];
  for(const [table,cols,values] of [['catalogue_authors',['id','name','name_key'],[...a.values()]],['catalogue_credits',['author_id','work_id'],c],['catalogue_identifiers',['kind','value','work_id'],i],['catalogue_terms',['term','work_id'],terms]])for(let j=0;j<values.length;j+=300)jobs.push(multi(table,cols,values.slice(j,j+300)));
  await db.batch(jobs,'write');
@@ -62,14 +62,14 @@ export async function storeWorks(db,records,now=Date.now()){
 export function querySpec(q,mode='all',page=0,authorId=''){
  const raw=txt(q,160),explicit=/^author:\s*/i.test(raw),value=raw.replace(/^author:\s*/i,''),norm=fold(value),code=isbn(value),p=Number(page);
  if(!norm||norm.length<2||norm.split(' ').length>12||!Number.isInteger(p)||p<0||p>30)throw Error('Invalid catalogue query');
- return {raw:value,norm,words:[...new Set(norm.split(' ').filter(x=>x.length>1))],mode:explicit||mode==='author'?'author':'all',isbn:isbnOK(code)?code:'',page:p,authorId:/^(?:ol:OL\d+A|(?:name|pgname):[a-f0-9]{32})$/.test(authorId)?authorId:''};
+ return {raw:value,norm,words:[...new Set(norm.split(' ').filter(x=>x.length>1))],mode:explicit||mode==='author'?'author':'all',isbn:isbnOK(code)?code:'',page:p,authorId:/^(?:ol:OL\d+A|(?:name|pgname|grname):[a-f0-9]{32})$/.test(authorId)?authorId:''};
 }
 export function rank(row,q){
  if(q.isbn)return arr(row.editionIdentifiers).includes(q.isbn)?300:0;
- const names=arr(row.authors).length?row.authors:[row.author],title=fold(row.title),author=fold(row.author),tokens=fold(title+' '+author).split(' ');
+ const names=arr(row.authors).length?row.authors:[row.author],title=fold(row.title),author=fold(row.author),tokens=fold(title+' '+(row.originalTitle||'')+' '+author).split(' ');
  if(q.mode==='author')return q.authorId?arr(row.authorIds).includes(q.authorId)?200:0:names.some(x=>authorKey(x)===authorKey(q.raw))?200:0;
  if(!q.words.length||!q.words.every(w=>tokens.some(t=>t.startsWith(w))))return 0;
- if(title===q.norm)return 250;
+ if(title===q.norm||fold(row.originalTitle)===q.norm)return 250;
  if(names.some(x=>authorKey(x)===authorKey(q.raw)))return 220;
  if(title.startsWith(q.norm+' '))return 190;
  if((' '+title+' ').includes(' '+q.norm+' '))return 170;
@@ -80,7 +80,7 @@ export async function indexedSearch(db,q,limit=24){
  if(q.isbn){sql="SELECT w.data FROM catalogue_identifiers i JOIN catalogue_works w ON w.id=i.work_id WHERE i.kind='isbn' AND i.value=? LIMIT 100";args=[q.isbn];}
  else if(q.mode==='author'){sql='SELECT DISTINCT w.data FROM catalogue_authors a JOIN catalogue_credits c ON c.author_id=a.id JOIN catalogue_works w ON w.id=c.work_id WHERE '+(q.authorId?'a.id=?':'a.name_key=?')+' LIMIT 1200';args=[q.authorId||authorKey(q.raw)];}
  else{const first=q.words[0];if(!first)return {rows:[],more:false};const parts=q.words.slice(1).map(()=> ' AND EXISTS(SELECT 1 FROM catalogue_terms x WHERE x.work_id=t.work_id AND x.term>=? AND x.term<?)').join('');sql='SELECT DISTINCT w.data FROM catalogue_terms t JOIN catalogue_works w ON w.id=t.work_id WHERE t.term>=? AND t.term<?'+parts+' LIMIT 1000';args=q.words.flatMap(x=>[x,x+'\uffff']);}
- const rows=(await db.execute(stmt(sql,args))).rows.map(x=>{try{return JSON.parse(x.data)}catch{return null}}).filter(Boolean).map(row=>({row,score:rank(row,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.row.title.localeCompare(b.row.title)||a.row.workId.localeCompare(b.row.workId)).map(x=>x.row);
+ const rows=(await db.execute(stmt(sql,args))).rows.map(x=>{try{return JSON.parse(x.data)}catch{return null}}).filter(Boolean).map(row=>({row,score:rank(row,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||(b.row.cataloguePopularity||0)-(a.row.cataloguePopularity||0)||a.row.title.localeCompare(b.row.title)||a.row.workId.localeCompare(b.row.workId)).map(x=>x.row);
  return {rows:rows.slice(q.page*limit,(q.page+1)*limit),more:rows.length>(q.page+1)*limit};
 }
 export async function reserve(db,now=Date.now()){
@@ -92,7 +92,7 @@ const queryHash=q=>hash(JSON.stringify([q.mode,q.norm,q.isbn,q.authorId,q.page])
 export async function searchCatalogue(db,q,{expand=true,fetcher=fetch,now=Date.now(),refresh=false}={}){
  const indexed=await indexedSearch(db,q);
  const key=queryHash(q),cached=refresh?null:(await db.execute(stmt('SELECT result FROM catalogue_queries WHERE id=? AND expires_at>?',[key,now]))).rows[0];
- if(cached){const old=JSON.parse(cached.result);return {...old,rows:old.rows,ok:true,cached:true,shared:true};}
+ if(cached){const old=JSON.parse(cached.result);const merged=new Map([...indexed.rows,...old.rows].map(b=>[b.workId,b]));return {...old,rows:[...merged.values()].sort((a,b)=>rank(b,q)-rank(a,q)||(b.cataloguePopularity||0)-(a.cataloguePopularity||0)||a.title.localeCompare(b.title)).slice(0,48),ok:true,cached:true,shared:true};}
  // Serve already-indexed results immediately for general searches; author mode fills incomplete bibliographies.
  if(!expand||(indexed.rows.length&&q.mode!=='author'&&q.page===0))return {...indexed,ok:true,shared:true,cached:true,more:indexed.more||(!q.isbn&&indexed.rows.length>0)};
  if(!await reserve(db,now))return {...indexed,ok:true,shared:true,limited:true,more:indexed.more};
@@ -104,7 +104,7 @@ export async function searchCatalogue(db,q,{expand=true,fetcher=fetch,now=Date.n
   const data=await response.json(),records=arr(data.docs).map(normalizeOL).filter(Boolean);
   await storeWorks(db,records,now);
   const fresh=records.map(x=>x.row).filter(b=>rank(b,q)>0),map=new Map([...indexed.rows,...fresh].map(b=>[b.workId,b]));
-  const rows=[...map.values()].sort((a,b)=>rank(b,q)-rank(a,q)||a.title.localeCompare(b.title)).slice(0,48);
+  const rows=[...map.values()].sort((a,b)=>rank(b,q)-rank(a,q)||(b.cataloguePopularity||0)-(a.cataloguePopularity||0)||a.title.localeCompare(b.title)).slice(0,48);
   const result={rows,more:indexed.more||Number(data.numFound)>(q.page+1)*24,ok:true,shared:true};
   await db.execute(stmt('INSERT INTO catalogue_queries(id,result,expires_at) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET result=excluded.result,expires_at=excluded.expires_at',[key,JSON.stringify(result),now+(rows.length?7*86400000:300000)]));
   // Bounded query cache cleanup, no personal tables involved.

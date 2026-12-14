@@ -117,3 +117,315 @@ html[data-storyloom-cloud] #sl63cSecurity label:has(#sl63cEnrollToken),html[data
 .sl39-demo-cover strong{font-family:Georgia,serif;font-size:clamp(8px,1.3vw,14px);font-weight:500;line-height:1.13;overflow-wrap:anywhere}
 .sl39-demo-cover small{font-family:Georgia,serif;font-size:clamp(6px,1vw,10px);line-height:1.2;color:#f6e8d4;overflow-wrap:anywhere}
 .sl39-demo-1{--demo-bg:linear-gradient(150deg,#7b4658,#472d3c)}.sl39-demo-2{--demo-bg:linear-gradient(150deg,#557a65,#294d40)}.sl39-demo-3{--demo-bg:linear-gradient(150deg,#876250,#513a35)}.sl39-demo-4{--demo-bg:linear-gradient(150deg,#826d95,#4b405e)}.sl39-demo-5{--demo-bg:linear-gradient(150deg,#377f84,#21444d)}.sl39-demo-6{--demo-bg:linear-gradient(150deg,#927342,#5b4529)}
+
+/* 10.39.1: single account card, responsive status, legacy enrollment. */
+html body #sl997CloudPanel[data-account-state="signed-out"]{width:100%;min-width:0;max-width:100%;box-sizing:border-box;display:grid;justify-items:center;gap:12px;border:0!important;box-shadow:none!important;background:transparent!important;padding:clamp(4px,2vw,20px)!important;overflow:visible!important}
+#sl997CloudPanel[data-account-state="signed-out"]>h3,#sl997CloudPanel[data-account-state="signed-out"]>.sl39-account-intro{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body #sl997CloudPanel[data-account-state="signed-out"] .sl39-auth{position:relative;width:min(100%,470px)!important;max-width:100%;margin:0 auto!important;border:1px solid var(--line,#d9d1e0)!important;border-radius:26px!important;background:var(--panel,#fff)!important;box-shadow:0 12px 38px rgba(51,36,66,.10),0 2px 6px rgba(51,36,66,.05);overflow:hidden}
+#sl997CloudPanel .sl39-auth::before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#a58ac6,#72559a,#82aa94);pointer-events:none}
+#sl997CloudPanel .sl39-auth-inner{padding:clamp(22px,5vw,36px);box-sizing:border-box}
+#sl997CloudPanel .sl39-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.5rem;font-weight:700;letter-spacing:-.045em;margin:2px 0 24px;color:var(--ink,#352b40)}
+#sl997CloudPanel .sl39-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#987bbf,#6c528e);color:white;font-size:24px;box-shadow:0 4px 12px rgba(105,78,141,.22)}
+#sl997CloudPanel .sl39-auth h2{font-size:clamp(23px,4vw,29px);letter-spacing:-.04em;line-height:1.12;margin-bottom:9px}
+#sl997CloudPanel .sl39-subtitle{font-size:.92rem;line-height:1.45;margin-bottom:24px}
+#sl997CloudPanel .sl39-auth form{gap:15px}
+#sl997CloudPanel .sl39-auth input:not([type=checkbox]){min-height:48px;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+#sl997CloudPanel .sl39-auth input:focus-visible,#sl997CloudPanel .sl39-auth button:focus-visible{outline:2px solid #987bbf;outline-offset:2px}
+#sl997CloudPanel .sl39-auth form>button{min-height:49px;border-radius:12px;letter-spacing:.01em;box-shadow:0 4px 11px rgba(105,78,141,.14)}
+#sl997CloudPanel .sl39-auth form>button[aria-busy="true"]{opacity:.7;cursor:progress}
+#sl997CloudPanel[data-account-state="signed-out"] #sl997Status:not(:empty){width:min(100%,470px);box-sizing:border-box;margin:0 auto;padding:12px 15px;border-radius:13px;border:1px solid var(--line,#d9d1e0);background:var(--panel,#fff);font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+#sl997CloudPanel #sl997Status[data-tone="error"]{border-inline-start:3px solid #bc6d73!important}
+#sl997CloudPanel[data-account-state="signed-out"]>#sl63oAccount{width:min(100%,470px);box-sizing:border-box;margin:2px auto 0;max-width:100%;background:transparent;box-shadow:none}
+#sl997CloudPanel .sl39-legacy-enroll{display:none!important}
+#sl997CloudPanel[data-legacy-token="1"] .sl39-legacy-enroll{display:flex!important;flex-wrap:wrap;gap:9px}
+html[data-storyloom-cloud] #sl997CloudPanel[data-legacy-token="1"] #sl63cEnroll,html[data-storyloom-cloud] #sl997CloudPanel[data-legacy-token="1"] #sl63cEnrollName,html[data-storyloom-cloud] #sl997CloudPanel[data-legacy-token="1"] #sl63cEnrollPassword{display:inline-flex!important}
+html[data-storyloom-cloud] #sl997CloudPanel[data-legacy-token="1"] #sl63cSecurity label:has(#sl63cEnrollName),html[data-storyloom-cloud] #sl997CloudPanel[data-legacy-token="1"] #sl63cSecurity label:has(#sl63cEnrollPassword){display:flex!important}
+@media(max-width:480px){html body #sl997CloudPanel[data-account-state="signed-out"]{padding:3px!important;gap:10px}html body #sl997CloudPanel[data-account-state="signed-out"] .sl39-auth{border-radius:20px!important}#sl997CloudPanel .sl39-auth-inner{padding:20px}#sl997CloudPanel .sl39-brand{margin-bottom:18px}#sl997CloudPanel .sl39-auth h2{font-size:24px}#sl997CloudPanel .sl39-auth input:not([type=checkbox]){font-size:16px}}
+@media(prefers-reduced-motion:reduce){#sl997CloudPanel *{transition:none!important}}
+
+/* 10.39.2: Settings overview and dedicated account view */
+html body #sw7Extra .sl40-settings-host{max-width:880px;width:100%;margin-inline:auto!important;box-sizing:border-box}
+html body #sw7Extra .sl40-settings-host [hidden]{display:none!important}
+html body #sw7Extra .sl40-settings-menu{display:grid;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel,var(--paper));margin-block:12px 24px}
+html body #sw7Extra button.sl40-setting-row{display:grid!important;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;text-align:start;gap:15px;width:100%;min-height:82px;padding:15px 18px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;white-space:normal;box-sizing:border-box}
+html body #sw7Extra button.sl40-setting-row:last-child{border-bottom:0!important}
+html body #sw7Extra button.sl40-setting-row:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)!important}
+html body #sw7Extra button.sl40-setting-row:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.sl40-setting-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 11%,transparent);color:var(--accent)}
+.sl40-setting-icon svg{width:23px;height:23px}
+.sl40-setting-words{min-width:0;display:grid;gap:5px}
+.sl40-setting-words strong{font-size:15px;font-weight:650;line-height:1.35;color:var(--ink)}
+.sl40-setting-words small{font-size:12.5px;line-height:1.45;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.sl40-chevron{font-size:25px;line-height:1;color:var(--muted);text-align:center;font-weight:400}
+.sl40-settings-detail{display:grid;gap:18px;min-width:0}
+html body #sw7Extra .sl40-back{justify-self:start;min-height:44px;margin:0!important}
+.sl40-settings-content,.sl40-settings-pane{display:grid;gap:16px;min-width:0}
+html body #sw7Extra .sl40-settings-section{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel,var(--paper));display:grid;gap:12px;min-width:0}
+.sl40-settings-section h3,.sl40-settings-section p{margin:0!important}
+.sl40-settings-section button{justify-self:start;max-width:100%;white-space:normal}
+.sl40-goal-label{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sl40-goal-label input{width:100px!important;min-height:44px;font-size:16px}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel{margin:0!important;box-sizing:border-box;max-width:100%}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel[data-account-state="signed-out"]{padding:0!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel[data-account-state="signed-out"] .sl39-auth{margin:0 auto!important;max-width:100%}
+@media(max-width:600px){html body #sw7Extra .sl40-settings-host{max-width:100%}html body #sw7Extra .sl40-settings-menu{border-radius:16px;margin-block:6px 18px}html body #sw7Extra button.sl40-setting-row{grid-template-columns:40px minmax(0,1fr) 14px;gap:11px;padding:13px 12px!important;min-height:76px}.sl40-setting-icon{width:40px;height:40px;border-radius:11px}.sl40-setting-words small{font-size:12px}.sl40-settings-section{padding:14px!important}}
+
+/* 10.39.3: full-width, top-aligned settings and account composition */
+html body #sw7Extra .sw7-panel.sl40-settings-host{width:100%!important;max-width:none!important;min-width:0!important;margin:0 0 24px!important;padding:clamp(16px,2.5vw,32px)!important;align-self:start!important;box-sizing:border-box;container-type:inline-size}
+html body #sw7Extra .sl40-settings-host>.sl979-extrahead{width:100%;margin:0 0 20px!important;padding:0!important;text-align:start!important;justify-content:flex-start!important}
+html body #sw7Extra .sl40-settings-menu{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:12px;border:0;border-radius:0;background:none;overflow:visible;margin:0 0 10px}
+html body #sw7Extra .sl40-settings-menu>.sl40-settings-intro{grid-column:1/-1;padding:0 0 8px;margin:0;color:var(--muted);font-size:.95rem;line-height:1.55;text-align:start}
+html body #sw7Extra .sl40-settings-menu>button.sl40-setting-row{min-height:104px!important;grid-template-columns:52px minmax(0,1fr) 20px;gap:16px!important;padding:20px!important;border:1px solid var(--line)!important;border-radius:17px!important;background:var(--paper)!important;align-items:center;transition:background .18s,border-color .18s}
+html body #sw7Extra .sl40-settings-menu>button.sl40-setting-row:hover{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 6%,var(--paper))!important}
+html body #sw7Extra .sl40-settings-menu .sl40-setting-icon{width:52px;height:52px;border-radius:15px}
+html body #sw7Extra .sl40-settings-menu .sl40-setting-words strong{font-size:16px!important}
+html body #sw7Extra .sl40-settings-menu .sl40-setting-words small{font-size:13px!important}
+html body #sw7Extra .sl40-settings-detail,html body #sw7Extra .sl40-settings-content,html body #sw7Extra .sl40-settings-pane{width:100%;max-width:none;justify-items:stretch;align-items:start;align-content:start}
+html body #sw7Extra .sl40-settings-section{width:100%;box-sizing:border-box;text-align:start;padding:clamp(18px,2.2vw,28px)!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel[data-account-state="signed-out"]{display:grid;justify-items:stretch!important;align-content:start;max-width:none!important;width:100%!important;min-width:0!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel[data-account-state="signed-out"] .sl39-auth{width:100%!important;max-width:none!important;margin:0!important;border-radius:20px!important;box-shadow:none!important;box-sizing:border-box}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth-inner{padding:clamp(20px,4vw,36px);min-width:0}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-brand{justify-content:flex-start;text-align:start;margin:0 0 18px}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth h2,html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-subtitle{text-align:start!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-switch{text-align:start!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth form{width:100%;max-width:none;margin:0}
+@container (min-width:690px){
+html body #sw7Extra .sl40-settings-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html body #sw7Extra .sl40-settings-menu>button.sl40-setting-row{min-height:126px!important;padding:24px!important}
+html body #sw7Extra .sl40-settings-menu>button.sl40-setting-row:last-child{grid-column:1/-1}
+}
+@container (min-width:650px){
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel #slNewCloudSignIn>.sl39-auth-inner,html body #sw7Extra .sl40-settings-pane #sl997CloudPanel #sl39Registration:not([hidden]){display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;gap:10px clamp(24px,4vw,52px);align-items:start;align-content:start;padding:36px!important;background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 8%,var(--paper)) 0%,var(--paper) 53%)}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-brand{grid-column:1;grid-row:1;align-self:start;margin:0 0 12px!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth h2{grid-column:1;grid-row:2;font-size:clamp(1.65rem,2.4vw,2.25rem)!important;margin:0!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-subtitle{grid-column:1;grid-row:3;margin:0!important;line-height:1.55}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth form{grid-column:2;grid-row:1/span 3}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-switch,html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth #sl39Legacy{grid-column:2}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth-inner::after{content:"Your books. Your pace. Your story.";grid-column:1;grid-row:4/span 2;align-self:end;color:var(--muted);font:italic 1rem/1.5 Georgia,serif;padding:20px 0 0;pointer-events:none}
+}
+@media(max-width:600px){
+html body #sw7Extra .sw7-panel.sl40-settings-host{padding:14px!important;margin:0 0 20px!important;border-radius:16px}
+html body #sw7Extra .sl40-settings-menu{gap:9px!important}
+html body #sw7Extra .sl40-settings-menu>button.sl40-setting-row{min-height:88px!important;grid-template-columns:44px minmax(0,1fr) 16px;gap:11px!important;padding:14px!important;border-radius:13px!important}
+html body #sw7Extra .sl40-settings-menu .sl40-setting-icon{width:44px;height:44px;border-radius:12px}
+html body #sw7Extra .sl40-settings-menu .sl40-setting-words strong{font-size:15px!important}
+html body #sw7Extra .sl40-settings-menu .sl40-setting-words small{font-size:12px!important}
+html body #sw7Extra .sl40-settings-pane #sl997CloudPanel .sl39-auth-inner{padding:20px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #sw7Extra .sl40-setting-row{transition:none!important}}
+
+/* 10.39.4: calm, proportionate account page; settings overview is unchanged. */
+html body #sw7Extra .sl40-settings-pane[data-setting="account"]{width:min(100%,700px)!important;max-width:700px!important;margin:0!important;justify-self:start!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel[data-account-state="signed-out"]{gap:14px!important;align-content:start!important;justify-items:stretch!important;container-type:normal}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel[data-account-state="signed-out"] .sl39-auth{width:100%!important;max-width:none!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--paper)!important;box-shadow:0 8px 25px rgba(50,38,65,.06)!important;overflow:hidden}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #slNewCloudSignIn>.sl39-auth-inner,html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl39Registration:not([hidden]){display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important;padding:clamp(24px,4vw,40px)!important;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 5%,var(--paper)),var(--paper) 40%)}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-auth-inner::after{content:none!important;display:none!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-brand{margin:0 0 22px!important;justify-content:flex-start}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-auth h2{font-size:clamp(1.6rem,2.7vw,2rem)!important;line-height:1.2;margin:0 0 8px!important;text-align:start}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-subtitle{margin:0 0 24px!important;text-align:start!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-auth form{gap:16px;max-width:none;width:100%;margin:0!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-switch{margin:18px 0 8px!important;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl39Legacy{margin:16px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl39Legacy summary{min-height:44px;display:flex;align-items:center;color:var(--muted);cursor:pointer}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl997Status{width:100%;max-width:none;margin:0 0 12px!important;box-sizing:border-box}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl997Status:empty{display:none!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #slNewCloudKitStatus{margin:8px 0;color:var(--muted);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+html body #sw7Extra #sl997CloudPanel #sl39KitUnlock{width:100%;min-height:44px;margin:8px 0}
+html body #sw7Extra #sl997CloudPanel #sl39Forgot{align-self:flex-start;min-height:40px;margin:4px 0;padding:6px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--accent)!important;text-decoration:underline}
+html body #sw7Extra #sl997CloudPanel #sl39KitUnlock[hidden]{display:none!important}
+@media(max-width:600px){html body #sw7Extra .sl40-settings-pane[data-setting="account"]{max-width:100%!important}html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #slNewCloudSignIn>.sl39-auth-inner,html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl39Registration:not([hidden]){padding:22px 18px!important}html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel[data-account-state="signed-out"] .sl39-auth{border-radius:16px!important}}
+
+/* 10.39.5: integrated account workspace, explicit checkbox geometry */
+html body #sw7Extra .sl40-settings-pane[data-setting="account"]{width:100%!important;max-width:1040px!important;margin:0!important;grid-template-columns:minmax(0,1fr);gap:20px!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel{min-width:0!important;max-width:100%!important;width:100%!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel[data-account-state="signed-out"] .sl39-auth{border-radius:18px!important;box-shadow:none!important;background:var(--paper)!important;border:1px solid var(--line)!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #slNewCloudSignIn>.sl39-auth-inner,html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl39Registration:not([hidden]){padding:clamp(20px,3vw,32px)!important;background:var(--paper)!important}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-brand{font-size:1.05rem!important;margin:0 0 18px!important;letter-spacing:0}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-brand .sl39-mark{width:28px;height:28px;border-radius:9px;font-size:16px}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel .sl39-auth h2{font-size:clamp(1.5rem,2.5vw,1.85rem)!important}
+html body #sw7Extra #sl997CloudPanel .sl39-auth label.sl39-check{display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;align-items:center!important;justify-content:start!important;justify-items:start!important;gap:10px!important;min-height:28px!important;width:100%!important;margin:0!important;padding:0!important;line-height:1.4!important;font-weight:400!important;text-align:start!important}
+html body #sw7Extra #sl997CloudPanel .sl39-auth label.sl39-check[hidden]{display:none!important}
+html body #sw7Extra #sl997CloudPanel .sl39-auth label.sl39-check>input[type=checkbox]{appearance:auto!important;inline-size:18px!important;block-size:18px!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;max-width:18px!important;max-height:18px!important;align-self:center!important;margin:0!important;padding:0!important;accent-color:var(--accent);box-sizing:border-box!important}
+html body #sw7Extra #sl997CloudPanel .sl39-auth label.sl39-check>span{display:block;line-height:1.4!important;margin:0!important;min-width:0;white-space:normal;overflow-wrap:anywhere}
+html body #sw7Extra #sl997CloudPanel .sl39-auth form{gap:13px!important}
+html body #sw7Extra #sl997CloudPanel .sl39-auth form>.sl41-auth-options{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html body #sw7Extra #sl997CloudPanel #sl39Forgot{min-height:32px;margin:0!important;font-size:.85rem}
+html body #sw7Extra #sl997CloudPanel .sl39-auth form>button{min-height:46px!important;margin-top:2px}
+html body #sw7Extra #sl997CloudPanel .sl41-legacy-actions{display:grid;gap:8px;margin:12px 0}
+html body #sw7Extra #sl997CloudPanel .sl41-legacy-actions button{min-height:44px;white-space:normal;max-width:100%;width:100%}
+html body #sw7Extra #sl997CloudPanel .sl41-legacy-actions button[hidden]{display:none!important}
+html body #sw7Extra .sl41-account-help{display:grid;gap:14px;padding:24px!important;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--accent) 5%,var(--paper));align-content:start;align-self:start;min-width:0}
+html body #sw7Extra .sl41-account-help h3{margin:0!important;font-size:1.15rem;color:var(--ink)}
+html body #sw7Extra .sl41-account-help p{margin:0!important;font-size:.88rem;line-height:1.55;color:var(--muted)}
+html body #sw7Extra .sl41-account-help button{width:100%;min-height:44px;text-align:start;white-space:normal}
+html body #sw7Extra .sl40-settings-pane[data-setting="account"]:has(#sl997CloudPanel[data-account-state="connected"]) .sl41-account-help{display:none!important}
+@container (min-width:820px){html body #sw7Extra .sl40-settings-pane[data-setting="account"]:has(#sl997CloudPanel[data-account-state="signed-out"]){grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr)!important;gap:20px!important}html body #sw7Extra .sl40-settings-pane[data-setting="account"]>.sl40-settings-section{grid-column:1/-1}}
+@media(max-width:600px){html body #sw7Extra .sl41-account-help{padding:16px!important;border-radius:14px}html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #slNewCloudSignIn>.sl39-auth-inner,html body #sw7Extra .sl40-settings-pane[data-setting="account"] #sl997CloudPanel #sl39Registration:not([hidden]){padding:20px 16px!important}}
+
+/* 10.40: Firebase-first account experience; older account tools stay out of the main view. */
+html body #sw7Extra #sl997CloudPanel .sl42-identity{display:grid!important;gap:14px;align-content:start;padding:clamp(20px,3.5vw,34px)!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;min-width:0;width:100%!important;max-width:none!important;box-sizing:border-box}
+html body #sw7Extra #sl997CloudPanel .sl42-identity[hidden],html body #sw7Extra #sl997CloudPanel #sl42BackLegacy[hidden],html body #sw7Extra #sl997CloudPanel #sl42CancelLink[hidden],html body #sw7Extra #sl997CloudPanel #sl42Availability[hidden]{display:none!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity .sl39-brand{margin:0 0 6px!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity h2{margin:0!important;font-size:1.8rem!important;text-align:start}
+html body #sw7Extra #sl997CloudPanel .sl42-identity .sl39-subtitle{margin:0 0 4px!important;text-align:start}
+html body #sw7Extra #sl997CloudPanel .sl42-google{width:100%;min-height:48px;display:flex!important;align-items:center;justify-content:center;gap:10px;background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.sl42-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.82rem}
+.sl42-or::before,.sl42-or::after{content:'';height:1px;background:var(--line);flex:1}
+html body #sw7Extra #sl997CloudPanel .sl42-small-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+html body #sw7Extra #sl997CloudPanel :is(.sl42-small-actions button,#sl42Toggle,#sl42Legacy){background:none!important;border:0!important;box-shadow:none!important;color:var(--accent)!important;white-space:normal;min-height:40px;padding:6px 0!important;text-align:start;text-decoration:underline;text-underline-offset:3px}
+html body #sw7Extra #sl997CloudPanel #sl42Legacy{font-size:.82rem;color:var(--muted)!important}
+html body #sw7Extra #sl997CloudPanel[data-sl42-legacy="0"][data-account-state="signed-out"] :is(#sl63oAccount,#sl39Registration,#slNewCloudSignIn){display:none!important}
+html body #sw7Extra #sl997CloudPanel[data-account-state="connected"] #sl63oAccount{display:none!important}
+html body #sw7Extra #sl997CloudPanel #sl42LinkIdentity{min-height:44px}
+html body #sw7Extra #sl997CloudPanel #sl42Availability{font-size:.82rem;color:var(--muted);margin:0}
+html body #sw7Extra #sl997CloudPanel .sl42-identity #sl997Status{margin:0!important}
+@media(max-width:600px){html body #sw7Extra #sl997CloudPanel .sl42-identity{padding:20px 16px!important;border-radius:15px!important}}
+
+html body #sw7Extra #sl997CloudPanel #sl42Resend[hidden],html body #sw7Extra #sl997CloudPanel #sl42LinkIdentity[hidden],html body #sw7Extra #sl997CloudPanel[data-sl42-provider="firebase"] #sl63cSecurity{display:none!important}
+
+/* 10.40.1: minimal account, safe library switching and recovery tools */
+html body #sw7Extra .sl40-settings-pane[data-setting="account"]:has(#sl997CloudPanel[data-account-state="connected"]){grid-template-columns:minmax(0,1fr)!important;max-width:100%!important}
+html body #sw7Extra #sl997CloudPanel[data-account-state="connected"]{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body #sw7Extra #sl997CloudPanel[data-account-state="connected"] > :is(h3,p.muted,#sl997Status){display:none!important}
+html body #sw7Extra #sl997CloudPanel[data-account-state="connected"] #sl997Status{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
+html body #sw7Extra #sl43AccountCard{display:grid;gap:20px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--paper);min-width:0}
+.sl43-account-heading{display:flex;gap:14px;align-items:center;min-width:0}
+.sl43-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--paper));color:var(--accent);font-size:24px;font-weight:650}
+.sl43-account-heading h3,.sl43-account-heading p{margin:0!important;overflow-wrap:anywhere}
+.sl43-account-heading p{font-size:.86rem;color:var(--muted)}
+.sl43-sync-card{display:grid;gap:7px;padding:17px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--accent) 4%,var(--paper));min-width:0}
+.sl43-sync-card h4,.sl43-sync-card p{margin:0!important}
+.sl43-sync-card p{color:var(--muted);font-size:.88rem;line-height:1.5}
+.sl43-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sl43-actions button{min-height:44px;white-space:normal;max-width:100%}
+html body #sw7Extra :is(#sl43CloudBackups,#sl43PrivacyTools)[hidden],html body #sw7Extra #sl43AccountCard [hidden]{display:none!important}
+html body #sw7Extra #sl43CloudBackups{display:grid;gap:14px}
+html body #sw7Extra #sl43CloudBackups>details,html body #sw7Extra #sl43PrivacyTools>details{border:1px solid var(--line);border-radius:12px;padding:12px}
+html body #sw7Extra #sl43CloudBackups summary,html body #sw7Extra #sl43PrivacyTools summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+html body #sw7Extra #sl43CloudBackups .sw7-controls,html body #sw7Extra #sl43PrivacyTools .sw7-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+html body #sw7Extra #sl43CloudBackups :is(input,select,button),html body #sw7Extra #sl43PrivacyTools :is(input,select,button){max-width:100%;min-width:0}
+html body #sw7Extra #sl43CloudBackups .sw7-controls label,html body #sw7Extra #sl43PrivacyTools .sw7-controls label{max-width:100%;min-width:0}
+.sl43-dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(440px,calc(100% - 32px));max-height:85dvh;overflow:auto;box-sizing:border-box}
+.sl43-dialog::backdrop{background:rgba(24,17,35,.48)}
+.sl43-dialog h3{margin:0 0 8px}
+.sl43-dialog p{font-size:.9rem;color:var(--muted);line-height:1.5}
+.sl43-dialog .sl43-profile-list{display:grid;gap:8px;margin:15px 0}
+.sl43-dialog button{min-height:44px;max-width:100%;white-space:normal}
+.sl43-dialog .sl43-profile-list button{text-align:left;width:100%}
+@media(max-width:600px){html body #sw7Extra #sl43AccountCard{padding:16px;gap:16px}.sl43-actions{display:grid;grid-template-columns:1fr;gap:8px}.sl43-actions button{width:100%}.sl43-dialog{padding:18px}}
+
+
+/* 10.40.2: cohesive account entry */
+html body #sw7Extra .sl40-settings-pane[data-setting="account"]:has(#sl997CloudPanel[data-account-state="signed-out"]){grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+html body #sw7Extra #sl997CloudPanel[data-account-state="signed-out"]{width:100%!important;max-width:560px!important;margin-inline:auto!important;box-sizing:border-box;align-self:start}
+html body #sw7Extra #sl997CloudPanel[data-account-state="signed-out"]>h3,html body #sw7Extra #sl997CloudPanel[data-account-state="signed-out"]>.sl39-account-intro{display:none!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity:not([hidden]){padding:clamp(20px,4vw,36px)!important;gap:16px!important;border-radius:18px!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
+html body #sw7Extra #sl997CloudPanel .sl42-identity .sl39-brand{justify-content:center;align-items:center;margin:0 auto 5px!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity h2{font-family:Georgia,serif!important;font-weight:500!important;font-size:clamp(25px,4vw,32px)!important;text-align:center!important;line-height:1.18!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity .sl39-subtitle{text-align:center!important;line-height:1.55;color:var(--muted)!important;margin:0 0 6px!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity form{display:grid;gap:13px;width:100%;min-width:0}
+html body #sw7Extra #sl997CloudPanel .sl42-identity form label{min-width:0}
+html body #sw7Extra #sl997CloudPanel .sl42-identity :is(input[type=email],input[type=password],input[type=text]){width:100%;min-width:0;min-height:46px;border-radius:11px;box-sizing:border-box}
+html body #sw7Extra #sl997CloudPanel .sl42-identity :is(#sl42Submit,#sl42Google){min-height:48px;width:100%;border-radius:12px!important;justify-content:center}
+html body #sw7Extra #sl997CloudPanel .sl42-identity #sl42Toggle{text-align:center!important;align-self:center;justify-self:center;font-size:.9rem;max-width:100%;line-height:1.5;padding:8px!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity #sl42Legacy{text-align:center!important;justify-self:center;font-size:.8rem}
+html body #sw7Extra #sl997CloudPanel .sl42-identity .sl42-small-actions{justify-content:center!important;align-items:center;gap:6px!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity #sl42Reset[hidden],html body #sw7Extra #sl997CloudPanel .sl42-identity #sl42Legacy[hidden],html body #sw7Extra #sl997CloudPanel .sl42-identity #sl42Resend[hidden],html body #sw7Extra #sl997CloudPanel .sl42-identity .sl42-small-actions:has(#sl42Reset[hidden]):has(#sl42Resend[hidden]){display:none!important}
+html body #sw7Extra #sl997CloudPanel[data-sl44-mode="signup"] :is(#sl42Reset,#sl42Legacy){display:none!important}
+html body #sw7Extra #sl997CloudPanel .sl42-identity #sl997Status:empty{display:none!important}
+@media(max-width:600px){html body #sw7Extra #sl997CloudPanel .sl42-identity:not([hidden]){padding:20px 16px!important;gap:13px!important}html body #sw7Extra #sl997CloudPanel[data-account-state="signed-out"]{max-width:100%!important}html body #sw7Extra #sl997CloudPanel .sl42-identity input{font-size:16px}}
+
+/* storyloom-major-reader-polish: preserve existing cover sizes and layout */
+html body button.sl59-author-link:focus-visible,html body button.book-title-button:focus-visible,html body #sw878Dialog button:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+html body #sw878Dialog.sl61s-author-mode .sl61s-author-result {min-width:0;overflow-wrap:anywhere;}
+html body #sw878Dialog.sl61s-author-mode .sl61s-author-result > * {min-width:0;}
+@media (max-width:600px),(pointer:coarse) {
+ html body button.sl59-author-link,html body button.book-title-button {min-height:44px!important;max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.35;}
+ html body #sw878Dialog.sl61s-author-mode {overscroll-behavior:contain;}
+}
+@media (prefers-reduced-motion:reduce) {
+ html body #sw878Dialog.sl61s-author-mode,html body #sw878Dialog.sl61s-author-mode * {scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;}
+}
+
+
+/* storyloom-major-layout-batch */
+html body #sw878Dialog.sl61s-author-mode .sl61s-author-result button {max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+html body #pdfReaderPage .pdf-controls > * {min-width:0;max-width:100%;}
+html body #pdfReaderPage .pdf-controls input:not([type=checkbox]):not([type=radio]),html body #pdfReaderPage .pdf-controls select {max-width:100%;box-sizing:border-box;}
+html body #pdfReaderPage #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{overscroll-behavior:contain;scrollbar-gutter:stable;}
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
+ html body #pdfReaderPage .pdf-layout>div:not(.pdf-side){min-height:0!important;}
+ html body #pdfReaderPage #pdfStage:not(:fullscreen):not(.sw844-pdf-full)>.sw844-pdf-scroll{height:clamp(150px,calc(100dvh - 145px),440px);}
+ html body #pdfReaderPage .pdf-controls{gap:4px;}
+}
+@media(max-width:480px){html body .sl987-help-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}html body .sl983-guide{min-width:0;}html body .sl983-guide button{max-width:100%;white-space:normal;overflow-wrap:anywhere;}}
+
+
+/* Storyloom motion: original CSS, inspired by Uiverse and FreeFrontend interaction patterns. */
+@media (prefers-reduced-motion:no-preference){
+ html body button:not(:disabled):not([aria-disabled="true"]){transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,box-shadow 180ms ease,scale 120ms ease;}
+ html body button:not(:disabled):not([aria-disabled="true"]):active{scale:.98;}
+ html body dialog[open]{animation:slMotionDialog 180ms cubic-bezier(.2,.7,.3,1) both;}
+ @keyframes slMotionDialog{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+ html body .sl61s-author-cover img,html body .sl-author-detail-cover img{transition:scale 180ms ease;}
+ @media (hover:hover) and (pointer:fine){
+ html body .sl61s-author-result:hover .sl61s-author-cover img{scale:1.035;}
+ html body .book-card,html body .series-card{transition:box-shadow 180ms ease,translate 180ms ease;}
+ html body .book-card:hover,html body .series-card:hover{translate:0 -2px;}
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ html body button,html body dialog,html body .sl61s-author-cover img,html body .book-card,html body .series-card{animation:none!important;transition:none!important;scale:1!important;translate:none!important;}
+}
+
+/* Storyloom motion rhythm v2: event-driven, finite, no layout animations. */
+html{--sl-motion-fast:120ms;--sl-motion-normal:200ms;--sl-motion-ease:cubic-bezier(.2,.75,.25,1);}
+@media(prefers-reduced-motion:no-preference){
+ html body :is(input:not([type=range]),select,textarea){transition:border-color var(--sl-motion-fast) ease,box-shadow var(--sl-motion-normal) ease,background-color var(--sl-motion-normal) ease;}
+ html body :is(nav,[role=tablist]) :is(button,a) :is(svg,.icon){transition:scale var(--sl-motion-normal) var(--sl-motion-ease),opacity var(--sl-motion-normal) ease;}
+ html body :is(nav,[role=tablist]) :is([aria-selected="true"],[aria-current="page"]) svg{scale:1.08;}
+ html body :is(nav,[role=tablist]) :is(button,a){transition:color var(--sl-motion-normal) ease,background-color var(--sl-motion-normal) ease,box-shadow var(--sl-motion-normal) ease;}
+ html body :is(.challenge-card,.panel) :is(progress,[role=progressbar]){transition:accent-color var(--sl-motion-normal) ease;}
+ html body details>summary{transition:color var(--sl-motion-fast) ease,background-color var(--sl-motion-fast) ease;}
+ html body #sw8results:focus-within{transition:box-shadow var(--sl-motion-normal) ease;}
+ @media(hover:hover) and (pointer:fine){
+ html body :is(.book-card,.series-card):hover{box-shadow:0 6px 18px color-mix(in srgb,currentColor 10%,transparent);}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body :is(nav,[role=tablist]) :is(svg,.icon){scale:1!important;transition:none!important;}
+ html body :is(input,select,textarea,details>summary){transition:none!important;}
+}
+/* Storyloom home sync status: compact, accessible, never claims unverified success. */
+#slAccountLibraryStatus .slHomeSyncDetail{display:none!important}
+#slAccountLibraryStatus .slHomeSyncCompact{font-size:.88rem;color:inherit;font-weight:500;overflow-wrap:anywhere}
+#slAccountLibraryStatus .slHomeSyncCompact[hidden]{display:none!important}
+#slAccountLibraryStatus .slSyncActions{flex-shrink:0}
+@media(max-width:520px){#slAccountLibraryStatus .slSyncActions{flex-shrink:1;flex-wrap:wrap}}
+
+/* Storyloom motion v3: real rendered elements, bounded motion. */
+@media(prefers-reduced-motion:no-preference){
+ html body :is(.tile,.bookmini,.year-book-tile,.sw963-book){transition:translate 210ms cubic-bezier(.2,.75,.25,1),box-shadow 210ms ease,border-color 180ms ease;}
+ html body :is(.tile,.bookmini) :is(.bookcover,.miniimg) img{transition:scale 260ms cubic-bezier(.2,.75,.25,1);}
+ @media(hover:hover) and (pointer:fine){
+ html body :is(.tile,.bookmini,.year-book-tile,.sw963-book):hover{translate:0 -3px;box-shadow:0 8px 24px rgba(30,22,45,.13);}
+ html body :is(.tile,.bookmini):hover :is(.bookcover,.miniimg) img{scale:1.025;}
+ }
+ html body :is(.tile,.bookmini,.year-book-tile):focus-within{box-shadow:0 0 0 2px var(--accent,#9676b8);}
+ html body .sw7-nav button[aria-current="true"] svg{animation:slNavIconIn 240ms cubic-bezier(.2,.75,.25,1) both;}
+ @keyframes slNavIconIn{from{scale:.91;opacity:.72}to{scale:1;opacity:1}}
+ html body :is(.book-details-backdrop,.modalback)>.book-details-modal,html body .modalback>.modal{animation:slOverlayEnter 260ms cubic-bezier(.2,.75,.25,1) both;}
+ @keyframes slOverlayEnter{from{opacity:0;translate:0 10px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+ html body #goalBar{transition:width 440ms cubic-bezier(.2,.75,.25,1);}
+ html body #slHomeSyncNow[disabled] svg{animation:slSyncTurn 900ms linear infinite;}
+ @keyframes slSyncTurn{to{rotate:360deg}}
+ html body .slMotionResult{animation:slResultEnter 230ms cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--sl-result-delay,0ms);}
+ @keyframes slResultEnter{from{opacity:.15;translate:0 7px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){
+ html body :is(.tile,.bookmini,.year-book-tile,.sw963-book,.book-details-modal,.modalback>.modal,.sw7-nav button svg,#goalBar,#slHomeSyncNow svg,.slMotionResult){animation:none!important;transition:none!important;translate:none!important;scale:1!important;}
+}
+
+.sl-source-credits{display:block;flex:0 0 100%;font-size:.82rem;color:var(--muted);margin:.5rem 0;overflow-wrap:anywhere}.sl-source-credits summary{cursor:pointer;color:var(--muted)}.sl-source-credits a{display:block;margin:.3rem 0}.sl-source-credits p{margin:.5rem 0;white-space:pre-wrap}
+
+.sl-restoring-session #slNewCloudSignIn,.sl-restoring-session #sl42Identity,.sl-restoring-session #sl39Registration{display:none!important}#slStartupSessionStatus{padding:.8rem 1rem;margin:.7rem 0;color:var(--muted);border:1px solid var(--line);border-radius:12px}#sessionList{display:grid;gap:16px;margin-block:12px}#sessionList .journal-entry{padding:16px;margin:0}#sessionList .journal-entry h3{margin:0 0 12px}#sessionList .pillrow{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 14px}#sessionList .journal-entry .smallbtn{margin-top:4px}.sl-monthly-comparison-wrap{overflow-x:auto;margin-block:12px}.sl-monthly-comparison{border-collapse:separate;border-spacing:0;table-layout:auto}.sl-monthly-comparison th,.sl-monthly-comparison td{padding:10px 18px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.sl-monthly-comparison th:first-child,.sl-monthly-comparison td:first-child{text-align:left}.sl-monthly-comparison th{border-bottom:1px solid var(--line)}.sl-book-classifications{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-block:14px}.sl-book-classification{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.sl-book-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sl-book-chips span{border:1px solid var(--line);padding:4px 8px;border-radius:8px;font-size:.85rem;overflow-wrap:anywhere}@media(max-width:600px){.sl-monthly-comparison th,.sl-monthly-comparison td{padding:9px 12px}.sl-book-classifications{grid-template-columns:1fr}#sessionList{gap:12px}}

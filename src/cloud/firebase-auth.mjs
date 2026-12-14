@@ -17,10 +17,10 @@ export async function verifyFirebaseToken(token,{keySource=certificates,now=Math
  if(header?.alg!=='RS256'||typeof header.kid!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(header.kid))throw rejected();
  if(claims?.aud!==PROJECT_ID||claims.iss!=='https://securetoken.google.com/'+PROJECT_ID||typeof claims.sub!=='string'||!claims.sub||claims.sub.length>128||![claims.exp,claims.iat,claims.auth_time].every(Number.isSafeInteger)||claims.exp<=now||claims.iat>now+60||claims.auth_time>claims.iat||claims.exp>now+3660)throw rejected();
  const keys=await keySource();if(!Object.hasOwn(keys,header.kid))throw rejected();let valid=false;try{valid=verify('RSA-SHA256',Buffer.from(a+'.'+b),keys[header.kid],Buffer.from(c,'base64url'));}catch{}if(!valid)throw rejected();
- if(!['google.com','password'].includes(claims.firebase?.sign_in_provider)||typeof claims.email!=='string'||claims.email.length>254||!claims.email_verified)throw new ApiError(403,'Verify your email address before connecting to Storyloom.');
+ if(!['google.com','password'].includes(claims.firebase?.sign_in_provider)||typeof claims.email!=='string'||claims.email.length>254||claims.email_verified!==true)throw new ApiError(403,'Verify your email address before connecting to Storyloom.');
  return {uid:claims.sub,email:claims.email,expiresAt:claims.exp*1000};
 }
-export async function firebaseBridge(db,master,identity,{header,link=false,device,expectedAccount='',allowCreate=false}={}){
+export async function firebaseBridge(db,master,identity,{header,link=false,device,expectedAccount='',allowCreate=false,rememberDevice=false}={}){
  if(!master)throw new ApiError(503,'Account setup is temporarily unavailable.');
  if(typeof device!=='string'||!/^[a-f0-9]{64}$/.test(device)||typeof expectedAccount!=='string'||expectedAccount&&!/^[a-f0-9]{32}$/.test(expectedAccount))throw new ApiError(400,'Invalid account request.');
  if(!identity?.uid||!Number.isSafeInteger(identity.expiresAt)||identity.expiresAt<=Date.now())throw rejected();
@@ -53,9 +53,9 @@ export async function firebaseBridge(db,master,identity,{header,link=false,devic
   await db.prepare('DELETE FROM sessions WHERE expires>=0 AND expires<=?').run(Date.now());
   await db.prepare('DELETE FROM firebase_bridge_devices WHERE token_hash NOT IN (SELECT token_hash FROM sessions)').run();
   if((await db.prepare('SELECT COUNT(*) n FROM sessions WHERE account_id=?').get(accountId)).n>=10)throw new ApiError(409,'Device session limit reached. Sign out another device.');
-  const token=randomBytes(32).toString('hex'),hash=S.digest(token),expires=Math.min(identity.expiresAt,Date.now()+3600000);
+  const token=randomBytes(32).toString('hex'),hash=S.digest(token),expires=rememberDevice===true?Date.now()+30*24*60*60*1000:Math.min(identity.expiresAt,Date.now()+3600000);
   await db.prepare('INSERT INTO sessions(token_hash,account_id,expires) VALUES(?,?,?)').run(hash,accountId,expires);
   await db.prepare('INSERT INTO firebase_bridge_devices(uid,device_hash,token_hash) VALUES(?,?,?) ON CONFLICT(uid,device_hash) DO UPDATE SET token_hash=excluded.token_hash').run(identity.uid,deviceHash,hash);
-  await db.exec('COMMIT');return {token,accountId,expiresAt:expires};
+  await db.exec('COMMIT');return {token,accountId,expiresAt:expires,rememberDevice:rememberDevice===true};
  }catch(e){await db.exec('ROLLBACK');throw e;}
 }

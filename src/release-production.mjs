@@ -48,6 +48,34 @@ run('storyloom-origin-transfer.mjs');
 run('--test','tests/catalogue-transfer.test.mjs','tests/catalogue-response-cache.test.mjs','tests/catalogue-search-service.test.mjs');
 run('--test','qa/account-privacy.test.mjs','qa/editorial-v40.test.mjs','qa/page-guidance.test.mjs','qa/refinements-v38.test.mjs','qa/home-polish.test.mjs','qa/storyloom-next-ux.test.mjs','tests/actual-component-motion-v3.test.mjs','tests/motion-rhythm-v2.test.mjs','tests/dashboard-layout.test.mjs','tests/catalogue-canonical.test.mjs');
 run('smoke-pdf.mjs');
+run('storyloom-provider-backoff.mjs');
+run('--test','tests/provider-backoff.test.mjs');
+run('storyloom-cover-quality.mjs');
+run('--test','tests/site-metadata.test.mjs');
+run('storyloom-shared-metadata.mjs');
+run('--test','tests/shared-metadata.test.mjs');
+run('--test','cloud/catalogue-edition-details.test.mjs','tests/edition-metadata.test.mjs');
+run('storyloom-cover-probes.mjs');
+run('--test','tests/cover-probes.test.mjs','tests/catalogue-edition-indexes.test.mjs');
+run('--test','tests/collection-response-cache.test.mjs');
+run('storyloom-major-metadata.mjs');
+run('--test','tests/major-metadata.test.mjs','tests/major-isbn.test.mjs');
+run('storyloom-render-efficiency.mjs');
+run('--test','tests/render-efficiency.test.mjs','tests/sample-classifications.test.mjs');
+run('storyloom-control-quality.mjs');
+run('--test','tests/control-quality.test.mjs');
+run('storyloom-dock-quality.mjs');
+run('--test','tests/dock-quality.test.mjs');
+run('storyloom-interaction-quality.mjs');
+run('--test','tests/interaction-quality.test.mjs');
+run('storyloom-launcher-clearance.mjs');
+run('--test','tests/launcher-clearance.test.mjs');
+run('storyloom-credit-repair.mjs');
+run('--test','tests/credit-repair.test.mjs');
+run('storyloom-discovery-efficiency.mjs');
+run('--test','tests/discovery-efficiency.test.mjs');
+run('storyloom-series-journey.mjs');
+run('--test','tests/series-journey.test.mjs');
 run('build.mjs'); // build.mjs verifies asset and offline-cache integrity before publishing dist.
 // Catalogue maintenance is executed separately from this UI release.
 // Do not mutate production data from a preview or an ordinary asset build.

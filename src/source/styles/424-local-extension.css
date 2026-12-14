@@ -1,0 +1,11 @@
+
+/* Keep attribution links readable, wrapping as units and individually clickable. */
+html body #sw7Extra .sl40-settings-menu details.muted p a[href] {
+ display:inline-block!important; box-sizing:border-box; max-width:100%;
+ min-height:24px; min-block-size:24px; padding-block:3px;
+ line-height:1.45; vertical-align:baseline; white-space:normal;
+ overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:2px;
+}
+html body #sw7Extra .sl40-settings-menu details.muted p a[href]:focus-visible {
+ outline:2px solid var(--accent); outline-offset:2px;
+}

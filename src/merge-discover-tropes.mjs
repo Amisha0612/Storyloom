@@ -16,3 +16,20 @@ rep('needsLabels=!sw857Labels(row).length||!sw844Moods(row).length','needsLabels
 assert(!s.includes("['subject','Subjects']")&&!s.includes("['subject',n]"),'Separate subject filter remains');
 assert(s.includes("sw952DiscoveryCandidates(all,'','',avoid.checked,eligibleType)"),'Eligibility filter changed');
 source=source.slice(0,a)+readFileSync('discover-trope-union.js','utf8')+'\n'+s+source.slice(b);writeFileSync(path,source);console.log('DISCOVER_TROPES_SUBJECTS_MERGED');
+
+await import("./patch-inline-reading-notes.mjs");
+await import("./repair-signature-dashboard.mjs");
+await import("./refine-signature-dashboard.mjs");
+await import("./patch-signature-dashboard.mjs");
+await import("./legacy-dashboard-defaults-off.mjs");
+await import("./storyloom-dashboard-v2.mjs");
+await import("./storyloom-dashboard-polish.mjs");
+await import("./storyloom-page-identities.mjs");
+await import("./storyloom-collections-v3.mjs");
+await import("./storyloom-reading-pulse.mjs");
+await import("./storyloom-collections-major.mjs");
+await import("./storyloom-personal-collections.mjs");
+await import("./storyloom-new-reader-discovery.mjs");
+await import("./storyloom-navigation-v2.mjs");
+
+await import("./group-discover-vibes.mjs");

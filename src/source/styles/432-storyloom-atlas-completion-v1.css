@@ -1,0 +1,15 @@
+
+/* Compact map: do not stretch the sky to the height of a long selected-world inspector. */
+html body #seriesPage .sl-universe:not(.sl-universe-focus)>.sl-reference-left{align-self:start!important;min-height:0!important}
+html body #seriesPage .sl-universe:not(.sl-universe-focus)>.sl-reference-left>.sl-universe-map{height:auto!important;flex:0 0 auto!important;align-self:start!important;width:100%!important;min-height:0!important}
+html body #seriesPage .sl-universe-field[data-atlas-sky] .sl-universe-node{gap:2px!important;padding-block:2px!important}
+html body #seriesPage .sl-universe-field[data-atlas-sky] .sl-universe-node>strong{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;line-height:1.2!important;padding-block:0!important}
+html body #seriesPage .sl-universe-field[data-atlas-sky] .sl-universe-node>small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding-block:0!important}
+/* Only the three existing world tools. Their surrounding workspace remains transparent. */
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column[data-world-tools-ready="1"]{gap:8px!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column[data-world-tools-ready="1"]>details:not([hidden]){border:0!important;border-radius:9px!important;padding:0 14px!important;background:color-mix(in srgb,var(--paper) 78%,transparent)!important;box-shadow:none!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column[data-world-tools-ready="1"]>details[open]:not([hidden]){background:color-mix(in srgb,var(--paper) 96%,transparent)!important;border:0!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column[data-world-tools-ready="1"]>details[open]>summary{color:var(--ink)!important}
+html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column[data-world-tools-ready="1"]>details>summary{min-height:48px!important;padding:12px 0!important}
+@media(prefers-reduced-motion:no-preference){html:is([data-sl-motion=balanced],[data-sl-motion=high]) body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column[data-world-tools-ready="1"]>details{transition:background-color 180ms ease}}
+@media(max-width:650px){html body #backdrop.sl-world-page #slUniverseSequence>.sl-world-tool-column[data-world-tools-ready="1"]>details:not([hidden]){padding:0 11px!important}}

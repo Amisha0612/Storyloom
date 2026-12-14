@@ -1,0 +1,12 @@
+/* V15: editorial interaction and accessibility */
+#sl59Authors :is(button,a,input,select):focus-visible,.sl-editorial-author-covers button:focus-visible {outline:3px solid var(--accent,#80649a)!important;outline-offset:3px}
+#sl59Authors .sl-editorial-author-letters {gap:6px;align-items:center}
+#sl59Authors .sl-editorial-author-letters button{min-width:36px;min-height:36px}
+#sl59Authors .sl-editorial-author-filters button{min-height:40px;white-space:normal}
+#sl59Authors .sl-editorial-author-spotlight>*{min-width:0;overflow-wrap:anywhere}
+#sl59Authors .sl-editorial-author-covers button{position:relative;transition:transform .18s ease,box-shadow .18s ease}
+#sl59Authors .sl-editorial-author-covers button img{display:block;width:100%;height:100%;object-fit:cover}
+@media(hover:hover) and (pointer:fine){#sl59Authors .sl-editorial-author-covers button:hover{transform:translateY(-4px);box-shadow:0 6px 14px #0003}}
+@media(max-width:600px){#sl59Authors .sl-editorial-author-spotlight{grid-template-columns:minmax(0,1fr)!important;padding:16px!important;gap:16px!important}#sl59Authors .sl-editorial-author-letters button{min-width:40px;min-height:40px}#sl59Authors .sl-editorial-author-covers{gap:8px;flex-wrap:nowrap}#sl59Authors .sl-editorial-author-covers button{min-width:0!important;max-width:90px}#sl59Authors .sl-editorial-author-filters{gap:6px}}
+@media(prefers-reduced-motion:reduce){#sl59Authors .sl-editorial-author-covers button{transition:none!important;transform:none!important}}
+@media(forced-colors:active){#sl59Authors button[aria-pressed=true]{outline:2px solid Highlight!important;outline-offset:2px}#sl59Authors .sl-editorial-author-spotlight{border:1px solid CanvasText!important}}

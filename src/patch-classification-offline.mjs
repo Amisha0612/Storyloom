@@ -11,3 +11,8 @@ if(!s.includes(anchor))throw Error('Missing temporary build directory anchor');
 s=s.replace(anchor,anchor+'await exportClassificationIndex(dist);');
 writeFileSync('build.mjs',s);
 console.log('CLASSIFICATION_OFFLINE_INTEGRITY_PATCHED',lists.length);
+
+await import("./patch-library-about.mjs");
+
+import {readdirSync} from 'node:fs';
+for(const n of readdirSync('source/scripts').filter(n=>n.endsWith('.js'))){const p='source/scripts/'+n;const source=readFileSync(p,'utf8');const re=/slBookGenreBoxes\(/g;for(const m of source.matchAll(re)){if(source.slice(Math.max(0,m.index-9),m.index).includes('function'))continue;console.log('SYNOPSIS_UI_ANCHOR '+n+' '+JSON.stringify(source.slice(Math.max(0,m.index-180),m.index+220)));}}

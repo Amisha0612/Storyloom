@@ -1,0 +1,1 @@
+(()=>{'use strict';const x=window.slThemeBoot?.initial,b=document.body;if(!x||!b)return;b.classList.toggle('sw54-dark',!!x.dark);if(x.palette)b.dataset.sw37Theme=x.palette;})();

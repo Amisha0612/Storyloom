@@ -1,6 +1,16 @@
 import {writeFile,readFile} from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import {createRemoteClient} from './cloud/turso-db.mjs';
 export async function exportClassificationIndex(dist){
- if(process.env.VERCEL!=='1'){await writeFile(dist+'/catalogue-classifications.json',JSON.stringify({version:1,labels:[],rows:[]}));return;}
+ if(process.env.VERCEL!=='1'){
+  /* storyloom-qa-classification-sample */
+  let data={version:1,labels:[],rows:[]};
+  if(process.env.STORYLOOM_QA_PUBLIC_SAMPLE){
+   const shared=vm.runInNewContext(await readFile('classification-index-shared.js','utf8')+';({slClassIndexTitle,slClassIndexAuthor,slCreateClassificationLookup})');
+   const {loadSampleClassifications}=await import('./qa/sample-classifications.mjs');
+   data=loadSampleClassifications(process.env.STORYLOOM_QA_PUBLIC_SAMPLE,shared);
+   console.log('LOCAL_SAMPLE_CLASSIFICATIONS '+JSON.stringify({rows:data.rows.length,labels:data.labels.length}));
+  }
+  await writeFile(dist+'/catalogue-classifications.json',JSON.stringify(data));return;
+ }
  const shared=vm.runInNewContext(await readFile('classification-index-shared.js','utf8')+';({slClassIndexTitle,slClassIndexAuthor,slCreateClassificationLookup})');
  const db=await createRemoteClient(),labels=[],map=new Map(),rows=[],groups=['genres','subjects','moods','tropes'];
  const label=v=>{if(!map.has(v)){map.set(v,labels.length);labels.push(v)}return map.get(v)};

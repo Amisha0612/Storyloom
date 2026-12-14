@@ -1,0 +1,13 @@
+/* Route-owned headings: the legacy shared section head must not consume space when the actual route has its own heading. Keep the DOM node for older navigation scripts. */
+html body[data-sw844-page="discover"] #discoverPage:has(#slPublicDiscovery .sl-editorial-heading)>div.sectionhead.sl979-pagehead,
+html body[data-sw844-page="nextReads"] #discoverPage:has(.sw870-discovery .sw870-hero)>div.sectionhead.sl979-pagehead{display:none!important;margin:0!important;padding:0!important;min-height:0!important;height:0!important;border:0!important}
+html body[data-sw844-page="discover"] #discoverPage #slPublicDiscovery{margin-block-start:0!important;min-width:0;max-width:100%;box-sizing:border-box}
+html body[data-sw844-page="discover"] #discoverPage #slPublicDiscovery .sl-editorial-heading{margin-block-start:0!important;min-width:0;overflow-wrap:anywhere}
+html body[data-sw844-page="nextReads"] #discoverPage .sw870-discovery{margin-block-start:0!important}
+html body #discoverPage .sl-public-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body #discoverPage .sl-public-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html body #discoverPage .sl-public-tools{min-width:0;max-width:100%;align-items:stretch}
+html body #discoverPage .sl-public-tools>*{min-width:0;max-width:100%;box-sizing:border-box}
+html body .sl40-settings-section .sl-motion-pref{margin-block-start:12px;padding-block-start:12px;border-top:1px solid var(--line);gap:8px;min-width:0;width:100%;box-sizing:border-box}
+html body .sl40-settings-section .sl-motion-pref select{width:100%;min-height:44px}
+@media(max-width:600px){html body #discoverPage .sl-public-tools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body #discoverPage .sl-public-tools input[type="search"]{grid-column:1/-1}html body #discoverPage .sl-public-tools>*{width:100%!important;min-height:44px}html body #discoverPage .sl-public-actions button{flex:1 1 135px}}

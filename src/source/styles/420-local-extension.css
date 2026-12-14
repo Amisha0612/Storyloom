@@ -1,0 +1,5 @@
+
+@media(max-width:760px){
+ html {scroll-padding-bottom:var(--sl-dock-clearance,calc(76px + env(safe-area-inset-bottom)));}
+ html body:has(#sl40Dock){padding-bottom:max(calc(72px + env(safe-area-inset-bottom)),var(--sl-dock-clearance,calc(76px + env(safe-area-inset-bottom))))!important;}
+}
